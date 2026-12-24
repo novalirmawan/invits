@@ -13,7 +13,12 @@ import {
   formatDateParts,
   formatTimeRange,
 } from "@/lib/format-date";
-import { getMainEvent, getSections, instagramUrl } from "@/lib/invitation";
+import {
+  getMainEvent,
+  getSections,
+  instagramUrl,
+  longestWordLength,
+} from "@/lib/invitation";
 import type {
   GiftAccount,
   Invitation,
@@ -52,12 +57,11 @@ const rsvpClassNames = {
   wish: "border-t border-mewah-krem/20",
 };
 
-/** Ukuran nama raksasa menyesuaikan nama terpanjang agar tidak terpotong. */
-function nameSize(invitation: Invitation): string {
-  const longest = Math.max(
-    invitation.bride.nickname.length,
-    // Nama kedua ditulis bersama "& ".
-    invitation.groom.nickname.length + 2,
+/** Ukuran nama raksasa mengikuti kata terpanjang agar tidak terpotong. */
+function nameSize({ bride, groom }: Invitation): string {
+  // Kata pertama nama kedua ditulis menempel dengan "&".
+  const longest = longestWordLength(
+    `${bride.nickname} &_${groom.nickname}`,
   );
   return `min(${Math.min(23, 155 / longest).toFixed(1)}vw, 11rem)`;
 }
@@ -113,7 +117,9 @@ export function ModernMewah({
         }
       >
         <section className={`${containerClass} py-24 md:py-40`}>
-          <h2 className="sr-only">Undangan</h2>
+          <h1 className="sr-only">
+            {bride.nickname} &amp; {groom.nickname}
+          </h1>
           <p className="max-w-4xl font-mewah-serif text-3xl leading-snug text-pretty md:text-5xl md:leading-tight">
             {invitation.openingText}
           </p>
@@ -272,11 +278,12 @@ function CoupleNames({
   return (
     <span
       style={{ fontSize }}
-      className="block font-mewah-serif leading-[0.95] tracking-tight"
+      className="block font-mewah-serif leading-[0.95] tracking-tight wrap-anywhere"
     >
       <span className="block">{invitation.bride.nickname}</span>{" "}
       <span className="block text-right">
-        <span className="text-mewah-emas italic">&amp;</span>{" "}
+        <span className="text-mewah-emas italic">&amp;</span>
+        {"\u00a0"}
         {invitation.groom.nickname}
       </span>
     </span>
@@ -302,9 +309,9 @@ function PersonProfile({
         className={`aspect-4/5 w-[86%] object-cover md:w-full ${isOffset ? "ml-auto" : ""}`}
       />
       <div className={`relative px-5 md:px-0 ${isOffset ? "text-right md:text-left" : ""}`}>
-        <h3 className="mt-6 font-mewah-serif text-4xl leading-tight wrap-anywhere md:text-5xl">
+        <h2 className="mt-6 font-mewah-serif text-4xl leading-tight wrap-anywhere md:text-5xl">
           {person.fullName}
-        </h3>
+        </h2>
         <p className="mt-3">{person.parentsLabel}</p>
         <p>{person.parents}</p>
         {person.instagram && (

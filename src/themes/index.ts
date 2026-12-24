@@ -1,24 +1,9 @@
-import type { ComponentType } from "react";
-import { MinimalisElegan } from "./minimalis-elegan";
-import { ModernMewah } from "./modern-mewah";
-import type { ThemeProps } from "./types";
-
-type Theme = { slug: string; name: string; Component: ComponentType<ThemeProps> };
-
-// Menambah tema baru: buat komponennya, lalu daftarkan di sini.
-export const themes: Theme[] = [
-  {
-    slug: "minimalis-elegan",
-    name: "Minimalis Elegan",
-    Component: MinimalisElegan,
-  },
-  {
-    slug: "modern-mewah",
-    name: "Modern Mewah",
-    Component: ModernMewah,
-  },
+// Daftar nama tema saja, tanpa komponennya. Kalau komponennya ikut di sini,
+// setiap halaman mengunduh huruf dan gaya milik semua tema.
+//
+// Menambah tema baru: buat komponennya, daftarkan di sini, lalu buat
+// halaman demonya di src/app/demo/<slug>/page.tsx.
+export const themes = [
+  { slug: "minimalis-elegan", name: "Minimalis Elegan" },
+  { slug: "modern-mewah", name: "Modern Mewah" },
 ];
-
-export function getTheme(slug: string): Theme | undefined {
-  return themes.find((theme) => theme.slug === slug);
-}

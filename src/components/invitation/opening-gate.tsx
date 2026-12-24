@@ -37,7 +37,7 @@ export function OpeningGate({
 
   return (
     <>
-      <div
+      <header
         inert={isOpen}
         className={`fixed inset-0 z-50 overflow-y-auto transition-[translate,visibility] duration-1000 ease-in-out motion-reduce:transition-none ${
           isOpen ? "invisible -translate-y-full" : ""
@@ -49,7 +49,7 @@ export function OpeningGate({
             Buka Undangan
           </button>
         </div>
-      </div>
+      </header>
       <main
         ref={contentRef}
         tabIndex={-1}

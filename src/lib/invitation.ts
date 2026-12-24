@@ -22,3 +22,8 @@ export function getSections(invitation: Invitation): SectionId[] {
 export function instagramUrl(username: string): string {
   return `https://www.instagram.com/${encodeURIComponent(username)}/`;
 }
+
+/** Panjang kata terpanjang, untuk menyesuaikan ukuran nama di sampul. */
+export function longestWordLength(text: string): number {
+  return Math.max(...text.split(/\s+/).map((word) => word.length));
+}

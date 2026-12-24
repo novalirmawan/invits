@@ -29,7 +29,11 @@ export function Countdown({
     now === null ? null : Math.floor(Date.parse(target) / 1000) - now;
 
   if (left !== null && left <= 0) {
-    return <p>Hari bahagia itu telah tiba. Terima kasih atas doa Anda.</p>;
+    return (
+      <p className="mt-6">
+        Hari bahagia itu telah tiba. Terima kasih atas doa Anda.
+      </p>
+    );
   }
 
   const units: [string, number | null][] = [

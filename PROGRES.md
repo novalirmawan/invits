@@ -15,10 +15,11 @@
   - [x] 2D: Contoh RSVP dan ucapan. Kiriman hanya tampil sementara dan belum disimpan (Milestone 4).
 - [x] **Tambahan: menu bawah** (Mempelai, Acara, Galeri, RSVP, Hadiah). Menu galeri dan hadiah hilang bila datanya kosong. Semua tema memakai komponen yang sama.
 - [x] **Langkah 3: Tema Modern Mewah** di `/demo/modern-mewah`. Data dan fiturnya sama dengan Minimalis Elegan, susunannya berbeda.
-- [ ] **Langkah 4: Pemeriksaan akhir** kedua tema.
+- [x] **Langkah 4: Pemeriksaan akhir** kedua tema: nama panjang, data kosong, acara lewat, kontras, pembaca layar, dan kecepatan.
 
 ## Catatan
 
 - Halaman `/` masih sementara. Landing page dibuat di Milestone 5.
 - Acara contoh bertanggal 11 September 2027. Setelah tanggal itu, hitung mundur demo berganti menjadi pesan terima kasih.
-- Alamat demo yang salah menampilkan "Halaman tidak ditemukan", tetapi kode statusnya masih 200, bukan 404. Perlu dibereskan sebelum `/[slug]` dibuat di Milestone 3.
+- Untuk Milestone 3: `notFound()` di halaman dengan alamat bebas seperti `/[slug]` bisa mengirim kode 200, bukan 404, pada kunjungan pertama. Demo menghindarinya dengan satu folder per tema.
+- Untuk Milestone 3: halaman yang mengimpor komponen semua tema ikut mengunduh huruf semuanya. Karena itu `src/themes/index.ts` hanya berisi nama tema, dan `/[slug]` perlu memuat satu tema saja.

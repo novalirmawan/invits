@@ -9,7 +9,12 @@ import { Rsvp } from "@/components/invitation/rsvp";
 import { SectionNav } from "@/components/invitation/section-nav";
 import { googleCalendarUrl } from "@/lib/calendar";
 import { formatDate, formatTimeRange } from "@/lib/format-date";
-import { getMainEvent, getSections, instagramUrl } from "@/lib/invitation";
+import {
+  getMainEvent,
+  getSections,
+  instagramUrl,
+  longestWordLength,
+} from "@/lib/invitation";
 import type {
   GiftAccount,
   Invitation,
@@ -55,6 +60,9 @@ export function MinimalisElegan({
 }: ThemeProps) {
   const { bride, groom, events } = invitation;
   const mainEvent = getMainEvent(invitation);
+  // Nama mengecil bila ada kata panjang, supaya hurufnya tidak terpotong.
+  const longestWord = longestWordLength(`${bride.nickname} ${groom.nickname}`);
+  const nameSize = `min(${(148 / longestWord).toFixed(1)}vw, clamp(3rem, 7vw, 4.5rem))`;
 
   return (
     <div
@@ -74,9 +82,12 @@ export function MinimalisElegan({
               <Branch className="absolute -top-16 -right-14 w-36 rotate-[200deg] md:-top-20 md:-right-16 md:w-80" />
               <Branch className="absolute -bottom-16 -left-14 w-36 rotate-12 md:w-80" />
             </div>
-            <div className="relative w-full max-w-lg px-6 pt-20 pb-8 text-center">
+            <div className="relative w-full max-w-2xl px-6 pt-20 pb-8 text-center">
               <p>Undangan Pernikahan</p>
-              <h1 className="mt-5 font-minimalis-serif text-5xl leading-[1.1] wrap-anywhere md:text-7xl">
+              <h1
+                style={{ fontSize: nameSize }}
+                className="mt-5 font-minimalis-serif leading-[1.1] wrap-anywhere"
+              >
                 {bride.nickname}
                 <span className="block text-3xl text-minimalis-sage md:text-4xl">
                   &amp;
@@ -97,9 +108,9 @@ export function MinimalisElegan({
         }
       >
         <section className="mx-auto max-w-2xl px-6 py-24 text-center md:py-32">
-          <h2 className={headingClass}>
+          <h1 className={headingClass}>
             {bride.nickname} &amp; {groom.nickname}
-          </h2>
+          </h1>
           <p className="mx-auto mt-6 max-w-md text-lg text-balance">
             {invitation.openingText}
           </p>
@@ -241,9 +252,9 @@ function PersonProfile({ person }: { person: Person }) {
         unoptimized={person.photoUrl.endsWith(".svg")}
         className="mx-auto aspect-4/5 w-56 rounded-t-full object-cover md:w-64"
       />
-      <h3 className="mt-6 font-minimalis-serif text-3xl leading-tight">
+      <h2 className="mt-6 font-minimalis-serif text-3xl leading-tight">
         {person.fullName}
-      </h3>
+      </h2>
       <p className="mt-3">{person.parentsLabel}</p>
       <p className="mx-auto max-w-xs">{person.parents}</p>
       {person.instagram && (
