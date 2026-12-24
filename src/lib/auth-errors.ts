@@ -7,13 +7,14 @@ const messages: Record<string, string> = {
   user_already_exists: "Email ini sudah terdaftar. Silakan masuk.",
   email_exists: "Email ini sudah terdaftar. Silakan masuk.",
   weak_password: "Password terlalu mudah ditebak. Coba yang lebih panjang.",
+  same_password: "Password baru harus berbeda dari yang lama.",
   email_address_invalid: "Alamat email ini tidak bisa dipakai.",
   // Email bawaan Supabase hanya untuk anggota tim, sampai SMTP dipasang.
   email_address_not_authorized:
     "Pendaftaran belum dibuka untuk umum. Silakan coba lagi nanti.",
   signup_disabled: "Pendaftaran sedang ditutup.",
   over_email_send_rate_limit:
-    "Terlalu banyak email dikirim. Tunggu sekitar satu jam, lalu coba lagi.",
+    "Terlalu banyak email diminta. Tunggu beberapa menit, lalu coba lagi. Paling lama sekitar satu jam.",
   over_request_rate_limit: "Terlalu banyak percobaan. Tunggu beberapa menit.",
   user_banned: "Akun ini dinonaktifkan.",
 };

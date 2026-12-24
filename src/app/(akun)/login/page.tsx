@@ -25,7 +25,13 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
         <Notice searchParams={searchParams} />
       </Suspense>
       <AccountForm mode="login" action={login} />
-      <p className="mt-6">
+      <Link
+        href="/forgot-password"
+        className="mt-4 inline-flex min-h-11 items-center underline underline-offset-4"
+      >
+        Lupa password?
+      </Link>
+      <p className="mt-1">
         Belum punya akun?{" "}
         <Link
           href="/register"

@@ -22,7 +22,7 @@
 - [x] **2A: Rancangan database.** Migrasi di `supabase/migrations`, uji keamanan di `supabase/tests` (dijalankan dengan `jalankan.sh` di PostgreSQL lokal). 
 - [x] **2B: Menghubungkan Supabase** dan Vercel (dikerjakan pemilik proyek).
 - [x] **2C: Daftar, masuk, keluar,** dan dashboard kosong. Diuji dengan layanan akun Supabase asli di komputer pengembang, termasuk akun B mencoba membuka data akun A.
-- [ ] **2D: Lupa password.**
+- [x] **2D: Lupa password.** Halaman `/forgot-password` dan `/reset-password`. Setelah diganti, akun dikeluarkan dari semua perangkat.
 - [ ] **2E: Uji keamanan** dengan dua akun sungguhan, dan menjadikan pemilik admin.
 - [ ] **Sebelum ada pelanggan asli:** pasang SMTP sendiri. Email bawaan Supabase hanya untuk anggota tim proyek. Login Google ditunda.
 
@@ -38,3 +38,4 @@
 - Alamat situs harus terdaftar di Supabase (Authentication, URL Configuration). Ganti juga di sana saat domain asli dipasang.
 - `proxy.ts` hanya berjalan di `/dashboard`, `/login`, dan `/register`. Halaman lain yang membaca akun harus ditambahkan ke `matcher`, supaya sesinya ikut diperbarui.
 - Saat menguji sesi kedaluwarsa, pakai masa berlaku di atas 90 detik. Di bawah itu Supabase selalu menganggap sesi habis.
+- Link lupa password memakai alur "implicit" (token di belakang tanda `#`), supaya bisa dibuka di browser mana pun tanpa mengubah template email Supabase.
