@@ -3,7 +3,9 @@ import Image from "next/image";
 import { CopyButton } from "@/components/invitation/copy-button";
 import { Countdown } from "@/components/invitation/countdown";
 import { Gallery } from "@/components/invitation/gallery";
+import { GuestName } from "@/components/invitation/guest-name";
 import { OpeningGate } from "@/components/invitation/opening-gate";
+import { Rsvp } from "@/components/invitation/rsvp";
 import { googleCalendarUrl } from "@/lib/calendar";
 import { formatDate, formatTimeRange } from "@/lib/format-date";
 import type {
@@ -31,10 +33,22 @@ const buttonClass =
 const outlineButtonClass =
   "inline-flex min-h-12 items-center justify-center rounded-full border border-minimalis-sage px-8 font-semibold text-minimalis-sage transition-colors hover:bg-minimalis-sage hover:text-minimalis-gading focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-minimalis-sage";
 const headingClass = "font-minimalis-serif text-4xl leading-tight md:text-5xl";
+const rsvpClassNames = {
+  heading: "font-minimalis-serif text-3xl",
+  field:
+    "rounded-sm border border-minimalis-sage/60 bg-white focus-visible:outline-2 focus-visible:outline-minimalis-sage",
+  option:
+    "rounded-sm border border-minimalis-sage/60 has-checked:border-minimalis-sage has-checked:bg-minimalis-sage has-checked:text-minimalis-gading has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-minimalis-sage",
+  note: "rounded-sm bg-minimalis-kabut",
+  button: buttonClass,
+  secondaryButton: outlineButtonClass,
+  wish: "border-t border-minimalis-daun",
+};
 
 export function MinimalisElegan({
   invitation,
   calendarPath,
+  wishes,
   guestName,
 }: ThemeProps) {
   const { bride, groom, events } = invitation;
@@ -75,7 +89,7 @@ export function MinimalisElegan({
               )}
               <p className="mt-12 text-sm">Kepada Yth. Bapak/Ibu/Saudara/i</p>
               <p className="mt-1 font-minimalis-serif text-2xl leading-snug wrap-anywhere">
-                {guestName}
+                <GuestName guestName={guestName} />
               </p>
             </div>
           </>
@@ -148,6 +162,15 @@ export function MinimalisElegan({
             />
           </section>
         )}
+
+        <section className="mx-auto max-w-xl px-6 pb-24 md:pb-32">
+          <h2 className={`${headingClass} text-center`}>Konfirmasi kehadiran</h2>
+          <Rsvp
+            guestName={guestName}
+            initialWishes={wishes}
+            classNames={rsvpClassNames}
+          />
+        </section>
 
         {invitation.gifts.length > 0 && (
           <section className="mb-20 bg-minimalis-kabut px-6 py-20 md:mb-28 md:py-28">

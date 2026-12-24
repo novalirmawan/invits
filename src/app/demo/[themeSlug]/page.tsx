@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import { sampleInvitation } from "@/data/sample-invitation";
+import { sampleInvitation, sampleWishes } from "@/data/sample-invitation";
 import { parseGuestName } from "@/lib/guest-name";
 import { getTheme, themes } from "@/themes";
 
@@ -29,16 +28,8 @@ export default async function DemoPage({ params, searchParams }: Props) {
     <theme.Component
       invitation={sampleInvitation}
       calendarPath="/demo/kalender"
-      guestName={
-        // Spasi kosong menjaga tempat agar tampilan tidak bergeser.
-        <Suspense fallback={"\u00a0"}>
-          <GuestName searchParams={searchParams} />
-        </Suspense>
-      }
+      wishes={sampleWishes}
+      guestName={searchParams.then(({ to }) => parseGuestName(to))}
     />
   );
-}
-
-async function GuestName({ searchParams }: Pick<Props, "searchParams">) {
-  return parseGuestName((await searchParams).to);
 }

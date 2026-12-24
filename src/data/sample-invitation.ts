@@ -1,4 +1,4 @@
-import type { Invitation } from "@/types/invitation";
+import type { Invitation, Wish } from "@/types/invitation";
 
 // Data karangan untuk halaman demo. Bukan data pelanggan atau tamu asli.
 export const sampleInvitation: Invitation = {
@@ -100,3 +100,26 @@ export const sampleInvitation: Invitation = {
     },
   ],
 };
+
+export const sampleWishes: Wish[] = [
+  {
+    id: "contoh-1",
+    name: "Dimas Contoh",
+    attendance: "hadir",
+    message:
+      "Selamat untuk Anindya dan Raka! Semoga rumah tangganya selalu hangat dan penuh tawa.",
+  },
+  {
+    id: "contoh-2",
+    name: "Keluarga Contoh",
+    attendance: "tidak-hadir",
+    message:
+      "Mohon maaf belum bisa hadir. Doa terbaik dari kami sekeluarga untuk kalian berdua.",
+  },
+  {
+    id: "contoh-3",
+    name: "Tari Contoh",
+    attendance: "hadir",
+    message: "Akhirnya! Sampai jumpa di hari bahagia kalian.",
+  },
+];

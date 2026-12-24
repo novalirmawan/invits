@@ -81,3 +81,13 @@ export type Invitation = {
   /** Kosong berarti amplop digital tidak ditampilkan */
   gifts: GiftAccount[];
 };
+
+export type Attendance = "hadir" | "tidak-hadir" | "ragu";
+
+/** Ucapan tamu yang boleh dilihat umum. Terpisah dari data undangan. */
+export type Wish = {
+  id: string;
+  name: string;
+  attendance: Attendance;
+  message: string;
+};

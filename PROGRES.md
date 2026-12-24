@@ -8,11 +8,11 @@
   - Halaman `/demo/minimalis-elegan`: sampul, nama tamu dari `?to=`, profil mempelai, hitung mundur, daftar acara, dan tombol Google Maps.
   - Foto mempelai masih berupa ilustrasi di `public/demo`.
 - [x] **Hubungkan ke Vercel** supaya bisa diuji dari HP.
-- [ ] **Langkah 2: Lengkapi Minimalis Elegan**
+- [x] **Langkah 2: Lengkapi Minimalis Elegan**
   - [x] 2A: Galeri (tekan untuk memperbesar, geser untuk pindah) dan kisah cinta. Gambar masih ilustrasi.
   - [x] 2B: Amplop digital (salin nomor dan alamat) dan simpan ke kalender (Google Calendar, serta file kalender untuk iPhone). Bank dan nomornya karangan.
   - [x] 2C: Musik latar. Mulai setelah "Buka Undangan", bisa dimatikan, dan berhenti saat tamu pindah aplikasi. Melodinya buatan sendiri lewat `scripts/buat-musik-contoh.py`.
-  - [ ] 2D: Contoh RSVP dan ucapan (belum disimpan ke database).
+  - [x] 2D: Contoh RSVP dan ucapan. Kiriman hanya tampil sementara dan belum disimpan (Milestone 4).
 - [ ] **Langkah 3: Tema Modern Mewah**
 - [ ] **Langkah 4: Pemeriksaan akhir** kedua tema.
 
