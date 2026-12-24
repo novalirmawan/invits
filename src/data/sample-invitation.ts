@@ -47,4 +47,32 @@ export const sampleInvitation: Invitation = {
         "https://www.google.com/maps/search/?api=1&query=Kebun+Raya+Bogor",
     },
   ],
+  loveStory: [
+    {
+      id: "bertemu",
+      title: "Pertama bertemu",
+      date: "Maret 2023",
+      text: "Kami bertemu di sebuah kelas merangkai bunga. Raka salah masuk ruangan, lalu memutuskan untuk tetap tinggal.",
+    },
+    {
+      id: "lamaran",
+      title: "Lamaran",
+      date: "Desember 2026",
+      text: "Di halaman rumah, ditemani keluarga dan hujan yang baru reda, Raka meminta Anindya menjadi teman hidupnya.",
+    },
+    {
+      id: "menikah",
+      title: "Menikah",
+      date: "September 2027",
+      text: "Kini kami siap memulai perjalanan baru, dan ingin Anda menjadi bagian dari hari itu.",
+    },
+  ],
+  gallery: [
+    { id: "gapura", url: "/demo/galeri-gapura.svg", caption: "Gapura bunga di taman" },
+    { id: "cincin", url: "/demo/galeri-cincin.svg", caption: "Sepasang cincin" },
+    { id: "buket", url: "/demo/galeri-buket.svg", caption: "Buket bunga" },
+    { id: "surat", url: "/demo/galeri-surat.svg", caption: "Surat undangan" },
+    { id: "lilin", url: "/demo/galeri-lilin.svg", caption: "Lilin di malam hari" },
+    { id: "bukit", url: "/demo/galeri-bukit.svg", caption: "Pagi di perbukitan" },
+  ],
 };

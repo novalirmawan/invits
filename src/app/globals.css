@@ -10,3 +10,8 @@
   --font-minimalis-serif: var(--huruf-minimalis-serif), serif;
   --font-minimalis-sans: var(--huruf-minimalis-sans), sans-serif;
 }
+
+/* Halaman di belakang tidak ikut bergeser saat foto diperbesar. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

@@ -1,9 +1,10 @@
 import { Gilda_Display, Mulish } from "next/font/google";
 import Image from "next/image";
 import { Countdown } from "@/components/invitation/countdown";
+import { Gallery } from "@/components/invitation/gallery";
 import { OpeningGate } from "@/components/invitation/opening-gate";
 import { formatDate, formatTimeRange } from "@/lib/format-date";
-import type { InvitationEvent, Person } from "@/types/invitation";
+import type { InvitationEvent, Person, StoryItem } from "@/types/invitation";
 import type { ThemeProps } from "../types";
 import { Branch } from "./branch";
 
@@ -81,6 +82,17 @@ export function MinimalisElegan({ invitation, guestName }: ThemeProps) {
           <PersonProfile person={groom} />
         </section>
 
+        {invitation.loveStory.length > 0 && (
+          <section className="mx-auto max-w-xl px-6 pb-24 md:pb-32">
+            <h2 className={`${headingClass} text-center`}>Kisah kami</h2>
+            <ol className="mt-12 ml-2 border-l border-minimalis-daun">
+              {invitation.loveStory.map((item) => (
+                <StoryEntry key={item.id} item={item} />
+              ))}
+            </ol>
+          </section>
+        )}
+
         {mainEvent && (
           <section className="bg-minimalis-kabut px-6 py-20 text-center md:py-28">
             <h2 className={headingClass}>Menuju hari bahagia</h2>
@@ -104,6 +116,17 @@ export function MinimalisElegan({ invitation, guestName }: ThemeProps) {
             ))}
           </ul>
         </section>
+
+        {invitation.gallery.length > 0 && (
+          <section className="mx-auto max-w-4xl px-6 pb-24 md:pb-32">
+            <h2 className={`${headingClass} text-center`}>Galeri</h2>
+            <Gallery
+              items={invitation.gallery}
+              className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5"
+              itemClassName="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-minimalis-sage"
+            />
+          </section>
+        )}
 
         <footer className="relative overflow-hidden px-6 pt-8 pb-28 text-center">
           <Branch className="pointer-events-none absolute -bottom-24 -left-16 hidden w-48 rotate-12 text-minimalis-daun md:block" />
@@ -147,6 +170,23 @@ function PersonProfile({ person }: { person: Person }) {
         </a>
       )}
     </article>
+  );
+}
+
+function StoryEntry({ item }: { item: StoryItem }) {
+  return (
+    <li className="relative pb-12 pl-8 last:pb-0">
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        className="absolute top-1.5 -left-3 size-6 bg-minimalis-gading text-minimalis-sage"
+      >
+        <path d="M4 20C3 9 9 3 20 4C21 15 15 21 4 20Z" fill="currentColor" />
+      </svg>
+      <h3 className="font-minimalis-serif text-2xl">{item.title}</h3>
+      {item.date && <p className="text-sm">{item.date}</p>}
+      <p className="mt-2">{item.text}</p>
+    </li>
   );
 }
 

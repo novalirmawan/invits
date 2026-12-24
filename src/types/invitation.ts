@@ -28,6 +28,20 @@ export type InvitationEvent = {
   mapsUrl: string;
 };
 
+export type StoryItem = {
+  id: string;
+  title: string;
+  /** Teks bebas, contoh "Maret 2023" */
+  date?: string;
+  text: string;
+};
+
+export type GalleryItem = {
+  id: string;
+  url: string;
+  caption: string;
+};
+
 export type Invitation = {
   eventType: "wedding";
   bride: Person;
@@ -37,4 +51,8 @@ export type Invitation = {
   /** Acara yang dipakai untuk hitung mundur dan tanggal di sampul */
   mainEventId: string;
   events: InvitationEvent[];
+  /** Kosong berarti bagian kisah cinta tidak ditampilkan */
+  loveStory: StoryItem[];
+  /** Sudah berurutan. Kosong berarti galeri tidak ditampilkan */
+  gallery: GalleryItem[];
 };

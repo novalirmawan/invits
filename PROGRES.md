@@ -7,8 +7,12 @@
   - Bentuk data undangan (`src/types/invitation.ts`) dan data contoh (`src/data/sample-invitation.ts`).
   - Halaman `/demo/minimalis-elegan`: sampul, nama tamu dari `?to=`, profil mempelai, hitung mundur, daftar acara, dan tombol Google Maps.
   - Foto mempelai masih berupa ilustrasi di `public/demo`.
-- [ ] **Hubungkan ke Vercel** supaya bisa diuji dari HP.
-- [ ] **Langkah 2: Lengkapi Minimalis Elegan** (galeri, kisah cinta, amplop digital, simpan ke kalender, musik, contoh RSVP dan ucapan). Bentuk data ditambah di langkah ini.
+- [x] **Hubungkan ke Vercel** supaya bisa diuji dari HP.
+- [ ] **Langkah 2: Lengkapi Minimalis Elegan**
+  - [x] 2A: Galeri (tekan untuk memperbesar, geser untuk pindah) dan kisah cinta. Gambar masih ilustrasi.
+  - [ ] 2B: Amplop digital dan simpan ke kalender.
+  - [ ] 2C: Musik.
+  - [ ] 2D: Contoh RSVP dan ucapan (belum disimpan ke database).
 - [ ] **Langkah 3: Tema Modern Mewah**
 - [ ] **Langkah 4: Pemeriksaan akhir** kedua tema.
 
