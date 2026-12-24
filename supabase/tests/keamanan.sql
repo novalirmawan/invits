@@ -1,0 +1,169 @@
+-- Uji keamanan database. Memakai data karangan, dijalankan lewat jalankan.sh.
+\set ON_ERROR_STOP on
+\set QUIET on
+\pset tuples_only on
+\pset format unaligned
+
+create schema uji;
+grant usage on schema uji to anon, authenticated;
+
+-- Perintah harus ditolak dengan kode kesalahan tertentu.
+create function uji.ditolak(label text, perintah text, kode text default '42501')
+returns text language plpgsql as $$
+begin
+  begin
+    execute perintah;
+  exception when others then
+    if sqlstate = kode then return 'lolos  ' || label; end if;
+    raise exception 'GAGAL: % (kode %, pesan %)', label, sqlstate, sqlerrm;
+  end;
+  raise exception 'GAGAL: % (perintah malah berhasil)', label;
+end $$;
+
+-- Perintah harus menyentuh atau mengembalikan sejumlah baris.
+create function uji.baris(label text, harapan bigint, perintah text)
+returns text language plpgsql as $$
+declare n bigint;
+begin
+  execute perintah;
+  get diagnostics n = row_count;
+  if n <> harapan then
+    raise exception 'GAGAL: % (harapan % baris, hasil %)', label, harapan, n;
+  end if;
+  return 'lolos  ' || label;
+end $$;
+
+set role supabase_auth_admin;
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('a0000000-0000-0000-0000-000000000000', 'a@contoh.test', '{"full_name":" Akun A ","role":"admin"}'),
+  ('b0000000-0000-0000-0000-000000000000', 'b@contoh.test', null),
+  ('c0000000-0000-0000-0000-000000000000', 'admin@contoh.test', '{}');
+reset role;
+update public.profiles set role = 'admin' where id = 'c0000000-0000-0000-0000-000000000000';
+
+select uji.baris('akun baru jadi "user" walau mengaku admin', 1,
+  $$select 1 from public.profiles where full_name = 'Akun A' and role = 'user'$$);
+
+-- ===== Akun A mengisi datanya sendiri =====
+set role authenticated;
+set request.jwt.claims = '{"sub":"a0000000-0000-0000-0000-000000000000"}';
+
+select uji.baris('A membuat undangan', 1, $$insert into public.invitations (user_id, slug, theme_id)
+  values ('a0000000-0000-0000-0000-000000000000', 'undangan-a', 'modern-mewah')$$);
+select uji.baris('A menambah acara', 1, $$insert into public.events (invitation_id, name, starts_at, is_main)
+  select id, 'Akad', '2027-09-11T09:00+07', true from public.invitations$$);
+select uji.baris('A menambah foto', 1, $$insert into public.gallery_items (invitation_id, image_path)
+  select id, 'x.webp' from public.invitations$$);
+select uji.baris('A menambah rekening', 1, $$insert into public.gift_accounts (invitation_id, type, holder, provider, account_number)
+  select id, 'bank', 'Akun A', 'Bank Contoh', '123' from public.invitations$$);
+select uji.baris('A menambah tamu', 1, $$insert into public.guests (invitation_id, name)
+  select id, 'Tamu Contoh' from public.invitations$$);
+select uji.baris('A mengubah isi undangan', 1, $$update public.invitations set title = 'Halo', theme_id = 'minimalis-elegan'$$);
+select uji.baris('A mengubah namanya', 1, $$update public.profiles set full_name = 'Nama Baru'$$);
+
+-- ===== Akun A mencoba curang =====
+select uji.ditolak('A menerbitkan sendiri', $$update public.invitations set status = 'published'$$);
+select uji.ditolak('A memperpanjang masa aktif', $$update public.invitations set expires_at = now() + interval '1 year'$$);
+select uji.ditolak('A mengubah awal uji coba', $$update public.invitations set trial_started_at = now()$$);
+select uji.ditolak('A membuat undangan yang langsung terbit', $$insert into public.invitations (user_id, slug, theme_id, status)
+  values ('a0000000-0000-0000-0000-000000000000', 'curang', 'modern-mewah', 'published')$$);
+select uji.ditolak('A membuat undangan dengan masa aktif', $$insert into public.invitations (user_id, slug, theme_id, expires_at)
+  values ('a0000000-0000-0000-0000-000000000000', 'curang', 'modern-mewah', now())$$);
+select uji.ditolak('A menjadikan dirinya admin', $$update public.profiles set role = 'admin'$$);
+select uji.ditolak('A mengubah catatan uji coba', $$update public.profiles set trial_used_at = now()$$);
+select uji.ditolak('A menghapus profilnya', $$delete from public.profiles$$);
+select uji.ditolak('A membuat undangan atas nama B', $$insert into public.invitations (user_id, slug, theme_id)
+  values ('b0000000-0000-0000-0000-000000000000', 'atas-nama-b', 'modern-mewah')$$);
+select uji.ditolak('A memindahkan undangan ke B', $$update public.invitations set user_id = 'b0000000-0000-0000-0000-000000000000'$$);
+select uji.ditolak('A mengarang RSVP', $$insert into public.rsvps (invitation_id, name, attendance)
+  select id, 'Palsu', 'hadir' from public.invitations$$);
+select uji.ditolak('A menambah tema', $$insert into public.themes (id, name) values ('tema-a', 'A')$$);
+select uji.baris('A tidak bisa mematikan tema', 0, $$update public.themes set is_active = false$$);
+select uji.ditolak('A mengosongkan tabel', $$truncate public.invitations cascade$$);
+select uji.ditolak('A membaca email di auth.users', $$select * from auth.users$$);
+
+-- ===== Aturan isi =====
+select uji.ditolak('slug sistem', $$update public.invitations set slug = 'admin'$$, '23514');
+select uji.ditolak('slug berhuruf besar', $$update public.invitations set slug = 'Admin'$$, '23514');
+select uji.ditolak('slug dengan garis miring', $$update public.invitations set slug = 'a/b/c'$$, '23514');
+select uji.ditolak('dua acara utama', $$insert into public.events (invitation_id, name, starts_at, is_main)
+  select id, 'Resepsi', now(), true from public.invitations$$, '23505');
+select uji.ditolak('link peta berbahaya', $$update public.events set maps_url = 'javascript:alert(1)'$$, '23514');
+select uji.ditolak('bank tanpa nomor', $$insert into public.gift_accounts (invitation_id, type, holder, provider)
+  select id, 'bank', 'A', 'Bank' from public.invitations$$, '23514');
+select uji.ditolak('isi undangan terlalu besar', $$update public.invitations set content = jsonb_build_object('x', repeat('x', 20001))$$, '23514');
+
+-- RSVP masuk lewat server (di Milestone 4 lewat fungsi khusus).
+reset role;
+insert into public.rsvps (invitation_id, guest_id, name, attendance, message)
+  select invitation_id, id, name, 'hadir', 'Selamat' from public.guests;
+insert into public.invitations (id, user_id, slug, theme_id)
+  values ('bb000000-0000-0000-0000-000000000000', 'b0000000-0000-0000-0000-000000000000', 'undangan-b', 'modern-mewah');
+select uji.ditolak('RSVP memakai tamu undangan lain', $$insert into public.rsvps (invitation_id, guest_id, name, attendance)
+  select 'bb000000-0000-0000-0000-000000000000', gen_random_uuid(), 'X', 'hadir'$$, '23503');
+select uji.ditolak('RSVP ganda dari tamu yang sama', $$insert into public.rsvps (invitation_id, guest_id, name, attendance)
+  select invitation_id, id, name, 'ragu' from public.guests$$, '23505');
+
+set role authenticated;
+select uji.baris('A menyembunyikan ucapan', 1, $$update public.rsvps set is_visible = false$$);
+select uji.ditolak('A mengubah isi ucapan tamu', $$update public.rsvps set message = 'Diubah'$$);
+
+-- ===== Akun B mengintip dan merusak data A =====
+set request.jwt.claims = '{"sub":"b0000000-0000-0000-0000-000000000000"}';
+select uji.baris('B hanya melihat profilnya', 1, 'select * from public.profiles');
+select uji.baris('B hanya melihat undangannya', 1, 'select * from public.invitations');
+select uji.baris('B tidak melihat acara A', 0, 'select * from public.events');
+select uji.baris('B tidak melihat galeri A', 0, 'select * from public.gallery_items');
+select uji.baris('B tidak melihat rekening A', 0, 'select * from public.gift_accounts');
+select uji.baris('B tidak melihat tamu A', 0, 'select * from public.guests');
+select uji.baris('B tidak melihat RSVP A', 0, 'select * from public.rsvps');
+select uji.baris('B tidak bisa mengubah undangan A', 0, $$update public.invitations set title = 'x' where slug = 'undangan-a'$$);
+select uji.baris('B tidak bisa menghapus undangan A', 0, $$delete from public.invitations where slug = 'undangan-a'$$);
+select uji.baris('B tidak bisa menghapus tamu A', 0, 'delete from public.guests');
+select uji.baris('B tidak bisa menghapus RSVP A', 0, 'delete from public.rsvps');
+reset role;
+select id as undangan_a from public.invitations where slug = 'undangan-a' \gset
+set role authenticated;
+select uji.ditolak('B menambah tamu ke undangan A', format($$insert into public.guests (invitation_id, name) values (%L, 'X')$$, :'undangan_a'));
+select uji.ditolak('B menambah rekening ke undangan A', format($$insert into public.gift_accounts (invitation_id, type, holder, provider, account_number) values (%L, 'bank', 'B', 'B', '1')$$, :'undangan_a'));
+select uji.ditolak('B merebut slug A', $$update public.invitations set slug = 'undangan-a'$$, '23505');
+
+-- ===== Pengunjung tanpa akun =====
+set role anon;
+set request.jwt.claims = '';
+select uji.baris('pengunjung melihat tema aktif', 2, 'select * from public.themes');
+select uji.baris('pengunjung melihat musik aktif', 1, 'select * from public.music_tracks');
+select uji.ditolak('pengunjung membaca ' || t, 'select * from public.' || t)
+  from unnest(array['profiles','invitations','events','gallery_items','gift_accounts','guests','rsvps']) t;
+select uji.ditolak('pengunjung mengubah tema', $$update public.themes set name = 'x'$$);
+select uji.ditolak('pengunjung memanggil fungsi private', 'select private.is_admin()');
+
+-- ===== Admin =====
+set role authenticated;
+set request.jwt.claims = '{"sub":"c0000000-0000-0000-0000-000000000000"}';
+select uji.baris('admin melihat semua profil', 3, 'select * from public.profiles');
+select uji.baris('admin melihat semua undangan', 2, 'select * from public.invitations');
+select uji.baris('admin mengaktifkan undangan', 1, $$update public.invitations set status = 'published', expires_at = now() + interval '30 days' where slug = 'undangan-a'$$);
+select uji.baris('admin mematikan tema', 1, $$update public.themes set is_active = false where id = 'modern-mewah'$$);
+select uji.baris('admin tidak membaca tamu pelanggan', 0, 'select * from public.guests');
+select uji.baris('admin tidak membaca rekening pelanggan', 0, 'select * from public.gift_accounts');
+
+-- ===== Fungsi server (pola "mulai uji coba" di Milestone 3) =====
+reset role;
+create function uji.fungsi_server() returns void language sql security definer
+  as $$update public.invitations set trial_started_at = now() where slug = 'undangan-a'$$;
+grant execute on function uji.fungsi_server() to authenticated;
+set role authenticated;
+set request.jwt.claims = '{"sub":"a0000000-0000-0000-0000-000000000000"}';
+select uji.baris('fungsi server boleh mengisi kolom terkunci', 1, 'select uji.fungsi_server()');
+select uji.baris('tema nonaktif tersembunyi', 1, 'select * from public.themes');
+select uji.baris('A tetap bisa mengedit setelah terbit', 1, $$update public.invitations set title = 'Baru'$$);
+
+-- ===== Pagar menyeluruh =====
+reset role;
+select uji.baris('semua tabel public memakai RLS', 0,
+  $$select 1 from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity$$);
+delete from public.guests;
+select uji.baris('tamu dihapus, RSVP tetap ada', 1, 'select 1 from public.rsvps where guest_id is null');
+delete from auth.users;
+select uji.baris('hapus akun ikut menghapus datanya', 0, 'select 1 from public.invitations union all select 1 from public.rsvps');

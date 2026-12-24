@@ -17,6 +17,15 @@
 - [x] **Langkah 3: Tema Modern Mewah** di `/demo/modern-mewah`. Data dan fiturnya sama dengan Minimalis Elegan, susunannya berbeda.
 - [x] **Langkah 4: Pemeriksaan akhir** kedua tema: nama panjang, data kosong, acara lewat, kontras, pembaca layar, dan kecepatan.
 
+## Milestone 2: Supabase, akun, dan database
+
+- [x] **2A: Rancangan database.** Migrasi di `supabase/migrations`, uji keamanan di `supabase/tests` (dijalankan dengan `jalankan.sh` di PostgreSQL lokal). Belum dipasang di Supabase.
+- [ ] **2B: Menghubungkan Supabase** dan Vercel.
+- [ ] **2C: Daftar, masuk, keluar,** dan dashboard kosong.
+- [ ] **2D: Lupa password.**
+- [ ] **2E: Uji keamanan** dengan dua akun sungguhan, dan menjadikan pemilik admin.
+- [ ] **Sebelum ada pelanggan asli:** pasang SMTP sendiri. Email bawaan Supabase hanya untuk anggota tim proyek. Login Google ditunda.
+
 ## Catatan
 
 - Halaman `/` masih sementara. Landing page dibuat di Milestone 5.
@@ -24,3 +33,5 @@
 - Untuk Milestone 3: `notFound()` di halaman dengan alamat bebas seperti `/[slug]` bisa mengirim kode 200, bukan 404, pada kunjungan pertama. Demo menghindarinya dengan satu folder per tema.
 - Untuk Milestone 3: halaman yang mengimpor komponen semua tema ikut mengunduh huruf semuanya. Karena itu `src/themes/index.ts` hanya berisi nama tema, dan `/[slug]` perlu memuat satu tema saja.
 - Next.js menyimpan halaman yang ditinggalkan di latar. Suara, video, atau pengatur waktu harus dihentikan di fungsi pembersih `useEffect`, seperti di `use-background-music.ts`.
+- Pengunjung tanpa akun sengaja tidak bisa membaca tabel undangan. `/[slug]` (Milestone 3) dan RSVP tamu (Milestone 4) perlu fungsi database khusus.
+- Batas jumlah foto (Milestone 3) dan tamu (Milestone 4) belum dijaga di database.
