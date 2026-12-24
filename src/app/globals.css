@@ -15,3 +15,18 @@
 html:has(dialog[open]) {
   overflow: hidden;
 }
+
+/* Warna dan huruf tema Modern Mewah */
+@theme inline {
+  --color-mewah-obsidian: #121210;
+  --color-mewah-charcoal: #1b1b18;
+  --color-mewah-krem: #f4efe6;
+  --color-mewah-emas: #c6a769;
+  --font-mewah-serif: var(--huruf-mewah-serif), serif;
+  --font-mewah-sans: var(--huruf-mewah-sans), sans-serif;
+}
+
+/* Area di luar halaman ikut gelap saat layar ditarik melewati ujung. */
+html:has([data-tema="modern-mewah"]) {
+  background: #121210;
+}

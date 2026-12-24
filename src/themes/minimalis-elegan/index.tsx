@@ -6,12 +6,10 @@ import { Gallery } from "@/components/invitation/gallery";
 import { GuestName } from "@/components/invitation/guest-name";
 import { OpeningGate } from "@/components/invitation/opening-gate";
 import { Rsvp } from "@/components/invitation/rsvp";
-import {
-  SectionNav,
-  type SectionId,
-} from "@/components/invitation/section-nav";
+import { SectionNav } from "@/components/invitation/section-nav";
 import { googleCalendarUrl } from "@/lib/calendar";
 import { formatDate, formatTimeRange } from "@/lib/format-date";
+import { getMainEvent, getSections, instagramUrl } from "@/lib/invitation";
 import type {
   GiftAccount,
   Invitation,
@@ -56,13 +54,7 @@ export function MinimalisElegan({
   guestName,
 }: ThemeProps) {
   const { bride, groom, events } = invitation;
-  const mainEvent =
-    events.find((event) => event.id === invitation.mainEventId) ?? events[0];
-  const sections: SectionId[] = ["mempelai"];
-  if (events.length > 0) sections.push("acara");
-  if (invitation.gallery.length > 0) sections.push("galeri");
-  sections.push("rsvp");
-  if (invitation.gifts.length > 0) sections.push("hadiah");
+  const mainEvent = getMainEvent(invitation);
 
   return (
     <div
@@ -229,7 +221,7 @@ export function MinimalisElegan({
         </footer>
 
         <SectionNav
-          sections={sections}
+          sections={getSections(invitation)}
           className="border-t border-minimalis-daun bg-minimalis-gading md:rounded-full md:border md:px-4"
           itemClassName="border-t-2 border-transparent transition-colors hover:text-minimalis-sage focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-minimalis-sage aria-current:border-minimalis-sage aria-current:font-bold aria-current:text-minimalis-sage"
         />
@@ -256,7 +248,7 @@ function PersonProfile({ person }: { person: Person }) {
       <p className="mx-auto max-w-xs">{person.parents}</p>
       {person.instagram && (
         <a
-          href={`https://www.instagram.com/${encodeURIComponent(person.instagram)}/`}
+          href={instagramUrl(person.instagram)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Instagram ${person.nickname}`}

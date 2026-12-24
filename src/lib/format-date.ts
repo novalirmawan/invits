@@ -32,3 +32,15 @@ export function formatTimeRange(event: InvitationEvent): string {
     ? `${start}–${formatTime(endsAt, timeZone)} ${zone}`
     : `${start} ${zone} sampai selesai`;
 }
+
+/** Bagian tanggal terpisah: "Sabtu", "11", "September 2027" */
+export function formatDateParts(iso: string, timeZone: TimeZone) {
+  const date = new Date(iso);
+  const format = (options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("id-ID", { ...options, timeZone }).format(date);
+  return {
+    weekday: format({ weekday: "long" }),
+    day: format({ day: "numeric" }),
+    monthYear: format({ month: "long", year: "numeric" }),
+  };
+}
