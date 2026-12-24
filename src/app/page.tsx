@@ -19,6 +19,20 @@ export default function Home() {
           </li>
         ))}
       </ul>
+      <p className="mt-8 flex gap-6">
+        {[
+          { href: "/login", label: "Masuk" },
+          { href: "/register", label: "Daftar" },
+        ].map(({ href, label }) => (
+          <Link
+            key={href}
+            href={href}
+            className="inline-flex min-h-11 items-center underline underline-offset-4"
+          >
+            {label}
+          </Link>
+        ))}
+      </p>
     </main>
   );
 }

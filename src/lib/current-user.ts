@@ -1,0 +1,21 @@
+import "server-only";
+import { redirect } from "next/navigation";
+import { cache } from "react";
+import { createClient } from "./supabase/server";
+
+/** Akun yang sedang masuk. Pengunjung tanpa akun diarahkan ke /login. */
+export const getCurrentUser = cache(async () => {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  if (!data?.claims) redirect("/login");
+
+  const { sub: id, email = "" } = data.claims;
+  const { data: profile, error } = await supabase
+    .from("profiles")
+    .select("full_name")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw new Error(`Profil gagal dibaca: ${error.message}`);
+
+  return { id, email, name: profile?.full_name ?? "" };
+});

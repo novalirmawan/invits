@@ -19,9 +19,9 @@
 
 ## Milestone 2: Supabase, akun, dan database
 
-- [x] **2A: Rancangan database.** Migrasi di `supabase/migrations`, uji keamanan di `supabase/tests` (dijalankan dengan `jalankan.sh` di PostgreSQL lokal). Belum dipasang di Supabase.
-- [ ] **2B: Menghubungkan Supabase** dan Vercel.
-- [ ] **2C: Daftar, masuk, keluar,** dan dashboard kosong.
+- [x] **2A: Rancangan database.** Migrasi di `supabase/migrations`, uji keamanan di `supabase/tests` (dijalankan dengan `jalankan.sh` di PostgreSQL lokal). 
+- [x] **2B: Menghubungkan Supabase** dan Vercel (dikerjakan pemilik proyek).
+- [x] **2C: Daftar, masuk, keluar,** dan dashboard kosong. Diuji dengan layanan akun Supabase asli di komputer pengembang, termasuk akun B mencoba membuka data akun A.
 - [ ] **2D: Lupa password.**
 - [ ] **2E: Uji keamanan** dengan dua akun sungguhan, dan menjadikan pemilik admin.
 - [ ] **Sebelum ada pelanggan asli:** pasang SMTP sendiri. Email bawaan Supabase hanya untuk anggota tim proyek. Login Google ditunda.
@@ -35,3 +35,6 @@
 - Next.js menyimpan halaman yang ditinggalkan di latar. Suara, video, atau pengatur waktu harus dihentikan di fungsi pembersih `useEffect`, seperti di `use-background-music.ts`.
 - Pengunjung tanpa akun sengaja tidak bisa membaca tabel undangan. `/[slug]` (Milestone 3) dan RSVP tamu (Milestone 4) perlu fungsi database khusus.
 - Batas jumlah foto (Milestone 3) dan tamu (Milestone 4) belum dijaga di database.
+- Alamat situs harus terdaftar di Supabase (Authentication, URL Configuration). Ganti juga di sana saat domain asli dipasang.
+- `proxy.ts` hanya berjalan di `/dashboard`, `/login`, dan `/register`. Halaman lain yang membaca akun harus ditambahkan ke `matcher`, supaya sesinya ikut diperbarui.
+- Saat menguji sesi kedaluwarsa, pakai masa berlaku di atas 90 detik. Di bawah itu Supabase selalu menganggap sesi habis.
