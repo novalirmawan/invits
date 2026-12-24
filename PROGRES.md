@@ -23,3 +23,4 @@
 - Acara contoh bertanggal 11 September 2027. Setelah tanggal itu, hitung mundur demo berganti menjadi pesan terima kasih.
 - Untuk Milestone 3: `notFound()` di halaman dengan alamat bebas seperti `/[slug]` bisa mengirim kode 200, bukan 404, pada kunjungan pertama. Demo menghindarinya dengan satu folder per tema.
 - Untuk Milestone 3: halaman yang mengimpor komponen semua tema ikut mengunduh huruf semuanya. Karena itu `src/themes/index.ts` hanya berisi nama tema, dan `/[slug]` perlu memuat satu tema saja.
+- Next.js menyimpan halaman yang ditinggalkan di latar. Suara, video, atau pengatur waktu harus dihentikan di fungsi pembersih `useEffect`, seperti di `use-background-music.ts`.

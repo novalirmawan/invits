@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-/** Musik latar yang berhenti saat tamu pindah aplikasi atau tab. */
+/** Musik latar yang berhenti saat tamu pindah aplikasi, tab, atau halaman. */
 export function useBackgroundMusic() {
   const audioRef = useRef<HTMLAudioElement>(null);
   /** Pilihan tamu, terpisah dari jeda otomatis saat halaman tersembunyi. */
@@ -23,16 +23,25 @@ export function useBackgroundMusic() {
   }
 
   useEffect(() => {
-    function handleVisibility() {
-      if (document.hidden) {
-        audioRef.current?.pause();
-      } else if (isWanted.current) {
-        audioRef.current?.play().catch(() => {});
-      }
+    const audio = audioRef.current;
+
+    function resume() {
+      if (isWanted.current && !document.hidden) audio?.play().catch(() => {});
     }
+    function handleVisibility() {
+      if (document.hidden) audio?.pause();
+      else resume();
+    }
+
+    // Next.js menyimpan halaman yang ditinggalkan di latar, lengkap dengan
+    // musiknya. Jadi musik dijeda saat halaman ditinggalkan, lalu dilanjutkan
+    // saat tamu kembali.
+    resume();
     document.addEventListener("visibilitychange", handleVisibility);
-    return () =>
+    return () => {
       document.removeEventListener("visibilitychange", handleVisibility);
+      audio?.pause();
+    };
   }, []);
 
   return {
