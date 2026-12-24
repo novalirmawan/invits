@@ -1,10 +1,18 @@
 import { Gilda_Display, Mulish } from "next/font/google";
 import Image from "next/image";
+import { CopyButton } from "@/components/invitation/copy-button";
 import { Countdown } from "@/components/invitation/countdown";
 import { Gallery } from "@/components/invitation/gallery";
 import { OpeningGate } from "@/components/invitation/opening-gate";
+import { googleCalendarUrl } from "@/lib/calendar";
 import { formatDate, formatTimeRange } from "@/lib/format-date";
-import type { InvitationEvent, Person, StoryItem } from "@/types/invitation";
+import type {
+  GiftAccount,
+  Invitation,
+  InvitationEvent,
+  Person,
+  StoryItem,
+} from "@/types/invitation";
 import type { ThemeProps } from "../types";
 import { Branch } from "./branch";
 
@@ -20,9 +28,15 @@ const sans = Mulish({
 
 const buttonClass =
   "inline-flex min-h-12 items-center justify-center rounded-full bg-minimalis-sage px-8 font-semibold text-minimalis-gading transition-colors hover:bg-minimalis-arang focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-minimalis-sage";
+const outlineButtonClass =
+  "inline-flex min-h-12 items-center justify-center rounded-full border border-minimalis-sage px-8 font-semibold text-minimalis-sage transition-colors hover:bg-minimalis-sage hover:text-minimalis-gading focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-minimalis-sage";
 const headingClass = "font-minimalis-serif text-4xl leading-tight md:text-5xl";
 
-export function MinimalisElegan({ invitation, guestName }: ThemeProps) {
+export function MinimalisElegan({
+  invitation,
+  calendarPath,
+  guestName,
+}: ThemeProps) {
   const { bride, groom, events } = invitation;
   const mainEvent =
     events.find((event) => event.id === invitation.mainEventId) ?? events[0];
@@ -112,7 +126,12 @@ export function MinimalisElegan({ invitation, guestName }: ThemeProps) {
           <h2 className={`${headingClass} text-center`}>Waktu &amp; tempat</h2>
           <ul className="mt-10">
             {events.map((event) => (
-              <EventItem key={event.id} event={event} />
+              <EventItem
+                key={event.id}
+                event={event}
+                invitation={invitation}
+                calendarPath={calendarPath}
+              />
             ))}
           </ul>
         </section>
@@ -125,6 +144,21 @@ export function MinimalisElegan({ invitation, guestName }: ThemeProps) {
               className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5"
               itemClassName="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-minimalis-sage"
             />
+          </section>
+        )}
+
+        {invitation.gifts.length > 0 && (
+          <section className="mb-20 bg-minimalis-kabut px-6 py-20 md:mb-28 md:py-28">
+            <h2 className={`${headingClass} text-center`}>Amplop digital</h2>
+            <p className="mx-auto mt-4 max-w-md text-center text-balance">
+              Doa Anda sudah lebih dari cukup. Jika ingin mengirim tanda kasih,
+              silakan melalui pilihan berikut.
+            </p>
+            <ul className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-4 *:w-full *:max-w-sm md:gap-5 md:*:w-72">
+              {invitation.gifts.map((gift) => (
+                <GiftCard key={gift.id} gift={gift} />
+              ))}
+            </ul>
           </section>
         )}
 
@@ -190,7 +224,39 @@ function StoryEntry({ item }: { item: StoryItem }) {
   );
 }
 
-function EventItem({ event }: { event: InvitationEvent }) {
+function GiftCard({ gift }: { gift: GiftAccount }) {
+  const isAddress = gift.type === "address";
+  return (
+    <li className="rounded-sm bg-minimalis-gading px-6 py-8 text-center">
+      <h3 className="font-minimalis-serif text-2xl">
+        {isAddress ? "Kirim kado" : gift.provider}
+      </h3>
+      <p
+        className={`mt-3 select-all wrap-anywhere ${
+          isAddress ? "text-balance" : "text-xl font-semibold tabular-nums"
+        }`}
+      >
+        {isAddress ? gift.address : gift.number}
+      </p>
+      <p className="mt-1">a.n. {gift.holder}</p>
+      <CopyButton
+        text={isAddress ? gift.address : gift.number}
+        label={isAddress ? "Salin Alamat" : "Salin Nomor"}
+        className={`${outlineButtonClass} mt-5`}
+      />
+    </li>
+  );
+}
+
+function EventItem({
+  event,
+  invitation,
+  calendarPath,
+}: {
+  event: InvitationEvent;
+  invitation: Invitation;
+  calendarPath: string;
+}) {
   return (
     <li className="border-t border-minimalis-daun py-10 last:border-b md:grid md:grid-cols-2 md:gap-8">
       <div>
@@ -206,9 +272,25 @@ function EventItem({ event }: { event: InvitationEvent }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Buka Google Maps untuk ${event.name}`}
-          className={`${buttonClass} mt-6`}
+          className={`${buttonClass} mt-6 w-full max-w-72`}
         >
           Buka Google Maps
+        </a>
+        <a
+          href={googleCalendarUrl(invitation, event)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Simpan ke Kalender: ${event.name}`}
+          className={`${outlineButtonClass} mt-3 w-full max-w-72`}
+        >
+          Simpan ke Kalender
+        </a>
+        <a
+          href={`${calendarPath}/${encodeURIComponent(event.id)}`}
+          aria-label={`File kalender untuk iPhone: ${event.name}`}
+          className="mt-1 flex min-h-11 w-full max-w-72 items-center justify-center text-sm text-minimalis-sage underline underline-offset-4"
+        >
+          Pakai iPhone? Buka file kalender
         </a>
       </div>
     </li>

@@ -75,4 +75,27 @@ export const sampleInvitation: Invitation = {
     { id: "lilin", url: "/demo/galeri-lilin.svg", caption: "Lilin di malam hari" },
     { id: "bukit", url: "/demo/galeri-bukit.svg", caption: "Pagi di perbukitan" },
   ],
+  // Nama bank dan nomor sengaja karangan, supaya tidak ada yang salah transfer.
+  gifts: [
+    {
+      id: "bank",
+      type: "bank",
+      provider: "Bank Contoh",
+      holder: "Anindya Larasati",
+      number: "1234567890",
+    },
+    {
+      id: "ewallet",
+      type: "ewallet",
+      provider: "Dompet Contoh",
+      holder: "Raka Pradipta",
+      number: "080000000000",
+    },
+    {
+      id: "alamat",
+      type: "address",
+      holder: "Anindya Larasati",
+      address: "Jl. Contoh No. 12, Kota Contoh 00000",
+    },
+  ],
 };

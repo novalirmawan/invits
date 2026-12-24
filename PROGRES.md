@@ -10,7 +10,7 @@
 - [x] **Hubungkan ke Vercel** supaya bisa diuji dari HP.
 - [ ] **Langkah 2: Lengkapi Minimalis Elegan**
   - [x] 2A: Galeri (tekan untuk memperbesar, geser untuk pindah) dan kisah cinta. Gambar masih ilustrasi.
-  - [ ] 2B: Amplop digital dan simpan ke kalender.
+  - [x] 2B: Amplop digital (salin nomor dan alamat) dan simpan ke kalender (Google Calendar, serta file kalender untuk iPhone). Bank dan nomornya karangan.
   - [ ] 2C: Musik.
   - [ ] 2D: Contoh RSVP dan ucapan (belum disimpan ke database).
 - [ ] **Langkah 3: Tema Modern Mewah**

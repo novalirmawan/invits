@@ -28,6 +28,7 @@ export default async function DemoPage({ params, searchParams }: Props) {
   return (
     <theme.Component
       invitation={sampleInvitation}
+      calendarPath="/demo/kalender"
       guestName={
         // Spasi kosong menjaga tempat agar tampilan tidak bergeser.
         <Suspense fallback={"\u00a0"}>

@@ -42,6 +42,22 @@ export type GalleryItem = {
   caption: string;
 };
 
+export type GiftAccount =
+  | {
+      id: string;
+      type: "bank" | "ewallet";
+      /** Nama bank atau e-wallet */
+      provider: string;
+      holder: string;
+      number: string;
+    }
+  | {
+      id: string;
+      type: "address";
+      holder: string;
+      address: string;
+    };
+
 export type Invitation = {
   eventType: "wedding";
   bride: Person;
@@ -55,4 +71,6 @@ export type Invitation = {
   loveStory: StoryItem[];
   /** Sudah berurutan. Kosong berarti galeri tidak ditampilkan */
   gallery: GalleryItem[];
+  /** Kosong berarti amplop digital tidak ditampilkan */
+  gifts: GiftAccount[];
 };
