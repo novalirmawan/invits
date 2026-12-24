@@ -1,0 +1,40 @@
+// Bentuk data undangan. SEMUA tema memakai struktur yang sama ini,
+// jadi mengganti tema tidak pernah mengubah data pelanggan.
+
+export type Person = {
+  fullName: string;
+  nickname: string;
+  /** Contoh: "Putri pertama dari" */
+  parentsLabel: string;
+  parents: string;
+  photoUrl: string;
+  /** Nama akun tanpa "@" */
+  instagram?: string;
+};
+
+/** Zona waktu Indonesia: WIB, WITA, WIT */
+export type TimeZone = "Asia/Jakarta" | "Asia/Makassar" | "Asia/Jayapura";
+
+export type InvitationEvent = {
+  id: string;
+  name: string;
+  /** Waktu ISO lengkap dengan selisih zona, contoh "2027-09-11T09:00:00+07:00" */
+  startsAt: string;
+  /** Kosong berarti "sampai selesai" */
+  endsAt?: string;
+  timeZone: TimeZone;
+  venue: string;
+  address: string;
+  mapsUrl: string;
+};
+
+export type Invitation = {
+  eventType: "wedding";
+  bride: Person;
+  groom: Person;
+  openingText: string;
+  closingText: string;
+  /** Acara yang dipakai untuk hitung mundur dan tanggal di sampul */
+  mainEventId: string;
+  events: InvitationEvent[];
+};

@@ -1,0 +1,176 @@
+import { Gilda_Display, Mulish } from "next/font/google";
+import Image from "next/image";
+import { Countdown } from "@/components/invitation/countdown";
+import { OpeningGate } from "@/components/invitation/opening-gate";
+import { formatDate, formatTimeRange } from "@/lib/format-date";
+import type { InvitationEvent, Person } from "@/types/invitation";
+import type { ThemeProps } from "../types";
+import { Branch } from "./branch";
+
+const serif = Gilda_Display({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--huruf-minimalis-serif",
+});
+const sans = Mulish({
+  subsets: ["latin"],
+  variable: "--huruf-minimalis-sans",
+});
+
+const buttonClass =
+  "inline-flex min-h-12 items-center justify-center rounded-full bg-minimalis-sage px-8 font-semibold text-minimalis-gading transition-colors hover:bg-minimalis-arang focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-minimalis-sage";
+const headingClass = "font-minimalis-serif text-4xl leading-tight md:text-5xl";
+
+export function MinimalisElegan({ invitation, guestName }: ThemeProps) {
+  const { bride, groom, events } = invitation;
+  const mainEvent =
+    events.find((event) => event.id === invitation.mainEventId) ?? events[0];
+
+  return (
+    <div
+      className={`${serif.variable} ${sans.variable} bg-minimalis-gading font-minimalis-sans text-base leading-relaxed text-minimalis-arang`}
+    >
+      <OpeningGate
+        coverClassName="bg-minimalis-gading"
+        buttonClassName={`${buttonClass} relative mb-12`}
+        cover={
+          <>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden text-minimalis-daun"
+            >
+              <Branch className="absolute -top-16 -right-14 w-36 rotate-[200deg] md:-top-20 md:-right-16 md:w-80" />
+              <Branch className="absolute -bottom-16 -left-14 w-36 rotate-12 md:w-80" />
+            </div>
+            <div className="relative w-full max-w-lg px-6 pt-20 pb-8 text-center">
+              <p>Undangan Pernikahan</p>
+              <h1 className="mt-5 font-minimalis-serif text-5xl leading-[1.1] wrap-anywhere md:text-7xl">
+                {bride.nickname}
+                <span className="block text-3xl text-minimalis-sage md:text-4xl">
+                  &amp;
+                </span>
+                {groom.nickname}
+              </h1>
+              {mainEvent && (
+                <p className="mt-5">
+                  {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
+                </p>
+              )}
+              <p className="mt-12 text-sm">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+              <p className="mt-1 font-minimalis-serif text-2xl leading-snug wrap-anywhere">
+                {guestName}
+              </p>
+            </div>
+          </>
+        }
+      >
+        <section className="mx-auto max-w-2xl px-6 py-24 text-center md:py-32">
+          <h2 className={headingClass}>
+            {bride.nickname} &amp; {groom.nickname}
+          </h2>
+          <p className="mx-auto mt-6 max-w-md text-lg text-balance">
+            {invitation.openingText}
+          </p>
+        </section>
+
+        <section
+          aria-label="Profil mempelai"
+          className="mx-auto grid max-w-4xl gap-16 px-6 pb-24 md:grid-cols-2 md:gap-12 md:pb-32"
+        >
+          <PersonProfile person={bride} />
+          <PersonProfile person={groom} />
+        </section>
+
+        {mainEvent && (
+          <section className="bg-minimalis-kabut px-6 py-20 text-center md:py-28">
+            <h2 className={headingClass}>Menuju hari bahagia</h2>
+            <p className="mt-3 mb-10">
+              {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
+            </p>
+            <Countdown
+              target={mainEvent.startsAt}
+              className="mx-auto grid max-w-md grid-cols-4 divide-x divide-minimalis-daun"
+              numberClassName="font-minimalis-serif text-4xl tabular-nums md:text-5xl"
+              labelClassName="mt-1 text-sm"
+            />
+          </section>
+        )}
+
+        <section className="mx-auto max-w-3xl px-6 py-24 md:py-32">
+          <h2 className={`${headingClass} text-center`}>Waktu &amp; tempat</h2>
+          <ul className="mt-10">
+            {events.map((event) => (
+              <EventItem key={event.id} event={event} />
+            ))}
+          </ul>
+        </section>
+
+        <footer className="relative overflow-hidden px-6 pt-8 pb-28 text-center">
+          <Branch className="pointer-events-none absolute -bottom-24 -left-16 hidden w-48 rotate-12 text-minimalis-daun md:block" />
+          <div className="relative">
+            <p className="mx-auto max-w-md text-balance">{invitation.closingText}</p>
+            <p className="mt-8 font-minimalis-serif text-3xl">
+              {bride.nickname} &amp; {groom.nickname}
+            </p>
+          </div>
+        </footer>
+      </OpeningGate>
+    </div>
+  );
+}
+
+function PersonProfile({ person }: { person: Person }) {
+  return (
+    <article className="text-center">
+      <Image
+        src={person.photoUrl}
+        alt={`Foto ${person.nickname}`}
+        width={400}
+        height={500}
+        unoptimized={person.photoUrl.endsWith(".svg")}
+        className="mx-auto aspect-4/5 w-56 rounded-t-full object-cover md:w-64"
+      />
+      <h3 className="mt-6 font-minimalis-serif text-3xl leading-tight">
+        {person.fullName}
+      </h3>
+      <p className="mt-3">{person.parentsLabel}</p>
+      <p className="mx-auto max-w-xs">{person.parents}</p>
+      {person.instagram && (
+        <a
+          href={`https://www.instagram.com/${encodeURIComponent(person.instagram)}/`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Instagram ${person.nickname}`}
+          className="mt-2 inline-flex min-h-11 items-center text-minimalis-sage underline underline-offset-4 wrap-anywhere"
+        >
+          @{person.instagram}
+        </a>
+      )}
+    </article>
+  );
+}
+
+function EventItem({ event }: { event: InvitationEvent }) {
+  return (
+    <li className="border-t border-minimalis-daun py-10 last:border-b md:grid md:grid-cols-2 md:gap-8">
+      <div>
+        <h3 className="font-minimalis-serif text-3xl">{event.name}</h3>
+        <p className="mt-3">{formatDate(event.startsAt, event.timeZone)}</p>
+        <p>{formatTimeRange(event)}</p>
+      </div>
+      <div className="mt-5 md:mt-0">
+        <p className="font-semibold">{event.venue}</p>
+        <p>{event.address}</p>
+        <a
+          href={event.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Buka Google Maps untuk ${event.name}`}
+          className={`${buttonClass} mt-6`}
+        >
+          Buka Google Maps
+        </a>
+      </div>
+    </li>
+  );
+}

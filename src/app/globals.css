@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* Warna dan huruf tema Minimalis Elegan */
+@theme inline {
+  --color-minimalis-gading: #faf8f5;
+  --color-minimalis-arang: #2b2926;
+  --color-minimalis-sage: #5c6850;
+  --color-minimalis-daun: #c3cbb8;
+  --color-minimalis-kabut: #eef0e8;
+  --font-minimalis-serif: var(--huruf-minimalis-serif), serif;
+  --font-minimalis-sans: var(--huruf-minimalis-sans), sans-serif;
+}

@@ -1,0 +1,19 @@
+# Catatan Progres Invits
+
+## Milestone 1: Proyek dan mesin tema
+
+- [x] **Langkah 1: Proyek dan tema Minimalis Elegan**
+  - Proyek Next.js, TypeScript, dan Tailwind.
+  - Bentuk data undangan (`src/types/invitation.ts`) dan data contoh (`src/data/sample-invitation.ts`).
+  - Halaman `/demo/minimalis-elegan`: sampul, nama tamu dari `?to=`, profil mempelai, hitung mundur, daftar acara, dan tombol Google Maps.
+  - Foto mempelai masih berupa ilustrasi di `public/demo`.
+- [ ] **Hubungkan ke Vercel** supaya bisa diuji dari HP.
+- [ ] **Langkah 2: Lengkapi Minimalis Elegan** (galeri, kisah cinta, amplop digital, simpan ke kalender, musik, contoh RSVP dan ucapan). Bentuk data ditambah di langkah ini.
+- [ ] **Langkah 3: Tema Modern Mewah**
+- [ ] **Langkah 4: Pemeriksaan akhir** kedua tema.
+
+## Catatan
+
+- Halaman `/` masih sementara. Landing page dibuat di Milestone 5.
+- Acara contoh bertanggal 11 September 2027. Setelah tanggal itu, hitung mundur demo berganti menjadi pesan terima kasih.
+- Alamat demo yang salah menampilkan "Halaman tidak ditemukan", tetapi kode statusnya masih 200, bukan 404. Perlu dibereskan sebelum `/[slug]` dibuat di Milestone 3.
