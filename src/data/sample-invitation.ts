@@ -75,6 +75,7 @@ export const sampleInvitation: Invitation = {
     { id: "lilin", url: "/demo/galeri-lilin.svg", caption: "Lilin di malam hari" },
     { id: "bukit", url: "/demo/galeri-bukit.svg", caption: "Pagi di perbukitan" },
   ],
+  music: { title: "Melodi contoh", url: "/musik/melodi-contoh.mp3" },
   // Nama bank dan nomor sengaja karangan, supaya tidak ada yang salah transfer.
   gifts: [
     {

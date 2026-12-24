@@ -48,6 +48,8 @@ export function MinimalisElegan({
       <OpeningGate
         coverClassName="bg-minimalis-gading"
         buttonClassName={`${buttonClass} relative mb-12`}
+        musicUrl={invitation.music?.url}
+        musicButtonClassName="border border-minimalis-daun bg-minimalis-gading text-minimalis-sage focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-minimalis-sage"
         cover={
           <>
             <div

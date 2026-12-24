@@ -58,6 +58,11 @@ export type GiftAccount =
       address: string;
     };
 
+export type Music = {
+  title: string;
+  url: string;
+};
+
 export type Invitation = {
   eventType: "wedding";
   bride: Person;
@@ -71,6 +76,8 @@ export type Invitation = {
   loveStory: StoryItem[];
   /** Sudah berurutan. Kosong berarti galeri tidak ditampilkan */
   gallery: GalleryItem[];
+  /** Tidak diisi berarti undangan tanpa musik */
+  music?: Music;
   /** Kosong berarti amplop digital tidak ditampilkan */
   gifts: GiftAccount[];
 };
