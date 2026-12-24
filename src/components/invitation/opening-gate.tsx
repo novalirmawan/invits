@@ -66,7 +66,8 @@ export function OpeningGate({
               type="button"
               onClick={music.toggle}
               aria-label={music.isPlaying ? "Matikan musik" : "Nyalakan musik"}
-              className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex size-12 items-center justify-center rounded-full ${musicButtonClassName}`}
+              // Di HP, tombol duduk di atas menu bawah.
+              className={`fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-4 z-40 flex size-12 items-center justify-center rounded-full ${musicButtonClassName}`}
             >
               <MusicIcon isPlaying={music.isPlaying} />
             </button>

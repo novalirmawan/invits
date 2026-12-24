@@ -6,6 +6,10 @@ import { Gallery } from "@/components/invitation/gallery";
 import { GuestName } from "@/components/invitation/guest-name";
 import { OpeningGate } from "@/components/invitation/opening-gate";
 import { Rsvp } from "@/components/invitation/rsvp";
+import {
+  SectionNav,
+  type SectionId,
+} from "@/components/invitation/section-nav";
 import { googleCalendarUrl } from "@/lib/calendar";
 import { formatDate, formatTimeRange } from "@/lib/format-date";
 import type {
@@ -54,6 +58,11 @@ export function MinimalisElegan({
   const { bride, groom, events } = invitation;
   const mainEvent =
     events.find((event) => event.id === invitation.mainEventId) ?? events[0];
+  const sections: SectionId[] = ["mempelai"];
+  if (events.length > 0) sections.push("acara");
+  if (invitation.gallery.length > 0) sections.push("galeri");
+  sections.push("rsvp");
+  if (invitation.gifts.length > 0) sections.push("hadiah");
 
   return (
     <div
@@ -105,8 +114,10 @@ export function MinimalisElegan({
         </section>
 
         <section
+          id="mempelai"
+          tabIndex={-1}
           aria-label="Profil mempelai"
-          className="mx-auto grid max-w-4xl gap-16 px-6 pb-24 md:grid-cols-2 md:gap-12 md:pb-32"
+          className="mx-auto scroll-mt-12 outline-none grid max-w-4xl gap-16 px-6 pb-24 md:grid-cols-2 md:gap-12 md:pb-32"
         >
           <PersonProfile person={bride} />
           <PersonProfile person={groom} />
@@ -138,22 +149,34 @@ export function MinimalisElegan({
           </section>
         )}
 
-        <section className="mx-auto max-w-3xl px-6 py-24 md:py-32">
-          <h2 className={`${headingClass} text-center`}>Waktu &amp; tempat</h2>
-          <ul className="mt-10">
-            {events.map((event) => (
-              <EventItem
-                key={event.id}
-                event={event}
-                invitation={invitation}
-                calendarPath={calendarPath}
-              />
-            ))}
-          </ul>
-        </section>
+        {events.length > 0 && (
+          <section
+            id="acara"
+            tabIndex={-1}
+            className="mx-auto max-w-3xl px-6 py-24 outline-none md:py-32"
+          >
+            <h2 className={`${headingClass} text-center`}>
+              Waktu &amp; tempat
+            </h2>
+            <ul className="mt-10">
+              {events.map((event) => (
+                <EventItem
+                  key={event.id}
+                  event={event}
+                  invitation={invitation}
+                  calendarPath={calendarPath}
+                />
+              ))}
+            </ul>
+          </section>
+        )}
 
         {invitation.gallery.length > 0 && (
-          <section className="mx-auto max-w-4xl px-6 pb-24 md:pb-32">
+          <section
+            id="galeri"
+            tabIndex={-1}
+            className="mx-auto max-w-4xl scroll-mt-12 px-6 outline-none pb-24 md:pb-32"
+          >
             <h2 className={`${headingClass} text-center`}>Galeri</h2>
             <Gallery
               items={invitation.gallery}
@@ -163,7 +186,11 @@ export function MinimalisElegan({
           </section>
         )}
 
-        <section className="mx-auto max-w-xl px-6 pb-24 md:pb-32">
+        <section
+          id="rsvp"
+          tabIndex={-1}
+          className="mx-auto max-w-xl scroll-mt-12 px-6 pb-24 outline-none md:pb-32"
+        >
           <h2 className={`${headingClass} text-center`}>Konfirmasi kehadiran</h2>
           <Rsvp
             guestName={guestName}
@@ -173,7 +200,11 @@ export function MinimalisElegan({
         </section>
 
         {invitation.gifts.length > 0 && (
-          <section className="mb-20 bg-minimalis-kabut px-6 py-20 md:mb-28 md:py-28">
+          <section
+            id="hadiah"
+            tabIndex={-1}
+            className="mb-20 bg-minimalis-kabut px-6 py-20 outline-none md:mb-28 md:py-28"
+          >
             <h2 className={`${headingClass} text-center`}>Amplop digital</h2>
             <p className="mx-auto mt-4 max-w-md text-center text-balance">
               Doa Anda sudah lebih dari cukup. Jika ingin mengirim tanda kasih,
@@ -187,7 +218,7 @@ export function MinimalisElegan({
           </section>
         )}
 
-        <footer className="relative overflow-hidden px-6 pt-8 pb-28 text-center">
+        <footer className="relative overflow-hidden px-6 pt-8 pb-44 text-center">
           <Branch className="pointer-events-none absolute -bottom-24 -left-16 hidden w-48 rotate-12 text-minimalis-daun md:block" />
           <div className="relative">
             <p className="mx-auto max-w-md text-balance">{invitation.closingText}</p>
@@ -196,6 +227,12 @@ export function MinimalisElegan({
             </p>
           </div>
         </footer>
+
+        <SectionNav
+          sections={sections}
+          className="border-t border-minimalis-daun bg-minimalis-gading md:rounded-full md:border md:px-4"
+          itemClassName="border-t-2 border-transparent transition-colors hover:text-minimalis-sage focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-minimalis-sage aria-current:border-minimalis-sage aria-current:font-bold aria-current:text-minimalis-sage"
+        />
       </OpeningGate>
     </div>
   );

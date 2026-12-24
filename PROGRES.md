@@ -13,6 +13,7 @@
   - [x] 2B: Amplop digital (salin nomor dan alamat) dan simpan ke kalender (Google Calendar, serta file kalender untuk iPhone). Bank dan nomornya karangan.
   - [x] 2C: Musik latar. Mulai setelah "Buka Undangan", bisa dimatikan, dan berhenti saat tamu pindah aplikasi. Melodinya buatan sendiri lewat `scripts/buat-musik-contoh.py`.
   - [x] 2D: Contoh RSVP dan ucapan. Kiriman hanya tampil sementara dan belum disimpan (Milestone 4).
+- [x] **Tambahan: menu bawah** (Mempelai, Acara, Galeri, RSVP, Hadiah). Menu galeri dan hadiah hilang bila datanya kosong. Semua tema memakai komponen yang sama.
 - [ ] **Langkah 3: Tema Modern Mewah**
 - [ ] **Langkah 4: Pemeriksaan akhir** kedua tema.
 
