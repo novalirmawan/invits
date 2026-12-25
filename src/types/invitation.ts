@@ -94,3 +94,9 @@ export type Wish = {
   attendance: Attendance;
   message: string;
 };
+
+export type WishPage = {
+  wishes: Wish[];
+  /** Ucapan terakhir di halaman ini, atau `null` kalau tidak ada lagi. */
+  next: { createdAt: string; id: string } | null;
+};

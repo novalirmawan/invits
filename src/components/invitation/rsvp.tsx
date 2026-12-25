@@ -1,8 +1,18 @@
 "use client";
 
-import { Suspense, use, useId, useState, type FormEvent } from "react";
+import {
+  Suspense,
+  use,
+  useId,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { MAX_NAME_LENGTH } from "@/lib/guest-name";
-import type { Attendance, Wish } from "@/types/invitation";
+import { getWishes, type RsvpAnswer, submitRsvp } from "@/lib/rsvp-api";
+import type { RsvpSource } from "@/themes/types";
+import type { Attendance, Wish, WishPage } from "@/types/invitation";
+import { useSavedRsvp } from "./use-saved-rsvp";
 
 type ClassNames = Record<
   | "heading"
@@ -17,11 +27,9 @@ type ClassNames = Record<
 
 type Props = {
   guestName: Promise<string | null>;
-  initialWishes: Wish[];
+  source: RsvpSource;
   classNames: ClassNames;
 };
-
-type Answer = Omit<Wish, "id"> & { guestCount: number };
 
 const MAX_MESSAGE_LENGTH = 500;
 const MAX_GUESTS = 5;
@@ -35,112 +43,269 @@ const ATTENDANCE_OPTIONS = Object.entries(ATTENDANCE_LABEL) as [
   string,
 ][];
 
-/**
- * Formulir kehadiran dan daftar ucapan.
- * Versi demo: jawaban hanya disimpan di layar. Penyimpanan ke database,
- * pemeriksaan di server, dan anti-spam dibuat di Milestone 4.
- */
-export function Rsvp({ guestName, initialWishes, classNames }: Props) {
-  const [answer, setAnswer] = useState<Answer | null>(null);
-  const [isEditing, setIsEditing] = useState(true);
+const NOTES = {
+  demo: "Ini halaman demo. Jawaban Anda tidak disimpan dan hilang saat halaman dimuat ulang.",
+  preview:
+    "Ini pratinjau. Jawaban di sini tidak disimpan. Setelah terbit, jawaban dan ucapan tamu tampil di bagian ini.",
+};
 
-  // Mengirim ulang mengganti jawaban lama, bukan menambah yang baru.
-  const wishes: Wish[] = answer?.message
-    ? [{ ...answer, id: "jawaban-saya" }, ...initialWishes]
-    : initialWishes;
+const SEND_ERRORS: Record<string, string> = {
+  rate_limited: "Terlalu banyak kiriman. Tunggu 10 menit, lalu coba lagi.",
+  not_active: "Undangan ini sudah tidak aktif, jadi jawaban tidak bisa dikirim.",
+  full: "Undangan ini tidak bisa menerima jawaban lagi. Silakan hubungi pasangan yang mengundang.",
+};
 
+/** Formulir kehadiran dan daftar ucapan. */
+export function Rsvp({ guestName, source, classNames }: Props) {
+  return (
+    <Suspense>
+      {source.mode === "live" ? (
+        <LiveRsvp
+          slug={source.slug}
+          firstPage={source}
+          guestName={guestName}
+          classNames={classNames}
+        />
+      ) : (
+        <TrialRsvp
+          mode={source.mode}
+          wishes={source.wishes}
+          guestName={guestName}
+          classNames={classNames}
+        />
+      )}
+    </Suspense>
+  );
+}
+
+/** Untuk demo dan pratinjau: jawaban hanya disimpan di layar. */
+function TrialRsvp({
+  mode,
+  wishes,
+  guestName,
+  classNames,
+}: {
+  mode: keyof typeof NOTES;
+  wishes: Wish[];
+  guestName: Promise<string | null>;
+  classNames: ClassNames;
+}) {
+  const nameFromLink = use(guestName);
+  const [answer, setAnswer] = useState<RsvpAnswer | null>(null);
   return (
     <>
-      <p className={`mt-6 px-4 py-3 text-center text-sm text-balance ${classNames.note}`}>
-        Ini halaman demo. Jawaban Anda tidak disimpan dan hilang saat halaman
-        dimuat ulang.
+      <p
+        className={`mt-6 px-4 py-3 text-center text-sm text-balance ${classNames.note}`}
+      >
+        {NOTES[mode]}
       </p>
-
-      {answer && !isEditing ? (
-        <div className="mt-10 text-center">
-          <p role="status" className="wrap-anywhere">
-            Terima kasih, {answer.name}. Jawaban Anda:{" "}
-            <strong>{ATTENDANCE_LABEL[answer.attendance]}</strong>
-            {answer.attendance !== "tidak-hadir" &&
-              `, ${answer.guestCount} orang`}
-            .
-          </p>
-          <button
-            type="button"
-            autoFocus
-            onClick={() => setIsEditing(true)}
-            className={`mt-5 ${classNames.secondaryButton}`}
-          >
-            Ubah Jawaban
-          </button>
-        </div>
-      ) : (
-        <Suspense>
-          <RsvpForm
-            guestName={guestName}
-            answer={answer}
-            classNames={classNames}
-            onSubmit={(next) => {
-              setAnswer(next);
-              setIsEditing(false);
-            }}
-          />
-        </Suspense>
-      )}
-
-      {wishes.length > 0 && (
-        <div className="mt-16">
-          <h3 className={`text-center ${classNames.heading}`}>
-            Ucapan &amp; doa
-          </h3>
-          <ul className="mt-6">
-            {wishes.map((wish) => (
-              <li key={wish.id} className={`py-5 ${classNames.wish}`}>
-                <p className="wrap-anywhere">
-                  <strong>{wish.name}</strong>
-                  <span className="text-sm">
-                    {" "}
-                    ({ATTENDANCE_LABEL[wish.attendance]})
-                  </span>
-                </p>
-                <p className="mt-1 whitespace-pre-line wrap-anywhere">
-                  {wish.message}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <AnswerArea
+        answer={answer}
+        nameFromLink={nameFromLink}
+        classNames={classNames}
+        onSend={async (next) => setAnswer(next)}
+      />
+      <WishList wishes={withOwnWish(wishes, answer)} classNames={classNames} />
     </>
   );
 }
 
-function RsvpForm({
+function LiveRsvp({
+  slug,
+  firstPage,
   guestName,
-  answer,
   classNames,
-  onSubmit,
 }: {
+  slug: string;
+  firstPage: WishPage;
   guestName: Promise<string | null>;
-  answer: Answer | null;
   classNames: ClassNames;
-  onSubmit: (answer: Answer) => void;
 }) {
   const nameFromLink = use(guestName);
+  const { saved, save, createKey } = useSavedRsvp(slug, nameFromLink);
+  const [{ wishes, next }, setPage] = useState(firstPage);
+  const [loading, setLoading] = useState<"idle" | "busy" | "failed">("idle");
+
+  async function send(answer: RsvpAnswer) {
+    const senderKey = saved?.senderKey ?? createKey();
+    // Kunci disimpan sebelum mengirim. Kalau balasannya hilang di jalan,
+    // kiriman ulang memperbarui jawaban tadi, bukan menambah yang baru.
+    if (!saved) save({ senderKey });
+    const id = await submitRsvp(slug, senderKey, answer);
+    save({ senderKey, sent: { id, answer } });
+  }
+
+  async function loadMore() {
+    if (!next) return;
+    setLoading("busy");
+    try {
+      const page = await getWishes(slug, next);
+      setPage({ wishes: [...wishes, ...page.wishes], next: page.next });
+      setLoading("idle");
+    } catch {
+      setLoading("failed");
+    }
+  }
+
+  const answer = saved?.sent?.answer ?? null;
+  const others = wishes.filter(({ id }) => id !== saved?.sent?.id);
+  return (
+    <>
+      <AnswerArea
+        answer={answer}
+        nameFromLink={nameFromLink}
+        classNames={classNames}
+        onSend={send}
+      />
+      <WishList wishes={withOwnWish(others, answer)} classNames={classNames}>
+        {next && (
+          <div className="mt-6 text-center">
+            <button
+              type="button"
+              onClick={loadMore}
+              disabled={loading === "busy"}
+              className={classNames.secondaryButton}
+            >
+              {loading === "busy" ? "Memuat…" : "Ucapan Lainnya"}
+            </button>
+            <p role="alert" className="mt-3 empty:hidden">
+              {loading === "failed" && "Ucapan gagal dimuat. Coba lagi."}
+            </p>
+          </div>
+        )}
+      </WishList>
+    </>
+  );
+}
+
+function withOwnWish(wishes: Wish[], answer: RsvpAnswer | null): Wish[] {
+  return answer?.message
+    ? [{ ...answer, id: "jawaban-saya" }, ...wishes]
+    : wishes;
+}
+
+/** Formulir, atau ringkasan kalau jawabannya sudah terkirim. */
+function AnswerArea({
+  answer,
+  nameFromLink,
+  classNames,
+  onSend,
+}: {
+  answer: RsvpAnswer | null;
+  nameFromLink: string | null;
+  classNames: ClassNames;
+  onSend: (answer: RsvpAnswer) => Promise<void>;
+}) {
+  const [isEditing, setIsEditing] = useState(false);
+  // Fokus hanya dipindah setelah mengirim, bukan saat halaman baru dibuka.
+  const [hasSent, setHasSent] = useState(false);
+
+  if (!answer || isEditing) {
+    return (
+      <RsvpForm
+        nameFromLink={nameFromLink}
+        answer={answer}
+        classNames={classNames}
+        onSend={async (next) => {
+          setHasSent(true);
+          await onSend(next);
+          setIsEditing(false);
+        }}
+      />
+    );
+  }
+  return (
+    <div className="mt-10 text-center">
+      <p role="status" className="wrap-anywhere">
+        Terima kasih, {answer.name}. Jawaban Anda:{" "}
+        <strong>{ATTENDANCE_LABEL[answer.attendance]}</strong>
+        {answer.attendance !== "tidak-hadir" && `, ${answer.guestCount} orang`}.
+      </p>
+      <button
+        type="button"
+        autoFocus={hasSent}
+        onClick={() => setIsEditing(true)}
+        className={`mt-5 ${classNames.secondaryButton}`}
+      >
+        Ubah Jawaban
+      </button>
+    </div>
+  );
+}
+
+function WishList({
+  wishes,
+  classNames,
+  children,
+}: {
+  wishes: Wish[];
+  classNames: ClassNames;
+  children?: ReactNode;
+}) {
+  if (wishes.length === 0) return null;
+  return (
+    <div className="mt-16">
+      <h3 className={`text-center ${classNames.heading}`}>Ucapan &amp; doa</h3>
+      <ul className="mt-6">
+        {wishes.map((wish) => (
+          <li key={wish.id} className={`py-5 ${classNames.wish}`}>
+            <p className="wrap-anywhere">
+              <strong>{wish.name}</strong>
+              <span className="text-sm">
+                {" "}
+                ({ATTENDANCE_LABEL[wish.attendance]})
+              </span>
+            </p>
+            <p className="mt-1 whitespace-pre-line wrap-anywhere">
+              {wish.message}
+            </p>
+          </li>
+        ))}
+      </ul>
+      {children}
+    </div>
+  );
+}
+
+function RsvpForm({
+  nameFromLink,
+  answer,
+  classNames,
+  onSend,
+}: {
+  nameFromLink: string | null;
+  answer: RsvpAnswer | null;
+  classNames: ClassNames;
+  onSend: (answer: RsvpAnswer) => Promise<void>;
+}) {
   const id = useId();
+  const [isSending, setIsSending] = useState(false);
+  const [error, setError] = useState("");
   const [attendance, setAttendance] = useState(answer?.attendance);
   const fieldClass = `mt-2 block min-h-12 w-full px-4 py-2.5 ${classNames.field}`;
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!attendance) return;
+    if (!attendance || isSending) return;
     const data = new FormData(event.currentTarget);
-    onSubmit({
-      name: String(data.get("name")).trim(),
-      attendance,
-      guestCount: Number(data.get("guestCount") ?? 0),
-      message: String(data.get("message")).trim(),
-    });
+    setIsSending(true);
+    setError("");
+    try {
+      await onSend({
+        name: String(data.get("name")).trim(),
+        attendance,
+        guestCount: Number(data.get("guestCount") ?? 0),
+        message: String(data.get("message")).trim(),
+      });
+    } catch (cause) {
+      const reason = cause instanceof Error ? String(cause.cause) : "";
+      setError(
+        SEND_ERRORS[reason] ??
+          "Jawaban belum terkirim. Periksa internet Anda, lalu coba lagi.",
+      );
+    } finally {
+      setIsSending(false);
+    }
   }
 
   return (
@@ -219,9 +384,18 @@ function RsvpForm({
         />
       </div>
 
-      <button type="submit" className={`w-full ${classNames.button}`}>
-        Kirim Jawaban
-      </button>
+      <div>
+        <p role="alert" className="mb-3 font-semibold empty:hidden">
+          {error}
+        </p>
+        <button
+          type="submit"
+          disabled={isSending}
+          className={`w-full ${classNames.button}`}
+        >
+          {isSending ? "Mengirim…" : "Kirim Jawaban"}
+        </button>
+      </div>
     </form>
   );
 }

@@ -55,7 +55,7 @@ const rsvpClassNames = {
 export function MinimalisElegan({
   invitation,
   calendarPath,
-  wishes,
+  rsvp,
   guestName,
 }: ThemeProps) {
   const { bride, groom, events } = invitation;
@@ -201,20 +201,18 @@ export function MinimalisElegan({
           </section>
         )}
 
-        {wishes && (
-          <section
-            id="rsvp"
-            tabIndex={-1}
-            className="mx-auto max-w-xl scroll-mt-12 px-6 pb-24 outline-none md:pb-32"
-          >
-            <h2 className={`${headingClass} text-center`}>Konfirmasi kehadiran</h2>
-            <Rsvp
-              guestName={guestName}
-              initialWishes={wishes}
-              classNames={rsvpClassNames}
-            />
-          </section>
-        )}
+        <section
+          id="rsvp"
+          tabIndex={-1}
+          className="mx-auto max-w-xl scroll-mt-12 px-6 pb-24 outline-none md:pb-32"
+        >
+          <h2 className={`${headingClass} text-center`}>Konfirmasi kehadiran</h2>
+          <Rsvp
+            guestName={guestName}
+            source={rsvp}
+            classNames={rsvpClassNames}
+          />
+        </section>
 
         {invitation.gifts.length > 0 && (
           <section
@@ -248,7 +246,7 @@ export function MinimalisElegan({
         </footer>
 
         <SectionNav
-          sections={getSections(invitation, wishes !== null)}
+          sections={getSections(invitation)}
           className="border-t border-minimalis-daun bg-minimalis-gading md:rounded-full md:border md:px-4"
           itemClassName="border-t-2 border-transparent transition-colors hover:text-minimalis-sage focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-minimalis-sage aria-current:border-minimalis-sage aria-current:font-bold aria-current:text-minimalis-sage"
         />

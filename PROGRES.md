@@ -40,6 +40,16 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - [x] **3G: Terbitkan.** Uji coba tepat 72 jam dan 1 kali per akun, halaman undangan untuk tamu, pratinjau WhatsApp, dan tombol "Aktifkan via WhatsApp Admin". **Jalankan `20261225020000_terbitkan.sql` di Supabase** dan isi `ADMIN_WHATSAPP` di Vercel.
 - [x] **3H: Pemeriksaan akhir.** Alur penuh dari daftar sampai terbit di kedua tema, dan upaya curang (uji coba dua kali, membuka atau mengubah milik orang lain). Celah yang ditutup: jumlah undangan (10 per akun, kecuali admin), acara, dan amplop (10 per undangan) sekarang dijaga database. **Jalankan `20261225030000_batas_jumlah.sql` di Supabase.** Nilai Lighthouse undangan asli: kecepatan 98, aksesibilitas 100.
 
+## Milestone 4: Interaksi tamu
+
+Keputusan: link pribadi berisi kode pendek supaya jawaban tidak ganda, tamu tanpa kode tetap bisa mengisi, nomor WhatsApp tamu tidak disimpan, ucapan langsung tampil tanpa persetujuan, dan maksimal 1.000 tamu per undangan.
+
+- [x] **4A: RSVP asli.** Jawaban tersimpan dan bisa diubah dari HP yang sama. Ucapan tampil 20 sekaligus. Spam dibatasi di database: 20 kiriman per 10 menit dari satu alamat internet, dan 2.000 jawaban per undangan. **Jalankan `20261225040000_rsvp.sql` di Supabase.**
+- [ ] **4B: Rekap dan ucapan.** Menu RSVP di dashboard: jumlah hadir, sembunyikan, dan hapus ucapan.
+- [ ] **4C: Daftar tamu.** Tambah satu per satu atau tempel banyak nama, dengan grup (perlu SQL).
+- [ ] **4D: Kirim WhatsApp.** Link pribadi per tamu dan pesan yang bisa diubah (perlu SQL).
+- [ ] **4E: Pemeriksaan akhir.**
+
 ## Catatan
 
 - Halaman `/` masih sementara. Landing page dibuat di Milestone 5.
@@ -48,7 +58,7 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - Halaman baru satu kata seperti `/faq` harus masuk daftar alamat terlarang di database (`invitations_slug_reserved`), supaya tidak bentrok dengan undangan.
 - Undangan yang masa aktifnya habis tetap tertulis `published` di database. Pakai `getLiveStatus()` di `src/lib/invitation-status.ts` untuk status sebenarnya.
 - Next.js menyimpan halaman yang ditinggalkan di latar. Suara, video, atau pengatur waktu harus dihentikan di fungsi pembersih `useEffect`, seperti di `use-background-music.ts`.
-- Pengunjung tanpa akun sengaja tidak bisa membaca tabel undangan. Mereka hanya lewat fungsi `get_public_invitation()`. RSVP tamu (Milestone 4) juga perlu fungsi database khusus.
+- Pengunjung tanpa akun sengaja tidak bisa membaca tabel undangan. Mereka hanya lewat fungsi `get_public_invitation()`. RSVP lewat `submit_rsvp()` dan `get_public_wishes()`.
 - Batas jumlah tamu (Milestone 4) belum dijaga di database.
 - Alamat situs harus terdaftar di Supabase (Authentication, URL Configuration). Ganti juga di sana saat domain asli dipasang.
 - `proxy.ts` memperbarui sesi hanya di `/dashboard`, `/login`, dan `/register`. Halaman lain yang membaca akun harus ditambahkan di sana.
@@ -63,7 +73,7 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - Untuk Milestone 5: sebut OpenStreetMap di halaman privasi, karena kata pencarian tempat dikirim ke sana. Layanan gratisnya punya batas pemakaian wajar, jadi ganti penyedia kalau pelanggan sudah ramai.
 - Data dari database diubah jadi bentuk data tema lewat `buildInvitation()` di `src/lib/build-invitation.ts`. Pakai fungsi yang sama untuk `/[slug]` (3G), dan `getMissingItems()` untuk memeriksa kelengkapan sebelum terbit.
 - Setiap tema punya halaman pratinjau sendiri di `src/app/(layar)/dashboard/pratinjau/[id]/`, supaya hanya huruf tema itu yang diunduh. Tambahkan juga di sana saat membuat tema baru.
-- `wishes: null` membuat tema menyembunyikan RSVP. Dipakai sampai RSVP asli jadi di Milestone 4.
+- RSVP dikirim browser tamu langsung ke Supabase (`src/lib/rsvp-api.ts`), bukan lewat server kita, supaya database melihat alamat internet tamu yang asli. Demo dan pratinjau memakai formulir yang sama tanpa menyimpan.
 - Foto disimpan di bucket publik `photos` dengan alamat `<id undangan>/<id acak>.jpg`. Database menjaga pemilik folder, bentuk alamat, 2 MB per file, 10 foto galeri, dan 30 file per undangan.
 - Menghapus undangan belum ikut menghapus file fotonya di Storage. Kerjakan bersama tombol hapus undangan.
 - Foto diperkecil lagi oleh Vercel lewat `next/image`, yang punya jatah bulanan di paket gratis. Pantau pemakaiannya saat pelanggan mulai ramai.

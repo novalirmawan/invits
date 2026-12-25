@@ -23,7 +23,7 @@ export function DemoPage({ Theme, searchParams }: Props) {
     <Theme
       invitation={sampleInvitation}
       calendarPath="/demo/kalender"
-      wishes={sampleWishes}
+      rsvp={{ mode: "demo", wishes: sampleWishes, next: null }}
       guestName={searchParams.then(({ to }) => parseGuestName(to))}
     />
   );

@@ -38,7 +38,7 @@ async function Preview({ Theme, params, searchParams }: Props) {
     <Theme
       invitation={buildInvitation(source)}
       calendarPath={`/dashboard/invitations/${id}/kalender`}
-      wishes={null}
+      rsvp={{ mode: "preview", wishes: [], next: null }}
       guestName={searchParams.then(({ to }) => parseGuestName(to))}
     />
   );

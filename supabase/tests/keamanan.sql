@@ -246,8 +246,47 @@ update public.invitations set status = 'suspended', expires_at = now() + interva
 set role anon;
 select uji.baris('dinonaktifkan: isi tertutup', 0, $$select 1 where public.get_public_invitation('uji-dua') is not null$$);
 
+-- ===== RSVP tamu =====
+reset role;
+update public.invitations set status = 'published', expires_at = now() + interval '1 day' where slug = 'uji-dua';
+set role anon;
+set request.headers = '{"cf-connecting-ip":"203.0.113.1","x-forwarded-for":"9.9.9.9"}';
+select uji.baris('tamu mengirim RSVP', 1, $$select public.submit_rsvp('uji-dua', repeat('a', 32), '  Budi   Santoso ', 'hadir', 2, ' Selamat ')$$);
+select uji.baris('kiriman ulang tidak menggandakan', 1, $$select public.submit_rsvp('uji-dua', repeat('a', 32), 'Budi', 'tidak-hadir', 5, 'Maaf')$$);
+select uji.baris('ucapan tampil sekali, versi terbaru', 1, $$select 1 from public.get_public_wishes('uji-dua') where name = 'Budi' and message = 'Maaf'$$);
+select uji.ditolak('tamu membaca tabel RSVP', 'select * from public.rsvps');
+select uji.ditolak('jumlah tamu 6', $$select public.submit_rsvp('uji-dua', repeat('b', 32), 'X', 'hadir', 6, '')$$, '23514');
+select uji.ditolak('nama kosong', $$select public.submit_rsvp('uji-dua', repeat('b', 32), '   ', 'hadir', 1, '')$$, '23514');
+select uji.ditolak('ucapan terlalu panjang', $$select public.submit_rsvp('uji-dua', repeat('b', 32), 'X', 'hadir', 1, repeat('x', 501))$$, '23514');
+select uji.ditolak('kunci terlalu pendek', $$select public.submit_rsvp('uji-dua', 'a', 'X', 'hadir', 1, '')$$, '23514');
+select uji.ditolak('RSVP ke alamat yang tidak ada', $$select public.submit_rsvp('tidak-ada', repeat('b', 32), 'X', 'hadir', 1, '')$$, 'P0001');
+select uji.baris('18 kiriman lagi dari alamat yang sama', 18, $$select public.submit_rsvp('uji-dua', repeat('c', 32) || n, 'X', 'hadir', 1, 'Pesan ' || n) from generate_series(1, 18) n$$);
+select uji.ditolak('kiriman ke-21 dalam 10 menit', $$select public.submit_rsvp('uji-dua', repeat('d', 32), 'X', 'hadir', 1, '')$$, 'P0001');
+set request.headers = '{"cf-connecting-ip":"203.0.113.2"}';
+select uji.baris('alamat lain tetap bisa', 1, $$select public.submit_rsvp('uji-dua', repeat('d', 32), 'X', 'ragu', 1, '')$$);
+select uji.baris('tanpa ucapan tidak ikut daftar', 19, $$select * from public.get_public_wishes('uji-dua')$$);
+reset role;
+select uji.baris('tidak hadir dihitung 0 orang', 1, $$select 1 from public.rsvps where name = 'Budi' and guest_count = 0$$);
+update public.rsvps set is_visible = false where name = 'Budi';
+set role anon;
+select uji.baris('ucapan tersembunyi bisa diperbarui', 1, $$select public.submit_rsvp('uji-dua', repeat('a', 32), 'Budi', 'hadir', 1, 'Muncul lagi?')$$);
+select uji.baris('tetapi tetap tersembunyi', 0, $$select * from public.get_public_wishes('uji-dua') where name = 'Budi'$$);
+reset role;
+update private.rsvp_attempts set created_at = now() - interval '11 minutes';
+set role anon;
+set request.headers = '{"cf-connecting-ip":"203.0.113.1"}';
+select uji.baris('setelah 10 menit boleh lagi', 1, $$select public.submit_rsvp('uji-dua', repeat('e', 32), 'X', 'hadir', 1, '')$$);
+set request.headers = '';
+reset role;
+select uji.baris('catatan lama terhapus', 1, 'select * from private.rsvp_attempts');
+update public.invitations set expires_at = now() where slug = 'uji-dua';
+set role anon;
+select uji.ditolak('RSVP setelah masa aktif habis', $$select public.submit_rsvp('uji-dua', repeat('f', 32), 'X', 'hadir', 1, '')$$, 'P0001');
+select uji.baris('ucapan tertutup setelah masa aktif habis', 0, $$select * from public.get_public_wishes('uji-dua')$$);
+
 -- ===== Batas jumlah =====
 reset role;
+delete from public.rsvps where invitation_id = (select id from public.invitations where slug = 'uji-dua');
 delete from public.invitations where user_id = 'b0000000-0000-0000-0000-000000000000';
 set role authenticated;
 set request.jwt.claims = '{"sub":"b0000000-0000-0000-0000-000000000000"}';

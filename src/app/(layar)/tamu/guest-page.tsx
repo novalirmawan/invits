@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { type ComponentType, Suspense } from "react";
 import { formatDate } from "@/lib/format-date";
 import { parseGuestName } from "@/lib/guest-name";
 import { getMainEvent } from "@/lib/invitation";
 import { getPublicInvitation } from "@/lib/public-invitation";
+import { getWishes } from "@/lib/rsvp-api";
 import { getSiteUrl } from "@/lib/site-url";
 import type { ThemeProps } from "@/themes/types";
+import type { WishPage } from "@/types/invitation";
 
 // Tamu membuka "/<slug>". proxy.ts mencari temanya, lalu mengambil halaman dari
 // folder tema itu. Jadi browser hanya mengunduh huruf dan gaya satu tema.
@@ -68,16 +71,29 @@ export function GuestPage(props: Props) {
   );
 }
 
+/** Undangan tetap harus terbuka walau ucapannya gagal dimuat. */
+async function loadWishes(slug: string): Promise<WishPage> {
+  await connection();
+  try {
+    return await getWishes(slug);
+  } catch (error) {
+    console.error("Ucapan gagal dibaca:", error);
+    return { wishes: [], next: null };
+  }
+}
+
 async function Guest({ themeId, Theme, params, searchParams }: Props) {
   const { slug } = await params;
-  const found = await getPublicInvitation(slug);
+  const [found, wishes] = await Promise.all([
+    getPublicInvitation(slug),
+    loadWishes(slug),
+  ]);
   if (!found || found.themeId !== themeId) notFound();
   return (
     <Theme
       invitation={found.invitation}
       calendarPath={`/${slug}/kalender`}
-      // RSVP dibuka di Milestone 4.
-      wishes={null}
+      rsvp={{ mode: "live", slug, ...wishes }}
       guestName={searchParams.then(({ to }) => parseGuestName(to))}
     />
   );

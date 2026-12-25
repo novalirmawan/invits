@@ -10,14 +10,11 @@ export function getMainEvent(
 }
 
 /** Bagian yang masuk menu bawah. Bagian yang datanya kosong dilewati. */
-export function getSections(
-  invitation: Invitation,
-  hasRsvp: boolean,
-): SectionId[] {
+export function getSections(invitation: Invitation): SectionId[] {
   const sections: SectionId[] = ["mempelai"];
   if (invitation.events.length > 0) sections.push("acara");
   if (invitation.gallery.length > 0) sections.push("galeri");
-  if (hasRsvp) sections.push("rsvp");
+  sections.push("rsvp");
   if (invitation.gifts.length > 0) sections.push("hadiah");
   return sections;
 }

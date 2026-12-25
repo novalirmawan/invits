@@ -69,7 +69,7 @@ function nameSize({ bride, groom }: Invitation): string {
 export function ModernMewah({
   invitation,
   calendarPath,
-  wishes,
+  rsvp,
   guestName,
 }: ThemeProps) {
   const { bride, groom, events, loveStory, gallery, gifts } = invitation;
@@ -217,22 +217,20 @@ export function ModernMewah({
           </section>
         )}
 
-        {wishes && (
-          <section
-            id="rsvp"
-            tabIndex={-1}
-            className={`${containerClass} scroll-mt-12 pb-24 outline-none md:grid md:grid-cols-2 md:gap-16 md:pb-40`}
-          >
-            <h2 className={headingClass}>Konfirmasi kehadiran</h2>
-            <div>
-              <Rsvp
-                guestName={guestName}
-                initialWishes={wishes}
-                classNames={rsvpClassNames}
-              />
-            </div>
-          </section>
-        )}
+        <section
+          id="rsvp"
+          tabIndex={-1}
+          className={`${containerClass} scroll-mt-12 pb-24 outline-none md:grid md:grid-cols-2 md:gap-16 md:pb-40`}
+        >
+          <h2 className={headingClass}>Konfirmasi kehadiran</h2>
+          <div>
+            <Rsvp
+              guestName={guestName}
+              source={rsvp}
+              classNames={rsvpClassNames}
+            />
+          </div>
+        </section>
 
         {gifts.length > 0 && (
           <section
@@ -265,7 +263,7 @@ export function ModernMewah({
         </footer>
 
         <SectionNav
-          sections={getSections(invitation, wishes !== null)}
+          sections={getSections(invitation)}
           className="border-t border-mewah-krem/20 bg-mewah-charcoal md:border"
           itemClassName="border-t-2 border-transparent transition-colors hover:text-mewah-emas focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-mewah-emas aria-current:border-mewah-emas aria-current:font-bold aria-current:text-mewah-emas"
         />

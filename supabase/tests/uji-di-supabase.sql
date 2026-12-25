@@ -70,7 +70,9 @@ begin
         (30, 'B', 'Akun B menerbitkan undangan A', 'Undangan tidak ditemukan atau bukan draf', 'select public.start_trial($1)'),
         (31, 'A', 'Akun A memulai uji coba', '1', 'select public.start_trial($1)'),
         (32, 'A', 'Akun A memulai uji coba kedua', 'Uji coba sudah pernah dipakai', 'select public.start_trial($1)'),
-        (33, '-', 'Tanpa akun: memulai uji coba', 'ditolak', 'select public.start_trial($1)')
+        (33, '-', 'Tanpa akun: memulai uji coba', 'ditolak', 'select public.start_trial($1)'),
+        (36, '-', 'Tanpa akun: mengirim RSVP ke undangan aktif', '1', 'select public.submit_rsvp(''uji-'' || left($1::text, 8), repeat(''k'', 32), ''Tamu'', ''hadir'', 1, ''Selamat'')'),
+        (37, '-', 'Tanpa akun: membaca ucapan yang tampil', '1', 'select * from public.get_public_wishes(''uji-'' || left($1::text, 8))')
       ) as daftar (nomor, pelaku, nama, harapan, perintah)
       order by nomor
     loop
