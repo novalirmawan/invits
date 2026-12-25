@@ -5,10 +5,13 @@ type Props = {
   label: string;
   value: string;
   onChange: (value: string) => void;
-  maxLength: number;
+  type?: "text" | "date" | "time";
+  maxLength?: number;
   placeholder?: string;
   hint?: string;
+  isRequired?: boolean;
   isMultiline?: boolean;
+  rows?: number;
   /** Untuk nama akun: tanpa huruf besar otomatis dan koreksi ejaan */
   isPlain?: boolean;
 };
@@ -17,10 +20,13 @@ export function TextField({
   label,
   value,
   onChange,
+  type = "text",
   maxLength,
   placeholder,
   hint,
+  isRequired = false,
   isMultiline = false,
+  rows = 4,
   isPlain = false,
 }: Props) {
   const id = useId();
@@ -29,6 +35,7 @@ export function TextField({
     value,
     maxLength,
     placeholder,
+    required: isRequired,
     "aria-describedby": hint ? `${id}-hint` : undefined,
   };
   return (
@@ -39,15 +46,16 @@ export function TextField({
       {isMultiline ? (
         <textarea
           {...shared}
-          rows={4}
+          rows={rows}
           onChange={(event) => onChange(event.target.value)}
           className={`${inputClass} py-3`}
         />
       ) : (
         <input
           {...shared}
+          type={type}
           onChange={(event) => onChange(event.target.value)}
-          className={inputClass}
+          className={`${inputClass} min-w-0`}
           {...(isPlain && {
             autoCapitalize: "none",
             autoCorrect: "off",

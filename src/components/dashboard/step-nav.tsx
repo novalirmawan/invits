@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const steps = [
   { path: "", label: "Info dasar" },
   { path: "/mempelai", label: "Mempelai" },
+  { path: "/acara", label: "Acara" },
 ];
 
 export function StepNav({ invitationId }: { invitationId: string }) {

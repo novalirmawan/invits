@@ -15,12 +15,14 @@ import { TextField } from "./text-field";
 type Props = {
   action: (state: SaveState, content: InvitationContent) => Promise<SaveState>;
   content: InvitationContent;
+  /** Langkah berikutnya */
+  next: { href: string; label: string };
 };
 
 /** Kunci hanya untuk React, supaya isian tidak tertukar saat urutan berubah. */
 type KeyedStory = StoryContent & { key: string };
 
-export function ContentForm({ action, content }: Props) {
+export function ContentForm({ action, content, next }: Props) {
   const [state, submit, isPending] = useActionState(action, {});
   const [isDirty, setIsDirty] = useState(false);
   const [draft, setDraft] = useState(content);
@@ -33,8 +35,8 @@ export function ContentForm({ action, content }: Props) {
     setIsDirty(true);
   }
 
-  function changeStories(next: KeyedStory[]) {
-    setStories(next);
+  function changeStories(changed: KeyedStory[]) {
+    setStories(changed);
     setIsDirty(true);
   }
 
@@ -47,9 +49,9 @@ export function ContentForm({ action, content }: Props) {
   }
 
   function moveStoryUp(index: number) {
-    const next = [...stories];
-    [next[index - 1], next[index]] = [next[index], next[index - 1]];
-    changeStories(next);
+    const moved = [...stories];
+    [moved[index - 1], moved[index]] = [moved[index], moved[index - 1]];
+    changeStories(moved);
   }
 
   return (
@@ -175,6 +177,7 @@ export function ContentForm({ action, content }: Props) {
         isPending={isPending}
         isDirty={isDirty}
         label="Simpan Perubahan"
+        next={next}
       />
     </form>
   );

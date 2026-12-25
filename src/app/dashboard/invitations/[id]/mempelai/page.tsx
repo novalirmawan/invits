@@ -17,7 +17,11 @@ export default async function ContentPage({
       <p className="mt-6 text-stone-600">
         Boleh diisi sebagian dulu, lalu dilanjutkan nanti.
       </p>
-      <ContentForm action={updateContent.bind(null, id)} content={content} />
+      <ContentForm
+        action={updateContent.bind(null, id)}
+        content={content}
+        next={{ href: `/dashboard/invitations/${id}/acara`, label: "Acara" }}
+      />
     </>
   );
 }

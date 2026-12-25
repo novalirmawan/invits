@@ -1,8 +1,10 @@
 import "server-only";
 import { cache } from "react";
 import { getCurrentUser } from "./current-user";
+import { type EventInput, toLocal } from "./event-input";
 import { type InvitationContent, readContent } from "./invitation-content";
 import { createClient } from "./supabase/server";
+import type { TimeZone } from "@/types/invitation";
 
 export type InvitationStatus = "draft" | "published" | "suspended" | "expired";
 
@@ -88,6 +90,52 @@ export async function getMyInvitationContent(
     .single();
   if (error) throw new Error(`Isi undangan gagal dibaca: ${error.message}`);
   return readContent(data.content);
+}
+
+type EventRow = {
+  id: string;
+  name: string;
+  starts_at: string;
+  ends_at: string | null;
+  time_zone: TimeZone;
+  venue: string;
+  address: string;
+  maps_url: string | null;
+  is_main: boolean;
+};
+
+/** Berurutan menurut waktu. `null` kalau undangannya bukan milik akun ini. */
+export async function getMyEvents(id: string): Promise<EventInput[] | null> {
+  const invitation = await getMyInvitation(id);
+  if (!invitation) return null;
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("events")
+    .select(
+      "id, name, starts_at, ends_at, time_zone, venue, address, maps_url, is_main",
+    )
+    .eq("invitation_id", invitation.id)
+    .order("starts_at")
+    .order("sort_order")
+    .overrideTypes<EventRow[], { merge: false }>();
+  if (error) throw new Error(`Acara gagal dibaca: ${error.message}`);
+
+  return data.map((row) => {
+    const start = toLocal(row.starts_at, row.time_zone);
+    return {
+      id: row.id,
+      name: row.name,
+      date: start.date,
+      startTime: start.time,
+      endTime: row.ends_at ? toLocal(row.ends_at, row.time_zone).time : "",
+      timeZone: row.time_zone,
+      venue: row.venue,
+      address: row.address,
+      mapsUrl: row.maps_url ?? "",
+      isMain: row.is_main,
+    };
+  });
 }
 
 export type ThemeOption = { id: string; name: string };

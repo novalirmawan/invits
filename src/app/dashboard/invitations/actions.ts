@@ -4,6 +4,13 @@ import type { PostgrestError } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/current-user";
+import {
+  type EventInput,
+  eventLimits,
+  isTimeZone,
+  parseMapsUrl,
+  toIso,
+} from "@/lib/event-input";
 import { parseInstagram, readContent } from "@/lib/invitation-content";
 import { SLUG_MAX_LENGTH, SLUG_MIN_LENGTH } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/server";
@@ -146,6 +153,124 @@ export async function updateContent(
     .eq("id", id)
     .eq("user_id", user.id);
   if (error) return { error: saveErrorMessage(error) };
+
+  revalidatePath("/dashboard", "layout");
+  return { isSaved: true };
+}
+
+const uuidPattern = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+/** Ubah satu isian acara jadi baris tabel, atau pesan kesalahannya. */
+function parseEvent(input: Partial<Record<keyof EventInput, unknown>> | null) {
+  const text = (key: keyof EventInput) => {
+    const value = input?.[key];
+    return typeof value === "string" ? value.trim() : "";
+  };
+  const id = text("id");
+  const name = text("name");
+  const venue = text("venue");
+  const address = text("address");
+  const timeZone = input?.timeZone;
+
+  if (!uuidPattern.test(id) || !isTimeZone(timeZone)) {
+    return { error: "data tidak lengkap. Muat ulang halaman, lalu coba lagi" };
+  }
+  if (!name) return { error: "isi nama acara" };
+  if (
+    name.length > eventLimits.name ||
+    venue.length > eventLimits.venue ||
+    address.length > eventLimits.address
+  ) {
+    return { error: "isian terlalu panjang" };
+  }
+
+  const startsAt = toIso(text("date"), text("startTime"), timeZone);
+  if (!startsAt) return { error: "isi tanggal dan jam mulai yang benar" };
+  const endsAt = text("endTime")
+    ? toIso(text("date"), text("endTime"), timeZone)
+    : null;
+  if (text("endTime") && (!endsAt || endsAt <= startsAt)) {
+    return {
+      error:
+        "jam selesai harus setelah jam mulai. Kalau lewat tengah malam, kosongkan saja",
+    };
+  }
+
+  const mapsUrl = text("mapsUrl") ? parseMapsUrl(text("mapsUrl")) : null;
+  if (text("mapsUrl") && !mapsUrl) {
+    return { error: "link peta harus berasal dari Google Maps" };
+  }
+  if (mapsUrl && mapsUrl.length > eventLimits.mapsUrl) {
+    return { error: "link peta terlalu panjang. Pakai link dari tombol Bagikan" };
+  }
+
+  return {
+    values: {
+      id,
+      name,
+      starts_at: startsAt,
+      ends_at: endsAt,
+      time_zone: timeZone,
+      venue,
+      address,
+      maps_url: mapsUrl,
+      is_main: input?.isMain === true,
+    },
+  };
+}
+
+/** Simpan seluruh daftar acara. Acara yang tidak ada di daftar dihapus. */
+export async function updateEvents(
+  id: string,
+  _previous: SaveState,
+  input: EventInput[],
+): Promise<SaveState> {
+  const user = await getCurrentUser();
+  if (!Array.isArray(input) || input.length > eventLimits.count) {
+    return { error: `Paling banyak ${eventLimits.count} acara.` };
+  }
+
+  const rows = [];
+  for (const [index, event] of input.entries()) {
+    const { values, error } = parseEvent(event);
+    if (!values) return { error: `Acara ${index + 1}: ${error}.` };
+    rows.push({ ...values, invitation_id: id });
+  }
+  rows.sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at));
+
+  // Selalu tepat satu acara utama.
+  const mainId = (rows.find((row) => row.is_main) ?? rows[0])?.id;
+  const values = rows
+    .map((row, index) => ({
+      ...row,
+      is_main: row.id === mainId,
+      sort_order: index,
+    }))
+    // Acara utama ditulis terakhir. Database hanya mengizinkan satu acara
+    // utama, jadi yang lama harus dilepas lebih dulu.
+    .sort((a, b) => Number(a.is_main) - Number(b.is_main));
+
+  const supabase = await createClient();
+  const owned = await supabase
+    .from("invitations")
+    .select("id")
+    .eq("id", id)
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (owned.error) return { error: saveErrorMessage(owned.error) };
+  if (!owned.data) return { error: "Undangan tidak ditemukan." };
+
+  let removal = supabase.from("events").delete().eq("invitation_id", id);
+  if (values.length > 0) {
+    removal = removal.not("id", "in", `(${values.map((row) => row.id)})`);
+  }
+  const { error: removalError } = await removal;
+  if (removalError) return { error: saveErrorMessage(removalError) };
+
+  if (values.length > 0) {
+    const { error } = await supabase.from("events").upsert(values);
+    if (error) return { error: saveErrorMessage(error) };
+  }
 
   revalidatePath("/dashboard", "layout");
   return { isSaved: true };

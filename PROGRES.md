@@ -32,7 +32,7 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 
 - [x] **3A: Undangan baru.** Nama, alamat link, tema, dan musik, plus daftar undangan di dashboard.
 - [x] **3B: Data mempelai,** kata pembuka dan penutup, dan kisah cinta (maksimal 10 cerita). Ada menu langkah di halaman edit.
-- [ ] **3C: Jadwal acara.**
+- [x] **3C: Jadwal acara.** Maksimal 10 acara, urut menurut waktu, dengan satu acara utama. Link peta hanya menerima Google Maps.
 - [ ] **3D: Pratinjau.**
 - [ ] **3E: Foto** (perlu SQL).
 - [ ] **3F: Amplop digital.**
@@ -56,3 +56,4 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - React mengosongkan formulir setelah `action` selesai, termasuk pilihan radio dan select. Formulir edit mengirim sendiri lewat `onSubmit` (lihat `basics-form.tsx`).
 - Belum ada tombol hapus undangan.
 - Kolom `content` bisa ditulis bebas oleh pemiliknya lewat API. Selalu baca lewat `readContent()` di `src/lib/invitation-content.ts`, termasuk nanti di `/[slug]`.
+- Tabel `events` juga bisa ditulis pemiliknya lewat API. Saat ditampilkan ke tamu, periksa lagi link petanya dengan `parseMapsUrl()`. Kalau kosong, buat pencarian peta dari nama tempat dan alamat.
