@@ -23,7 +23,7 @@
 - [x] **2B: Menghubungkan Supabase** dan Vercel (dikerjakan pemilik proyek).
 - [x] **2C: Daftar, masuk, keluar,** dan dashboard kosong. Diuji dengan layanan akun Supabase asli di komputer pengembang, termasuk akun B mencoba membuka data akun A.
 - [x] **2D: Lupa password.** Halaman `/forgot-password` dan `/reset-password`. Setelah diganti, akun dikeluarkan dari semua perangkat.
-- [ ] **2E: Uji keamanan** dengan dua akun sungguhan, dan menjadikan pemilik admin. SQL pemeriksaannya siap di `supabase/tests/uji-di-supabase.sql`, menunggu dijalankan pemilik di Supabase.
+- [x] **2E: Uji keamanan** di Supabase asli dengan dua akun, dan pemilik dijadikan admin (dijalankan dan dikonfirmasi pemilik). SQL-nya di `supabase/tests/uji-di-supabase.sql`, bisa dijalankan ulang kapan saja.
 - [ ] **Sebelum ada pelanggan asli:** pasang SMTP sendiri. Email bawaan Supabase hanya untuk anggota tim proyek. Login Google ditunda.
 
 ## Catatan
