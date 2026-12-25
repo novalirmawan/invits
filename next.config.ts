@@ -1,9 +1,24 @@
 import type { NextConfig } from "next";
 
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // Hanya foto undangan di Supabase yang boleh diperkecil lewat Next.js.
+    remotePatterns: supabaseUrl
+      ? [new URL("/storage/v1/object/public/photos/**", supabaseUrl)]
+      : [],
+    // Isi file foto tidak pernah berubah, jadi simpan 31 hari.
+    minimumCacheTTL: 60 * 60 * 24 * 31,
+    // Hanya untuk Supabase yang dijalankan di komputer pengembang.
+    dangerouslyAllowLocalIP: supabaseUrl?.startsWith("http://localhost:"),
+  },
+  experimental: {
+    // Foto maksimal 2 MB, ditambah sedikit data formulir.
+    serverActions: { bodySizeLimit: "2.2mb" },
+  },
   turbopack: {
     rules: {
       "*.css": {

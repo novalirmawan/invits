@@ -83,7 +83,7 @@ export function ModernMewah({
     >
       <OpeningGate
         coverClassName="bg-mewah-obsidian"
-        buttonClassName={`${buttonClass} mx-5 mb-8 w-[calc(100%-2.5rem)] max-w-md md:mb-12`}
+        buttonClassName={`${buttonClass} relative mx-5 mb-8 w-[calc(100%-2.5rem)] max-w-md md:mb-12`}
         musicUrl={invitation.music?.url}
         musicButtonClassName={`border border-mewah-emas/60 bg-mewah-charcoal text-mewah-emas ${focusClass}`}
         cover={
@@ -92,6 +92,20 @@ export function ModernMewah({
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 overflow-hidden"
             >
+              {invitation.coverPhotoUrl && (
+                <>
+                  <Image
+                    src={invitation.coverPhotoUrl}
+                    alt=""
+                    fill
+                    sizes="100vw"
+                    preload
+                    className="object-cover"
+                  />
+                  {/* Menjaga teks tetap terbaca di atas foto yang terang. */}
+                  <div className="absolute inset-0 bg-linear-to-b from-mewah-obsidian/80 via-mewah-obsidian/65 to-mewah-obsidian/95" />
+                </>
+              )}
               <Rings className="absolute top-1/2 left-1/2 w-[150vw] max-w-[70rem] -translate-1/2 text-mewah-emas/35" />
             </div>
             <div className="relative flex w-full max-w-6xl flex-1 flex-col justify-between gap-12 px-5 pt-8 pb-6 md:px-10 md:pt-12">

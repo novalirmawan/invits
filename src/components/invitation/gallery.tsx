@@ -13,6 +13,10 @@ type Props = {
 const controlClass =
   "flex size-12 items-center justify-center rounded-full text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-30";
 
+function photoLabel({ caption }: GalleryItem, index: number) {
+  return caption ? `foto: ${caption}` : `foto ${index + 1}`;
+}
+
 /** Kisi foto. Foto yang ditekan membesar dan bisa digeser ke foto lain. */
 export function Gallery({ items, className, itemClassName }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -53,7 +57,7 @@ export function Gallery({ items, className, itemClassName }: Props) {
             <button
               type="button"
               onClick={() => openAt(i)}
-              aria-label={`Perbesar foto: ${item.caption}`}
+              aria-label={`Perbesar ${photoLabel(item, i)}`}
               className={`relative block aspect-4/5 w-full cursor-zoom-in overflow-hidden ${itemClassName}`}
             >
               <Image
@@ -93,14 +97,14 @@ export function Gallery({ items, className, itemClassName }: Props) {
           onScroll={handleScroll}
           className="flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto overscroll-contain [scrollbar-width:none] motion-safe:scroll-smooth"
         >
-          {items.map((item) => (
+          {items.map((item, i) => (
             <div
               key={item.id}
               className="relative h-full w-full shrink-0 snap-center snap-always"
             >
               <Image
                 src={item.url}
-                alt={item.caption}
+                alt={photoLabel(item, i)}
                 fill
                 sizes="100vw"
                 unoptimized={item.url.endsWith(".svg")}

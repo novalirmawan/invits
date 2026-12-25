@@ -1,10 +1,12 @@
 import type { Invitation, InvitationEvent, Music, Person } from "@/types/invitation";
 import { type EventInput, parseMapsUrl, toIso } from "./event-input";
 import type { InvitationContent, PersonContent } from "./invitation-content";
+import { type InvitationPhotos, photoUrl } from "./photos";
 
 type Source = {
   content: InvitationContent;
   events: EventInput[];
+  photos: InvitationPhotos;
   music?: Music;
 };
 
@@ -12,12 +14,14 @@ type Source = {
 export function buildInvitation({
   content,
   events,
+  photos,
   music,
 }: Source): Invitation {
   return {
     eventType: "wedding",
-    bride: toPerson(content.bride, "Wanita", "/demo/mempelai-wanita.svg"),
-    groom: toPerson(content.groom, "Pria", "/demo/mempelai-pria.svg"),
+    bride: toPerson(content.bride, "Wanita", photoUrl(photos.bride)),
+    groom: toPerson(content.groom, "Pria", photoUrl(photos.groom)),
+    coverPhotoUrl: photoUrl(photos.cover),
     openingText: content.openingText,
     closingText: content.closingText,
     mainEventId: events.find(({ isMain }) => isMain)?.id ?? "",
@@ -26,7 +30,10 @@ export function buildInvitation({
       ...story,
       id: `cerita-${index + 1}`,
     })),
-    gallery: [],
+    gallery: photos.gallery.flatMap(({ id, path, caption }) => {
+      const url = photoUrl(path);
+      return url ? [{ id, url, caption }] : [];
+    }),
     music,
     gifts: [],
   };
@@ -35,8 +42,8 @@ export function buildInvitation({
 /** Nama dan foto yang belum diisi diberi pengganti sementara. */
 function toPerson(
   person: PersonContent,
-  placeholder: string,
-  photoUrl: string,
+  placeholder: "Wanita" | "Pria",
+  uploadedPhotoUrl: string | undefined,
 ): Person {
   const fullName =
     person.fullName || person.nickname || `Nama Mempelai ${placeholder}`;
@@ -44,7 +51,8 @@ function toPerson(
     ...person,
     fullName,
     nickname: person.nickname || person.fullName.split(/\s/)[0] || placeholder,
-    photoUrl,
+    photoUrl:
+      uploadedPhotoUrl ?? `/demo/mempelai-${placeholder.toLowerCase()}.svg`,
   };
 }
 
@@ -77,7 +85,8 @@ export type MissingItem = { label: string; path: string };
 export function getMissingItems({
   content,
   events,
-}: Pick<Source, "content" | "events">): MissingItem[] {
+  photos,
+}: Pick<Source, "content" | "events" | "photos">): MissingItem[] {
   const items: MissingItem[] = [];
   const people = [
     ["wanita", content.bride],
@@ -89,5 +98,7 @@ export function getMissingItems({
     }
   }
   if (events.length === 0) items.push({ label: "Acara", path: "/acara" });
+  if (!photos.bride) items.push({ label: "Foto mempelai wanita", path: "/foto" });
+  if (!photos.groom) items.push({ label: "Foto mempelai pria", path: "/foto" });
   return items;
 }

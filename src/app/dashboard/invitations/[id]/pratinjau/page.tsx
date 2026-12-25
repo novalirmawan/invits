@@ -42,7 +42,7 @@ export default async function PreviewStepPage({
             ))}
           </ul>
           <p className="text-sm text-stone-600">
-            Nama yang kosong diganti contoh untuk sementara.
+            Nama dan foto yang kosong diganti contoh untuk sementara.
           </p>
         </div>
       )}

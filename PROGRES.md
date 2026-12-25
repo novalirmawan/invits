@@ -34,7 +34,7 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - [x] **3B: Data mempelai,** kata pembuka dan penutup, dan kisah cinta (maksimal 10 cerita). Ada menu langkah di halaman edit.
 - [x] **3C: Jadwal acara.** Maksimal 10 acara, urut menurut waktu, dengan satu acara utama. Lokasi dipilih di peta OpenStreetMap atau lewat link Google Maps.
 - [x] **3D: Pratinjau.** Undangan dengan data asli, ukuran HP dan desktop, hanya untuk pemiliknya. Foto masih ilustrasi sampai 3E.
-- [ ] **3E: Foto** (perlu SQL).
+- [x] **3E: Foto.** Foto sampul, foto mempelai, dan galeri maksimal 10 foto. Foto dikecilkan di HP jadi JPG paling panjang 1600px. **Jalankan `20261225000000_foto.sql` di Supabase.**
 - [ ] **3F: Amplop digital.**
 - [ ] **3G: Terbitkan** uji coba 3 hari dan halaman `/[slug]` (perlu SQL dan nomor WhatsApp admin).
 - [ ] **3H: Pemeriksaan akhir.**
@@ -47,7 +47,7 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - Untuk Milestone 3: halaman yang mengimpor komponen semua tema ikut mengunduh huruf semuanya. Karena itu `src/themes/index.ts` hanya berisi nama tema, dan `/[slug]` perlu memuat satu tema saja.
 - Next.js menyimpan halaman yang ditinggalkan di latar. Suara, video, atau pengatur waktu harus dihentikan di fungsi pembersih `useEffect`, seperti di `use-background-music.ts`.
 - Pengunjung tanpa akun sengaja tidak bisa membaca tabel undangan. `/[slug]` (Milestone 3) dan RSVP tamu (Milestone 4) perlu fungsi database khusus.
-- Batas jumlah foto (Milestone 3) dan tamu (Milestone 4) belum dijaga di database.
+- Batas jumlah tamu (Milestone 4) belum dijaga di database.
 - Alamat situs harus terdaftar di Supabase (Authentication, URL Configuration). Ganti juga di sana saat domain asli dipasang.
 - `proxy.ts` hanya berjalan di `/dashboard`, `/login`, dan `/register`. Halaman lain yang membaca akun harus ditambahkan ke `matcher`, supaya sesinya ikut diperbarui.
 - Saat menguji sesi kedaluwarsa, pakai masa berlaku di atas 90 detik. Di bawah itu Supabase selalu menganggap sesi habis.
@@ -62,3 +62,7 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - Data dari database diubah jadi bentuk data tema lewat `buildInvitation()` di `src/lib/build-invitation.ts`. Pakai fungsi yang sama untuk `/[slug]` (3G), dan `getMissingItems()` untuk memeriksa kelengkapan sebelum terbit.
 - Setiap tema punya halaman pratinjau sendiri di `src/app/(layar)/dashboard/pratinjau/[id]/`, supaya hanya huruf tema itu yang diunduh. Tambahkan juga di sana saat membuat tema baru.
 - `wishes: null` membuat tema menyembunyikan RSVP. Dipakai sampai RSVP asli jadi di Milestone 4.
+- Foto disimpan di bucket publik `photos` dengan alamat `<id undangan>/<id acak>.jpg`. Database menjaga pemilik folder, bentuk alamat, 2 MB per file, 10 foto galeri, dan 30 file per undangan.
+- Menghapus undangan belum ikut menghapus file fotonya di Storage. Kerjakan bersama tombol hapus undangan.
+- Foto diperkecil lagi oleh Vercel lewat `next/image`, yang punya jatah bulanan di paket gratis. Pantau pemakaiannya saat pelanggan mulai ramai.
+- Tombol di sampul tema harus `relative`, supaya tidak tertutup foto sampul.

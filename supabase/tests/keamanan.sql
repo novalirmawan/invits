@@ -53,7 +53,10 @@ select uji.baris('A membuat undangan', 1, $$insert into public.invitations (user
 select uji.baris('A menambah acara', 1, $$insert into public.events (invitation_id, name, starts_at, is_main)
   select id, 'Akad', '2027-09-11T09:00+07', true from public.invitations$$);
 select uji.baris('A menambah foto', 1, $$insert into public.gallery_items (invitation_id, image_path)
-  select id, 'x.webp' from public.invitations$$);
+  select id, id || '/' || gen_random_uuid() || '.jpg' from public.invitations$$);
+select uji.baris('A mengunggah file foto', 1, $$insert into storage.objects (bucket_id, name)
+  select 'photos', id || '/' || gen_random_uuid() || '.jpg' from public.invitations$$);
+select uji.baris('A memasang foto sampul', 1, $$update public.invitations set cover_path = id || '/' || gen_random_uuid() || '.jpg'$$);
 select uji.baris('A menambah rekening', 1, $$insert into public.gift_accounts (invitation_id, type, holder, provider, account_number)
   select id, 'bank', 'Akun A', 'Bank Contoh', '123' from public.invitations$$);
 select uji.baris('A menambah tamu', 1, $$insert into public.guests (invitation_id, name)
@@ -93,6 +96,21 @@ select uji.ditolak('bank tanpa nomor', $$insert into public.gift_accounts (invit
   select id, 'bank', 'A', 'Bank' from public.invitations$$, '23514');
 select uji.ditolak('isi undangan terlalu besar', $$update public.invitations set content = jsonb_build_object('x', repeat('x', 20001))$$, '23514');
 
+select uji.ditolak('foto dari folder undangan lain', $$update public.invitations set bride_photo_path = gen_random_uuid() || '/' || gen_random_uuid() || '.jpg'$$, '23514');
+select uji.ditolak('foto dari situs lain', $$update public.gallery_items set image_path = 'https://contoh.test/x.jpg'$$, '23514');
+select uji.ditolak('file dengan nama bebas', $$insert into storage.objects (bucket_id, name)
+  select 'photos', id || '/x.html' from public.invitations$$);
+select uji.ditolak('file di luar folder undangan', $$insert into storage.objects (bucket_id, name)
+  values ('photos', gen_random_uuid() || '/' || gen_random_uuid() || '.jpg')$$);
+select uji.baris('galeri diisi sampai 10 foto', 9, $$insert into public.gallery_items (invitation_id, image_path)
+  select id, id || '/' || gen_random_uuid() || '.jpg' from public.invitations, generate_series(1, 9)$$);
+select uji.ditolak('foto galeri ke-11', $$insert into public.gallery_items (invitation_id, image_path)
+  select id, id || '/' || gen_random_uuid() || '.jpg' from public.invitations$$, '23514');
+select uji.baris('file diisi sampai 30', 29, $$insert into storage.objects (bucket_id, name)
+  select 'photos', id || '/' || gen_random_uuid() || '.jpg' from public.invitations, generate_series(1, 29)$$);
+select uji.ditolak('file ke-31', $$insert into storage.objects (bucket_id, name)
+  select 'photos', id || '/' || gen_random_uuid() || '.jpg' from public.invitations$$);
+
 -- RSVP masuk lewat server (di Milestone 4 lewat fungsi khusus).
 reset role;
 insert into public.rsvps (invitation_id, guest_id, name, attendance, message)
@@ -114,6 +132,8 @@ select uji.baris('B hanya melihat profilnya', 1, 'select * from public.profiles'
 select uji.baris('B hanya melihat undangannya', 1, 'select * from public.invitations');
 select uji.baris('B tidak melihat acara A', 0, 'select * from public.events');
 select uji.baris('B tidak melihat galeri A', 0, 'select * from public.gallery_items');
+select uji.baris('B tidak melihat file A', 0, 'select * from storage.objects');
+select uji.baris('B tidak bisa menghapus file A', 0, 'delete from storage.objects');
 select uji.baris('B tidak melihat rekening A', 0, 'select * from public.gift_accounts');
 select uji.baris('B tidak melihat tamu A', 0, 'select * from public.guests');
 select uji.baris('B tidak melihat RSVP A', 0, 'select * from public.rsvps');
@@ -125,6 +145,8 @@ reset role;
 select id as undangan_a from public.invitations where slug = 'undangan-a' \gset
 set role authenticated;
 select uji.ditolak('B menambah tamu ke undangan A', format($$insert into public.guests (invitation_id, name) values (%L, 'X')$$, :'undangan_a'));
+select uji.ditolak('B mengunggah ke folder A', format($$insert into storage.objects (bucket_id, name) values ('photos', %L || '/' || gen_random_uuid() || '.jpg')$$, :'undangan_a'));
+select uji.ditolak('B menambah foto ke galeri A', format($$insert into public.gallery_items (invitation_id, image_path) values (%L, %1$L || '/' || gen_random_uuid() || '.jpg')$$, :'undangan_a'));
 select uji.ditolak('B menambah rekening ke undangan A', format($$insert into public.gift_accounts (invitation_id, type, holder, provider, account_number) values (%L, 'bank', 'B', 'B', '1')$$, :'undangan_a'));
 select uji.ditolak('B merebut slug A', $$update public.invitations set slug = 'undangan-a'$$, '23505');
 
@@ -135,6 +157,8 @@ select uji.baris('pengunjung melihat tema aktif', 2, 'select * from public.theme
 select uji.baris('pengunjung melihat musik aktif', 1, 'select * from public.music_tracks');
 select uji.ditolak('pengunjung membaca ' || t, 'select * from public.' || t)
   from unnest(array['profiles','invitations','events','gallery_items','gift_accounts','guests','rsvps']) t;
+select uji.baris('pengunjung tidak bisa menelusuri file', 0, 'select * from storage.objects');
+select uji.ditolak('pengunjung mengunggah file', $$insert into storage.objects (bucket_id, name) values ('photos', 'x.jpg')$$);
 select uji.ditolak('pengunjung mengubah tema', $$update public.themes set name = 'x'$$);
 select uji.ditolak('pengunjung memanggil fungsi private', 'select private.is_admin()');
 

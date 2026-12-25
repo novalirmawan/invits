@@ -22,8 +22,8 @@ export default async function EventsPage({
         action={updateEvents.bind(null, id)}
         events={events}
         next={{
-          href: `/dashboard/invitations/${id}/pratinjau`,
-          label: "Pratinjau",
+          href: `/dashboard/invitations/${id}/foto`,
+          label: "Foto",
         }}
       />
     </>

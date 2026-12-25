@@ -27,7 +27,7 @@ begin
     insert into public.invitations (id, user_id, slug, theme_id)
       values (inv, a, 'uji-' || left(inv::text, 8), 'minimalis-elegan');
     insert into public.events (invitation_id, name, starts_at) values (inv, 'Uji', now());
-    insert into public.gallery_items (invitation_id, image_path) values (inv, 'uji');
+    insert into public.gallery_items (invitation_id, image_path) values (inv, inv || '/' || gen_random_uuid() || '.jpg');
     insert into public.gift_accounts (invitation_id, type, holder, provider, account_number)
       values (inv, 'bank', 'Uji', 'Bank Contoh', '1');
     insert into public.guests (invitation_id, name) values (inv, 'Tamu Uji');
@@ -57,7 +57,11 @@ begin
         (19, '-', 'Tanpa akun: melihat undangan', 'ditolak', 'select 1 from public.invitations'),
         (20, '-', 'Tanpa akun: melihat tamu', 'ditolak', 'select 1 from public.guests'),
         (21, '-', 'Tanpa akun: melihat rekening', 'ditolak', 'select 1 from public.gift_accounts'),
-        (22, '-', 'Tanpa akun: melihat profil', 'ditolak', 'select 1 from public.profiles')
+        (22, '-', 'Tanpa akun: melihat profil', 'ditolak', 'select 1 from public.profiles'),
+        (23, 'A', 'Akun A mengunggah foto undangannya', '1', 'insert into storage.objects (bucket_id, name) values (''photos'', $1 || ''/'' || gen_random_uuid() || ''.jpg'')'),
+        (24, 'B', 'Akun B melihat file foto A', '0', 'select 1 from storage.objects where name like $1 || ''/%'''),
+        (25, 'B', 'Akun B mengunggah ke folder A', 'ditolak', 'insert into storage.objects (bucket_id, name) values (''photos'', $1 || ''/'' || gen_random_uuid() || ''.jpg'')'),
+        (26, '-', 'Tanpa akun: mengunggah foto', 'ditolak', 'insert into storage.objects (bucket_id, name) values (''photos'', $1 || ''/'' || gen_random_uuid() || ''.jpg'')')
       ) as daftar (nomor, pelaku, nama, harapan, perintah)
       order by nomor
     loop
@@ -90,12 +94,12 @@ begin
   select count(*) into jumlah from pg_class
     where relnamespace = 'public'::regnamespace and relkind in ('r', 'p')
       and not relrowsecurity;
-  hasil := hasil || jsonb_build_object('nomor', 23,
+  hasil := hasil || jsonb_build_object('nomor', 27,
     'nama', 'Tabel tanpa Row Level Security', 'lolos', jumlah = 0,
     'harapan', '0', 'dapat', jumlah::text);
 
   select count(*) into jumlah from public.invitations where id = inv;
-  hasil := hasil || jsonb_build_object('nomor', 24,
+  hasil := hasil || jsonb_build_object('nomor', 28,
     'nama', 'Sisa data uji', 'lolos', jumlah = 0,
     'harapan', '0', 'dapat', jumlah::text);
 

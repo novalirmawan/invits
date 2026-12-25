@@ -3,6 +3,7 @@ import { cache } from "react";
 import { getCurrentUser } from "./current-user";
 import { type EventInput, toLocal } from "./event-input";
 import { type InvitationContent, readContent } from "./invitation-content";
+import type { InvitationPhotos } from "./photos";
 import { createClient } from "./supabase/server";
 import type { Music, TimeZone } from "@/types/invitation";
 
@@ -138,15 +139,43 @@ export async function getMyEvents(id: string): Promise<EventInput[] | null> {
   });
 }
 
+/** `null` kalau undangannya bukan milik akun ini. */
+export async function getMyPhotos(
+  id: string,
+): Promise<InvitationPhotos | null> {
+  const invitation = await getMyInvitation(id);
+  if (!invitation) return null;
+
+  const supabase = await createClient();
+  const [paths, gallery] = await Promise.all([
+    supabase
+      .from("invitations")
+      .select("cover:cover_path, bride:bride_photo_path, groom:groom_photo_path")
+      .eq("id", invitation.id)
+      .single(),
+    supabase
+      .from("gallery_items")
+      .select("id, path:image_path, caption")
+      .eq("invitation_id", invitation.id)
+      .order("sort_order")
+      .order("created_at"),
+  ]);
+  const error = paths.error ?? gallery.error;
+  if (error) throw new Error(`Foto gagal dibaca: ${error.message}`);
+  return { ...paths.data!, gallery: gallery.data ?? [] };
+}
+
 /** Semua isian untuk ditampilkan. `null` kalau bukan milik akun ini. */
 export async function getMyInvitationSource(id: string) {
-  const [invitation, content, events] = await Promise.all([
+  const [invitation, content, events, photos] = await Promise.all([
     getMyInvitation(id),
     getMyInvitationContent(id),
     getMyEvents(id),
+    getMyPhotos(id),
   ]);
-  if (!invitation || !content || !events) return null;
-  return { content, events, music: await getMusic(invitation.musicId) };
+  if (!invitation || !content || !events || !photos) return null;
+  const music = await getMusic(invitation.musicId);
+  return { content, events, photos, music };
 }
 
 async function getMusic(id: string | null): Promise<Music | undefined> {

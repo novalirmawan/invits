@@ -67,6 +67,8 @@ export type Invitation = {
   eventType: "wedding";
   bride: Person;
   groom: Person;
+  /** Kosong berarti sampul tanpa foto */
+  coverPhotoUrl?: string;
   openingText: string;
   closingText: string;
   /** Acara yang dipakai untuk hitung mundur dan tanggal di sampul */

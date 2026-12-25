@@ -82,7 +82,19 @@ export function MinimalisElegan({
               <Branch className="absolute -top-16 -right-14 w-36 rotate-[200deg] md:-top-20 md:-right-16 md:w-80" />
               <Branch className="absolute -bottom-16 -left-14 w-36 rotate-12 md:w-80" />
             </div>
-            <div className="relative w-full max-w-2xl px-6 pt-20 pb-8 text-center">
+            <div
+              className={`relative w-full max-w-2xl px-6 pb-8 text-center ${invitation.coverPhotoUrl ? "pt-8" : "pt-20"}`}
+            >
+              {invitation.coverPhotoUrl && (
+                <Image
+                  src={invitation.coverPhotoUrl}
+                  alt=""
+                  width={400}
+                  height={500}
+                  preload
+                  className="mx-auto mb-6 aspect-4/5 h-[min(26svh,20rem)] w-auto rounded-t-full object-cover"
+                />
+              )}
               <p>Undangan Pernikahan</p>
               <h1
                 style={{ fontSize: nameSize }}
