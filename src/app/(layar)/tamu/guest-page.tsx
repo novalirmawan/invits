@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { type ComponentType, Suspense } from "react";
 import { formatDate } from "@/lib/format-date";
-import { parseGuestName } from "@/lib/guest-name";
+import { parseGuestCode, parseGuestName } from "@/lib/guest-name";
 import { getMainEvent } from "@/lib/invitation";
 import { getPublicInvitation } from "@/lib/public-invitation";
 import { getWishes } from "@/lib/rsvp-api";
@@ -93,7 +93,12 @@ async function Guest({ themeId, Theme, params, searchParams }: Props) {
     <Theme
       invitation={found.invitation}
       calendarPath={`/${slug}/kalender`}
-      rsvp={{ mode: "live", slug, ...wishes }}
+      rsvp={{
+        mode: "live",
+        slug,
+        guestCode: searchParams.then(({ k }) => parseGuestCode(k)),
+        ...wishes,
+      }}
       guestName={searchParams.then(({ to }) => parseGuestName(to))}
     />
   );

@@ -2,7 +2,7 @@ import type { Invitation, WishPage } from "@/types/invitation";
 
 /** Dari mana RSVP berasal. Contoh dan pratinjau tidak menyimpan jawaban. */
 export type RsvpSource = WishPage &
-  ({ mode: "demo" | "preview" } | { mode: "live"; slug: string });
+  ({ mode: "demo" | "preview" } | { mode: "live"; slug: string; guestCode: Promise<string | null> });
 
 /** Semua tema wajib menerima props yang sama ini. */
 export type ThemeProps = {

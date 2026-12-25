@@ -284,6 +284,26 @@ set role anon;
 select uji.ditolak('RSVP setelah masa aktif habis', $$select public.submit_rsvp('uji-dua', repeat('f', 32), 'X', 'hadir', 1, '')$$, 'P0001');
 select uji.baris('ucapan tertutup setelah masa aktif habis', 0, $$select * from public.get_public_wishes('uji-dua')$$);
 
+-- ===== Link pribadi =====
+reset role;
+insert into public.guests (invitation_id, name, code)
+  select id, 'Budi', 'KodeBudi' from public.invitations where slug = 'uji-dua';
+insert into public.guests (invitation_id, name)
+  select i.id, 'Acak' from public.invitations i, generate_series(1, 50) where slug = 'uji-dua';
+select uji.baris('kode acak selalu berbeda', 1, $$select 1 from public.guests where name = 'Acak' having count(distinct code) = 50$$);
+update public.invitations set expires_at = now() + interval '1 day' where slug = 'uji-dua';
+set role anon;
+select uji.baris('jawaban dengan kode', 1, $$select public.submit_rsvp('uji-dua', repeat('p', 32), 'Budi', 'hadir', 2, 'Satu', 'KodeBudi')$$);
+select uji.baris('HP lain dengan kode sama', 1, $$select public.submit_rsvp('uji-dua', repeat('q', 32), 'Budi S', 'hadir', 3, 'Dua', 'KodeBudi')$$);
+select uji.baris('kode tak dikenal tetap boleh menjawab', 1, $$select public.submit_rsvp('uji-dua', repeat('r', 32), 'Tamu', 'hadir', 1, 'Tiga', 'TidakAda')$$);
+select uji.ditolak('pengunjung membaca kode tamu', 'select code from public.guests');
+reset role;
+select uji.baris('satu jawaban per kode', 1, $$select 1 from public.rsvps r join public.guests g on g.id = r.guest_id where g.code = 'KodeBudi' and r.guest_count = 3$$);
+select uji.baris('kode tak dikenal tidak terhubung', 1, $$select 1 from public.rsvps where name = 'Tamu' and guest_id is null$$);
+set role authenticated;
+set request.jwt.claims = '{"sub":"a0000000-0000-0000-0000-000000000000"}';
+select uji.ditolak('A mengganti kode', $$update public.guests set code = 'Diganti1'$$);
+
 -- ===== Batas jumlah =====
 reset role;
 delete from public.rsvps where invitation_id = (select id from public.invitations where slug = 'uji-dua');

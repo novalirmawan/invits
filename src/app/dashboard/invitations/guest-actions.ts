@@ -9,6 +9,7 @@ import {
   MAX_GROUP_LENGTH,
   parseGuestLines,
 } from "@/lib/guest-input";
+import { LINK_TOKEN, MAX_MESSAGE_LENGTH } from "@/lib/guest-message";
 import { MAX_NAME_LENGTH } from "@/lib/guest-name";
 import { getMyGuests } from "@/lib/invitations";
 import { createClient } from "@/lib/supabase/server";
@@ -120,4 +121,53 @@ export async function deleteGuest(id: string): Promise<Result> {
   if (data.length === 0) return { error: GONE };
   revalidatePath("/dashboard", "layout");
   return {};
+}
+
+export async function setGuestSent(
+  id: string,
+  isSent: boolean,
+): Promise<Result> {
+  await getCurrentUser();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("guests")
+    .update({ whatsapp_sent_at: isSent ? new Date().toISOString() : null })
+    .eq("id", id)
+    .select("id");
+  if (error) return { error: errorMessage(error) };
+  if (data.length === 0) return { error: GONE };
+  revalidatePath("/dashboard", "layout");
+  return {};
+}
+
+/** Teks kosong berarti kembali ke pesan bawaan. */
+export async function saveGuestMessage(
+  invitationId: string,
+  text: string,
+): Promise<Result> {
+  const user = await getCurrentUser();
+  const message = String(text).replace(/\r\n/g, "\n").trim();
+  if (message.length > MAX_MESSAGE_LENGTH) {
+    return { error: `Pesan maksimal ${MAX_MESSAGE_LENGTH} huruf.` };
+  }
+  if (message && !message.includes(LINK_TOKEN)) {
+    return {
+      error: `Pesan harus berisi ${LINK_TOKEN}, supaya tamu mendapat link undangannya.`,
+    };
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("invitations")
+    .update({ guest_message: message || null })
+    .eq("id", invitationId)
+    .eq("user_id", user.id)
+    .select("id");
+  if (error) {
+    console.error("Pesan gagal disimpan:", error.code, error.message);
+    return { error: "Pesan gagal disimpan. Silakan coba lagi." };
+  }
+  if (data.length === 0) return { error: "Undangan tidak ditemukan." };
+  revalidatePath("/dashboard", "layout");
+  return { message: "Pesan tersimpan." };
 }

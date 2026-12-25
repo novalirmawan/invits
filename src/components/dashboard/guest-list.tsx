@@ -3,6 +3,7 @@
 import { type FormEvent, useState, useTransition } from "react";
 import {
   deleteGuest,
+  setGuestSent,
   updateGuest,
 } from "@/app/dashboard/invitations/guest-actions";
 import {
@@ -10,25 +11,51 @@ import {
   primaryButtonClass,
   textLinkClass,
 } from "@/components/form-styles";
+import { CopyButton } from "@/components/invitation/copy-button";
 import { type Guest, MAX_GROUP_LENGTH, MAX_GUESTS } from "@/lib/guest-input";
+import { fillGuestMessage, guestLink, whatsAppUrl } from "@/lib/guest-message";
 import { MAX_NAME_LENGTH } from "@/lib/guest-name";
+import type { Attendance } from "@/types/invitation";
 import { SuggestField } from "./suggest-field";
 import { TextField } from "./text-field";
+
+/** Kosong kalau undangannya belum bisa dibuka tamu. */
+type Sending = { invitationUrl: string; message: string } | null;
 
 type Props = {
   guests: Guest[];
   groups: string[];
   groupSuggestions: string[];
+  sending: Sending;
 };
+
+const answerLabels: Record<Attendance, string> = {
+  hadir: "Hadir",
+  "tidak-hadir": "Tidak hadir",
+  ragu: "Ragu",
+};
+
+const statusFilters = {
+  semua: "Semua",
+  belum: "Belum dikirimi",
+  sudah: "Sudah dikirimi",
+};
+type StatusFilter = keyof typeof statusFilters;
 
 const ALL = "semua";
 const NO_GROUP = "tanpa";
 const STEP = 50;
 
-export function GuestList({ guests, groups, groupSuggestions }: Props) {
+export function GuestList({
+  guests,
+  groups,
+  groupSuggestions,
+  sending,
+}: Props) {
   const [search, setSearch] = useState("");
   // Nama grup diawali "g:", supaya grup bernama "semua" tidak tertukar.
   const [filter, setFilter] = useState(ALL);
+  const [status, setStatus] = useState<StatusFilter>("semua");
   const [limit, setLimit] = useState(STEP);
 
   if (guests.length === 0) {
@@ -40,7 +67,8 @@ export function GuestList({ guests, groups, groupSuggestions }: Props) {
     filter.startsWith("g:") && !groups.includes(filter.slice(2)) ? ALL : filter;
   const query = search.trim().toLowerCase();
   const matches = guests.filter(
-    ({ name, group }) =>
+    ({ name, group, isSent }) =>
+      (status === "semua" || (status === "sudah") === isSent) &&
       name.toLowerCase().includes(query) &&
       (activeFilter === ALL ||
         (activeFilter === NO_GROUP ? !group : `g:${group}` === activeFilter)),
@@ -55,6 +83,9 @@ export function GuestList({ guests, groups, groupSuggestions }: Props) {
           dari maksimal {MAX_GUESTS.toLocaleString("id-ID")}
         </span>
       </h2>
+      <p className="text-stone-600">
+        {guests.filter(({ isSent }) => isSent).length} sudah dikirimi undangan
+      </p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="guest-search" className="font-medium">
@@ -96,6 +127,26 @@ export function GuestList({ guests, groups, groupSuggestions }: Props) {
             </select>
           </div>
         )}
+        <div>
+          <label htmlFor="guest-status" className="font-medium">
+            Status kirim
+          </label>
+          <select
+            id="guest-status"
+            value={status}
+            onChange={(event) => {
+              setStatus(event.target.value as StatusFilter);
+              setLimit(STEP);
+            }}
+            className={inputClass}
+          >
+            {Object.entries(statusFilters).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <p role="status" className="mt-4 text-sm text-stone-600 empty:hidden">
@@ -111,6 +162,7 @@ export function GuestList({ guests, groups, groupSuggestions }: Props) {
               key={guest.id}
               guest={guest}
               groupSuggestions={groupSuggestions}
+              sending={sending}
             />
           ))}
         </ul>
@@ -131,9 +183,11 @@ export function GuestList({ guests, groups, groupSuggestions }: Props) {
 function GuestItem({
   guest,
   groupSuggestions,
+  sending,
 }: {
   guest: Guest;
   groupSuggestions: string[];
+  sending: Sending;
 }) {
   const [draft, setDraft] = useState<{ name: string; group: string }>();
   const [error, setError] = useState("");
@@ -206,36 +260,81 @@ function GuestItem({
     );
   }
 
+  const link = sending && guestLink(sending.invitationUrl, guest);
+  const { answer } = guest;
+  const details = [
+    guest.group,
+    guest.isSent && "Sudah dikirimi",
+    answer &&
+      `Jawaban: ${answerLabels[answer.attendance]}${
+        answer.guestCount > 0 ? `, ${answer.guestCount} orang` : ""
+      }`,
+  ].filter(Boolean);
+
   return (
-    <li className="py-2">
+    <li className="py-3">
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
           <p className="font-medium wrap-anywhere">{guest.name}</p>
           <p className="text-sm text-stone-600 wrap-anywhere empty:hidden">
-            {guest.group}
+            {details.join(" · ")}
           </p>
         </div>
-        <div className="flex shrink-0 gap-4">
-          <button
-            type="button"
-            onClick={() => setDraft({ name: guest.name, group: guest.group })}
-            className={textLinkClass}
+        {sending && link && (
+          <a
+            href={whatsAppUrl(
+              fillGuestMessage(sending.message, { name: guest.name, link }),
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => {
+              if (!guest.isSent) run(() => setGuestSent(guest.id, true));
+            }}
+            className={`inline-flex min-h-11 shrink-0 items-center rounded-lg border border-minimalis-sage px-4 font-semibold ${
+              guest.isSent
+                ? "text-minimalis-sage"
+                : "bg-minimalis-sage text-white"
+            }`}
           >
-            Ubah<span className="sr-only"> {guest.name}</span>
-          </button>
+            {guest.isSent ? "Kirim Lagi" : "Kirim"}
+            <span className="sr-only"> ke {guest.name}</span>
+          </a>
+        )}
+      </div>
+      <div className="flex flex-wrap items-center gap-x-5">
+        {link && (
+          <CopyButton text={link} label="Salin Link" className={textLinkClass} />
+        )}
+        <button
+          type="button"
+          onClick={() => setDraft({ name: guest.name, group: guest.group })}
+          className={textLinkClass}
+        >
+          Ubah<span className="sr-only"> {guest.name}</span>
+        </button>
+        <button
+          type="button"
+          disabled={isPending}
+          onClick={() => {
+            if (confirm(`Hapus ${guest.name} dari daftar tamu?`)) {
+              run(() => deleteGuest(guest.id));
+            }
+          }}
+          className={`${textLinkClass} text-red-800 disabled:opacity-60`}
+        >
+          Hapus<span className="sr-only"> {guest.name}</span>
+        </button>
+        {guest.isSent && (
           <button
             type="button"
             disabled={isPending}
-            onClick={() => {
-              if (confirm(`Hapus ${guest.name} dari daftar tamu?`)) {
-                run(() => deleteGuest(guest.id));
-              }
-            }}
-            className={`${textLinkClass} text-red-800 disabled:opacity-60`}
+            onClick={() => run(() => setGuestSent(guest.id, false))}
+            className={`${textLinkClass} disabled:opacity-60`}
           >
-            Hapus<span className="sr-only"> {guest.name}</span>
+            Tandai belum dikirimi
+            <span className="sr-only"> {guest.name}</span>
           </button>
-        </div>
+        )}
       </div>
       {errorText}
     </li>

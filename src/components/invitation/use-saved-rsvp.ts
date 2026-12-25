@@ -45,11 +45,11 @@ function createKey(): string {
 }
 
 /**
- * Setiap nama tamu di link punya jawaban sendiri, supaya satu HP bisa dipakai
+ * Setiap tamu (kode atau nama di link) punya jawaban sendiri, supaya satu HP bisa dipakai
  * menjawab untuk beberapa tamu.
  */
-export function useSavedRsvp(slug: string, guestName: string | null) {
-  const key = `invits-rsvp:${slug}:${guestName ?? ""}`;
+export function useSavedRsvp(slug: string, guest: string | null) {
+  const key = `invits-rsvp:${slug}:${guest ?? ""}`;
   const text = useSyncExternalStore(
     subscribe,
     () => read(key),

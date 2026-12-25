@@ -1,5 +1,14 @@
 export const MAX_NAME_LENGTH = 80;
 
+/** Kode tamu dari ?k=, atau `null` kalau bentuknya salah. */
+export function parseGuestCode(
+  value: string | string[] | undefined,
+): string | null {
+  return typeof value === "string" && /^[A-Za-z0-9]{8}$/.test(value)
+    ? value
+    : null;
+}
+
 /**
  * Merapikan nama tamu dari ?to= karena isi link bisa diubah siapa saja.
  * Hasilnya null bila link tidak berisi nama.

@@ -13,7 +13,7 @@ import {
 } from "./invitation-rows";
 import type { InvitationPhotos } from "./photos";
 import { createClient } from "./supabase/server";
-import type { Music } from "@/types/invitation";
+import type { Attendance, Music } from "@/types/invitation";
 
 export type InvitationStatus = "draft" | "published" | "suspended" | "expired";
 
@@ -170,6 +170,15 @@ export async function getMyGifts(id: string): Promise<GiftInput[] | null> {
   return data.map(toGiftInput);
 }
 
+type GuestRow = {
+  id: string;
+  name: string;
+  group_name: string | null;
+  code: string;
+  whatsapp_sent_at: string | null;
+  rsvps: { attendance: Attendance; guest_count: number }[];
+};
+
 /** Urut menurut nama. `null` kalau undangannya bukan milik akun ini. */
 export async function getMyGuests(id: string): Promise<Guest[] | null> {
   const invitation = await getMyInvitation(id);
@@ -179,12 +188,42 @@ export async function getMyGuests(id: string): Promise<Guest[] | null> {
   // Batasnya 1.000 tamu, sama dengan batas baris Supabase per permintaan.
   const { data, error } = await supabase
     .from("guests")
-    .select("id, name, group:group_name")
-    .eq("invitation_id", invitation.id);
+    .select(
+      "id, name, group_name, code, whatsapp_sent_at, rsvps(attendance, guest_count)",
+    )
+    .eq("invitation_id", invitation.id)
+    .overrideTypes<GuestRow[], { merge: false }>();
   if (error) throw new Error(`Daftar tamu gagal dibaca: ${error.message}`);
   return data
-    .map((row): Guest => ({ ...row, group: row.group ?? "" }))
+    .map((row): Guest => {
+      const answer = row.rsvps[0];
+      return {
+        id: row.id,
+        name: row.name,
+        group: row.group_name ?? "",
+        code: row.code,
+        isSent: row.whatsapp_sent_at !== null,
+        answer: answer
+          ? { attendance: answer.attendance, guestCount: answer.guest_count }
+          : null,
+      };
+    })
     .sort((a, b) => a.name.localeCompare(b.name, "id"));
+}
+
+/** Pesan buatan sendiri. `null` berarti memakai pesan bawaan. */
+export async function getMyGuestMessage(id: string): Promise<string | null> {
+  const invitation = await getMyInvitation(id);
+  if (!invitation) return null;
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("invitations")
+    .select("guest_message")
+    .eq("id", invitation.id)
+    .single();
+  if (error) throw new Error(`Pesan gagal dibaca: ${error.message}`);
+  return data.guest_message || null;
 }
 
 /** Semua isian untuk ditampilkan. `null` kalau bukan milik akun ini. */

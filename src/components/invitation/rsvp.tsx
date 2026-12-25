@@ -62,6 +62,7 @@ export function Rsvp({ guestName, source, classNames }: Props) {
       {source.mode === "live" ? (
         <LiveRsvp
           slug={source.slug}
+          guestCode={source.guestCode}
           firstPage={source}
           guestName={guestName}
           classNames={classNames}
@@ -112,17 +113,20 @@ function TrialRsvp({
 
 function LiveRsvp({
   slug,
+  guestCode,
   firstPage,
   guestName,
   classNames,
 }: {
   slug: string;
+  guestCode: Promise<string | null>;
   firstPage: WishPage;
   guestName: Promise<string | null>;
   classNames: ClassNames;
 }) {
   const nameFromLink = use(guestName);
-  const { saved, save, createKey } = useSavedRsvp(slug, nameFromLink);
+  const code = use(guestCode);
+  const { saved, save, createKey } = useSavedRsvp(slug, code ?? nameFromLink);
   const [{ wishes, next }, setPage] = useState(firstPage);
   const [loading, setLoading] = useState<"idle" | "busy" | "failed">("idle");
 
@@ -131,7 +135,7 @@ function LiveRsvp({
     // Kunci disimpan sebelum mengirim. Kalau balasannya hilang di jalan,
     // kiriman ulang memperbarui jawaban tadi, bukan menambah yang baru.
     if (!saved) save({ senderKey });
-    const id = await submitRsvp(slug, senderKey, answer);
+    const id = await submitRsvp(slug, senderKey, answer, code);
     save({ senderKey, sent: { id, answer } });
   }
 

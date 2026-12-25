@@ -1,6 +1,16 @@
+import type { Attendance } from "@/types/invitation";
 import { MAX_NAME_LENGTH, parseGuestName } from "./guest-name";
 
-export type Guest = { id: string; name: string; group: string };
+export type Guest = {
+  id: string;
+  name: string;
+  group: string;
+  /** Kode di link pribadi */
+  code: string;
+  isSent: boolean;
+  /** Kosong kalau belum menjawab lewat link pribadinya */
+  answer: { attendance: Attendance; guestCount: number } | null;
+};
 
 export const MAX_GUESTS = 1000;
 export const MAX_GROUP_LENGTH = 50;

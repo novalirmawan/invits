@@ -30,11 +30,12 @@ async function callDatabase<T>(name: string, body: object): Promise<T> {
   return result;
 }
 
-/** Simpan jawaban, lalu kembalikan nomornya. */
+/** Simpan jawaban, lalu kembalikan nomornya. Kode berasal dari link pribadi. */
 export function submitRsvp(
   slug: string,
   senderKey: string,
   answer: RsvpAnswer,
+  guestCode: string | null,
 ): Promise<string> {
   return callDatabase("submit_rsvp", {
     target_slug: slug,
@@ -43,6 +44,7 @@ export function submitRsvp(
     attendance: answer.attendance,
     guest_count: answer.guestCount,
     message: answer.message,
+    ...(guestCode && { guest_code: guestCode }),
   });
 }
 

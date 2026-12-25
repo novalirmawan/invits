@@ -47,7 +47,7 @@ Keputusan: link pribadi berisi kode pendek supaya jawaban tidak ganda, tamu tanp
 - [x] **4A: RSVP asli.** Jawaban tersimpan dan bisa diubah dari HP yang sama. Ucapan tampil 20 sekaligus. Spam dibatasi di database: 20 kiriman per 10 menit dari satu alamat internet, dan 2.000 jawaban per undangan. **Jalankan `20261225040000_rsvp.sql` di Supabase.**
 - [x] **4B: Rekap dan ucapan.** Menu RSVP di dashboard: jumlah jawaban dan orang, saringan, 30 jawaban per halaman, serta sembunyikan dan hapus. Daftar undangan menampilkan jumlah orang yang akan datang.
 - [x] **4C: Daftar tamu.** Satu kotak untuk satu atau banyak nama, dengan grup, pencarian, ubah, dan hapus. Maksimal 1.000 tamu per undangan, dijaga database. **Jalankan `20261225050000_daftar_tamu.sql` di Supabase.**
-- [ ] **4D: Kirim WhatsApp.** Link pribadi per tamu dan pesan yang bisa diubah (perlu SQL).
+- [x] **4D: Kirim WhatsApp.** Setiap tamu punya link pribadi berkode (`?to=...&k=...`), tombol **Kirim**, dan tanda sudah dikirimi. Kalimat pesannya bisa diubah. Jawaban dengan kode yang sama selalu memperbarui satu jawaban. **Jalankan `20261225060000_kirim_whatsapp.sql` di Supabase.**
 - [ ] **4E: Pemeriksaan akhir.**
 
 ## Catatan
