@@ -39,7 +39,7 @@ Prinsip SaaS pemula: **rilis versi sederhana yang benar-benar berfungsi penuh du
 - **Daftar / Masuk / Keluar / Lupa Password** (email + password, bisa ditambah Google Login). Email akun dikirim lewat layanan SMTP sendiri, karena email bawaan Supabase hanya untuk anggota tim proyek.
 - **Formulir Bertahap (*Wizard*):** daripada 1 halaman panjang yang bikin pusing, isi data dibagi per langkah:
   1. Info Dasar & Link Undangan (`slug` unik)
-  2. Pilih Tema & Musik
+  2. Pilih Tema & Musik (musik bawaan atau unggah lagu sendiri)
   3. Data Mempelai
   4. Jadwal Acara & Maps
   5. Galeri & Amplop Digital
@@ -51,7 +51,7 @@ Prinsip SaaS pemula: **rilis versi sederhana yang benar-benar berfungsi penuh du
 ### D. Panel Admin Pemilik Platform
 - Daftar semua pengguna & undangan beserta statusnya (`draft`, `published`, `suspended`, `expired`).
 - Tombol cepat ubah status paket / aktifkan undangan (sangat berguna di awal sebelum pembayaran otomatis dipasang).
-- Kelola daftar **tema** dan **musik bawaan** (supaya pelanggan tinggal pilih, tidak sembarang unggah MP3 berat/berhak cipta).
+- Kelola daftar **tema** dan **musik bawaan** (supaya pelanggan tinggal pilih).
 
 ---
 
@@ -88,7 +88,7 @@ erDiagram
 | `profiles` | Akun pengguna, nama, role (`user` / `admin`), `trial_used_at` | Membedakan pelanggan biasa dengan pemilik platform. |
 | `themes` | Kode tema (`minimalis-elegan`, `modern-mewah`, dll.), nama, status aktif | Tambah tema baru cukup tambah baris & 1 komponen desain. |
 | `music_tracks` | Judul lagu, link audio bawaan, status aktif | Hemat storage & aman dari file audio rusak/kebesaran. |
-| `invitations` | Pemilik (`user_id`), `slug`, `event_type` (default `wedding`), `theme_id`, `music_id`, data mempelai, judul/cover, `status`, `trial_started_at`, `expires_at` | Kolom `event_type` & `theme_id` membuat aplikasi siap dipakai untuk acara & tema baru di masa depan. |
+| `invitations` | Pemilik (`user_id`), `slug`, `event_type` (default `wedding`), `theme_id`, `music_id`, lagu unggahan sendiri (opsional), data mempelai, judul/cover, `status`, `trial_started_at`, `expires_at` | Kolom `event_type` & `theme_id` membuat aplikasi siap dipakai untuk acara & tema baru di masa depan. |
 | `events` | Nama sesi (Akad/Resepsi), tanggal, jam, lokasi, link Google Maps | Mendukung 1, 2, 3, atau lebih sesi acara per undangan. |
 | `gallery_items` | Link foto terkompresi, caption, urutan tampil | Mudah membatasi kuota foto per paket gratis/berbayar. |
 | `gift_accounts` | Jenis (Bank/E-Wallet/Alamat), nama pemilik, nomor rekening | Mendukung lebih dari 1 rekening atau alamat kirim kado. |
@@ -129,6 +129,8 @@ erDiagram
    - Halaman publik `/[slug]` hanya menampilkan undangan berstatus `published` yang belum melewati `expires_at` (bukan `draft`/`suspended`/`expired`) dan **tidak pernah** membocorkan daftar tamu pribadi atau email pemilik.
 3. **Batas Unggahan & Anti-Spam:**
    - Foto dibatasi JPG/PNG/WebP, maks. 2 MB per file (lebih baik dikompres otomatis di browser sebelum unggah).
+   - Lagu unggahan pelanggan dibatasi MP3/M4A, maks. 10 MB, dan 1 lagu per undangan. Pelanggan wajib menyatakan berhak memakai lagunya, dan waktunya dicatat. Nanti hanya untuk pengguna berbayar.
+   - File lagu dan foto lama dihapus saat diganti.
    - Formulir RSVP & ucapan diberi batas panjang teks dan jeda kirim sederhana (*rate limit*) untuk mencegah spam. Batas ini diperiksa di server.
    - Publik hanya bisa membaca ucapan yang berstatus tampil. Ucapan yang disembunyikan tidak boleh ikut terkirim ke browser tamu.
    - Bila `guest_id` dikenali, kiriman RSVP berikutnya memperbarui yang lama supaya jumlah hadir tidak dobel.
@@ -137,7 +139,7 @@ erDiagram
 5. **Mobile-First & Ringan:**
    Karena mayoritas dibuka dari HP (sering dari in-app browser WhatsApp), uji selalu di layar lebar 360px–390px, ukuran font terbaca jelas, dan musik baru berbunyi setelah tombol **"Buka Undangan"** diklik.
 6. **Validasi Paket di Server:**
-   Nanti saat ada paket berbayar, aturan kuota (misal batas foto, masa aktif, tema premium) wajib dicek di server/database — bukan hanya disembunyikan tombolnya di tampilan browser.
+   Nanti saat ada paket berbayar, aturan kuota (misal batas foto, masa aktif, tema premium, unggah lagu sendiri) wajib dicek di server/database — bukan hanya disembunyikan tombolnya di tampilan browser.
 
 ---
 

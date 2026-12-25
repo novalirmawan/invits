@@ -8,8 +8,11 @@ import type {
   MusicOption,
   ThemeOption,
 } from "@/lib/invitations";
+import { CUSTOM_MUSIC_ID } from "@/lib/custom-music";
 import { SLUG_MAX_LENGTH, SLUG_MIN_LENGTH, toSlug } from "@/lib/slug";
+import type { Music } from "@/types/invitation";
 import { MusicPreview } from "./music-preview";
+import { MusicUpload } from "./music-upload";
 import { SaveBar } from "./save-bar";
 
 type Props = {
@@ -18,9 +21,17 @@ type Props = {
   music: MusicOption[];
   /** Kosong berarti undangan baru */
   invitation?: InvitationSummary;
+  /** Lagu unggahan sendiri yang sedang dipakai */
+  customMusic?: Music;
 };
 
-export function BasicsForm({ action, themes, music, invitation }: Props) {
+export function BasicsForm({
+  action,
+  themes,
+  music,
+  invitation,
+  customMusic,
+}: Props) {
   const [state, formAction, isPending] = useActionState(action, {});
   const [isDirty, setIsDirty] = useState(false);
   const [title, setTitle] = useState(invitation?.title ?? "");
@@ -30,10 +41,14 @@ export function BasicsForm({ action, themes, music, invitation }: Props) {
   const [themeId, setThemeId] = useState(
     invitation?.themeId ?? themes[0]?.id ?? "",
   );
-  const [musicId, setMusicId] = useState(
-    invitation ? (invitation.musicId ?? "") : (music[0]?.id ?? ""),
-  );
-  const track = music.find(({ id }) => id === musicId);
+  const [musicId, setMusicId] = useState(() => {
+    if (customMusic) return CUSTOM_MUSIC_ID;
+    return invitation ? (invitation.musicId ?? "") : (music[0]?.id ?? "");
+  });
+  const track =
+    musicId === CUSTOM_MUSIC_ID
+      ? customMusic
+      : music.find(({ id }) => id === musicId);
   const isLinkShared =
     invitation && invitation.status !== "draft" && slug !== invitation.slug;
 
@@ -151,6 +166,11 @@ export function BasicsForm({ action, themes, music, invitation }: Props) {
           className={inputClass}
         >
           <option value="">Tanpa musik</option>
+          {customMusic && (
+            <option value={CUSTOM_MUSIC_ID}>
+              Lagu Anda: {customMusic.title}
+            </option>
+          )}
           {music.map(({ id, title }) => (
             <option key={id} value={id}>
               {title}
@@ -158,7 +178,23 @@ export function BasicsForm({ action, themes, music, invitation }: Props) {
           ))}
         </select>
         {track && (
-          <MusicPreview key={track.id} title={track.title} url={track.url} />
+          <MusicPreview key={track.url} title={track.title} url={track.url} />
+        )}
+        {customMusic && musicId !== CUSTOM_MUSIC_ID && (
+          <p role="status" className="mt-2 text-sm text-red-800">
+            Lagu unggahan Anda akan dihapus saat perubahan ini disimpan.
+          </p>
+        )}
+        {invitation ? (
+          <MusicUpload
+            invitationId={invitation.id}
+            hasCustomMusic={Boolean(customMusic)}
+            onUploaded={() => setMusicId(CUSTOM_MUSIC_ID)}
+          />
+        ) : (
+          <p className="mt-1.5 text-sm text-stone-600">
+            Lagu sendiri bisa diunggah setelah undangan dibuat.
+          </p>
         )}
       </div>
 

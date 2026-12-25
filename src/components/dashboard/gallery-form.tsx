@@ -19,10 +19,10 @@ import {
   MAX_GALLERY_PHOTOS,
   photoUrl,
 } from "@/lib/photos";
-import { PhotoPicker } from "./photo-picker";
+import { FilePicker } from "./file-picker";
 import { SaveBar } from "./save-bar";
 import { TextField } from "./text-field";
-import { uploadCompressed } from "./upload-photo";
+import { photoAccept, uploadCompressed } from "./upload-photo";
 
 type Props = {
   invitationId: string;
@@ -172,8 +172,9 @@ export function GalleryForm({ invitationId, savedPhotos, next }: Props) {
         )}
         <div>
           {space > 0 && (
-            <PhotoPicker
+            <FilePicker
               label="Tambah Foto Galeri"
+              accept={photoAccept}
               isMultiple
               disabled={isBusy}
               onPick={upload}

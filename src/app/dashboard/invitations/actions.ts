@@ -4,6 +4,7 @@ import type { PostgrestError } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/current-user";
+import { CUSTOM_MUSIC_ID } from "@/lib/custom-music";
 import {
   type EventInput,
   eventLimits,
@@ -95,14 +96,35 @@ export async function updateBasics(
   if (!values) return { error: invalid };
 
   const supabase = await createClient();
-  const { data, error } = await supabase
+  const previous = await supabase
     .from("invitations")
-    .update(values)
+    .select("path:custom_music_path")
     .eq("id", id)
     .eq("user_id", user.id)
-    .select("id");
+    .maybeSingle();
+  if (previous.error) return { error: saveErrorMessage(previous.error) };
+  if (!previous.data) return { error: "Undangan tidak ditemukan." };
+
+  // Lagu sendiri dipasang lewat music-actions.ts, jadi di sini dibiarkan.
+  const { music_id, ...others } = values;
+  const keepsCustomMusic = music_id === CUSTOM_MUSIC_ID;
+  const { error } = await supabase
+    .from("invitations")
+    .update(
+      keepsCustomMusic
+        ? others
+        : { ...values, custom_music_path: null, custom_music_title: null },
+    )
+    .eq("id", id)
+    .eq("user_id", user.id);
   if (error) return { error: saveErrorMessage(error) };
-  if (data.length === 0) return { error: "Undangan tidak ditemukan." };
+
+  if (!keepsCustomMusic && previous.data.path) {
+    const removal = await supabase.storage
+      .from("music")
+      .remove([previous.data.path]);
+    if (removal.error) console.error("Lagu lama:", removal.error.message);
+  }
 
   revalidatePath("/dashboard", "layout");
   return { isSaved: true };

@@ -1,5 +1,8 @@
 import { compressPhoto } from "@/lib/compress-photo";
 
+// Tanpa HEIC, supaya iPhone mengubah fotonya ke JPG lebih dulu.
+export const photoAccept = "image/jpeg,image/png,image/webp";
+
 /** Kecilkan foto, lalu kirim. Kesalahan apa pun jadi pesan untuk pelanggan. */
 export async function uploadCompressed<T extends { error?: string }>(
   file: File,

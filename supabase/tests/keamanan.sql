@@ -111,6 +111,32 @@ select uji.baris('file diisi sampai 30', 29, $$insert into storage.objects (buck
 select uji.ditolak('file ke-31', $$insert into storage.objects (bucket_id, name)
   select 'photos', id || '/' || gen_random_uuid() || '.jpg' from public.invitations$$);
 
+-- ===== Musik sendiri =====
+select uji.baris('A mengunggah file musik', 1, $$insert into storage.objects (bucket_id, name)
+  select 'music', id || '/' || gen_random_uuid() || '.mp3' from public.invitations$$);
+select uji.baris('A memasang lagu sendiri', 1, $$update public.invitations set custom_music_path = id || '/' || gen_random_uuid() || '.mp3', custom_music_title = 'Lagu', music_id = null$$);
+select uji.baris('waktu persetujuan tercatat', 1, 'select 1 from public.invitations where custom_music_consent_at = now() or custom_music_consent_at is not null');
+select uji.ditolak('A mengubah waktu persetujuan', 'update public.invitations set custom_music_consent_at = null');
+select uji.ditolak('lagu dari situs lain', $$update public.invitations set custom_music_path = 'https://contoh.test/x.mp3'$$, '23514');
+select uji.ditolak('lagu tanpa judul', 'update public.invitations set custom_music_title = null', '23514');
+select uji.ditolak('dua sumber musik sekaligus', 'update public.invitations set music_id = (select id from public.music_tracks limit 1)', '23514');
+select uji.ditolak('file musik di luar folder undangan', $$insert into storage.objects (bucket_id, name)
+  values ('music', gen_random_uuid() || '/' || gen_random_uuid() || '.mp3')$$);
+select uji.baris('file musik diisi sampai 3', 2, $$insert into storage.objects (bucket_id, name)
+  select 'music', id || '/' || gen_random_uuid() || '.m4a' from public.invitations, generate_series(1, 2)$$);
+select uji.ditolak('file musik ke-4', $$insert into storage.objects (bucket_id, name)
+  select 'music', id || '/' || gen_random_uuid() || '.mp3' from public.invitations$$);
+delete from storage.objects where bucket_id = 'music';
+-- Nanti, saat izin hanya untuk pengguna berbayar.
+reset role;
+create or replace function private.can_upload_music() returns boolean language sql stable security definer set search_path = '' as 'select false';
+set role authenticated;
+select uji.ditolak('tanpa izin: mengunggah musik', $$insert into storage.objects (bucket_id, name)
+  select 'music', id || '/' || gen_random_uuid() || '.mp3' from public.invitations$$);
+select uji.ditolak('tanpa izin: memasang lagu baru', $$update public.invitations set custom_music_path = id || '/' || gen_random_uuid() || '.mp3'$$);
+select uji.baris('tanpa izin: lagu lama tetap dan undangan bisa diedit', 1, $$update public.invitations set title = 'Halo lagi' where custom_music_path is not null$$);
+select uji.baris('tanpa izin: lagu lama bisa dilepas', 1, 'update public.invitations set custom_music_path = null, custom_music_title = null');
+
 -- RSVP masuk lewat server (di Milestone 4 lewat fungsi khusus).
 reset role;
 insert into public.rsvps (invitation_id, guest_id, name, attendance, message)
@@ -146,6 +172,7 @@ select id as undangan_a from public.invitations where slug = 'undangan-a' \gset
 set role authenticated;
 select uji.ditolak('B menambah tamu ke undangan A', format($$insert into public.guests (invitation_id, name) values (%L, 'X')$$, :'undangan_a'));
 select uji.ditolak('B mengunggah ke folder A', format($$insert into storage.objects (bucket_id, name) values ('photos', %L || '/' || gen_random_uuid() || '.jpg')$$, :'undangan_a'));
+select uji.ditolak('B mengunggah musik ke folder A', format($$insert into storage.objects (bucket_id, name) values ('music', %L || '/' || gen_random_uuid() || '.mp3')$$, :'undangan_a'));
 select uji.ditolak('B menambah foto ke galeri A', format($$insert into public.gallery_items (invitation_id, image_path) values (%L, %1$L || '/' || gen_random_uuid() || '.jpg')$$, :'undangan_a'));
 select uji.ditolak('B menambah rekening ke undangan A', format($$insert into public.gift_accounts (invitation_id, type, holder, provider, account_number) values (%L, 'bank', 'B', 'B', '1')$$, :'undangan_a'));
 select uji.ditolak('B merebut slug A', $$update public.invitations set slug = 'undangan-a'$$, '23505');

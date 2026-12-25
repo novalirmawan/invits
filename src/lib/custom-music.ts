@@ -1,0 +1,30 @@
+import { supabaseUrl } from "./supabase/config";
+
+// Juga dijaga di database (lihat migrasi musik sendiri).
+export const MAX_MUSIC_BYTES = 10 * 1024 * 1024;
+export const MAX_MUSIC_TITLE_LENGTH = 100;
+
+/** Nilai pilihan musik untuk lagu unggahan sendiri. */
+export const CUSTOM_MUSIC_ID = "custom";
+
+export type AudioFormat = "mp3" | "m4a";
+
+export const audioContentTypes: Record<AudioFormat, string> = {
+  mp3: "audio/mpeg",
+  m4a: "audio/mp4",
+};
+
+/** Kenali dari isi file, karena nama file bisa salah. Butuh 12 byte awal. */
+export function detectAudioFormat(bytes: Uint8Array): AudioFormat | null {
+  const text = String.fromCharCode(...bytes.subarray(0, 12));
+  if (text.startsWith("ID3")) return "mp3";
+  // Awal potongan MP3 tanpa judul lagu. Bit "layer" membedakannya dari AAC.
+  if (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0 && bytes[1] & 0x06) {
+    return "mp3";
+  }
+  return text.slice(4, 8) === "ftyp" ? "m4a" : null;
+}
+
+export function customMusicUrl(path: string): string {
+  return `${supabaseUrl}/storage/v1/object/public/music/${path}`;
+}

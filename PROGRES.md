@@ -35,6 +35,7 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - [x] **3C: Jadwal acara.** Maksimal 10 acara, urut menurut waktu, dengan satu acara utama. Lokasi dipilih di peta OpenStreetMap atau lewat link Google Maps.
 - [x] **3D: Pratinjau.** Undangan dengan data asli, ukuran HP dan desktop, hanya untuk pemiliknya. Foto masih ilustrasi sampai 3E.
 - [x] **3E: Foto.** Foto sampul, foto mempelai, dan galeri maksimal 10 foto. Foto dikecilkan di HP jadi JPG paling panjang 1600px. **Jalankan `20261225000000_foto.sql` di Supabase.**
+- [x] **Tambahan: musik sendiri.** MP3 atau M4A sampai 10 MB, satu lagu per undangan, dengan pernyataan hak cipta. **Jalankan `20261225010000_musik_sendiri.sql` di Supabase.**
 - [ ] **3F: Amplop digital.**
 - [ ] **3G: Terbitkan** uji coba 3 hari dan halaman `/[slug]` (perlu SQL dan nomor WhatsApp admin).
 - [ ] **3H: Pemeriksaan akhir.**
@@ -66,3 +67,7 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - Menghapus undangan belum ikut menghapus file fotonya di Storage. Kerjakan bersama tombol hapus undangan.
 - Foto diperkecil lagi oleh Vercel lewat `next/image`, yang punya jatah bulanan di paket gratis. Pantau pemakaiannya saat pelanggan mulai ramai.
 - Tombol di sampul tema harus `relative`, supaya tidak tertutup foto sampul.
+- Izin unggah musik diatur di satu fungsi database: `private.can_upload_music()`. Saat paket berbayar dibuat (Milestone 6), ganti isinya, lalu kunci juga tampilannya di `music-upload.tsx`.
+- Lagu dikirim browser langsung ke Supabase dengan izin sekali pakai, karena Vercel membatasi kiriman ke server sekitar 4,5 MB.
+- Untuk 3H: jumlah undangan per akun belum dibatasi, jadi satu akun masih bisa memenuhi penyimpanan lewat banyak undangan.
+- Untuk Milestone 5: sebut tanggung jawab hak cipta lagu di syarat layanan.

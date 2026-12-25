@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BasicsForm } from "@/components/dashboard/basics-form";
-import { getCatalog, getMyInvitation } from "@/lib/invitations";
+import {
+  getCatalog,
+  getMyCustomMusic,
+  getMyInvitation,
+} from "@/lib/invitations";
 import { updateBasics } from "../actions";
 
 export const metadata: Metadata = { title: "Info dasar | Invits" };
@@ -13,6 +17,10 @@ export default async function BasicsPage({
   const [{ id }, { baru }] = await Promise.all([params, searchParams]);
   const invitation = await getMyInvitation(id);
   if (!invitation) notFound();
+  const [catalog, customMusic] = await Promise.all([
+    getCatalog(invitation),
+    getMyCustomMusic(id),
+  ]);
 
   return (
     <>
@@ -25,7 +33,8 @@ export default async function BasicsPage({
       <BasicsForm
         action={updateBasics.bind(null, invitation.id)}
         invitation={invitation}
-        {...await getCatalog(invitation)}
+        customMusic={customMusic}
+        {...catalog}
       />
     </>
   );

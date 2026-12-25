@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { getCurrentUser } from "./current-user";
+import { customMusicUrl } from "./custom-music";
 import { type EventInput, toLocal } from "./event-input";
 import { type InvitationContent, readContent } from "./invitation-content";
 import type { InvitationPhotos } from "./photos";
@@ -174,8 +175,28 @@ export async function getMyInvitationSource(id: string) {
     getMyPhotos(id),
   ]);
   if (!invitation || !content || !events || !photos) return null;
-  const music = await getMusic(invitation.musicId);
+  const music =
+    (await getMyCustomMusic(id)) ?? (await getMusic(invitation.musicId));
   return { content, events, photos, music };
+}
+
+/** Lagu unggahan sendiri, kalau undangannya memakai itu. */
+export async function getMyCustomMusic(id: string): Promise<Music | undefined> {
+  const invitation = await getMyInvitation(id);
+  if (!invitation) return undefined;
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("invitations")
+    .select("custom_music_path, custom_music_title")
+    .eq("id", invitation.id)
+    .single();
+  if (error) throw new Error(`Musik gagal dibaca: ${error.message}`);
+  if (!data.custom_music_path) return undefined;
+  return {
+    title: data.custom_music_title,
+    url: customMusicUrl(data.custom_music_path),
+  };
 }
 
 async function getMusic(id: string | null): Promise<Music | undefined> {

@@ -8,8 +8,8 @@ import {
 } from "@/app/dashboard/invitations/photo-actions";
 import { textLinkClass } from "@/components/form-styles";
 import { type PhotoSlot, photoUrl } from "@/lib/photos";
-import { PhotoPicker } from "./photo-picker";
-import { uploadCompressed } from "./upload-photo";
+import { FilePicker } from "./file-picker";
+import { photoAccept, uploadCompressed } from "./upload-photo";
 
 type Props = {
   invitationId: string;
@@ -78,8 +78,9 @@ export function PhotoField({
         <h2 className="font-semibold">{label}</h2>
         {hint && <p className="mt-1 text-sm text-stone-600">{hint}</p>}
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
-          <PhotoPicker
+          <FilePicker
             label={path ? "Ganti Foto" : "Pilih Foto"}
+            accept={photoAccept}
             disabled={isPending}
             onPick={upload}
           />

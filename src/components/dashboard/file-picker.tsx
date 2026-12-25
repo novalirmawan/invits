@@ -2,26 +2,32 @@ import { useId } from "react";
 
 type Props = {
   label: string;
+  accept: string;
   disabled: boolean;
   isMultiple?: boolean;
   onPick: (files: File[]) => void;
 };
 
-/** Tombol pilih foto dari HP. */
-export function PhotoPicker({ label, disabled, isMultiple, onPick }: Props) {
+/** Tombol pilih file dari HP. */
+export function FilePicker({
+  label,
+  accept,
+  disabled,
+  isMultiple,
+  onPick,
+}: Props) {
   const id = useId();
   return (
     <>
       <input
         id={id}
         type="file"
-        // Tanpa HEIC, supaya iPhone mengubah fotonya ke JPG lebih dulu.
-        accept="image/jpeg,image/png,image/webp"
+        accept={accept}
         multiple={isMultiple}
         disabled={disabled}
         onChange={(event) => {
           const files = Array.from(event.target.files ?? []);
-          // Dikosongkan supaya foto yang sama bisa dipilih lagi.
+          // Dikosongkan supaya file yang sama bisa dipilih lagi.
           event.target.value = "";
           if (files.length > 0) onPick(files);
         }}

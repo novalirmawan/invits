@@ -61,7 +61,10 @@ begin
         (23, 'A', 'Akun A mengunggah foto undangannya', '1', 'insert into storage.objects (bucket_id, name) values (''photos'', $1 || ''/'' || gen_random_uuid() || ''.jpg'')'),
         (24, 'B', 'Akun B melihat file foto A', '0', 'select 1 from storage.objects where name like $1 || ''/%'''),
         (25, 'B', 'Akun B mengunggah ke folder A', 'ditolak', 'insert into storage.objects (bucket_id, name) values (''photos'', $1 || ''/'' || gen_random_uuid() || ''.jpg'')'),
-        (26, '-', 'Tanpa akun: mengunggah foto', 'ditolak', 'insert into storage.objects (bucket_id, name) values (''photos'', $1 || ''/'' || gen_random_uuid() || ''.jpg'')')
+        (26, '-', 'Tanpa akun: mengunggah foto', 'ditolak', 'insert into storage.objects (bucket_id, name) values (''photos'', $1 || ''/'' || gen_random_uuid() || ''.jpg'')'),
+        (27, 'A', 'Akun A mengunggah musik undangannya', '1', 'insert into storage.objects (bucket_id, name) values (''music'', $1 || ''/'' || gen_random_uuid() || ''.mp3'')'),
+        (28, 'B', 'Akun B mengunggah musik ke folder A', 'ditolak', 'insert into storage.objects (bucket_id, name) values (''music'', $1 || ''/'' || gen_random_uuid() || ''.mp3'')'),
+        (29, '-', 'Tanpa akun: mengunggah musik', 'ditolak', 'insert into storage.objects (bucket_id, name) values (''music'', $1 || ''/'' || gen_random_uuid() || ''.mp3'')')
       ) as daftar (nomor, pelaku, nama, harapan, perintah)
       order by nomor
     loop
@@ -94,12 +97,12 @@ begin
   select count(*) into jumlah from pg_class
     where relnamespace = 'public'::regnamespace and relkind in ('r', 'p')
       and not relrowsecurity;
-  hasil := hasil || jsonb_build_object('nomor', 27,
+  hasil := hasil || jsonb_build_object('nomor', 30,
     'nama', 'Tabel tanpa Row Level Security', 'lolos', jumlah = 0,
     'harapan', '0', 'dapat', jumlah::text);
 
   select count(*) into jumlah from public.invitations where id = inv;
-  hasil := hasil || jsonb_build_object('nomor', 28,
+  hasil := hasil || jsonb_build_object('nomor', 31,
     'nama', 'Sisa data uji', 'lolos', jumlah = 0,
     'harapan', '0', 'dapat', jumlah::text);
 
