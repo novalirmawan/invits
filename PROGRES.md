@@ -70,7 +70,5 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - Tombol di sampul tema harus `relative`, supaya tidak tertutup foto sampul.
 - Izin unggah musik diatur di satu fungsi database: `private.can_upload_music()`. Saat paket berbayar dibuat (Milestone 6), ganti isinya, lalu kunci juga tampilannya di `music-upload.tsx`.
 - Lagu dikirim browser langsung ke Supabase dengan izin sekali pakai, karena Vercel membatasi kiriman ke server sekitar 4,5 MB.
-- Untuk 3H: jumlah undangan per akun belum dibatasi, jadi satu akun masih bisa memenuhi penyimpanan lewat banyak undangan.
 - Untuk Milestone 5: sebut tanggung jawab hak cipta lagu di syarat layanan.
-- Batas 10 acara dan 10 amplop dijaga di server aplikasi, belum di database.
 - Kolom dengan saran memakai `suggest-field.tsx`, bukan `<datalist>`, karena bentuk dan cara membuka `<datalist>` berbeda di setiap browser.
