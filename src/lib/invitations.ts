@@ -4,7 +4,7 @@ import { getCurrentUser } from "./current-user";
 import { type EventInput, toLocal } from "./event-input";
 import { type InvitationContent, readContent } from "./invitation-content";
 import { createClient } from "./supabase/server";
-import type { TimeZone } from "@/types/invitation";
+import type { Music, TimeZone } from "@/types/invitation";
 
 export type InvitationStatus = "draft" | "published" | "suspended" | "expired";
 
@@ -136,6 +136,30 @@ export async function getMyEvents(id: string): Promise<EventInput[] | null> {
       isMain: row.is_main,
     };
   });
+}
+
+/** Semua isian untuk ditampilkan. `null` kalau bukan milik akun ini. */
+export async function getMyInvitationSource(id: string) {
+  const [invitation, content, events] = await Promise.all([
+    getMyInvitation(id),
+    getMyInvitationContent(id),
+    getMyEvents(id),
+  ]);
+  if (!invitation || !content || !events) return null;
+  return { content, events, music: await getMusic(invitation.musicId) };
+}
+
+async function getMusic(id: string | null): Promise<Music | undefined> {
+  if (!id) return undefined;
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("music_tracks")
+    .select("title, url")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw new Error(`Musik gagal dibaca: ${error.message}`);
+  // Kosong kalau musiknya sudah dimatikan admin.
+  return data ?? undefined;
 }
 
 export type ThemeOption = { id: string; name: string };

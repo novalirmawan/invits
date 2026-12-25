@@ -111,7 +111,7 @@ export function MinimalisElegan({
           <h1 className={headingClass}>
             {bride.nickname} &amp; {groom.nickname}
           </h1>
-          <p className="mx-auto mt-6 max-w-md text-lg text-balance">
+          <p className="mx-auto mt-6 max-w-md text-lg text-balance whitespace-pre-line empty:hidden">
             {invitation.openingText}
           </p>
         </section>
@@ -189,18 +189,20 @@ export function MinimalisElegan({
           </section>
         )}
 
-        <section
-          id="rsvp"
-          tabIndex={-1}
-          className="mx-auto max-w-xl scroll-mt-12 px-6 pb-24 outline-none md:pb-32"
-        >
-          <h2 className={`${headingClass} text-center`}>Konfirmasi kehadiran</h2>
-          <Rsvp
-            guestName={guestName}
-            initialWishes={wishes}
-            classNames={rsvpClassNames}
-          />
-        </section>
+        {wishes && (
+          <section
+            id="rsvp"
+            tabIndex={-1}
+            className="mx-auto max-w-xl scroll-mt-12 px-6 pb-24 outline-none md:pb-32"
+          >
+            <h2 className={`${headingClass} text-center`}>Konfirmasi kehadiran</h2>
+            <Rsvp
+              guestName={guestName}
+              initialWishes={wishes}
+              classNames={rsvpClassNames}
+            />
+          </section>
+        )}
 
         {invitation.gifts.length > 0 && (
           <section
@@ -224,7 +226,9 @@ export function MinimalisElegan({
         <footer className="relative overflow-hidden px-6 pt-8 pb-44 text-center">
           <Branch className="pointer-events-none absolute -bottom-24 -left-16 hidden w-48 rotate-12 text-minimalis-daun md:block" />
           <div className="relative">
-            <p className="mx-auto max-w-md text-balance">{invitation.closingText}</p>
+            <p className="mx-auto max-w-md text-balance whitespace-pre-line">
+              {invitation.closingText}
+            </p>
             <p className="mt-8 font-minimalis-serif text-3xl">
               {bride.nickname} &amp; {groom.nickname}
             </p>
@@ -232,7 +236,7 @@ export function MinimalisElegan({
         </footer>
 
         <SectionNav
-          sections={getSections(invitation)}
+          sections={getSections(invitation, wishes !== null)}
           className="border-t border-minimalis-daun bg-minimalis-gading md:rounded-full md:border md:px-4"
           itemClassName="border-t-2 border-transparent transition-colors hover:text-minimalis-sage focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-minimalis-sage aria-current:border-minimalis-sage aria-current:font-bold aria-current:text-minimalis-sage"
         />
@@ -255,14 +259,14 @@ function PersonProfile({ person }: { person: Person }) {
       <h2 className="mt-6 font-minimalis-serif text-3xl leading-tight">
         {person.fullName}
       </h2>
-      <p className="mt-3">{person.parentsLabel}</p>
-      <p className="mx-auto max-w-xs">{person.parents}</p>
+      <p className="mt-3 empty:hidden">{person.parentsLabel}</p>
+      <p className="mx-auto max-w-xs empty:hidden">{person.parents}</p>
       {person.instagram && (
         <a
           href={instagramUrl(person.instagram)}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Instagram ${person.nickname}`}
+          aria-label={`Instagram ${person.nickname}: @${person.instagram}`}
           className="mt-2 inline-flex min-h-11 items-center text-minimalis-sage underline underline-offset-4 wrap-anywhere"
         >
           @{person.instagram}
@@ -284,7 +288,7 @@ function StoryEntry({ item }: { item: StoryItem }) {
       </svg>
       <h3 className="font-minimalis-serif text-2xl">{item.title}</h3>
       {item.date && <p className="text-sm">{item.date}</p>}
-      <p className="mt-2">{item.text}</p>
+      <p className="mt-2 whitespace-pre-line">{item.text}</p>
     </li>
   );
 }
@@ -331,16 +335,18 @@ function EventItem({
       </div>
       <div className="mt-5 md:mt-0">
         <p className="font-semibold">{event.venue}</p>
-        <p>{event.address}</p>
-        <a
-          href={event.mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Buka Google Maps untuk ${event.name}`}
-          className={`${buttonClass} mt-6 w-full max-w-72`}
-        >
-          Buka Google Maps
-        </a>
+        <p className="whitespace-pre-line">{event.address}</p>
+        {event.mapsUrl && (
+          <a
+            href={event.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Buka Google Maps untuk ${event.name}`}
+            className={`${buttonClass} mt-6 w-full max-w-72`}
+          >
+            Buka Google Maps
+          </a>
+        )}
         <a
           href={googleCalendarUrl(invitation, event)}
           target="_blank"
@@ -352,7 +358,7 @@ function EventItem({
         </a>
         <a
           href={`${calendarPath}/${encodeURIComponent(event.id)}`}
-          aria-label={`File kalender untuk iPhone: ${event.name}`}
+          aria-label={`Pakai iPhone? Buka file kalender ${event.name}`}
           className="mt-1 flex min-h-11 w-full max-w-72 items-center justify-center text-sm text-minimalis-sage underline underline-offset-4"
         >
           Pakai iPhone? Buka file kalender

@@ -116,11 +116,13 @@ export function ModernMewah({
           </>
         }
       >
-        <section className={`${containerClass} py-24 md:py-40`}>
+        <section
+          className={`${containerClass} ${invitation.openingText ? "py-24 md:py-40" : "pt-24"}`}
+        >
           <h1 className="sr-only">
             {bride.nickname} &amp; {groom.nickname}
           </h1>
-          <p className="max-w-4xl font-mewah-serif text-3xl leading-snug text-pretty md:text-5xl md:leading-tight">
+          <p className="max-w-4xl font-mewah-serif text-3xl leading-snug text-pretty whitespace-pre-line md:text-5xl md:leading-tight">
             {invitation.openingText}
           </p>
         </section>
@@ -179,7 +181,7 @@ export function ModernMewah({
                   <h3 className="mt-1 font-mewah-serif text-3xl italic">
                     {item.title}
                   </h3>
-                  <p className="mt-3 max-w-prose">{item.text}</p>
+                  <p className="mt-3 max-w-prose whitespace-pre-line">{item.text}</p>
                 </li>
               ))}
             </ol>
@@ -201,20 +203,22 @@ export function ModernMewah({
           </section>
         )}
 
-        <section
-          id="rsvp"
-          tabIndex={-1}
-          className={`${containerClass} scroll-mt-12 pb-24 outline-none md:grid md:grid-cols-2 md:gap-16 md:pb-40`}
-        >
-          <h2 className={headingClass}>Konfirmasi kehadiran</h2>
-          <div>
-            <Rsvp
-              guestName={guestName}
-              initialWishes={wishes}
-              classNames={rsvpClassNames}
-            />
-          </div>
-        </section>
+        {wishes && (
+          <section
+            id="rsvp"
+            tabIndex={-1}
+            className={`${containerClass} scroll-mt-12 pb-24 outline-none md:grid md:grid-cols-2 md:gap-16 md:pb-40`}
+          >
+            <h2 className={headingClass}>Konfirmasi kehadiran</h2>
+            <div>
+              <Rsvp
+                guestName={guestName}
+                initialWishes={wishes}
+                classNames={rsvpClassNames}
+              />
+            </div>
+          </section>
+        )}
 
         {gifts.length > 0 && (
           <section
@@ -240,14 +244,14 @@ export function ModernMewah({
         <footer
           className={`${containerClass} overflow-hidden pt-24 pb-48 md:pt-40`}
         >
-          <p className="max-w-md text-lg">{invitation.closingText}</p>
+          <p className="max-w-md text-lg whitespace-pre-line">{invitation.closingText}</p>
           <div className="mt-16">
             <CoupleNames invitation={invitation} fontSize={fontSize} />
           </div>
         </footer>
 
         <SectionNav
-          sections={getSections(invitation)}
+          sections={getSections(invitation, wishes !== null)}
           className="border-t border-mewah-krem/20 bg-mewah-charcoal md:border"
           itemClassName="border-t-2 border-transparent transition-colors hover:text-mewah-emas focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-mewah-emas aria-current:border-mewah-emas aria-current:font-bold aria-current:text-mewah-emas"
         />
@@ -312,14 +316,14 @@ function PersonProfile({
         <h2 className="mt-6 font-mewah-serif text-4xl leading-tight wrap-anywhere md:text-5xl">
           {person.fullName}
         </h2>
-        <p className="mt-3">{person.parentsLabel}</p>
+        <p className="mt-3 empty:hidden">{person.parentsLabel}</p>
         <p>{person.parents}</p>
         {person.instagram && (
           <a
             href={instagramUrl(person.instagram)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Instagram ${person.nickname}`}
+            aria-label={`Instagram ${person.nickname}: @${person.instagram}`}
             className={`mt-2 inline-flex min-h-11 items-center text-mewah-emas underline underline-offset-4 wrap-anywhere ${focusClass}`}
           >
             @{person.instagram}
@@ -359,17 +363,19 @@ function EventItem({
         <h3 className="font-mewah-serif text-4xl md:text-5xl">{event.name}</h3>
         <p className="mt-3 text-lg text-mewah-emas">{formatTimeRange(event)}</p>
         <p className="mt-4 font-semibold">{event.venue}</p>
-        <p>{event.address}</p>
+        <p className="whitespace-pre-line">{event.address}</p>
         <div className="mt-6 grid max-w-sm gap-3">
-          <a
-            href={event.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Buka Google Maps untuk ${event.name}`}
-            className={buttonClass}
-          >
-            Buka Google Maps
-          </a>
+          {event.mapsUrl && (
+            <a
+              href={event.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Buka Google Maps untuk ${event.name}`}
+              className={buttonClass}
+            >
+              Buka Google Maps
+            </a>
+          )}
           <a
             href={googleCalendarUrl(invitation, event)}
             target="_blank"
@@ -381,7 +387,7 @@ function EventItem({
           </a>
           <a
             href={`${calendarPath}/${encodeURIComponent(event.id)}`}
-            aria-label={`File kalender untuk iPhone: ${event.name}`}
+            aria-label={`Pakai iPhone? Buka file kalender ${event.name}`}
             className={`flex min-h-11 items-center justify-center text-sm underline underline-offset-4 ${focusClass}`}
           >
             Pakai iPhone? Buka file kalender

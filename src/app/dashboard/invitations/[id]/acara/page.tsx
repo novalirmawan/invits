@@ -18,7 +18,14 @@ export default async function EventsPage({
         Tambahkan akad, resepsi, atau acara lain. Di undangan, urutannya
         mengikuti waktu acara.
       </p>
-      <EventsForm action={updateEvents.bind(null, id)} events={events} />
+      <EventsForm
+        action={updateEvents.bind(null, id)}
+        events={events}
+        next={{
+          href: `/dashboard/invitations/${id}/pratinjau`,
+          label: "Pratinjau",
+        }}
+      />
     </>
   );
 }

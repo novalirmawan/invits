@@ -5,7 +5,8 @@ export type ThemeProps = {
   invitation: Invitation;
   /** Alamat file kalender, tanpa garis miring di akhir. Diikuti ID acara. */
   calendarPath: string;
-  wishes: Wish[];
+  /** `null` berarti RSVP dan ucapan tidak ditampilkan. */
+  wishes: Wish[] | null;
   /** Berupa Promise karena nama baru diketahui saat link dibuka. */
   guestName: Promise<string | null>;
 };

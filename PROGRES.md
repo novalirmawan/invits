@@ -33,7 +33,7 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - [x] **3A: Undangan baru.** Nama, alamat link, tema, dan musik, plus daftar undangan di dashboard.
 - [x] **3B: Data mempelai,** kata pembuka dan penutup, dan kisah cinta (maksimal 10 cerita). Ada menu langkah di halaman edit.
 - [x] **3C: Jadwal acara.** Maksimal 10 acara, urut menurut waktu, dengan satu acara utama. Lokasi dipilih di peta OpenStreetMap atau lewat link Google Maps.
-- [ ] **3D: Pratinjau.**
+- [x] **3D: Pratinjau.** Undangan dengan data asli, ukuran HP dan desktop, hanya untuk pemiliknya. Foto masih ilustrasi sampai 3E.
 - [ ] **3E: Foto** (perlu SQL).
 - [ ] **3F: Amplop digital.**
 - [ ] **3G: Terbitkan** uji coba 3 hari dan halaman `/[slug]` (perlu SQL dan nomor WhatsApp admin).
@@ -59,3 +59,6 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - Tabel `events` juga bisa ditulis pemiliknya lewat API. Saat ditampilkan ke tamu, periksa lagi link petanya dengan `parseMapsUrl()`. Kalau kosong, buat pencarian peta dari nama tempat dan alamat.
 - Titik peta disimpan di `maps_url` sebagai link Google Maps berisi koordinat (`toPinUrl()`), jadi tidak ada kolom baru. Alamat layanan petanya ada di `src/lib/map-provider.ts`.
 - Untuk Milestone 5: sebut OpenStreetMap di halaman privasi, karena kata pencarian tempat dikirim ke sana. Layanan gratisnya punya batas pemakaian wajar, jadi ganti penyedia kalau pelanggan sudah ramai.
+- Data dari database diubah jadi bentuk data tema lewat `buildInvitation()` di `src/lib/build-invitation.ts`. Pakai fungsi yang sama untuk `/[slug]` (3G), dan `getMissingItems()` untuk memeriksa kelengkapan sebelum terbit.
+- Setiap tema punya halaman pratinjau sendiri di `src/app/(layar)/dashboard/pratinjau/[id]/`, supaya hanya huruf tema itu yang diunduh. Tambahkan juga di sana saat membuat tema baru.
+- `wishes: null` membuat tema menyembunyikan RSVP. Dipakai sampai RSVP asli jadi di Milestone 4.

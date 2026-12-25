@@ -16,8 +16,8 @@ function calendarDetails(invitation: Invitation, event: InvitationEvent) {
   const { bride, groom } = invitation;
   return {
     title: `${event.name} ${bride.nickname} & ${groom.nickname}`,
-    location: `${event.venue}, ${event.address}`,
-    description: `Peta: ${event.mapsUrl}`,
+    location: [event.venue, event.address].filter(Boolean).join(", "),
+    description: event.mapsUrl && `Peta: ${event.mapsUrl}`,
     start: toUtcStamp(start),
     end: toUtcStamp(end),
   };
@@ -86,4 +86,21 @@ export function buildIcs(
   ]
     .map(foldLine)
     .join("\r\n");
+}
+
+/** Jawaban berisi file .ics. 404 kalau undangan atau acaranya tidak ada. */
+export function icsResponse(
+  invitation: Invitation | null,
+  eventId: string,
+): Response {
+  const event = invitation?.events.find(({ id }) => id === eventId);
+  if (!invitation || !event) {
+    return new Response("Acara tidak ditemukan", { status: 404 });
+  }
+  return new Response(buildIcs(invitation, event, `${event.id}@invits`), {
+    headers: {
+      "Content-Type": "text/calendar; charset=utf-8",
+      "Content-Disposition": `inline; filename="${event.id}.ics"`,
+    },
+  });
 }
