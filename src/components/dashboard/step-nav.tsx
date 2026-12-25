@@ -9,6 +9,7 @@ const steps = [
   { path: "/mempelai", label: "Mempelai" },
   { path: "/acara", label: "Acara" },
   { path: "/foto", label: "Foto" },
+  { path: "/amplop", label: "Amplop" },
   { path: "/pratinjau", label: "Pratinjau" },
 ];
 

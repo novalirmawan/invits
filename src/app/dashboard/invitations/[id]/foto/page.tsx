@@ -42,8 +42,8 @@ export default async function PhotosPage({
           invitationId={id}
           savedPhotos={photos.gallery}
           next={{
-            href: `/dashboard/invitations/${id}/pratinjau`,
-            label: "Pratinjau",
+            href: `/dashboard/invitations/${id}/amplop`,
+            label: "Amplop",
           }}
         />
       </div>

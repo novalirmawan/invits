@@ -314,7 +314,7 @@ function GiftCard({ gift }: { gift: GiftAccount }) {
       </h3>
       <p
         className={`mt-3 select-all wrap-anywhere ${
-          isAddress ? "text-balance" : "text-xl font-semibold tabular-nums"
+          isAddress ? "text-balance whitespace-pre-line" : "text-xl font-semibold tabular-nums"
         }`}
       >
         {isAddress ? gift.address : gift.number}

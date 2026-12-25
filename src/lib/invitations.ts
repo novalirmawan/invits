@@ -3,6 +3,7 @@ import { cache } from "react";
 import { getCurrentUser } from "./current-user";
 import { customMusicUrl } from "./custom-music";
 import { type EventInput, toLocal } from "./event-input";
+import type { GiftInput } from "./gift-input";
 import { type InvitationContent, readContent } from "./invitation-content";
 import type { InvitationPhotos } from "./photos";
 import { createClient } from "./supabase/server";
@@ -166,18 +167,40 @@ export async function getMyPhotos(
   return { ...paths.data!, gallery: gallery.data ?? [] };
 }
 
+/** `null` kalau undangannya bukan milik akun ini. */
+export async function getMyGifts(id: string): Promise<GiftInput[] | null> {
+  const invitation = await getMyInvitation(id);
+  if (!invitation) return null;
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("gift_accounts")
+    .select("id, type, holder, provider, number:account_number, address")
+    .eq("invitation_id", invitation.id)
+    .order("sort_order")
+    .order("created_at");
+  if (error) throw new Error(`Amplop gagal dibaca: ${error.message}`);
+  return data.map((row) => ({
+    ...row,
+    provider: row.provider ?? "",
+    number: row.number ?? "",
+    address: row.address ?? "",
+  }));
+}
+
 /** Semua isian untuk ditampilkan. `null` kalau bukan milik akun ini. */
 export async function getMyInvitationSource(id: string) {
-  const [invitation, content, events, photos] = await Promise.all([
+  const [invitation, content, events, photos, gifts] = await Promise.all([
     getMyInvitation(id),
     getMyInvitationContent(id),
     getMyEvents(id),
     getMyPhotos(id),
+    getMyGifts(id),
   ]);
-  if (!invitation || !content || !events || !photos) return null;
+  if (!invitation || !content || !events || !photos || !gifts) return null;
   const music =
     (await getMyCustomMusic(id)) ?? (await getMusic(invitation.musicId));
-  return { content, events, photos, music };
+  return { content, events, photos, gifts, music };
 }
 
 /** Lagu unggahan sendiri, kalau undangannya memakai itu. */

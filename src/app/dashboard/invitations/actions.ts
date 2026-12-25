@@ -12,6 +12,12 @@ import {
   parseMapsUrl,
   toIso,
 } from "@/lib/event-input";
+import {
+  type GiftInput,
+  giftLimits,
+  isGiftType,
+  parseAccountNumber,
+} from "@/lib/gift-input";
 import { parseInstagram, readContent } from "@/lib/invitation-content";
 import { SLUG_MAX_LENGTH, SLUG_MIN_LENGTH } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/server";
@@ -272,17 +278,96 @@ export async function updateEvents(
     // utama, jadi yang lama harus dilepas lebih dulu.
     .sort((a, b) => Number(a.is_main) - Number(b.is_main));
 
+  return replaceRows(id, user.id, "events", values);
+}
+
+/** Ubah satu isian amplop jadi baris tabel, atau pesan kesalahannya. */
+function parseGift(input: Partial<Record<keyof GiftInput, unknown>> | null) {
+  const text = (key: keyof GiftInput) => {
+    const value = input?.[key];
+    return typeof value === "string" ? value.trim() : "";
+  };
+  const id = text("id");
+  const type = input?.type;
+  const holder = text("holder");
+  const provider = text("provider");
+  const address = text("address");
+
+  if (!uuidPattern.test(id) || !isGiftType(type)) {
+    return { error: "data tidak lengkap. Muat ulang halaman, lalu coba lagi" };
+  }
+  if (
+    holder.length > giftLimits.holder ||
+    provider.length > giftLimits.provider ||
+    address.length > giftLimits.address
+  ) {
+    return { error: "isian terlalu panjang" };
+  }
+
+  // Kolom milik jenis lain dikosongkan, karena database menolaknya.
+  const values = {
+    id,
+    type,
+    holder,
+    provider: null as string | null,
+    account_number: null as string | null,
+    address: null as string | null,
+  };
+  if (type === "address") {
+    if (!holder) return { error: "isi nama penerima" };
+    if (!address) return { error: "isi alamat lengkap" };
+    return { values: { ...values, address } };
+  }
+
+  if (!provider) {
+    return { error: `isi nama ${type === "bank" ? "bank" : "e-wallet"}` };
+  }
+  const number = parseAccountNumber(text("number"));
+  if (!number) {
+    return { error: "nomor hanya boleh berisi angka, minimal 5 angka" };
+  }
+  if (!holder) return { error: "isi nama pemilik" };
+  return { values: { ...values, provider, account_number: number } };
+}
+
+/** Simpan seluruh daftar amplop. Amplop yang tidak ada di daftar dihapus. */
+export async function updateGifts(
+  id: string,
+  _previous: SaveState,
+  input: GiftInput[],
+): Promise<SaveState> {
+  const user = await getCurrentUser();
+  if (!Array.isArray(input) || input.length > giftLimits.count) {
+    return { error: `Paling banyak ${giftLimits.count} amplop.` };
+  }
+
+  const rows = [];
+  for (const [index, gift] of input.entries()) {
+    const { values, error } = parseGift(gift);
+    if (!values) return { error: `Amplop ${index + 1}: ${error}.` };
+    rows.push({ ...values, invitation_id: id, sort_order: index });
+  }
+  return replaceRows(id, user.id, "gift_accounts", rows);
+}
+
+/** Ganti semua baris milik satu undangan dengan daftar yang baru. */
+async function replaceRows(
+  id: string,
+  userId: string,
+  table: "events" | "gift_accounts",
+  values: ({ id: string } & Record<string, unknown>)[],
+): Promise<SaveState> {
   const supabase = await createClient();
   const owned = await supabase
     .from("invitations")
     .select("id")
     .eq("id", id)
-    .eq("user_id", user.id)
+    .eq("user_id", userId)
     .maybeSingle();
   if (owned.error) return { error: saveErrorMessage(owned.error) };
   if (!owned.data) return { error: "Undangan tidak ditemukan." };
 
-  let removal = supabase.from("events").delete().eq("invitation_id", id);
+  let removal = supabase.from(table).delete().eq("invitation_id", id);
   if (values.length > 0) {
     removal = removal.not("id", "in", `(${values.map((row) => row.id)})`);
   }
@@ -290,7 +375,7 @@ export async function updateEvents(
   if (removalError) return { error: saveErrorMessage(removalError) };
 
   if (values.length > 0) {
-    const { error } = await supabase.from("events").upsert(values);
+    const { error } = await supabase.from(table).upsert(values);
     if (error) return { error: saveErrorMessage(error) };
   }
 

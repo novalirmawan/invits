@@ -1,5 +1,12 @@
-import type { Invitation, InvitationEvent, Music, Person } from "@/types/invitation";
+import type {
+  GiftAccount,
+  Invitation,
+  InvitationEvent,
+  Music,
+  Person,
+} from "@/types/invitation";
 import { type EventInput, parseMapsUrl, toIso } from "./event-input";
+import type { GiftInput } from "./gift-input";
 import type { InvitationContent, PersonContent } from "./invitation-content";
 import { type InvitationPhotos, photoUrl } from "./photos";
 
@@ -7,6 +14,7 @@ type Source = {
   content: InvitationContent;
   events: EventInput[];
   photos: InvitationPhotos;
+  gifts: GiftInput[];
   music?: Music;
 };
 
@@ -15,6 +23,7 @@ export function buildInvitation({
   content,
   events,
   photos,
+  gifts,
   music,
 }: Source): Invitation {
   return {
@@ -35,7 +44,7 @@ export function buildInvitation({
       return url ? [{ id, url, caption }] : [];
     }),
     music,
-    gifts: [],
+    gifts: gifts.map(toGift),
   };
 }
 
@@ -77,6 +86,13 @@ function toEvent(event: EventInput): InvitationEvent[] {
           `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`),
     },
   ];
+}
+
+function toGift({ id, type, ...gift }: GiftInput): GiftAccount {
+  const { holder, address, provider, number } = gift;
+  return type === "address"
+    ? { id, type, holder, address }
+    : { id, type, holder, provider, number };
 }
 
 export type MissingItem = { label: string; path: string };

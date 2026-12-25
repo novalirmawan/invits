@@ -423,7 +423,7 @@ function GiftRow({ gift }: { gift: GiftAccount }) {
       <div>
         <p
           className={`mt-2 font-mewah-serif leading-tight select-all wrap-anywhere md:mt-0 ${
-            isAddress ? "text-2xl" : "text-4xl"
+            isAddress ? "text-2xl whitespace-pre-line" : "text-4xl"
           }`}
         >
           {text}

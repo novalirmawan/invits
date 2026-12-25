@@ -14,6 +14,10 @@ type Props = {
   rows?: number;
   /** Untuk nama akun: tanpa huruf besar otomatis dan koreksi ejaan */
   isPlain?: boolean;
+  /** Buka papan ketik angka di HP */
+  isNumeric?: boolean;
+  /** Pilihan yang ditawarkan. Isian lain tetap boleh. */
+  suggestions?: string[];
 };
 
 export function TextField({
@@ -28,6 +32,8 @@ export function TextField({
   isMultiline = false,
   rows = 4,
   isPlain = false,
+  isNumeric = false,
+  suggestions,
 }: Props) {
   const id = useId();
   const shared = {
@@ -56,12 +62,22 @@ export function TextField({
           type={type}
           onChange={(event) => onChange(event.target.value)}
           className={`${inputClass} min-w-0`}
+          inputMode={isNumeric ? "numeric" : undefined}
+          list={suggestions && `${id}-list`}
+          autoComplete={suggestions || isNumeric ? "off" : undefined}
           {...(isPlain && {
             autoCapitalize: "none",
             autoCorrect: "off",
             spellCheck: false,
           })}
         />
+      )}
+      {suggestions && (
+        <datalist id={`${id}-list`}>
+          {suggestions.map((suggestion) => (
+            <option key={suggestion} value={suggestion} />
+          ))}
+        </datalist>
       )}
       {hint && (
         <p id={`${id}-hint`} className="mt-1.5 text-sm text-stone-600">
