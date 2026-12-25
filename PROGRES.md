@@ -26,6 +26,19 @@
 - [x] **2E: Uji keamanan** di Supabase asli dengan dua akun, dan pemilik dijadikan admin (dijalankan dan dikonfirmasi pemilik). SQL-nya di `supabase/tests/uji-di-supabase.sql`, bisa dijalankan ulang kapan saja.
 - [ ] **Sebelum ada pelanggan asli:** pasang SMTP sendiri. Email bawaan Supabase hanya untuk anggota tim proyek. Login Google ditunda.
 
+## Milestone 3: Membuat undangan
+
+Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang sulit ditebak, alamat link boleh diubah setelah terbit dengan peringatan, dan RSVP baru tampil di undangan asli pada Milestone 4.
+
+- [x] **3A: Undangan baru.** Nama, alamat link, tema, dan musik, plus daftar undangan di dashboard.
+- [ ] **3B: Data mempelai,** kata pembuka, dan kisah cinta.
+- [ ] **3C: Jadwal acara.**
+- [ ] **3D: Pratinjau.**
+- [ ] **3E: Foto** (perlu SQL).
+- [ ] **3F: Amplop digital.**
+- [ ] **3G: Terbitkan** uji coba 3 hari dan halaman `/[slug]` (perlu SQL dan nomor WhatsApp admin).
+- [ ] **3H: Pemeriksaan akhir.**
+
 ## Catatan
 
 - Halaman `/` masih sementara. Landing page dibuat di Milestone 5.
@@ -39,3 +52,6 @@
 - `proxy.ts` hanya berjalan di `/dashboard`, `/login`, dan `/register`. Halaman lain yang membaca akun harus ditambahkan ke `matcher`, supaya sesinya ikut diperbarui.
 - Saat menguji sesi kedaluwarsa, pakai masa berlaku di atas 90 detik. Di bawah itu Supabase selalu menganggap sesi habis.
 - Link lupa password memakai alur "implicit" (token di belakang tanda `#`), supaya bisa dibuka di browser mana pun tanpa mengubah template email Supabase.
+- Admin boleh membaca undangan semua orang lewat RLS. Halaman dashboard harus selalu menyaring `user_id` sendiri (lihat `src/lib/invitations.ts`).
+- React mengosongkan formulir setelah `action` selesai, termasuk pilihan radio dan select. Formulir edit mengirim sendiri lewat `onSubmit` (lihat `basics-form.tsx`).
+- Belum ada tombol hapus undangan.

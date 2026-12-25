@@ -1,55 +1,84 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { primaryButtonClass, textLinkClass } from "@/components/form-styles";
 import { getCurrentUser } from "@/lib/current-user";
-import { logout } from "../(akun)/actions";
+import { getMyInvitations, type InvitationStatus } from "@/lib/invitations";
 
 export const metadata: Metadata = { title: "Dashboard | Invits" };
 
+const statusLabels: Record<InvitationStatus, string> = {
+  draft: "Draf, belum terbit",
+  published: "Terbit",
+  suspended: "Dinonaktifkan",
+  expired: "Masa aktif habis",
+};
+
 export default function DashboardPage() {
   return (
-    <div className="min-h-svh bg-minimalis-gading text-minimalis-arang">
-      <header className="border-b border-stone-300">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-3">
-          <Link href="/" className="inline-flex min-h-11 items-center font-semibold">
-            Invits
-          </Link>
-          <form action={logout}>
-            <button type="submit" className="min-h-11 underline underline-offset-4">
-              Keluar
-            </button>
-          </form>
-        </div>
-      </header>
-      <main className="mx-auto max-w-3xl px-6 py-10">
-        <Suspense fallback={<p role="status">Memuat…</p>}>
-          <Dashboard />
-        </Suspense>
-      </main>
-    </div>
+    <Suspense fallback={<p role="status">Memuat…</p>}>
+      <Dashboard />
+    </Suspense>
   );
 }
 
 async function Dashboard() {
-  const user = await getCurrentUser();
+  const [user, invitations] = await Promise.all([
+    getCurrentUser(),
+    getMyInvitations(),
+  ]);
   return (
     <>
       <h1 className="text-2xl font-semibold break-words">
         Halo{user.name && `, ${user.name}`}
       </h1>
       <p className="mt-1 break-words text-stone-600">{user.email}</p>
-      <section className="mt-10 border-t border-stone-300 pt-6">
+
+      <section className="mt-10">
         <h2 className="text-lg font-semibold">Undangan saya</h2>
-        <p className="mt-2">
-          Belum ada undangan. Fitur membuat undangan sedang kami siapkan.
-        </p>
+        {invitations.length > 0 ? (
+          <ul className="mt-3 divide-y divide-stone-300 border-y border-stone-300">
+            {invitations.map(({ id, title, slug, status }) => (
+              <li key={id}>
+                <Link
+                  href={`/dashboard/invitations/${id}`}
+                  className="flex items-center justify-between gap-4 py-4"
+                >
+                  <span className="min-w-0">
+                    <span className="block font-medium break-words">
+                      {title}
+                    </span>
+                    <span className="block text-sm break-words text-stone-600">
+                      /{slug}
+                    </span>
+                    <span className="block text-sm text-stone-600">
+                      {statusLabels[status]}
+                    </span>
+                  </span>
+                  <span className="shrink-0 underline underline-offset-4">
+                    Edit
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-2">
+            Belum ada undangan. Buat yang pertama, isiannya bisa dilengkapi
+            nanti.
+          </p>
+        )}
         <Link
-          href="/"
-          className="mt-2 inline-flex min-h-11 items-center underline underline-offset-4"
+          href="/dashboard/invitations/new"
+          className={`${primaryButtonClass} mt-6 w-full sm:w-auto`}
         >
-          Lihat contoh tema
+          Buat Undangan
         </Link>
       </section>
+
+      <Link href="/" className={`${textLinkClass} mt-6`}>
+        Lihat contoh tema
+      </Link>
     </>
   );
 }

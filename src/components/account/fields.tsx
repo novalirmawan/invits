@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
-const inputClass =
-  "mt-1.5 block min-h-12 w-full rounded-lg border border-stone-400 bg-white px-3.5 text-base outline-offset-2 focus-visible:outline-2 focus-visible:outline-minimalis-sage";
+import { inputClass, primaryButtonClass } from "@/components/form-styles";
 
 export function NameField({ defaultValue }: { defaultValue?: string }) {
   return (
@@ -98,7 +96,7 @@ export function SubmitButton({ isPending, children }: SubmitButtonProps) {
     <button
       type="submit"
       disabled={isPending}
-      className="min-h-12 w-full rounded-lg bg-minimalis-sage px-5 font-semibold text-white disabled:opacity-60"
+      className={`${primaryButtonClass} w-full`}
     >
       {isPending ? "Memproses…" : children}
     </button>
