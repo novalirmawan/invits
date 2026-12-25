@@ -9,6 +9,7 @@ import {
   timeZoneOptions,
 } from "@/lib/event-input";
 import type { TimeZone } from "@/types/invitation";
+import { LocationField } from "./location-field";
 import { SaveBar } from "./save-bar";
 import { TextField } from "./text-field";
 
@@ -74,7 +75,7 @@ export function EventsForm({ action, events: savedEvents }: Props) {
     >
       <ol className="divide-y divide-stone-300">
         {events.map((event, index) => {
-          const field = (key: "name" | "venue" | "address" | "mapsUrl") => ({
+          const field = (key: "name" | "venue" | "address") => ({
             value: event[key],
             maxLength: eventLimits[key],
             onChange: (value: string) => changeEvent(event.id, { [key]: value }),
@@ -142,12 +143,10 @@ export function EventsForm({ action, events: savedEvents }: Props) {
                 rows={3}
                 {...field("address")}
               />
-              <TextField
-                label="Link Google Maps (tidak wajib)"
-                placeholder="https://maps.app.goo.gl/…"
-                hint="Di Google Maps, buka tempatnya, tekan Bagikan, lalu salin linknya. Kalau kosong, peta dicari dari nama tempat dan alamat."
-                isPlain
-                {...field("mapsUrl")}
+              <LocationField
+                mapsUrl={event.mapsUrl}
+                onChange={(mapsUrl) => changeEvent(event.id, { mapsUrl })}
+                suggestedQuery={event.venue || event.address}
               />
               <label className="flex min-h-11 items-center gap-3">
                 <input
@@ -171,7 +170,7 @@ export function EventsForm({ action, events: savedEvents }: Props) {
                 onClick={() => removeEvent(event.id)}
                 className={`${textLinkClass} text-red-800`}
               >
-                Hapus<span className="sr-only"> acara {index + 1}</span>
+                Hapus Acara {index + 1}
               </button>
             </li>
           );

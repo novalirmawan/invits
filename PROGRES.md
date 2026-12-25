@@ -32,7 +32,7 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 
 - [x] **3A: Undangan baru.** Nama, alamat link, tema, dan musik, plus daftar undangan di dashboard.
 - [x] **3B: Data mempelai,** kata pembuka dan penutup, dan kisah cinta (maksimal 10 cerita). Ada menu langkah di halaman edit.
-- [x] **3C: Jadwal acara.** Maksimal 10 acara, urut menurut waktu, dengan satu acara utama. Link peta hanya menerima Google Maps.
+- [x] **3C: Jadwal acara.** Maksimal 10 acara, urut menurut waktu, dengan satu acara utama. Lokasi dipilih di peta OpenStreetMap atau lewat link Google Maps.
 - [ ] **3D: Pratinjau.**
 - [ ] **3E: Foto** (perlu SQL).
 - [ ] **3F: Amplop digital.**
@@ -57,3 +57,5 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - Belum ada tombol hapus undangan.
 - Kolom `content` bisa ditulis bebas oleh pemiliknya lewat API. Selalu baca lewat `readContent()` di `src/lib/invitation-content.ts`, termasuk nanti di `/[slug]`.
 - Tabel `events` juga bisa ditulis pemiliknya lewat API. Saat ditampilkan ke tamu, periksa lagi link petanya dengan `parseMapsUrl()`. Kalau kosong, buat pencarian peta dari nama tempat dan alamat.
+- Titik peta disimpan di `maps_url` sebagai link Google Maps berisi koordinat (`toPinUrl()`), jadi tidak ada kolom baru. Alamat layanan petanya ada di `src/lib/map-provider.ts`.
+- Untuk Milestone 5: sebut OpenStreetMap di halaman privasi, karena kata pencarian tempat dikirim ke sana. Layanan gratisnya punya batas pemakaian wajar, jadi ganti penyedia kalau pelanggan sudah ramai.

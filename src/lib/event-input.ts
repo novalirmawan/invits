@@ -83,3 +83,22 @@ export function parseMapsUrl(input: string): string | null {
     mapsHost.test(url.hostname) && !url.port && !url.username && !url.password;
   return isMaps ? url.href : null;
 }
+
+export type MapPin = { lat: number; lng: number };
+
+const pinUrlPrefix = "https://www.google.com/maps/search/?api=1&query=";
+
+/** Titik dari peta disimpan sebagai link Google Maps berisi koordinat. */
+export function toPinUrl({ lat, lng }: MapPin): string {
+  return `${pinUrlPrefix}${lat.toFixed(6)},${lng.toFixed(6)}`;
+}
+
+/** `null` kalau linknya bukan buatan toPinUrl(). */
+export function parsePinUrl(url: string): MapPin | null {
+  if (!url.startsWith(pinUrlPrefix)) return null;
+  const [, lat, lng] =
+    url
+      .slice(pinUrlPrefix.length)
+      .match(/^(-?\d{1,2}\.\d+)(?:,|%2C)(-?\d{1,3}\.\d+)$/i) ?? [];
+  return lat && lng ? { lat: Number(lat), lng: Number(lng) } : null;
+}
