@@ -307,6 +307,17 @@ select uji.baris('10 amplop boleh', 10, $$insert into public.gift_accounts (invi
 select uji.ditolak('amplop ke-11', $$insert into public.gift_accounts (invitation_id, type, holder, provider, account_number)
   select id, 'bank', 'Uji', 'Bank Contoh', '1' from public.invitations where slug = 'batas-1'$$, '23514');
 
+-- ===== Batas tamu =====
+set role authenticated;
+set request.jwt.claims = '{"sub":"b0000000-0000-0000-0000-000000000000"}';
+select uji.baris('1.000 tamu sekaligus', 1000, $$insert into public.guests (invitation_id, name)
+  select i.id, 'Tamu ' || n from public.invitations i, generate_series(1, 1000) n where i.slug = 'batas-3'$$);
+select uji.ditolak('tamu ke-1.001', $$insert into public.guests (invitation_id, name)
+  select id, 'Lebih' from public.invitations where slug = 'batas-3'$$, '23514');
+select uji.ditolak('tamu dipindah ke undangan lain', $$update public.guests set invitation_id =
+  (select id from public.invitations where slug = 'batas-4')$$);
+select uji.baris('nama tamu bisa diubah', 1, $$update public.guests set name = 'Baru', group_name = 'Kantor' where name = 'Tamu 1'$$);
+
 -- ===== Pagar menyeluruh =====
 reset role;
 select uji.baris('semua tabel public memakai RLS', 0,

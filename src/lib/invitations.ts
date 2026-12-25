@@ -3,6 +3,7 @@ import { cache } from "react";
 import { getCurrentUser } from "./current-user";
 import type { EventInput } from "./event-input";
 import type { GiftInput } from "./gift-input";
+import type { Guest } from "./guest-input";
 import { type InvitationContent, readContent } from "./invitation-content";
 import {
   type EventRow,
@@ -167,6 +168,23 @@ export async function getMyGifts(id: string): Promise<GiftInput[] | null> {
     .order("created_at");
   if (error) throw new Error(`Amplop gagal dibaca: ${error.message}`);
   return data.map(toGiftInput);
+}
+
+/** Urut menurut nama. `null` kalau undangannya bukan milik akun ini. */
+export async function getMyGuests(id: string): Promise<Guest[] | null> {
+  const invitation = await getMyInvitation(id);
+  if (!invitation) return null;
+
+  const supabase = await createClient();
+  // Batasnya 1.000 tamu, sama dengan batas baris Supabase per permintaan.
+  const { data, error } = await supabase
+    .from("guests")
+    .select("id, name, group:group_name")
+    .eq("invitation_id", invitation.id);
+  if (error) throw new Error(`Daftar tamu gagal dibaca: ${error.message}`);
+  return data
+    .map((row): Guest => ({ ...row, group: row.group ?? "" }))
+    .sort((a, b) => a.name.localeCompare(b.name, "id"));
 }
 
 /** Semua isian untuk ditampilkan. `null` kalau bukan milik akun ini. */

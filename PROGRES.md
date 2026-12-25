@@ -46,7 +46,7 @@ Keputusan: link pribadi berisi kode pendek supaya jawaban tidak ganda, tamu tanp
 
 - [x] **4A: RSVP asli.** Jawaban tersimpan dan bisa diubah dari HP yang sama. Ucapan tampil 20 sekaligus. Spam dibatasi di database: 20 kiriman per 10 menit dari satu alamat internet, dan 2.000 jawaban per undangan. **Jalankan `20261225040000_rsvp.sql` di Supabase.**
 - [x] **4B: Rekap dan ucapan.** Menu RSVP di dashboard: jumlah jawaban dan orang, saringan, 30 jawaban per halaman, serta sembunyikan dan hapus. Daftar undangan menampilkan jumlah orang yang akan datang.
-- [ ] **4C: Daftar tamu.** Tambah satu per satu atau tempel banyak nama, dengan grup (perlu SQL).
+- [x] **4C: Daftar tamu.** Satu kotak untuk satu atau banyak nama, dengan grup, pencarian, ubah, dan hapus. Maksimal 1.000 tamu per undangan, dijaga database. **Jalankan `20261225050000_daftar_tamu.sql` di Supabase.**
 - [ ] **4D: Kirim WhatsApp.** Link pribadi per tamu dan pesan yang bisa diubah (perlu SQL).
 - [ ] **4E: Pemeriksaan akhir.**
 
@@ -59,7 +59,6 @@ Keputusan: link pribadi berisi kode pendek supaya jawaban tidak ganda, tamu tanp
 - Undangan yang masa aktifnya habis tetap tertulis `published` di database. Pakai `getLiveStatus()` di `src/lib/invitation-status.ts` untuk status sebenarnya.
 - Next.js menyimpan halaman yang ditinggalkan di latar. Suara, video, atau pengatur waktu harus dihentikan di fungsi pembersih `useEffect`, seperti di `use-background-music.ts`.
 - Pengunjung tanpa akun sengaja tidak bisa membaca tabel undangan. Mereka hanya lewat fungsi `get_public_invitation()`. RSVP lewat `submit_rsvp()` dan `get_public_wishes()`.
-- Batas jumlah tamu (Milestone 4) belum dijaga di database.
 - Alamat situs harus terdaftar di Supabase (Authentication, URL Configuration). Ganti juga di sana saat domain asli dipasang.
 - `proxy.ts` memperbarui sesi hanya di `/dashboard`, `/login`, dan `/register`. Halaman lain yang membaca akun harus ditambahkan di sana.
 - Saat menguji sesi kedaluwarsa, pakai masa berlaku di atas 90 detik. Di bawah itu Supabase selalu menganggap sesi habis.

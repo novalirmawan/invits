@@ -38,7 +38,10 @@ export function SuggestField({
   const options = isFiltering
     ? suggestions.filter((option) => option.toLowerCase().includes(query))
     : suggestions;
-  const isListVisible = isOpen && options.length > 0;
+  // Kalau yang diketik sudah lengkap, daftarnya hanya menutupi isian di bawah.
+  const isComplete =
+    isFiltering && options.length === 1 && options[0].toLowerCase() === query;
+  const isListVisible = isOpen && options.length > 0 && !isComplete;
 
   function open() {
     if (isOpen) return;
