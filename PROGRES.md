@@ -38,7 +38,7 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - [x] **Tambahan: musik sendiri.** MP3 atau M4A sampai 10 MB, satu lagu per undangan, dengan pernyataan hak cipta. **Jalankan `20261225010000_musik_sendiri.sql` di Supabase.**
 - [x] **3F: Amplop digital.** Rekening bank, e-wallet, dan alamat kado, maksimal 10. Nomor dibersihkan jadi angka saja sebelum disimpan.
 - [x] **3G: Terbitkan.** Uji coba tepat 72 jam dan 1 kali per akun, halaman undangan untuk tamu, pratinjau WhatsApp, dan tombol "Aktifkan via WhatsApp Admin". **Jalankan `20261225020000_terbitkan.sql` di Supabase** dan isi `ADMIN_WHATSAPP` di Vercel.
-- [ ] **3H: Pemeriksaan akhir.**
+- [x] **3H: Pemeriksaan akhir.** Alur penuh dari daftar sampai terbit di kedua tema, dan upaya curang (uji coba dua kali, membuka atau mengubah milik orang lain). Celah yang ditutup: jumlah undangan (10 per akun, kecuali admin), acara, dan amplop (10 per undangan) sekarang dijaga database. **Jalankan `20261225030000_batas_jumlah.sql` di Supabase.** Nilai Lighthouse undangan asli: kecepatan 98, aksesibilitas 100.
 
 ## Catatan
 

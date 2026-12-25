@@ -70,6 +70,9 @@ function saveErrorMessage(error: PostgrestError): string {
   if (error.message.includes("invitations_content_check")) {
     return "Isian terlalu panjang. Ringkas kisah cinta, lalu simpan lagi.";
   }
+  if (error.message.includes("sudah punya 10 undangan")) {
+    return "Satu akun maksimal 10 undangan. Hubungi admin kalau perlu lebih.";
+  }
   console.error("Undangan gagal disimpan:", error.code, error.message);
   return "Undangan gagal disimpan. Silakan coba lagi.";
 }

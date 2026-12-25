@@ -23,9 +23,11 @@ begin
 
   begin
     -- Persiapan: kedua akun dianggap pelanggan biasa, dan A punya undangan.
-    update public.profiles set role = 'user', trial_used_at = null where id in (a, b);
+    -- A sempat dijadikan admin, supaya batas 10 undangan tidak menghalangi.
+    update public.profiles set role = 'admin' where id = a;
     insert into public.invitations (id, user_id, slug, theme_id)
       values (inv, a, 'uji-' || left(inv::text, 8), 'minimalis-elegan');
+    update public.profiles set role = 'user', trial_used_at = null where id in (a, b);
     insert into public.events (invitation_id, name, starts_at) values (inv, 'Uji', now());
     insert into public.gallery_items (invitation_id, image_path) values (inv, inv || '/' || gen_random_uuid() || '.jpg');
     insert into public.gift_accounts (invitation_id, type, holder, provider, account_number)

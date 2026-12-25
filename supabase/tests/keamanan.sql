@@ -246,6 +246,28 @@ update public.invitations set status = 'suspended', expires_at = now() + interva
 set role anon;
 select uji.baris('dinonaktifkan: isi tertutup', 0, $$select 1 where public.get_public_invitation('uji-dua') is not null$$);
 
+-- ===== Batas jumlah =====
+reset role;
+delete from public.invitations where user_id = 'b0000000-0000-0000-0000-000000000000';
+set role authenticated;
+set request.jwt.claims = '{"sub":"b0000000-0000-0000-0000-000000000000"}';
+select uji.baris('10 undangan boleh', 10, $$insert into public.invitations (user_id, slug, theme_id)
+  select 'b0000000-0000-0000-0000-000000000000', 'batas-' || n, 'minimalis-elegan' from generate_series(1, 10) n$$);
+select uji.ditolak('undangan ke-11', $$insert into public.invitations (user_id, slug, theme_id)
+  values ('b0000000-0000-0000-0000-000000000000', 'batas-11', 'minimalis-elegan')$$, '23514');
+select uji.baris('10 acara boleh', 10, $$insert into public.events (invitation_id, name, starts_at)
+  select i.id, 'Acara', now() from public.invitations i, generate_series(1, 10) where i.slug = 'batas-1'$$);
+select uji.ditolak('acara ke-11', $$insert into public.events (invitation_id, name, starts_at)
+  select id, 'Acara', now() from public.invitations where slug = 'batas-1'$$, '23514');
+insert into public.events (invitation_id, name, starts_at)
+  select id, 'Pindahan', now() from public.invitations where slug = 'batas-2';
+select uji.ditolak('acara dipindah ke undangan penuh', $$update public.events set invitation_id =
+  (select id from public.invitations where slug = 'batas-1') where name = 'Pindahan'$$, '23514');
+select uji.baris('10 amplop boleh', 10, $$insert into public.gift_accounts (invitation_id, type, holder, provider, account_number)
+  select i.id, 'bank', 'Uji', 'Bank Contoh', '1' from public.invitations i, generate_series(1, 10) where i.slug = 'batas-1'$$);
+select uji.ditolak('amplop ke-11', $$insert into public.gift_accounts (invitation_id, type, holder, provider, account_number)
+  select id, 'bank', 'Uji', 'Bank Contoh', '1' from public.invitations where slug = 'batas-1'$$, '23514');
+
 -- ===== Pagar menyeluruh =====
 reset role;
 select uji.baris('semua tabel public memakai RLS', 0,
