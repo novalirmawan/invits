@@ -37,20 +37,21 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - [x] **3E: Foto.** Foto sampul, foto mempelai, dan galeri maksimal 10 foto. Foto dikecilkan di HP jadi JPG paling panjang 1600px. **Jalankan `20261225000000_foto.sql` di Supabase.**
 - [x] **Tambahan: musik sendiri.** MP3 atau M4A sampai 10 MB, satu lagu per undangan, dengan pernyataan hak cipta. **Jalankan `20261225010000_musik_sendiri.sql` di Supabase.**
 - [x] **3F: Amplop digital.** Rekening bank, e-wallet, dan alamat kado, maksimal 10. Nomor dibersihkan jadi angka saja sebelum disimpan.
-- [ ] **3G: Terbitkan** uji coba 3 hari dan halaman `/[slug]` (perlu SQL dan nomor WhatsApp admin).
+- [x] **3G: Terbitkan.** Uji coba tepat 72 jam dan 1 kali per akun, halaman undangan untuk tamu, pratinjau WhatsApp, dan tombol "Aktifkan via WhatsApp Admin". **Jalankan `20261225020000_terbitkan.sql` di Supabase** dan isi `ADMIN_WHATSAPP` di Vercel.
 - [ ] **3H: Pemeriksaan akhir.**
 
 ## Catatan
 
 - Halaman `/` masih sementara. Landing page dibuat di Milestone 5.
 - Acara contoh bertanggal 11 September 2027. Setelah tanggal itu, hitung mundur demo berganti menjadi pesan terima kasih.
-- Untuk Milestone 3: `notFound()` di halaman dengan alamat bebas seperti `/[slug]` bisa mengirim kode 200, bukan 404, pada kunjungan pertama. Demo menghindarinya dengan satu folder per tema.
-- Untuk Milestone 3: halaman yang mengimpor komponen semua tema ikut mengunduh huruf semuanya. Karena itu `src/themes/index.ts` hanya berisi nama tema, dan `/[slug]` perlu memuat satu tema saja.
+- Alamat tamu `/<slug>` diarahkan `proxy.ts` ke `src/app/(layar)/tamu/<tema>/[slug]`. Dengan begitu tamu hanya mengunduh huruf satu tema, dan alamat yang tidak ada mendapat kode 404 yang benar. Tema baru perlu halaman di `demo`, `pratinjau`, dan `tamu`.
+- Halaman baru satu kata seperti `/faq` harus masuk daftar alamat terlarang di database (`invitations_slug_reserved`), supaya tidak bentrok dengan undangan.
+- Undangan yang masa aktifnya habis tetap tertulis `published` di database. Pakai `getLiveStatus()` di `src/lib/invitation-status.ts` untuk status sebenarnya.
 - Next.js menyimpan halaman yang ditinggalkan di latar. Suara, video, atau pengatur waktu harus dihentikan di fungsi pembersih `useEffect`, seperti di `use-background-music.ts`.
-- Pengunjung tanpa akun sengaja tidak bisa membaca tabel undangan. `/[slug]` (Milestone 3) dan RSVP tamu (Milestone 4) perlu fungsi database khusus.
+- Pengunjung tanpa akun sengaja tidak bisa membaca tabel undangan. Mereka hanya lewat fungsi `get_public_invitation()`. RSVP tamu (Milestone 4) juga perlu fungsi database khusus.
 - Batas jumlah tamu (Milestone 4) belum dijaga di database.
 - Alamat situs harus terdaftar di Supabase (Authentication, URL Configuration). Ganti juga di sana saat domain asli dipasang.
-- `proxy.ts` hanya berjalan di `/dashboard`, `/login`, dan `/register`. Halaman lain yang membaca akun harus ditambahkan ke `matcher`, supaya sesinya ikut diperbarui.
+- `proxy.ts` memperbarui sesi hanya di `/dashboard`, `/login`, dan `/register`. Halaman lain yang membaca akun harus ditambahkan di sana.
 - Saat menguji sesi kedaluwarsa, pakai masa berlaku di atas 90 detik. Di bawah itu Supabase selalu menganggap sesi habis.
 - Link lupa password memakai alur "implicit" (token di belakang tanda `#`), supaya bisa dibuka di browser mana pun tanpa mengubah template email Supabase.
 - Admin boleh membaca undangan semua orang lewat RLS. Halaman dashboard harus selalu menyaring `user_id` sendiri (lihat `src/lib/invitations.ts`).

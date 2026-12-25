@@ -14,6 +14,11 @@ export function formatDate(iso: string, timeZone: TimeZone): string {
   }).format(new Date(iso));
 }
 
+/** Contoh: "Senin, 28 Desember 2026 pukul 17.45 WIB" */
+export function formatDateTime(iso: string, timeZone: TimeZone): string {
+  return `${formatDate(iso, timeZone)} pukul ${formatTime(iso, timeZone)} ${ZONE_LABEL[timeZone]}`;
+}
+
 function formatTime(iso: string, timeZone: TimeZone): string {
   return new Intl.DateTimeFormat("id-ID", {
     hour: "2-digit",

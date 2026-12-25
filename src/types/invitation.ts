@@ -7,7 +7,8 @@ export type Person = {
   /** Contoh: "Putri pertama dari" */
   parentsLabel: string;
   parents: string;
-  photoUrl: string;
+  /** Kosong berarti profil tampil tanpa foto */
+  photoUrl?: string;
   /** Nama akun tanpa "@" */
   instagram?: string;
 };

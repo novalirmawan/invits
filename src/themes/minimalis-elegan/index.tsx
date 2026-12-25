@@ -260,14 +260,16 @@ export function MinimalisElegan({
 function PersonProfile({ person }: { person: Person }) {
   return (
     <article className="text-center">
-      <Image
-        src={person.photoUrl}
-        alt={`Foto ${person.nickname}`}
-        width={400}
-        height={500}
-        unoptimized={person.photoUrl.endsWith(".svg")}
-        className="mx-auto aspect-4/5 w-56 rounded-t-full object-cover md:w-64"
-      />
+      {person.photoUrl && (
+        <Image
+          src={person.photoUrl}
+          alt={`Foto ${person.nickname}`}
+          width={400}
+          height={500}
+          unoptimized={person.photoUrl.endsWith(".svg")}
+          className="mx-auto aspect-4/5 w-56 rounded-t-full object-cover md:w-64"
+        />
+      )}
       <h2 className="mt-6 font-minimalis-serif text-3xl leading-tight">
         {person.fullName}
       </h2>

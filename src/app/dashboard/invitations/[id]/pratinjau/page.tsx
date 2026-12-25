@@ -30,7 +30,7 @@ export default async function PreviewStepPage({
         <div className="mt-5 rounded-lg bg-minimalis-kabut p-4">
           <h2 className="font-semibold">Belum lengkap</h2>
           <ul>
-            {missing.map(({ label, path }) => (
+            {missing.map(({ label, path, isRequired }) => (
               <li key={label}>
                 <Link
                   href={`/dashboard/invitations/${id}${path}`}
@@ -38,15 +38,23 @@ export default async function PreviewStepPage({
                 >
                   {label}
                 </Link>
+                {!isRequired && " (tidak wajib)"}
               </li>
             ))}
           </ul>
           <p className="text-sm text-stone-600">
-            Nama dan foto yang kosong diganti contoh untuk sementara.
+            Nama yang kosong diganti contoh untuk sementara. Foto yang kosong
+            tidak ditampilkan.
           </p>
         </div>
       )}
       <PreviewFrame url={previewUrl} />
+      <Link
+        href={`/dashboard/invitations/${id}/terbitkan`}
+        className={`${textLinkClass} mt-4`}
+      >
+        Lanjut ke Terbitkan
+      </Link>
     </>
   );
 }

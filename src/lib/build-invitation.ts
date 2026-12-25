@@ -48,7 +48,7 @@ export function buildInvitation({
   };
 }
 
-/** Nama dan foto yang belum diisi diberi pengganti sementara. */
+/** Nama yang belum diisi diberi pengganti sementara. */
 function toPerson(
   person: PersonContent,
   placeholder: "Wanita" | "Pria",
@@ -60,8 +60,7 @@ function toPerson(
     ...person,
     fullName,
     nickname: person.nickname || person.fullName.split(/\s/)[0] || placeholder,
-    photoUrl:
-      uploadedPhotoUrl ?? `/demo/mempelai-${placeholder.toLowerCase()}.svg`,
+    photoUrl: uploadedPhotoUrl,
   };
 }
 
@@ -95,26 +94,37 @@ function toGift({ id, type, ...gift }: GiftInput): GiftAccount {
     : { id, type, holder, provider, number };
 }
 
-export type MissingItem = { label: string; path: string };
+export type MissingItem = {
+  label: string;
+  path: string;
+  /** Harus diisi sebelum undangan bisa terbit */
+  isRequired: boolean;
+};
 
-/** Isian penting yang masih kosong, beserta halaman untuk mengisinya. */
+/** Isian yang masih kosong, beserta halaman untuk mengisinya. */
 export function getMissingItems({
   content,
   events,
   photos,
 }: Pick<Source, "content" | "events" | "photos">): MissingItem[] {
-  const items: MissingItem[] = [];
-  const people = [
-    ["wanita", content.bride],
-    ["pria", content.groom],
-  ] as const;
-  for (const [label, person] of people) {
-    if (!person.fullName || !person.nickname) {
-      items.push({ label: `Nama mempelai ${label}`, path: "/mempelai" });
-    }
-  }
-  if (events.length === 0) items.push({ label: "Acara", path: "/acara" });
-  if (!photos.bride) items.push({ label: "Foto mempelai wanita", path: "/foto" });
-  if (!photos.groom) items.push({ label: "Foto mempelai pria", path: "/foto" });
-  return items;
+  const candidates: [isFilled: unknown, MissingItem][] = [
+    [
+      content.bride.fullName && content.bride.nickname,
+      { label: "Nama mempelai wanita", path: "/mempelai", isRequired: true },
+    ],
+    [
+      content.groom.fullName && content.groom.nickname,
+      { label: "Nama mempelai pria", path: "/mempelai", isRequired: true },
+    ],
+    [events.length > 0, { label: "Acara", path: "/acara", isRequired: true }],
+    [
+      photos.bride,
+      { label: "Foto mempelai wanita", path: "/foto", isRequired: false },
+    ],
+    [
+      photos.groom,
+      { label: "Foto mempelai pria", path: "/foto", isRequired: false },
+    ],
+  ];
+  return candidates.flatMap(([isFilled, item]) => (isFilled ? [] : [item]));
 }

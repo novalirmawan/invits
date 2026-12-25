@@ -3,6 +3,7 @@
 import type { PostgrestError } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { getMissingItems } from "@/lib/build-invitation";
 import { getCurrentUser } from "@/lib/current-user";
 import { CUSTOM_MUSIC_ID } from "@/lib/custom-music";
 import {
@@ -19,6 +20,7 @@ import {
   parseAccountNumber,
 } from "@/lib/gift-input";
 import { parseInstagram, readContent } from "@/lib/invitation-content";
+import { getMyInvitationSource } from "@/lib/invitations";
 import { SLUG_MAX_LENGTH, SLUG_MIN_LENGTH } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/server";
 
@@ -377,6 +379,29 @@ async function replaceRows(
   if (values.length > 0) {
     const { error } = await supabase.from(table).upsert(values);
     if (error) return { error: saveErrorMessage(error) };
+  }
+
+  revalidatePath("/dashboard", "layout");
+  return { isSaved: true };
+}
+
+/** Terbitkan dengan uji coba 3 hari. Batasnya dijaga fungsi di database. */
+export async function startTrial(id: string): Promise<SaveState> {
+  await getCurrentUser();
+  const source = await getMyInvitationSource(id);
+  if (!source) return { error: "Undangan tidak ditemukan." };
+  if (getMissingItems(source).some(({ isRequired }) => isRequired)) {
+    return { error: "Lengkapi dulu nama mempelai dan acaranya." };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("start_trial", { target: id });
+  if (error?.hint === "trial_used") {
+    return { error: "Uji coba gratis sudah pernah dipakai di akun ini." };
+  }
+  if (error) {
+    console.error("Uji coba gagal dimulai:", error.code, error.message);
+    return { error: "Undangan gagal diterbitkan. Muat ulang, lalu coba lagi." };
   }
 
   revalidatePath("/dashboard", "layout");

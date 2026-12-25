@@ -317,15 +317,17 @@ function PersonProfile({
 }) {
   return (
     <article className={isOffset ? "md:mt-40" : ""}>
-      <Image
-        src={person.photoUrl}
-        alt={`Foto ${person.nickname}`}
-        width={800}
-        height={1000}
-        sizes="(min-width: 768px) 540px, 100vw"
-        unoptimized={person.photoUrl.endsWith(".svg")}
-        className={`aspect-4/5 w-[86%] object-cover md:w-full ${isOffset ? "ml-auto" : ""}`}
-      />
+      {person.photoUrl && (
+        <Image
+          src={person.photoUrl}
+          alt={`Foto ${person.nickname}`}
+          width={800}
+          height={1000}
+          sizes="(min-width: 768px) 540px, 100vw"
+          unoptimized={person.photoUrl.endsWith(".svg")}
+          className={`aspect-4/5 w-[86%] object-cover md:w-full ${isOffset ? "ml-auto" : ""}`}
+        />
+      )}
       <div className={`relative px-5 md:px-0 ${isOffset ? "text-right md:text-left" : ""}`}>
         <h2 className="mt-6 font-mewah-serif text-4xl leading-tight wrap-anywhere md:text-5xl">
           {person.fullName}

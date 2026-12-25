@@ -11,6 +11,7 @@ const steps = [
   { path: "/foto", label: "Foto" },
   { path: "/amplop", label: "Amplop" },
   { path: "/pratinjau", label: "Pratinjau" },
+  { path: "/terbitkan", label: "Terbitkan" },
 ];
 
 export function StepNav({ invitationId }: { invitationId: string }) {

@@ -3,16 +3,10 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { primaryButtonClass, textLinkClass } from "@/components/form-styles";
 import { getCurrentUser } from "@/lib/current-user";
-import { getMyInvitations, type InvitationStatus } from "@/lib/invitations";
+import { describeStatus } from "@/lib/invitation-status";
+import { getMyInvitations } from "@/lib/invitations";
 
 export const metadata: Metadata = { title: "Dashboard | Invits" };
-
-const statusLabels: Record<InvitationStatus, string> = {
-  draft: "Draf, belum terbit",
-  published: "Terbit",
-  suspended: "Dinonaktifkan",
-  expired: "Masa aktif habis",
-};
 
 export default function DashboardPage() {
   return (
@@ -27,6 +21,7 @@ async function Dashboard() {
     getCurrentUser(),
     getMyInvitations(),
   ]);
+  const now = new Date().getTime();
   return (
     <>
       <h1 className="text-2xl font-semibold break-words">
@@ -38,21 +33,21 @@ async function Dashboard() {
         <h2 className="text-lg font-semibold">Undangan saya</h2>
         {invitations.length > 0 ? (
           <ul className="mt-3 divide-y divide-stone-300 border-y border-stone-300">
-            {invitations.map(({ id, title, slug, status }) => (
-              <li key={id}>
+            {invitations.map((invitation) => (
+              <li key={invitation.id}>
                 <Link
-                  href={`/dashboard/invitations/${id}`}
+                  href={`/dashboard/invitations/${invitation.id}`}
                   className="flex items-center justify-between gap-4 py-4"
                 >
                   <span className="min-w-0">
                     <span className="block font-medium break-words">
-                      {title}
+                      {invitation.title}
                     </span>
                     <span className="block text-sm break-words text-stone-600">
-                      /{slug}
+                      /{invitation.slug}
                     </span>
                     <span className="block text-sm text-stone-600">
-                      {statusLabels[status]}
+                      {describeStatus(invitation, now)}
                     </span>
                   </span>
                   <span className="shrink-0 underline underline-offset-4">

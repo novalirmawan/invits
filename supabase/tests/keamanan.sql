@@ -210,6 +210,42 @@ select uji.baris('fungsi server boleh mengisi kolom terkunci', 1, 'select uji.fu
 select uji.baris('tema nonaktif tersembunyi', 1, 'select * from public.themes');
 select uji.baris('A tetap bisa mengedit setelah terbit', 1, $$update public.invitations set title = 'Baru'$$);
 
+-- ===== Uji coba 3 hari dan halaman tamu =====
+reset role;
+insert into public.invitations (id, user_id, slug, theme_id) values
+  ('aa000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000000', 'uji-satu', 'minimalis-elegan'),
+  ('aa000000-0000-0000-0000-000000000002', 'a0000000-0000-0000-0000-000000000000', 'uji-dua', 'minimalis-elegan');
+set role anon;
+set request.jwt.claims = '';
+select uji.ditolak('pengunjung memulai uji coba', $$select public.start_trial('aa000000-0000-0000-0000-000000000001')$$);
+select uji.baris('draf dianggap tidak ada', 0, $$select * from public.get_invitation_route('uji-satu')$$);
+select uji.baris('isi draf tidak terbaca', 0, $$select 1 where public.get_public_invitation('uji-satu') is not null$$);
+set role authenticated;
+set request.jwt.claims = '{"sub":"b0000000-0000-0000-0000-000000000000"}';
+select uji.ditolak('B menerbitkan undangan A', $$select public.start_trial('aa000000-0000-0000-0000-000000000001')$$, 'P0001');
+select uji.baris('kegagalan tidak memakai jatah B', 1, $$select 1 from public.profiles where trial_used_at is null$$);
+set request.jwt.claims = '{"sub":"a0000000-0000-0000-0000-000000000000"}';
+select uji.baris('A memulai uji coba', 1, $$select public.start_trial('aa000000-0000-0000-0000-000000000001')$$);
+select uji.baris('masa aktif tepat 72 jam', 1, $$select 1 from public.invitations where slug = 'uji-satu' and status = 'published' and expires_at = trial_started_at + interval '72 hours'$$);
+select uji.ditolak('uji coba kedua di undangan lain', $$select public.start_trial('aa000000-0000-0000-0000-000000000002')$$, 'P0001');
+select uji.ditolak('uji coba kedua di undangan yang sama', $$select public.start_trial('aa000000-0000-0000-0000-000000000001')$$, 'P0001');
+select uji.baris('A menghapus undangan uji coba', 1, $$delete from public.invitations where slug = 'uji-satu'$$);
+select uji.ditolak('uji coba lagi setelah menghapus', $$select public.start_trial('aa000000-0000-0000-0000-000000000002')$$, 'P0001');
+reset role;
+update public.invitations set status = 'published', expires_at = now() + interval '1 hour' where slug = 'uji-dua';
+set role anon;
+select uji.baris('undangan aktif terbaca', 1, $$select 1 from public.get_invitation_route('uji-dua') where is_active$$);
+select uji.baris('tidak membocorkan pemilik', 0, $$select 1 where public.get_public_invitation('uji-dua')::text like '%a0000000%' or public.get_public_invitation('uji-dua') ?| array['user_id','id','status','expires_at','guests','rsvps']$$);
+reset role;
+update public.invitations set expires_at = now() where slug = 'uji-dua';
+set role anon;
+select uji.baris('masa aktif habis: isi tertutup', 0, $$select 1 where public.get_public_invitation('uji-dua') is not null$$);
+select uji.baris('masa aktif habis: tidak aktif', 1, $$select 1 from public.get_invitation_route('uji-dua') where not is_active$$);
+reset role;
+update public.invitations set status = 'suspended', expires_at = now() + interval '1 day' where slug = 'uji-dua';
+set role anon;
+select uji.baris('dinonaktifkan: isi tertutup', 0, $$select 1 where public.get_public_invitation('uji-dua') is not null$$);
+
 -- ===== Pagar menyeluruh =====
 reset role;
 select uji.baris('semua tabel public memakai RLS', 0,

@@ -23,7 +23,7 @@ begin
 
   begin
     -- Persiapan: kedua akun dianggap pelanggan biasa, dan A punya undangan.
-    update public.profiles set role = 'user' where id in (a, b);
+    update public.profiles set role = 'user', trial_used_at = null where id in (a, b);
     insert into public.invitations (id, user_id, slug, theme_id)
       values (inv, a, 'uji-' || left(inv::text, 8), 'minimalis-elegan');
     insert into public.events (invitation_id, name, starts_at) values (inv, 'Uji', now());
@@ -64,7 +64,11 @@ begin
         (26, '-', 'Tanpa akun: mengunggah foto', 'ditolak', 'insert into storage.objects (bucket_id, name) values (''photos'', $1 || ''/'' || gen_random_uuid() || ''.jpg'')'),
         (27, 'A', 'Akun A mengunggah musik undangannya', '1', 'insert into storage.objects (bucket_id, name) values (''music'', $1 || ''/'' || gen_random_uuid() || ''.mp3'')'),
         (28, 'B', 'Akun B mengunggah musik ke folder A', 'ditolak', 'insert into storage.objects (bucket_id, name) values (''music'', $1 || ''/'' || gen_random_uuid() || ''.mp3'')'),
-        (29, '-', 'Tanpa akun: mengunggah musik', 'ditolak', 'insert into storage.objects (bucket_id, name) values (''music'', $1 || ''/'' || gen_random_uuid() || ''.mp3'')')
+        (29, '-', 'Tanpa akun: mengunggah musik', 'ditolak', 'insert into storage.objects (bucket_id, name) values (''music'', $1 || ''/'' || gen_random_uuid() || ''.mp3'')'),
+        (30, 'B', 'Akun B menerbitkan undangan A', 'Undangan tidak ditemukan atau bukan draf', 'select public.start_trial($1)'),
+        (31, 'A', 'Akun A memulai uji coba', '1', 'select public.start_trial($1)'),
+        (32, 'A', 'Akun A memulai uji coba kedua', 'Uji coba sudah pernah dipakai', 'select public.start_trial($1)'),
+        (33, '-', 'Tanpa akun: memulai uji coba', 'ditolak', 'select public.start_trial($1)')
       ) as daftar (nomor, pelaku, nama, harapan, perintah)
       order by nomor
     loop
@@ -97,12 +101,12 @@ begin
   select count(*) into jumlah from pg_class
     where relnamespace = 'public'::regnamespace and relkind in ('r', 'p')
       and not relrowsecurity;
-  hasil := hasil || jsonb_build_object('nomor', 30,
+  hasil := hasil || jsonb_build_object('nomor', 34,
     'nama', 'Tabel tanpa Row Level Security', 'lolos', jumlah = 0,
     'harapan', '0', 'dapat', jumlah::text);
 
   select count(*) into jumlah from public.invitations where id = inv;
-  hasil := hasil || jsonb_build_object('nomor', 31,
+  hasil := hasil || jsonb_build_object('nomor', 35,
     'nama', 'Sisa data uji', 'lolos', jumlah = 0,
     'harapan', '0', 'dapat', jumlah::text);
 

@@ -1,13 +1,18 @@
 import "server-only";
 import { cache } from "react";
 import { getCurrentUser } from "./current-user";
-import { customMusicUrl } from "./custom-music";
-import { type EventInput, toLocal } from "./event-input";
+import type { EventInput } from "./event-input";
 import type { GiftInput } from "./gift-input";
 import { type InvitationContent, readContent } from "./invitation-content";
+import {
+  type EventRow,
+  toCustomMusic,
+  toEventInput,
+  toGiftInput,
+} from "./invitation-rows";
 import type { InvitationPhotos } from "./photos";
 import { createClient } from "./supabase/server";
-import type { Music, TimeZone } from "@/types/invitation";
+import type { Music } from "@/types/invitation";
 
 export type InvitationStatus = "draft" | "published" | "suspended" | "expired";
 
@@ -18,6 +23,8 @@ export type InvitationSummary = {
   status: InvitationStatus;
   themeId: string;
   musicId: string | null;
+  trialStartedAt: string | null;
+  expiresAt: string | null;
 };
 
 type InvitationRow = {
@@ -27,9 +34,12 @@ type InvitationRow = {
   status: InvitationStatus;
   theme_id: string;
   music_id: string | null;
+  trial_started_at: string | null;
+  expires_at: string | null;
 };
 
-const summaryColumns = "id, title, slug, status, theme_id, music_id";
+const summaryColumns =
+  "id, title, slug, status, theme_id, music_id, trial_started_at, expires_at";
 
 function toSummary(row: InvitationRow): InvitationSummary {
   return {
@@ -39,6 +49,8 @@ function toSummary(row: InvitationRow): InvitationSummary {
     status: row.status,
     themeId: row.theme_id,
     musicId: row.music_id,
+    trialStartedAt: row.trial_started_at,
+    expiresAt: row.expires_at,
   };
 }
 
@@ -95,18 +107,6 @@ export async function getMyInvitationContent(
   return readContent(data.content);
 }
 
-type EventRow = {
-  id: string;
-  name: string;
-  starts_at: string;
-  ends_at: string | null;
-  time_zone: TimeZone;
-  venue: string;
-  address: string;
-  maps_url: string | null;
-  is_main: boolean;
-};
-
 /** Berurutan menurut waktu. `null` kalau undangannya bukan milik akun ini. */
 export async function getMyEvents(id: string): Promise<EventInput[] | null> {
   const invitation = await getMyInvitation(id);
@@ -124,21 +124,7 @@ export async function getMyEvents(id: string): Promise<EventInput[] | null> {
     .overrideTypes<EventRow[], { merge: false }>();
   if (error) throw new Error(`Acara gagal dibaca: ${error.message}`);
 
-  return data.map((row) => {
-    const start = toLocal(row.starts_at, row.time_zone);
-    return {
-      id: row.id,
-      name: row.name,
-      date: start.date,
-      startTime: start.time,
-      endTime: row.ends_at ? toLocal(row.ends_at, row.time_zone).time : "",
-      timeZone: row.time_zone,
-      venue: row.venue,
-      address: row.address,
-      mapsUrl: row.maps_url ?? "",
-      isMain: row.is_main,
-    };
-  });
+  return data.map(toEventInput);
 }
 
 /** `null` kalau undangannya bukan milik akun ini. */
@@ -180,12 +166,7 @@ export async function getMyGifts(id: string): Promise<GiftInput[] | null> {
     .order("sort_order")
     .order("created_at");
   if (error) throw new Error(`Amplop gagal dibaca: ${error.message}`);
-  return data.map((row) => ({
-    ...row,
-    provider: row.provider ?? "",
-    number: row.number ?? "",
-    address: row.address ?? "",
-  }));
+  return data.map(toGiftInput);
 }
 
 /** Semua isian untuk ditampilkan. `null` kalau bukan milik akun ini. */
@@ -215,11 +196,7 @@ export async function getMyCustomMusic(id: string): Promise<Music | undefined> {
     .eq("id", invitation.id)
     .single();
   if (error) throw new Error(`Musik gagal dibaca: ${error.message}`);
-  if (!data.custom_music_path) return undefined;
-  return {
-    title: data.custom_music_title,
-    url: customMusicUrl(data.custom_music_path),
-  };
+  return toCustomMusic(data);
 }
 
 async function getMusic(id: string | null): Promise<Music | undefined> {
@@ -233,6 +210,19 @@ async function getMusic(id: string | null): Promise<Music | undefined> {
   if (error) throw new Error(`Musik gagal dibaca: ${error.message}`);
   // Kosong kalau musiknya sudah dimatikan admin.
   return data ?? undefined;
+}
+
+/** Uji coba gratis hanya 1 kali per akun. */
+export async function hasUsedTrial(): Promise<boolean> {
+  const user = await getCurrentUser();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("trial_used_at")
+    .eq("id", user.id)
+    .single();
+  if (error) throw new Error(`Profil gagal dibaca: ${error.message}`);
+  return data.trial_used_at !== null;
 }
 
 export type ThemeOption = { id: string; name: string };
