@@ -5,6 +5,7 @@ import type { SaveState } from "@/app/dashboard/invitations/actions";
 import { inputClass, textLinkClass } from "@/components/form-styles";
 import { type GiftInput, giftLimits, giftTypes } from "@/lib/gift-input";
 import { SaveBar } from "./save-bar";
+import { SuggestField } from "./suggest-field";
 import { TextField } from "./text-field";
 
 type Props = {
@@ -104,7 +105,7 @@ export function GiftsForm({ action, gifts: savedGifts, next }: Props) {
                 </>
               ) : (
                 <>
-                  <TextField
+                  <SuggestField
                     label={isBank ? "Nama bank" : "Nama e-wallet"}
                     placeholder={isBank ? "BCA" : "GoPay"}
                     suggestions={giftTypes[gift.type].suggestions}

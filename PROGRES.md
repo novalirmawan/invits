@@ -72,3 +72,4 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - Untuk 3H: jumlah undangan per akun belum dibatasi, jadi satu akun masih bisa memenuhi penyimpanan lewat banyak undangan.
 - Untuk Milestone 5: sebut tanggung jawab hak cipta lagu di syarat layanan.
 - Batas 10 acara dan 10 amplop dijaga di server aplikasi, belum di database.
+- Kolom dengan saran memakai `suggest-field.tsx`, bukan `<datalist>`, karena bentuk dan cara membuka `<datalist>` berbeda di setiap browser.
