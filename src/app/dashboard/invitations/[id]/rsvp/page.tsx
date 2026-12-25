@@ -1,0 +1,172 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { RsvpControls } from "@/components/dashboard/rsvp-controls";
+import { textLinkClass } from "@/components/form-styles";
+import { formatDateTime } from "@/lib/format-date";
+import { parseGuestName } from "@/lib/guest-name";
+import { getMyInvitation } from "@/lib/invitations";
+import {
+  getMyRsvps,
+  getRsvpTotals,
+  isRsvpFilter,
+  RSVPS_PER_PAGE,
+  type RsvpFilter,
+  rsvpFilters,
+  type RsvpRow,
+} from "@/lib/rsvp-recap";
+
+export const metadata: Metadata = { title: "RSVP | Invits" };
+
+export default async function RsvpPage({
+  params,
+  searchParams,
+}: PageProps<"/dashboard/invitations/[id]/rsvp">) {
+  const [{ id }, query] = await Promise.all([params, searchParams]);
+  const filter = isRsvpFilter(query.tampil) ? query.tampil : "semua";
+  const page = Math.min(Math.max(1, Math.floor(Number(query.halaman)) || 1), 999);
+
+  const invitation = await getMyInvitation(id);
+  if (!invitation) notFound();
+  const [totals, list] = await Promise.all([
+    getRsvpTotals([invitation.id]),
+    getMyRsvps(id, filter, page),
+  ]);
+  if (!list) notFound();
+
+  const total = totals.get(invitation.id);
+  if (!total) {
+    return (
+      <div className="mt-6 max-w-lg">
+        <h2 className="text-lg font-semibold">Belum ada jawaban</h2>
+        <p className="mt-2">
+          {invitation.status === "draft"
+            ? "Tamu bisa mengirim jawaban setelah undangan terbit."
+            : "Jawaban dan ucapan tamu akan muncul di sini."}
+        </p>
+      </div>
+    );
+  }
+
+  const base = `/dashboard/invitations/${id}/rsvp`;
+  const link = (nextFilter: RsvpFilter, nextPage = 1) => {
+    const next = new URLSearchParams();
+    if (nextFilter !== "semua") next.set("tampil", nextFilter);
+    if (nextPage > 1) next.set("halaman", String(nextPage));
+    return next.size > 0 ? `${base}?${next}` : base;
+  };
+  const lastPage = Math.ceil(list.total / RSVPS_PER_PAGE);
+
+  return (
+    <div className="mt-6 max-w-2xl">
+      <p className="text-xl font-semibold">
+        {total.hadir.people} orang akan datang
+      </p>
+      <dl className="mt-4 divide-y divide-stone-300 border-y border-stone-300">
+        <TotalRow label="Hadir" {...total.hadir} />
+        <TotalRow label="Ragu" {...total.ragu} />
+        <TotalRow label="Tidak hadir" {...total["tidak-hadir"]} />
+      </dl>
+
+      <h2 className="mt-10 text-lg font-semibold">Jawaban dan ucapan</h2>
+      <nav aria-label="Saring jawaban" className="mt-1">
+        <ul className="flex flex-wrap gap-x-5">
+          {Object.entries(rsvpFilters).map(([key, label]) => (
+            <li key={key}>
+              <Link
+                href={link(key as RsvpFilter)}
+                aria-current={key === filter ? "true" : undefined}
+                scroll={false}
+                className="inline-flex min-h-11 items-center underline underline-offset-4 aria-current:font-semibold aria-current:no-underline"
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {list.rows.length > 0 ? (
+        <ul className="mt-2 divide-y divide-stone-300 border-y border-stone-300">
+          {list.rows.map((row) => (
+            <Answer key={row.id} row={row} />
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-3">Tidak ada jawaban di bagian ini.</p>
+      )}
+
+      {(page > 1 || page < lastPage) && (
+        <nav
+          aria-label="Halaman jawaban"
+          className="mt-4 flex flex-wrap items-center gap-x-5"
+        >
+          {page > 1 && (
+            <Link href={link(filter, page - 1)} className={textLinkClass}>
+              Lebih baru
+            </Link>
+          )}
+          {lastPage > 0 && (
+            <span>
+              Halaman {page} dari {lastPage}
+            </span>
+          )}
+          {page < lastPage && (
+            <Link href={link(filter, page + 1)} className={textLinkClass}>
+              Lebih lama
+            </Link>
+          )}
+        </nav>
+      )}
+    </div>
+  );
+}
+
+function TotalRow({
+  label,
+  answers,
+  people,
+}: {
+  label: string;
+  answers: number;
+  people: number;
+}) {
+  return (
+    <div className="flex justify-between gap-4 py-3">
+      <dt>{label}</dt>
+      <dd className="text-right">
+        {answers} jawaban{people > 0 && `, ${people} orang`}
+      </dd>
+    </div>
+  );
+}
+
+function Answer({ row }: { row: RsvpRow }) {
+  const name = parseGuestName(row.name) ?? "Tamu";
+  return (
+    <li className="py-4">
+      <p className="wrap-anywhere">
+        <strong>{name}</strong>
+      </p>
+      <p className="text-sm text-stone-600">
+        {rsvpFilters[row.attendance]}
+        {row.guest_count > 0 && `, ${row.guest_count} orang`} ·{" "}
+        {formatDateTime(row.created_at, "Asia/Jakarta")}
+      </p>
+      {row.message && (
+        <p className="mt-2 whitespace-pre-line wrap-anywhere">{row.message}</p>
+      )}
+      {!row.is_visible && (
+        <p className="mt-2 text-sm font-semibold">
+          Ucapan disembunyikan dari tamu
+        </p>
+      )}
+      <RsvpControls
+        id={row.id}
+        name={name}
+        hasMessage={row.message !== ""}
+        isVisible={row.is_visible}
+      />
+    </li>
+  );
+}

@@ -45,7 +45,7 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 Keputusan: link pribadi berisi kode pendek supaya jawaban tidak ganda, tamu tanpa kode tetap bisa mengisi, nomor WhatsApp tamu tidak disimpan, ucapan langsung tampil tanpa persetujuan, dan maksimal 1.000 tamu per undangan.
 
 - [x] **4A: RSVP asli.** Jawaban tersimpan dan bisa diubah dari HP yang sama. Ucapan tampil 20 sekaligus. Spam dibatasi di database: 20 kiriman per 10 menit dari satu alamat internet, dan 2.000 jawaban per undangan. **Jalankan `20261225040000_rsvp.sql` di Supabase.**
-- [ ] **4B: Rekap dan ucapan.** Menu RSVP di dashboard: jumlah hadir, sembunyikan, dan hapus ucapan.
+- [x] **4B: Rekap dan ucapan.** Menu RSVP di dashboard: jumlah jawaban dan orang, saringan, 30 jawaban per halaman, serta sembunyikan dan hapus. Daftar undangan menampilkan jumlah orang yang akan datang.
 - [ ] **4C: Daftar tamu.** Tambah satu per satu atau tempel banyak nama, dengan grup (perlu SQL).
 - [ ] **4D: Kirim WhatsApp.** Link pribadi per tamu dan pesan yang bisa diubah (perlu SQL).
 - [ ] **4E: Pemeriksaan akhir.**
@@ -82,3 +82,4 @@ Keputusan: link pribadi berisi kode pendek supaya jawaban tidak ganda, tamu tanp
 - Lagu dikirim browser langsung ke Supabase dengan izin sekali pakai, karena Vercel membatasi kiriman ke server sekitar 4,5 MB.
 - Untuk Milestone 5: sebut tanggung jawab hak cipta lagu di syarat layanan.
 - Kolom dengan saran memakai `suggest-field.tsx`, bukan `<datalist>`, karena bentuk dan cara membuka `<datalist>` berbeda di setiap browser.
+- Supabase mengirim paling banyak 1.000 baris untuk setiap permintaan. Data yang bisa lebih banyak harus diambil bertahap, seperti di `src/lib/rsvp-recap.ts`.

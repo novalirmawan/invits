@@ -5,6 +5,7 @@ import { primaryButtonClass, textLinkClass } from "@/components/form-styles";
 import { getCurrentUser } from "@/lib/current-user";
 import { describeStatus } from "@/lib/invitation-status";
 import { getMyInvitations } from "@/lib/invitations";
+import { getRsvpTotals } from "@/lib/rsvp-recap";
 
 export const metadata: Metadata = { title: "Dashboard | Invits" };
 
@@ -21,6 +22,7 @@ async function Dashboard() {
     getCurrentUser(),
     getMyInvitations(),
   ]);
+  const totals = await getRsvpTotals(invitations.map(({ id }) => id));
   const now = new Date().getTime();
   return (
     <>
@@ -49,6 +51,12 @@ async function Dashboard() {
                     <span className="block text-sm text-stone-600">
                       {describeStatus(invitation, now)}
                     </span>
+                    {totals.has(invitation.id) && (
+                      <span className="block text-sm text-stone-600">
+                        RSVP: {totals.get(invitation.id)!.hadir.people} orang
+                        akan datang
+                      </span>
+                    )}
                   </span>
                   <span className="shrink-0 underline underline-offset-4">
                     Edit
