@@ -32,7 +32,7 @@ begin
     insert into public.gallery_items (invitation_id, image_path) values (inv, inv || '/' || gen_random_uuid() || '.jpg');
     insert into public.gift_accounts (invitation_id, type, holder, provider, account_number)
       values (inv, 'bank', 'Uji', 'Bank Contoh', '1');
-    insert into public.guests (invitation_id, name) values (inv, 'Tamu Uji');
+    insert into public.guests (invitation_id, name, code) values (inv, 'Tamu Uji', 'KodeUji1');
     insert into public.rsvps (invitation_id, name, attendance) values (inv, 'Tamu Uji', 'hadir');
 
     -- harapan: jumlah baris, atau 'ditolak'.
@@ -72,7 +72,15 @@ begin
         (32, 'A', 'Akun A memulai uji coba kedua', 'Uji coba sudah pernah dipakai', 'select public.start_trial($1)'),
         (33, '-', 'Tanpa akun: memulai uji coba', 'ditolak', 'select public.start_trial($1)'),
         (36, '-', 'Tanpa akun: mengirim RSVP ke undangan aktif', '1', 'select public.submit_rsvp(''uji-'' || left($1::text, 8), repeat(''k'', 32), ''Tamu'', ''hadir'', 1, ''Selamat'')'),
-        (37, '-', 'Tanpa akun: membaca ucapan yang tampil', '1', 'select * from public.get_public_wishes(''uji-'' || left($1::text, 8))')
+        (37, '-', 'Tanpa akun: membaca ucapan yang tampil', '1', 'select * from public.get_public_wishes(''uji-'' || left($1::text, 8))'),
+        (38, '-', 'Tanpa akun: menjawab lewat link pribadi', '1', 'select public.submit_rsvp(''uji-'' || left($1::text, 8), repeat(''m'', 32), ''Tamu'', ''hadir'', 2, '''', ''KodeUji1'')'),
+        (39, '-', 'Tanpa akun: menjawab lagi dari HP lain', '1', 'select public.submit_rsvp(''uji-'' || left($1::text, 8), repeat(''n'', 32), ''Tamu'', ''ragu'', 1, '''', ''KodeUji1'')'),
+        (40, 'A', 'Dua jawaban itu tercatat satu', '1', 'select 1 from public.rsvps where invitation_id = $1 and guest_id is not null'),
+        (41, 'B', 'Akun B mengubah tamu A', '0', 'update public.guests set name = ''X'' where invitation_id = $1'),
+        (42, 'B', 'Akun B menyembunyikan ucapan A', '0', 'update public.rsvps set is_visible = false where invitation_id = $1'),
+        (43, 'B', 'Akun B menghapus RSVP A', '0', 'delete from public.rsvps where invitation_id = $1'),
+        (44, 'A', 'Akun A mengganti kode tamu', 'ditolak', 'update public.guests set code = ''Diganti1'' where invitation_id = $1'),
+        (45, '-', 'Tanpa akun: membaca RSVP', 'ditolak', 'select 1 from public.rsvps')
       ) as daftar (nomor, pelaku, nama, harapan, perintah)
       order by nomor
     loop

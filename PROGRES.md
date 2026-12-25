@@ -48,7 +48,7 @@ Keputusan: link pribadi berisi kode pendek supaya jawaban tidak ganda, tamu tanp
 - [x] **4B: Rekap dan ucapan.** Menu RSVP di dashboard: jumlah jawaban dan orang, saringan, 30 jawaban per halaman, serta sembunyikan dan hapus. Daftar undangan menampilkan jumlah orang yang akan datang.
 - [x] **4C: Daftar tamu.** Satu kotak untuk satu atau banyak nama, dengan grup, pencarian, ubah, dan hapus. Maksimal 1.000 tamu per undangan, dijaga database. **Jalankan `20261225050000_daftar_tamu.sql` di Supabase.**
 - [x] **4D: Kirim WhatsApp.** Setiap tamu punya link pribadi berkode (`?to=...&k=...`), tombol **Kirim**, dan tanda sudah dikirimi. Kalimat pesannya bisa diubah. Jawaban dengan kode yang sama selalu memperbarui satu jawaban. **Jalankan `20261225060000_kirim_whatsapp.sql` di Supabase.**
-- [ ] **4E: Pemeriksaan akhir.**
+- [x] **4E: Pemeriksaan akhir.** Semua uji lama dijalankan ulang, ditambah spam serentak, satu link dijawab 8 HP bersamaan, nama kembar, dan upaya membaca atau mengubah tamu orang lain. Tidak ada celah baru. `uji-di-supabase.sql` sekarang berisi 45 pemeriksaan. Nilai Lighthouse dengan 1.500 jawaban: kecepatan 95-96, aksesibilitas 100.
 
 ## Catatan
 
