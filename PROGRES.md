@@ -31,7 +31,7 @@
 Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang sulit ditebak, alamat link boleh diubah setelah terbit dengan peringatan, dan RSVP baru tampil di undangan asli pada Milestone 4.
 
 - [x] **3A: Undangan baru.** Nama, alamat link, tema, dan musik, plus daftar undangan di dashboard.
-- [ ] **3B: Data mempelai,** kata pembuka, dan kisah cinta.
+- [x] **3B: Data mempelai,** kata pembuka dan penutup, dan kisah cinta (maksimal 10 cerita). Ada menu langkah di halaman edit.
 - [ ] **3C: Jadwal acara.**
 - [ ] **3D: Pratinjau.**
 - [ ] **3E: Foto** (perlu SQL).
@@ -55,3 +55,4 @@ Keputusan: galeri maksimal 10 foto (dijaga database), foto beralamat acak yang s
 - Admin boleh membaca undangan semua orang lewat RLS. Halaman dashboard harus selalu menyaring `user_id` sendiri (lihat `src/lib/invitations.ts`).
 - React mengosongkan formulir setelah `action` selesai, termasuk pilihan radio dan select. Formulir edit mengirim sendiri lewat `onSubmit` (lihat `basics-form.tsx`).
 - Belum ada tombol hapus undangan.
+- Kolom `content` bisa ditulis bebas oleh pemiliknya lewat API. Selalu baca lewat `readContent()` di `src/lib/invitation-content.ts`, termasuk nanti di `/[slug]`.

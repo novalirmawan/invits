@@ -1,8 +1,8 @@
 "use client";
 
 import { startTransition, useActionState, useState } from "react";
-import type { BasicsState } from "@/app/dashboard/invitations/actions";
-import { inputClass, primaryButtonClass } from "@/components/form-styles";
+import type { SaveState } from "@/app/dashboard/invitations/actions";
+import { inputClass } from "@/components/form-styles";
 import type {
   InvitationSummary,
   MusicOption,
@@ -10,9 +10,10 @@ import type {
 } from "@/lib/invitations";
 import { SLUG_MAX_LENGTH, SLUG_MIN_LENGTH, toSlug } from "@/lib/slug";
 import { MusicPreview } from "./music-preview";
+import { SaveBar } from "./save-bar";
 
 type Props = {
-  action: (state: BasicsState, formData: FormData) => Promise<BasicsState>;
+  action: (state: SaveState, formData: FormData) => Promise<SaveState>;
   themes: ThemeOption[];
   music: MusicOption[];
   /** Kosong berarti undangan baru */
@@ -21,6 +22,7 @@ type Props = {
 
 export function BasicsForm({ action, themes, music, invitation }: Props) {
   const [state, formAction, isPending] = useActionState(action, {});
+  const [isDirty, setIsDirty] = useState(false);
   const [title, setTitle] = useState(invitation?.title ?? "");
   const [slug, setSlug] = useState(invitation?.slug ?? "");
   // Alamat mengikuti nama, sampai pengguna mengubahnya sendiri.
@@ -38,11 +40,13 @@ export function BasicsForm({ action, themes, music, invitation }: Props) {
   return (
     <form
       action={formAction}
+      onChange={() => setIsDirty(true)}
       onSubmit={(event) => {
         // Dikirim sendiri, karena React mengosongkan formulir setelah "action"
         // selesai, termasuk pilihan tema dan musik.
         event.preventDefault();
         const formData = new FormData(event.currentTarget);
+        setIsDirty(false);
         startTransition(() => formAction(formData));
       }}
       className="mt-8 max-w-lg space-y-7"
@@ -158,25 +162,18 @@ export function BasicsForm({ action, themes, music, invitation }: Props) {
         )}
       </div>
 
-      <div>
-        <p role="alert" className="mb-3 text-red-800 empty:hidden">
-          {state.error}
-        </p>
-        <button
-          type="submit"
-          disabled={isPending}
-          className={`${primaryButtonClass} w-full sm:w-auto`}
-        >
-          {isPending
-            ? "Menyimpan…"
-            : invitation
-              ? "Simpan Perubahan"
-              : "Buat Undangan"}
-        </button>
-        <p role="status" className="mt-3 empty:hidden">
-          {state.isSaved && !isPending && "Perubahan tersimpan."}
-        </p>
-      </div>
+      <SaveBar
+        state={state}
+        isPending={isPending}
+        isDirty={isDirty}
+        label={invitation ? "Simpan Perubahan" : "Buat Undangan"}
+        next={
+          invitation && {
+            href: `/dashboard/invitations/${invitation.id}/mempelai`,
+            label: "Mempelai",
+          }
+        }
+      />
     </form>
   );
 }

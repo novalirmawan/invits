@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { getCurrentUser } from "./current-user";
+import { type InvitationContent, readContent } from "./invitation-content";
 import { createClient } from "./supabase/server";
 
 export type InvitationStatus = "draft" | "published" | "suspended" | "expired";
@@ -71,6 +72,23 @@ export const getMyInvitation = cache(
     return data ? toSummary(data) : null;
   },
 );
+
+/** `null` kalau tidak ada atau milik akun lain. */
+export async function getMyInvitationContent(
+  id: string,
+): Promise<InvitationContent | null> {
+  const invitation = await getMyInvitation(id);
+  if (!invitation) return null;
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("invitations")
+    .select("content")
+    .eq("id", invitation.id)
+    .single();
+  if (error) throw new Error(`Isi undangan gagal dibaca: ${error.message}`);
+  return readContent(data.content);
+}
 
 export type ThemeOption = { id: string; name: string };
 export type MusicOption = { id: string; title: string; url: string };
