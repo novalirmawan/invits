@@ -55,7 +55,8 @@ export function GuestForm({ invitationId, groupSuggestions }: Props) {
         onChange={setGroup}
         suggestions={groupSuggestions}
         maxLength={MAX_GROUP_LENGTH}
-        placeholder="Keluarga"
+        placeholder="Contoh: Teman SMA"
+        hint="Ketik nama grup sendiri, atau pilih dari saran."
       />
       <div>
         <p role="alert" className="mb-3 text-red-800 wrap-anywhere empty:hidden">

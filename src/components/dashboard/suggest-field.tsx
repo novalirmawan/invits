@@ -11,6 +11,7 @@ type Props = {
   suggestions: string[];
   maxLength?: number;
   placeholder?: string;
+  hint?: string;
   isRequired?: boolean;
 };
 
@@ -25,6 +26,7 @@ export function SuggestField({
   suggestions,
   maxLength,
   placeholder,
+  hint,
   isRequired = false,
 }: Props) {
   const id = useId();
@@ -95,10 +97,16 @@ export function SuggestField({
   }, [active]);
 
   return (
-    <div className="relative">
+    <div>
       <label htmlFor={id} className="font-medium">
         {label}
       </label>
+      {/* Di atas kolom, supaya tidak tertutup daftar yang terbuka. */}
+      {hint && (
+        <p id={`${id}-hint`} className="text-sm text-stone-600">
+          {hint}
+        </p>
+      )}
       <div className="relative">
         <input
           id={id}
@@ -110,6 +118,7 @@ export function SuggestField({
             isListVisible && active >= 0 ? `${id}-${active}` : undefined
           }
           autoComplete="off"
+          aria-describedby={hint && `${id}-hint`}
           value={value}
           required={isRequired}
           maxLength={maxLength}
@@ -140,32 +149,32 @@ export function SuggestField({
             strokeLinejoin="round"
           />
         </svg>
+        <ul
+          ref={listRef}
+          id={`${id}-list`}
+          role="listbox"
+          aria-label={label}
+          hidden={!isListVisible}
+          // Kolom tetap aktif saat daftar ditekan atau digulir.
+          onMouseDown={(event) => event.preventDefault()}
+          className="absolute inset-x-0 top-full z-20 mt-1.5 max-h-60 overflow-y-auto overscroll-contain rounded-lg border border-stone-400 bg-white py-1 shadow-lg"
+        >
+          {options.map((option, index) => (
+            <li
+              key={option}
+              id={`${id}-${index}`}
+              role="option"
+              aria-selected={option === value}
+              onClick={() => pick(option)}
+              className={`flex min-h-11 cursor-pointer items-center px-3.5 hover:bg-minimalis-kabut aria-selected:font-semibold ${
+                index === active ? "bg-minimalis-kabut" : ""
+              }`}
+            >
+              {option}
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul
-        ref={listRef}
-        id={`${id}-list`}
-        role="listbox"
-        aria-label={label}
-        hidden={!isListVisible}
-        // Kolom tetap aktif saat daftar ditekan atau digulir.
-        onMouseDown={(event) => event.preventDefault()}
-        className="absolute inset-x-0 top-full z-20 mt-1.5 max-h-60 overflow-y-auto overscroll-contain rounded-lg border border-stone-400 bg-white py-1 shadow-lg"
-      >
-        {options.map((option, index) => (
-          <li
-            key={option}
-            id={`${id}-${index}`}
-            role="option"
-            aria-selected={option === value}
-            onClick={() => pick(option)}
-            className={`flex min-h-11 cursor-pointer items-center px-3.5 hover:bg-minimalis-kabut aria-selected:font-semibold ${
-              index === active ? "bg-minimalis-kabut" : ""
-            }`}
-          >
-            {option}
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

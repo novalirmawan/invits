@@ -179,6 +179,7 @@ function GuestItem({
             onChange={(group) => setDraft({ ...draft, group })}
             suggestions={groupSuggestions}
             maxLength={MAX_GROUP_LENGTH}
+            hint="Ketik nama grup sendiri, atau pilih dari saran."
           />
           {errorText}
           <div className="flex flex-wrap items-center gap-x-5">
