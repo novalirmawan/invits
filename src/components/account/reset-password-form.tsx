@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useActionState, useEffect, useSyncExternalStore } from "react";
 import { resetPassword } from "@/app/(akun)/actions";
+import { noticeClass, textLinkClass } from "@/components/form-styles";
 import { FormError, PasswordField, SubmitButton } from "./fields";
 
-const linkClass =
-  "mt-3 inline-flex min-h-11 items-center underline underline-offset-4";
+const linkClass = `${textLinkClass} mt-3`;
 
 function subscribeToHash(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
@@ -32,7 +32,7 @@ export function ResetPasswordForm() {
 
   if (state.isDone) {
     return (
-      <div role="status" className="mt-8 rounded-lg bg-minimalis-kabut p-5">
+      <div role="status" className={`${noticeClass} mt-7`}>
         <p>
           Password berhasil diganti. Demi keamanan, akun Anda dikeluarkan dari
           semua perangkat.
@@ -58,7 +58,7 @@ export function ResetPasswordForm() {
 
   if (!accessToken || !refreshToken || state.isLinkInvalid) {
     return (
-      <div role="alert" className="mt-8 rounded-lg bg-minimalis-kabut p-5">
+      <div role="alert" className={`${noticeClass} mt-7`}>
         <p>
           Link ini tidak lengkap, sudah dipakai, atau kedaluwarsa. Minta link
           baru, lalu buka langsung dari email Anda.

@@ -110,7 +110,7 @@ export function BasicsForm({
         />
         <p id="slug-hint" className="mt-1.5 text-sm break-words text-stone-600">
           Link undangan Anda nanti berakhiran{" "}
-          <strong className="text-minimalis-arang">
+          <strong className="text-invits-arang">
             /{toSlug(slug) || "rina-dan-budi"}
           </strong>
         </p>
@@ -134,7 +134,7 @@ export function BasicsForm({
                   required
                   checked={theme.id === themeId}
                   onChange={() => setThemeId(theme.id)}
-                  className="size-5 accent-minimalis-sage"
+                  className="size-5 accent-invits-cokelat"
                 />
                 {theme.name}
               </label>

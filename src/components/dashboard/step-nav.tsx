@@ -44,7 +44,7 @@ export function StepNav({ invitationId }: { invitationId: string }) {
                 aria-current={isCurrent ? "page" : undefined}
                 className={`inline-flex min-h-11 items-center border-b-2 ${
                   isCurrent
-                    ? "border-minimalis-sage font-semibold"
+                    ? "border-invits-cokelat font-semibold"
                     : "border-transparent"
                 }`}
               >

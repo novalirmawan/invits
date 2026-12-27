@@ -67,10 +67,10 @@ export function PhotoField({
           alt={label}
           width={112}
           height={140}
-          className="aspect-4/5 w-28 shrink-0 self-start rounded-lg bg-minimalis-kabut object-cover"
+          className="aspect-4/5 w-28 shrink-0 self-start rounded-lg bg-invits-krem object-cover"
         />
       ) : (
-        <div className="flex aspect-4/5 w-28 shrink-0 items-center justify-center self-start rounded-lg bg-minimalis-kabut text-sm text-stone-600">
+        <div className="flex aspect-4/5 w-28 shrink-0 items-center justify-center self-start rounded-lg bg-invits-krem text-sm text-stone-600">
           Belum ada
         </div>
       )}

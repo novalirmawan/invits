@@ -161,7 +161,7 @@ export function ContentForm({ action, content, next }: Props) {
                 { key: crypto.randomUUID(), title: "", date: "", text: "" },
               ])
             }
-            className="mt-3 min-h-12 w-full rounded-lg border border-minimalis-sage px-5 font-semibold text-minimalis-sage sm:w-auto"
+            className="mt-3 min-h-12 w-full rounded-lg border border-invits-cokelat px-5 font-semibold text-invits-cokelat sm:w-auto"
           >
             Tambah Cerita
           </button>

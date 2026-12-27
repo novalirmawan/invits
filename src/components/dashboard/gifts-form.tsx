@@ -152,7 +152,7 @@ export function GiftsForm({ action, gifts: savedGifts, next }: Props) {
         <button
           type="button"
           onClick={() => change([...gifts, createGift()])}
-          className="mt-3 mb-10 min-h-12 w-full rounded-lg border border-minimalis-sage px-5 font-semibold text-minimalis-sage sm:w-auto"
+          className="mt-3 mb-10 min-h-12 w-full rounded-lg border border-invits-cokelat px-5 font-semibold text-invits-cokelat sm:w-auto"
         >
           Tambah Amplop
         </button>

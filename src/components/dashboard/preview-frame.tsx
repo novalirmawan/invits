@@ -46,7 +46,7 @@ export function PreviewFrame({ url }: { url: string }) {
         <div
           role="group"
           aria-label="Ukuran layar"
-          className="flex rounded-lg border border-minimalis-sage p-1"
+          className="flex rounded-lg border border-invits-cokelat p-1"
         >
           {Object.entries(screens).map(([key, { label }]) => (
             <button
@@ -54,7 +54,7 @@ export function PreviewFrame({ url }: { url: string }) {
               type="button"
               aria-pressed={key === screen}
               onClick={() => setScreen(key as Screen)}
-              className="min-h-11 rounded-md px-5 font-medium text-minimalis-sage aria-pressed:bg-minimalis-sage aria-pressed:text-white"
+              className="min-h-11 rounded-md px-5 font-medium text-invits-cokelat aria-pressed:bg-invits-cokelat aria-pressed:text-white"
             >
               {label}
             </button>

@@ -27,7 +27,7 @@ export default async function PreviewStepPage({
         yang sudah disimpan.
       </p>
       {missing.length > 0 && (
-        <div className="mt-5 rounded-lg bg-minimalis-kabut p-4">
+        <div className="mt-5 rounded-lg bg-invits-krem p-4">
           <h2 className="font-semibold">Belum lengkap</h2>
           <ul>
             {missing.map(({ label, path, isRequired }) => (

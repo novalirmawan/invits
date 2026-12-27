@@ -166,8 +166,8 @@ export function SuggestField({
               role="option"
               aria-selected={option === value}
               onClick={() => pick(option)}
-              className={`flex min-h-11 cursor-pointer items-center px-3.5 hover:bg-minimalis-kabut aria-selected:font-semibold ${
-                index === active ? "bg-minimalis-kabut" : ""
+              className={`flex min-h-11 cursor-pointer items-center px-3.5 hover:bg-invits-krem aria-selected:font-semibold ${
+                index === active ? "bg-invits-krem" : ""
               }`}
             >
               {option}

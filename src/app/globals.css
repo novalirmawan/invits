@@ -11,6 +11,9 @@
   --color-invits-champagne: #d9c7a3;
   --color-invits-taupe: #b6a58b;
   --color-invits-garis: #e7ded2;
+  --color-invits-krem: #f3ece2;
+  /* Tepi kolom isian: cukup gelap supaya batasnya terlihat jelas. */
+  --color-invits-tepi: #94846f;
   --color-invits-emas: #a67c37;
   --font-invits-serif: var(--huruf-invits-serif), serif;
   --font-invits-sans: var(--huruf-invits-sans), sans-serif;

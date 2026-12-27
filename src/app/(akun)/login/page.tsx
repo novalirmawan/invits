@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AccountForm } from "@/components/account/account-form";
 import { login } from "../actions";
+import { AccountHeading } from "@/components/account/account-heading";
+import { noticeClass, textLinkClass } from "@/components/form-styles";
 
 export const metadata: Metadata = { title: "Masuk | Invits" };
 
@@ -20,22 +22,24 @@ const notices = new Map([
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <>
-      <h1 className="mt-6 text-2xl font-semibold">Masuk</h1>
+      <AccountHeading title="Masuk">
+        Lanjutkan menyusun undangan Anda.
+      </AccountHeading>
       <Suspense>
         <Notice searchParams={searchParams} />
       </Suspense>
       <AccountForm mode="login" action={login} />
       <Link
         href="/forgot-password"
-        className="mt-4 inline-flex min-h-11 items-center underline underline-offset-4"
+        className={`${textLinkClass} mt-3`}
       >
         Lupa password?
       </Link>
-      <p className="mt-1">
+      <p className="mt-3 border-t border-invits-garis pt-4">
         Belum punya akun?{" "}
         <Link
           href="/register"
-          className="inline-flex min-h-11 items-center underline underline-offset-4"
+          className={textLinkClass}
         >
           Daftar
         </Link>
@@ -51,7 +55,7 @@ async function Notice({
   const notice = typeof pesan === "string" && notices.get(pesan);
   if (!notice) return null;
   return (
-    <p role="status" className="mt-5 rounded-lg bg-minimalis-kabut p-4">
+    <p role="status" className={`${noticeClass} mt-5`}>
       {notice}
     </p>
   );

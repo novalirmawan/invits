@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { requestPasswordReset } from "@/app/(akun)/actions";
+import { noticeClass } from "@/components/form-styles";
 import { EmailField, FormError, SubmitButton } from "./fields";
 
 export function ForgotPasswordForm() {
@@ -12,7 +13,7 @@ export function ForgotPasswordForm() {
 
   if (state.sentTo) {
     return (
-      <div role="status" className="mt-8 rounded-lg bg-minimalis-kabut p-5">
+      <div role="status" className={`${noticeClass} mt-7`}>
         <h2 className="text-lg font-semibold">Cek email Anda</h2>
         <p className="mt-2 break-words">
           Kalau <strong>{state.sentTo}</strong> terdaftar, kami mengirim link
@@ -24,7 +25,7 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <form action={formAction} className="mt-6 space-y-5">
+    <form action={formAction} className="mt-4 space-y-5">
       <p>Tulis email akun Anda. Kami kirim link untuk membuat password baru.</p>
       <EmailField defaultValue={state.email} />
       <FormError>{state.error}</FormError>

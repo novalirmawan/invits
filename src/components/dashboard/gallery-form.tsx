@@ -128,7 +128,7 @@ export function GalleryForm({ invitationId, savedPhotos, next }: Props) {
                   alt={`Foto galeri ${index + 1}`}
                   width={96}
                   height={120}
-                  className="aspect-4/5 w-24 shrink-0 self-start rounded-lg bg-minimalis-kabut object-cover"
+                  className="aspect-4/5 w-24 shrink-0 self-start rounded-lg bg-invits-krem object-cover"
                 />
                 <div className="min-w-0 flex-1">
                   <TextField

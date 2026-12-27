@@ -35,7 +35,7 @@ export function FilePicker({
       />
       <label
         htmlFor={id}
-        className="inline-flex min-h-12 cursor-pointer items-center rounded-lg border border-minimalis-sage px-5 font-semibold text-minimalis-sage outline-offset-2 peer-focus-visible:outline-2 peer-focus-visible:outline-minimalis-sage peer-disabled:cursor-default peer-disabled:opacity-60"
+        className="inline-flex min-h-12 cursor-pointer items-center rounded-lg border border-invits-cokelat px-5 font-semibold text-invits-cokelat outline-offset-2 peer-focus-visible:outline-2 peer-focus-visible:outline-invits-cokelat peer-disabled:cursor-default peer-disabled:opacity-60"
       >
         {label}
       </label>

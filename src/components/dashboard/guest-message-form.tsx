@@ -77,7 +77,7 @@ export function GuestMessageForm({
           className={`${inputClass} py-2.5`}
         />
         <p className="mt-5 font-medium">Contoh untuk {example.name}</p>
-        <p className="mt-1.5 rounded-lg bg-minimalis-kabut p-4 whitespace-pre-line wrap-anywhere">
+        <p className="mt-1.5 rounded-lg bg-invits-krem p-4 whitespace-pre-line wrap-anywhere">
           {fillGuestMessage(text, example)}
         </p>
         <p role="alert" className="mt-4 text-red-800 empty:hidden">

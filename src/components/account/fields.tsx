@@ -66,7 +66,7 @@ export function PasswordField({
         <button
           type="button"
           onClick={() => setIsShown(!isShown)}
-          className="absolute inset-y-0 right-0 px-4 text-sm font-medium text-minimalis-sage"
+          className="absolute inset-y-0 right-0 px-4 text-sm font-medium text-invits-cokelat"
         >
           {isShown ? "Tutup" : "Lihat"}
           <span className="sr-only"> password</span>

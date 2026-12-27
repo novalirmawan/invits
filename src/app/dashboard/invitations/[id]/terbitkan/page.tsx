@@ -41,13 +41,13 @@ export default async function PublishPage({
             <strong>{formatTimeLeft(invitation.expiresAt!, now)}</strong>, sampai{" "}
             {formatDateTime(invitation.expiresAt!, "Asia/Jakarta")}.
           </p>
-          <div className="rounded-lg bg-minimalis-kabut p-4">
+          <div className="rounded-lg bg-invits-krem p-4">
             <p className="font-semibold break-words select-all">{url}</p>
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
               <CopyButton
                 text={url}
                 label="Salin Link"
-                className="min-h-12 rounded-lg border border-minimalis-sage px-5 font-semibold text-minimalis-sage"
+                className="min-h-12 rounded-lg border border-invits-cokelat px-5 font-semibold text-invits-cokelat"
               />
               <a
                 href={url}

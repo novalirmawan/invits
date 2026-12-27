@@ -163,7 +163,7 @@ export function EventsForm({ action, events: savedEvents, next }: Props) {
                       })),
                     )
                   }
-                  className="size-5 shrink-0 accent-minimalis-sage"
+                  className="size-5 shrink-0 accent-invits-cokelat"
                 />
                 Pakai untuk hitung mundur dan tanggal di sampul
               </label>
@@ -183,7 +183,7 @@ export function EventsForm({ action, events: savedEvents, next }: Props) {
         <button
           type="button"
           onClick={() => change([...events, createEvent(events.at(-1))])}
-          className="mt-3 mb-10 min-h-12 w-full rounded-lg border border-minimalis-sage px-5 font-semibold text-minimalis-sage sm:w-auto"
+          className="mt-3 mb-10 min-h-12 w-full rounded-lg border border-invits-cokelat px-5 font-semibold text-invits-cokelat sm:w-auto"
         >
           Tambah Acara
         </button>

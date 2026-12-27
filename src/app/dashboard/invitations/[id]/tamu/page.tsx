@@ -61,7 +61,7 @@ export default async function GuestsPage({
         }}
       />
       {!isLive && guests.length > 0 && (
-        <div className="mt-8 rounded-lg bg-minimalis-kabut p-4">
+        <div className="mt-8 rounded-lg bg-invits-krem p-4">
           <p>
             Undangan belum bisa dibuka tamu, jadi tombol Kirim belum tersedia.
           </p>

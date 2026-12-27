@@ -1,5 +1,5 @@
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import type { Metadata } from "next";
+import { brandClass } from "@/components/brand/fonts";
 import { Faq } from "@/components/landing/faq";
 import { Features } from "@/components/landing/features";
 import { FinalCta } from "@/components/landing/final-cta";
@@ -11,13 +11,6 @@ import { Pricing } from "@/components/landing/pricing";
 import { TemplateGallery } from "@/components/landing/template-gallery";
 import { Testimonials } from "@/components/landing/testimonials";
 import { sections } from "@/data/landing";
-
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--huruf-invits-serif",
-});
-const sans = DM_Sans({ subsets: ["latin"], variable: "--huruf-invits-sans" });
 
 const title = "Invits | Undangan Digital Elegan untuk Momen Spesialmu";
 const description =
@@ -51,10 +44,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div
-      data-halaman="depan"
-      className={`${serif.variable} ${sans.variable} bg-invits-gading font-invits-sans text-invits-arang`}
-    >
+    <div data-halaman="depan" className={brandClass}>
       <Navbar items={sections} />
       <main>
         <Hero />

@@ -290,10 +290,10 @@ function GuestItem({
             onClick={() => {
               if (!guest.isSent) run(() => setGuestSent(guest.id, true));
             }}
-            className={`inline-flex min-h-11 shrink-0 items-center rounded-lg border border-minimalis-sage px-4 font-semibold ${
+            className={`inline-flex min-h-11 shrink-0 items-center rounded-lg border border-invits-cokelat px-4 font-semibold ${
               guest.isSent
-                ? "text-minimalis-sage"
-                : "bg-minimalis-sage text-white"
+                ? "text-invits-cokelat"
+                : "bg-invits-cokelat text-white"
             }`}
           >
             {guest.isSent ? "Kirim Lagi" : "Kirim"}

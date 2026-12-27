@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { ResetPasswordForm } from "@/components/account/reset-password-form";
+import { AccountHeading } from "@/components/account/account-heading";
 
 export const metadata: Metadata = { title: "Password baru | Invits" };
 
 export default function ResetPasswordPage() {
   return (
     <>
-      <h1 className="mt-6 text-2xl font-semibold">Buat password baru</h1>
+      <AccountHeading title="Buat password baru" />
       <ResetPasswordForm />
     </>
   );

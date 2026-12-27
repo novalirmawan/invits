@@ -7,7 +7,7 @@ export function ActivateLink({ title, url }: Props) {
   const number = getAdminNumber();
   if (!number) {
     return (
-      <p className="rounded-lg bg-minimalis-kabut p-4">
+      <p className="rounded-lg bg-invits-krem p-4">
         Nomor WhatsApp admin belum tersedia. Silakan coba lagi nanti.
       </p>
     );

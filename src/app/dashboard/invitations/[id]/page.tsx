@@ -25,7 +25,7 @@ export default async function BasicsPage({
   return (
     <>
       {baru !== undefined && (
-        <p role="status" className="mt-6 rounded-lg bg-minimalis-kabut p-4">
+        <p role="status" className="mt-6 rounded-lg bg-invits-krem p-4">
           Undangan berhasil dibuat dan tersimpan sebagai draf. Hanya Anda yang
           bisa melihatnya. Lanjutkan dengan mengisi bagian Mempelai.
         </p>

@@ -61,7 +61,7 @@ export function LocationField({ mapsUrl, onChange, suggestedQuery }: Props) {
               name={name}
               checked={mode === value}
               onChange={() => changeMode(value)}
-              className="size-5 accent-minimalis-sage"
+              className="size-5 accent-invits-cokelat"
             />
             {label}
           </label>
@@ -96,7 +96,7 @@ export function LocationField({ mapsUrl, onChange, suggestedQuery }: Props) {
 }
 
 const outlineButtonClass =
-  "min-h-12 rounded-lg border border-minimalis-sage px-5 font-semibold text-minimalis-sage disabled:opacity-60";
+  "min-h-12 rounded-lg border border-invits-cokelat px-5 font-semibold text-invits-cokelat disabled:opacity-60";
 
 function PinPicker({ mapsUrl, onChange, suggestedQuery }: Props) {
   const queryId = useId();

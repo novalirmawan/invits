@@ -58,11 +58,16 @@ Keputusan: gaya "Modern Luxury Minimalist" sesuai spesifikasi pemilik (gading, c
 - [x] **L2:** fitur, cara kerja, harga, testimoni, FAQ, dan ajakan terakhir. Foto pemilik sudah dipasang, juga sebagai foto sampul di kedua demo.
 - [x] **L3:** animasi halus saat digulir (CSS saja, mati kalau pengguna memilih kurangi gerakan), gambar bagikan `public/landing/bagikan.jpg`, ikon situs, dan pemeriksaan akhir. Lighthouse: kecepatan 98, lainnya 100.
 - [ ] **Sebelum menerima pembayaran:** isi harga asli lalu ubah `arePricesExamples` jadi `false`. Setelah ada testimoni asli, ganti isinya lalu ubah `areTestimonialsExamples`. Keduanya di `src/data/landing.ts`.
-- [ ] Berikutnya: halaman akun, dashboard, lalu kedua tema undangan dengan gaya yang sama.
+- [x] **D1: Akun.** Daftar, masuk, lupa password, dan password baru memakai gaya merek, dengan foto di layar lebar. Warna, huruf, dan tombol dashboard ikut berubah, susunannya belum.
+- [ ] **D2: Dashboard.** Kartu undangan dengan foto sampul, status, sisa hari, dan ringkasan RSVP.
+- [ ] **D3: Menu edit.** Sembilan menu disusun ulang, dengan tanda yang sudah lengkap.
+- [ ] **D4: Halaman isian.** Formulir, tombol, dan pesan diseragamkan, termasuk halaman "tidak ditemukan".
+- [ ] Setelah itu: kedua tema undangan.
 - [ ] Gambar laptop masih gambaran. Sesuaikan setelah dashboard dirapikan.
 
 ## Catatan
 
+- Huruf dan warna merek dipasang lewat `brandClass` di `src/components/brand/fonts.ts`, per kelompok halaman. Jangan dipasang di layout utama, supaya undangan tamu tetap ringan.
 - Isi halaman depan diatur di `src/data/landing.ts`. Gambar `public/landing/tema-*.webp` adalah tangkapan layar sampul demo (360x760, dua kali lipat). Ambil ulang setelah tampilan tema berubah.
 - Acara contoh bertanggal 11 September 2027. Setelah tanggal itu, hitung mundur demo berganti menjadi pesan terima kasih.
 - Alamat tamu `/<slug>` diarahkan `proxy.ts` ke `src/app/(layar)/tamu/<tema>/[slug]`. Dengan begitu tamu hanya mengunduh huruf satu tema, dan alamat yang tidak ada mendapat kode 404 yang benar. Tema baru perlu halaman di `demo`, `pratinjau`, dan `tamu`.

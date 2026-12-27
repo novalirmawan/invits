@@ -1,16 +1,18 @@
 import Link from "next/link";
+import { brandClass } from "@/components/brand/fonts";
+import { Logo } from "@/components/brand/logo";
 import { logout } from "../(akun)/actions";
 
 export default function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
   return (
-    <div className="min-h-svh bg-minimalis-gading text-minimalis-arang">
-      <header className="border-b border-stone-300">
+    <div className={`${brandClass} min-h-svh`}>
+      <header className="border-b border-invits-garis">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-3">
           <Link
             href="/dashboard"
-            className="inline-flex min-h-11 items-center font-semibold"
+            className="inline-flex min-h-11 items-center"
           >
-            Invits
+            <Logo />
           </Link>
           <form action={logout}>
             <button

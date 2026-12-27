@@ -59,7 +59,7 @@ export function MusicUpload({
     <section
       // Tersimpan sendiri, jadi tidak dihitung sebagai perubahan formulir.
       onChange={(event) => event.stopPropagation()}
-      className="mt-5 rounded-lg bg-minimalis-kabut p-4"
+      className="mt-5 rounded-lg bg-invits-krem p-4"
     >
       <h2 className="font-semibold">Pakai lagu sendiri</h2>
       <p className="mt-1 text-sm text-stone-600">
@@ -72,7 +72,7 @@ export function MusicUpload({
           checked={hasConsent}
           disabled={isPending}
           onChange={(event) => setHasConsent(event.target.checked)}
-          className="mt-0.5 size-5 shrink-0 accent-minimalis-sage"
+          className="mt-0.5 size-5 shrink-0 accent-invits-cokelat"
         />
         Saya berhak memakai lagu ini, dan bertanggung jawab atas hak ciptanya.
       </label>
