@@ -58,7 +58,7 @@ export function Hero() {
             ))}
           </ul>
         </div>
-        <div className="relative mx-auto w-full max-w-lg px-2 pb-4">
+        <div className="animasi-naik relative mx-auto w-full max-w-lg px-2 pb-4">
           <FlowerBranch className="top-[26%] -left-[30%] w-[82%] -rotate-68" />
           <PhoneMockup className="relative z-10 ml-[14%] w-[50%] -rotate-3">
             <ReadyCover

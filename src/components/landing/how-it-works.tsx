@@ -27,7 +27,7 @@ export function HowItWorks() {
     <section
       id="cara"
       aria-labelledby="judul-cara"
-      className="scroll-mt-18 overflow-hidden py-16 lg:py-24"
+      className="scroll-mt-18 overflow-clip py-16 lg:py-24"
     >
       <div className={container}>
         <SectionHeading
@@ -40,7 +40,7 @@ export function HowItWorks() {
             {steps.map(({ icon: Icon, title, text }, index) => (
               <li
                 key={title}
-                className="flex gap-5 rounded-2xl border border-invits-garis bg-white p-5 sm:p-6"
+                className="animasi-muncul flex gap-5 rounded-2xl border border-invits-garis bg-white p-5 sm:p-6"
               >
                 <Icon
                   aria-hidden
@@ -59,7 +59,7 @@ export function HowItWorks() {
               </li>
             ))}
           </ol>
-          <div className="relative mx-auto w-full max-w-2xl">
+          <div className="animasi-muncul relative mx-auto w-full max-w-2xl">
             <FlowerBranch className="-right-[18%] bottom-[12%] w-[58%] -rotate-60" />
             <LaptopMockup />
           </div>

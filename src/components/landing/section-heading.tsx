@@ -2,7 +2,7 @@ type Props = { id: string; title: string; description: string };
 
 export function SectionHeading({ id, title, description }: Props) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <div className="animasi-muncul mx-auto max-w-2xl text-center">
       <h2
         id={id}
         className="font-invits-serif text-4xl leading-[1.05] font-semibold text-balance text-invits-cokelat-tua sm:text-5xl"

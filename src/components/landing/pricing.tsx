@@ -37,7 +37,7 @@ function PricingCard({ plan }: { plan: Plan }) {
   const { name, description, price, features, isRecommended, isSoon } = plan;
   return (
     <li
-      className={`relative rounded-3xl p-7 sm:p-8 ${
+      className={`animasi-muncul relative rounded-3xl p-7 sm:p-8 ${
         isRecommended
           ? "border-2 border-invits-emas bg-invits-gading shadow-[0_1.5rem_3rem_-1.5rem_rgb(66_42_31/0.4)] lg:py-12"
           : "border border-invits-garis"

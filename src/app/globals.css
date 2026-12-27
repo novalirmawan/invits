@@ -21,6 +21,35 @@
   html:has([data-halaman="depan"]) {
     scroll-behavior: smooth;
   }
+
+  @keyframes muncul {
+    from {
+      opacity: 0;
+      translate: 0 1.75rem;
+    }
+  }
+
+  @keyframes naik {
+    from {
+      translate: 0 2.5rem;
+    }
+  }
+
+  /* Bagian pembuka: tidak memudar, supaya langsung terlihat saat dibuka. */
+  .animasi-naik {
+    animation: naik 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  /* Muncul halus saat digulir, tanpa JavaScript. Browser yang belum mendukung
+     langsung menampilkan isinya. Induknya tidak boleh memakai overflow hidden
+     atau auto, karena gulirannya jadi tidak terbaca. Pakai overflow-clip. */
+  @supports (animation-timeline: view()) {
+    .animasi-muncul {
+      animation: muncul linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 14rem);
+    }
+  }
 }
 
 /* Warna dan huruf tema Minimalis Elegan */

@@ -18,7 +18,7 @@ export function Faq() {
             Pertanyaan yang Sering Diajukan
           </h2>
         </div>
-        <div className="border-t border-invits-garis">
+        <div className="animasi-muncul border-t border-invits-garis">
           {faqs.map(({ question, answer }) => (
             // Nama yang sama membuat hanya satu jawaban terbuka.
             <details

@@ -56,8 +56,9 @@ Keputusan: gaya "Modern Luxury Minimalist" sesuai spesifikasi pemilik (gading, c
 
 - [x] **L1:** logo, menu atas, pembuka, galeri tema dengan saringan kategori, dan footer.
 - [x] **L2:** fitur, cara kerja, harga, testimoni, FAQ, dan ajakan terakhir. Foto pemilik sudah dipasang, juga sebagai foto sampul di kedua demo.
-- [ ] **L3:** animasi halus, pratinjau link, kecepatan (Lighthouse sekarang 99), dan aksesibilitas.
+- [x] **L3:** animasi halus saat digulir (CSS saja, mati kalau pengguna memilih kurangi gerakan), gambar bagikan `public/landing/bagikan.jpg`, ikon situs, dan pemeriksaan akhir. Lighthouse: kecepatan 98, lainnya 100.
 - [ ] **Sebelum menerima pembayaran:** isi harga asli lalu ubah `arePricesExamples` jadi `false`. Setelah ada testimoni asli, ganti isinya lalu ubah `areTestimonialsExamples`. Keduanya di `src/data/landing.ts`.
+- [ ] Berikutnya: halaman akun, dashboard, lalu kedua tema undangan dengan gaya yang sama.
 - [ ] Gambar laptop masih gambaran. Sesuaikan setelah dashboard dirapikan.
 
 ## Catatan

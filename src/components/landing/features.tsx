@@ -50,7 +50,7 @@ export function Features() {
       className="scroll-mt-18 bg-white pb-16 lg:pb-24"
     >
       <div className={container}>
-        <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#f3ece2] to-[#eae0d3] px-5 py-10 sm:p-10 lg:grid lg:grid-cols-[1fr_2.2fr] lg:items-center lg:gap-12 lg:p-14">
+        <div className="animasi-muncul relative overflow-hidden rounded-3xl bg-linear-to-br from-[#f3ece2] to-[#eae0d3] px-5 py-10 sm:p-10 lg:grid lg:grid-cols-[1fr_2.2fr] lg:items-center lg:gap-12 lg:p-14">
           <FlowerBranch className="-top-3 -right-36 w-80 rotate-12 opacity-90 sm:-right-24 lg:-bottom-6 lg:-left-28 lg:top-auto lg:right-auto lg:w-96 lg:-rotate-12" />
           <div className="relative max-w-sm pt-14 sm:pt-0 lg:-mt-24">
             <h2

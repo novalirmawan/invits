@@ -19,10 +19,34 @@ const serif = Cormorant_Garamond({
 });
 const sans = DM_Sans({ subsets: ["latin"], variable: "--huruf-invits-sans" });
 
+const title = "Invits | Undangan Digital Elegan untuk Momen Spesialmu";
+const description =
+  "Buat undangan pernikahan digital dengan desain modern, mewah, dan mudah dibagikan. Coba gratis 3 hari.";
+// Diisi otomatis oleh Vercel, dan ikut berubah saat domain asli dipasang.
+const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const metadata: Metadata = {
-  title: "Invits | Undangan Digital Elegan untuk Momen Spesialmu",
-  description:
-    "Buat undangan pernikahan digital dengan desain modern, mewah, dan mudah dibagikan. Coba gratis 3 hari.",
+  metadataBase: domain ? new URL(`https://${domain}`) : undefined,
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "Invits",
+    url: "/",
+    title,
+    description,
+    images: [
+      {
+        url: "/landing/bagikan.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Contoh undangan digital Invits di dua layar HP",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function Home() {

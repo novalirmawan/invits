@@ -28,7 +28,7 @@ export function TemplateGallery() {
     <section
       id="tema"
       aria-labelledby="judul-tema"
-      className="scroll-mt-18 overflow-hidden bg-white py-16 lg:py-24"
+      className="scroll-mt-18 overflow-clip bg-white py-16 lg:py-24"
     >
       <div className={container}>
         <SectionHeading
@@ -53,7 +53,7 @@ export function TemplateGallery() {
             </button>
           ))}
         </div>
-        <div className="mt-8">
+        <div className="animasi-muncul mt-8">
           {matches.length > 0 ? (
             // Kunci baru mengembalikan posisi geser ke awal.
             <Carousel key={selected} label="Pilihan tema">

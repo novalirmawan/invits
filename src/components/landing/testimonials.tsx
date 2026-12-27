@@ -13,7 +13,7 @@ export function Testimonials() {
     <section
       id="testimoni"
       aria-labelledby="judul-testimoni"
-      className="scroll-mt-18 overflow-hidden py-16 lg:py-24"
+      className="scroll-mt-18 overflow-clip py-16 lg:py-24"
     >
       <div className={container}>
         <SectionHeading
@@ -25,7 +25,7 @@ export function Testimonials() {
               : "Pengalaman pasangan yang sudah memakai Invits."
           }
         />
-        <div className="mt-10">
+        <div className="animasi-muncul mt-10">
           <Carousel label="Testimoni">
             {testimonials.map((testimonial) => (
               <TestimonialCard key={testimonial.name} {...testimonial} />

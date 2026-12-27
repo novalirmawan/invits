@@ -7,7 +7,7 @@ export function FinalCta() {
   return (
     <section
       aria-labelledby="judul-ajakan"
-      className="relative isolate overflow-hidden bg-invits-cokelat-tua text-white"
+      className="relative isolate overflow-clip bg-invits-cokelat-tua text-white"
     >
       <Image
         src="/landing/cincin.jpg"
@@ -18,7 +18,7 @@ export function FinalCta() {
       />
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#2f1c13]/55 via-[#2f1c13]/85 to-[#2f1c13]/90 lg:bg-linear-to-r lg:from-[#2f1c13]/95 lg:via-[#2f1c13]/75 lg:to-[#2f1c13]/25" />
       <div className={`${container} pt-16 pb-56 lg:py-28`}>
-        <div className="max-w-xl">
+        <div className="animasi-muncul max-w-xl">
           <h2
             id="judul-ajakan"
             className="font-invits-serif text-4xl leading-[1.05] font-semibold text-balance sm:text-5xl lg:text-6xl"
