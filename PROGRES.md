@@ -70,6 +70,17 @@ Keputusan: gaya "Modern Luxury Minimalist" sesuai spesifikasi pemilik (gading, c
 - [x] **T4: Bagian pembuka** selayar penuh setelah "Buka Undangan". Minimalis Elegan: lingkaran daun dengan inisial pasangan. Modern Mewah: foto pertama galeri (atau foto sampul, atau cincin emas kalau tanpa foto) dengan nama dan tanggal seperti judul film.
 - [ ] Gambar laptop masih gambaran. Sesuaikan setelah dashboard dirapikan.
 
+## Milestone 5: Admin dan peluncuran
+
+Keputusan: masa aktif dipilih saat mengaktifkan (1, 3, 6, 12 bulan, atau tanggal sendiri) dan menambah sisa waktu, admin tidak bisa membaca tamu dan RSVP pelanggan, menghapus undangan tidak mengembalikan uji coba, dan pembayaran tetap manual.
+
+- [x] **5A: Aktivasi undangan.** `/admin` khusus admin: cari undangan (nama, link, atau email), saring status, aktifkan, perpanjang, dan nonaktifkan. Setiap perubahan tercatat di tabel `activation_log` oleh database.
+- [ ] **5B: Pengguna, tema, dan musik.**
+- [ ] **5C: Hapus undangan** beserta foto, lagu, dan daftar tamunya.
+- [ ] **5D: Privasi dan syarat** di `/privacy` dan `/terms`.
+- [ ] **5E: Domain dan email** (SMTP sendiri dan email bergaya Invits).
+- [ ] **5F: Pemeriksaan akhir.**
+
 ## Catatan
 
 - Animasi undangan: tandai elemen dengan `data-muncul`, gerakannya ada di `src/components/invitation/animations.css` dan `theme.css` tiap tema. CSS itu harus diimpor dari `globals.css`, bukan dari komponen, supaya undangan tidak mengunduh huruf tema lain. Semua animasi mati kalau tamu memilih "kurangi gerakan".
@@ -84,12 +95,13 @@ Keputusan: gaya "Modern Luxury Minimalist" sesuai spesifikasi pemilik (gading, c
 - Next.js menyimpan halaman yang ditinggalkan di latar. Suara, video, atau pengatur waktu harus dihentikan di fungsi pembersih `useEffect`, seperti di `use-background-music.ts`.
 - Pengunjung tanpa akun sengaja tidak bisa membaca tabel undangan. Mereka hanya lewat fungsi `get_public_invitation()`. RSVP lewat `submit_rsvp()` dan `get_public_wishes()`.
 - Alamat situs harus terdaftar di Supabase (Authentication, URL Configuration). Ganti juga di sana saat domain asli dipasang.
-- `proxy.ts` memperbarui sesi hanya di `/dashboard`, `/login`, dan `/register`. Halaman lain yang membaca akun harus ditambahkan di sana.
+- `proxy.ts` memperbarui sesi hanya di `/dashboard`, `/admin`, `/login`, dan `/register`. Halaman lain yang membaca akun harus ditambahkan di sana.
 - Saat menguji sesi kedaluwarsa, pakai masa berlaku di atas 90 detik. Di bawah itu Supabase selalu menganggap sesi habis.
 - Link lupa password memakai alur "implicit" (token di belakang tanda `#`), supaya bisa dibuka di browser mana pun tanpa mengubah template email Supabase.
 - Admin boleh membaca undangan semua orang lewat RLS. Halaman dashboard harus selalu menyaring `user_id` sendiri (lihat `src/lib/invitations.ts`).
 - React mengosongkan formulir setelah `action` selesai, termasuk pilihan radio dan select. Formulir edit mengirim sendiri lewat `onSubmit` (lihat `basics-form.tsx`).
-- Belum ada tombol hapus undangan.
+- Belum ada tombol hapus undangan (5C).
+- Aktivasi hanya lewat fungsi `admin_activate_invitation()` dan `admin_suspend_invitation()`. Halaman baru di `/admin` harus memanggil `requireAdmin()` dari `src/lib/admin.ts`, dan fungsi database baru untuk admin harus memanggil `private.require_admin()`.
 - Kolom `content` bisa ditulis bebas oleh pemiliknya lewat API. Selalu baca lewat `readContent()` di `src/lib/invitation-content.ts`, termasuk nanti di `/[slug]`.
 - Tabel `events` juga bisa ditulis pemiliknya lewat API. Saat ditampilkan ke tamu, periksa lagi link petanya dengan `parseMapsUrl()`. Kalau kosong, buat pencarian peta dari nama tempat dan alamat.
 - Titik peta disimpan di `maps_url` sebagai link Google Maps berisi koordinat (`toPinUrl()`), jadi tidak ada kolom baru. Alamat layanan petanya ada di `src/lib/map-provider.ts`.

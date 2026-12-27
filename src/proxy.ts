@@ -4,7 +4,7 @@ import { cookieOptions, supabaseKey, supabaseUrl } from "@/lib/supabase/config";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (/^\/(login|register|dashboard(\/.*)?)$/.test(pathname)) {
+  if (/^\/(login|register|(dashboard|admin)(\/.*)?)$/.test(pathname)) {
     return handleAccount(request);
   }
   // Password bisa diganti dengan atau tanpa masuk akun.
@@ -83,11 +83,11 @@ async function handleAccount(request: NextRequest) {
 
   const { data } = await supabase.auth.getClaims();
   const isSignedIn = Boolean(data?.claims);
-  const isDashboard = request.nextUrl.pathname.startsWith("/dashboard");
+  const needsAccount = !/^\/(login|register)$/.test(request.nextUrl.pathname);
 
-  if (request.method === "GET" && isSignedIn !== isDashboard) {
+  if (request.method === "GET" && isSignedIn !== needsAccount) {
     const redirect = NextResponse.redirect(
-      new URL(isDashboard ? "/login" : "/dashboard", request.url),
+      new URL(needsAccount ? "/login" : "/dashboard", request.url),
     );
     // Cookie sesi yang baru diperbarui harus ikut terbawa.
     for (const cookie of response.cookies.getAll()) {
@@ -100,5 +100,5 @@ async function handleAccount(request: NextRequest) {
 
 export const config = {
   // Satu kata tanpa titik bisa berupa alamat undangan, contoh "/rina-dan-budi".
-  matcher: ["/dashboard/:path*", "/:slug([a-zA-Z0-9-]+)"],
+  matcher: ["/dashboard/:path*", "/admin/:path*", "/:slug([a-zA-Z0-9-]+)"],
 };

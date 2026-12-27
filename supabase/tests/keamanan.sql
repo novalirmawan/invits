@@ -338,6 +338,30 @@ select uji.ditolak('tamu dipindah ke undangan lain', $$update public.guests set 
   (select id from public.invitations where slug = 'batas-4')$$);
 select uji.baris('nama tamu bisa diubah', 1, $$update public.guests set name = 'Baru', group_name = 'Kantor' where name = 'Tamu 1'$$);
 
+-- ===== Aktivasi oleh admin =====
+set role authenticated;
+set request.jwt.claims = '{"sub":"b0000000-0000-0000-0000-000000000000"}';
+select uji.ditolak('B membuka daftar admin', 'select * from public.admin_list_invitations()');
+select uji.ditolak('B mengaktifkan sendiri', $$select public.admin_activate_invitation(id, null, now() + interval '1 year') from public.invitations where slug = 'batas-1'$$);
+select uji.ditolak('B menonaktifkan', $$select public.admin_suspend_invitation(id) from public.invitations where slug = 'batas-1'$$);
+set role anon;
+set request.jwt.claims = '';
+select uji.ditolak('pengunjung membuka daftar admin', 'select * from public.admin_list_invitations()');
+select uji.ditolak('pengunjung membaca riwayat', 'select * from public.activation_log');
+set role authenticated;
+set request.jwt.claims = '{"sub":"c0000000-0000-0000-0000-000000000000"}';
+select uji.baris('admin mencari lewat email pemilik', 10, $$select * from public.admin_list_invitations('B@contoh', 'draft') where slug like 'batas-%'$$);
+select uji.ditolak('draf belum lengkap', $$select public.admin_activate_invitation(id, null, now() + interval '1 month') from public.invitations where slug = 'batas-1'$$, 'P0001');
+update public.invitations set content = '{"bride":{"fullName":"A","nickname":"A"},"groom":{"fullName":"B","nickname":"B"}}' where slug = 'batas-1';
+select uji.baris('admin mengaktifkan draf', 1, $$select public.admin_activate_invitation(id, null, now() + interval '1 month') from public.invitations where slug = 'batas-1'$$);
+select uji.ditolak('tombol tertekan dua kali', $$select public.admin_activate_invitation(id, null, now() + interval '2 months') from public.invitations where slug = 'batas-1'$$, 'P0001');
+select uji.ditolak('masa aktif di masa lalu', $$select public.admin_activate_invitation(id, expires_at, now() - interval '1 day') from public.invitations where slug = 'batas-1'$$, 'P0001');
+select uji.baris('admin menonaktifkan', 1, $$select public.admin_suspend_invitation(id) from public.invitations where slug = 'batas-1'$$);
+select uji.baris('dua perubahan tercatat atas nama admin', 2, $$select 1 from public.activation_log l join public.invitations i on i.id = l.invitation_id
+  where i.slug = 'batas-1' and l.actor_id = 'c0000000-0000-0000-0000-000000000000'$$);
+select uji.ditolak('admin menghapus riwayat', 'delete from public.activation_log');
+select uji.baris('admin tetap tidak bisa membaca tamu', 0, 'select 1 from public.guests');
+
 -- ===== Pagar menyeluruh =====
 reset role;
 select uji.baris('semua tabel public memakai RLS', 0,

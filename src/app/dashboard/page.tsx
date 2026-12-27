@@ -36,6 +36,11 @@ async function Dashboard() {
         Halo{user.name && `, ${user.name}`}
       </h1>
       <p className="mt-1 break-words text-invits-redup">{user.email}</p>
+      {user.isAdmin && (
+        <Link href="/admin" className={`${textLinkClass} mt-1`}>
+          Buka halaman admin
+        </Link>
+      )}
 
       <section className="mt-8">
         <div className="flex flex-wrap items-center justify-between gap-3">

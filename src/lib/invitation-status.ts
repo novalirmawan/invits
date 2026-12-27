@@ -1,5 +1,10 @@
 import type { InvitationSummary } from "./invitations";
 
+type ActivePeriod = Pick<
+  InvitationSummary,
+  "status" | "trialStartedAt" | "expiresAt"
+>;
+
 export type LiveStatus = "draft" | "trial" | "active" | "expired" | "suspended";
 
 const TRIAL_MS = 72 * 60 * 60 * 1000;
@@ -9,7 +14,7 @@ const TRIAL_MS = 72 * 60 * 60 * 1000;
  * lewat masih tertulis "published".
  */
 export function getLiveStatus(
-  { status, trialStartedAt, expiresAt }: InvitationSummary,
+  { status, trialStartedAt, expiresAt }: ActivePeriod,
   now: number,
 ): LiveStatus {
   if (status !== "published") return status;
@@ -31,7 +36,7 @@ export function formatTimeLeft(expiresAt: string, now: number): string {
 
 /** Keterangan singkat untuk daftar undangan. */
 export function describeStatus(
-  invitation: InvitationSummary,
+  invitation: ActivePeriod,
   now: number,
 ): string {
   const { expiresAt } = invitation;

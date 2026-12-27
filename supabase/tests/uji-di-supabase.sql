@@ -80,7 +80,13 @@ begin
         (42, 'B', 'Akun B menyembunyikan ucapan A', '0', 'update public.rsvps set is_visible = false where invitation_id = $1'),
         (43, 'B', 'Akun B menghapus RSVP A', '0', 'delete from public.rsvps where invitation_id = $1'),
         (44, 'A', 'Akun A mengganti kode tamu', 'ditolak', 'update public.guests set code = ''Diganti1'' where invitation_id = $1'),
-        (45, '-', 'Tanpa akun: membaca RSVP', 'ditolak', 'select 1 from public.rsvps')
+        (45, '-', 'Tanpa akun: membaca RSVP', 'ditolak', 'select 1 from public.rsvps'),
+        (46, 'A', 'Akun A membuka daftar admin', 'ditolak', 'select * from public.admin_list_invitations()'),
+        (47, 'A', 'Akun A mengaktifkan lewat fungsi admin', 'ditolak', 'select public.admin_activate_invitation($1, null, now() + interval ''1 year'')'),
+        (48, 'B', 'Akun B menonaktifkan undangan A', 'ditolak', 'select public.admin_suspend_invitation($1)'),
+        (49, 'A', 'Akun A membaca riwayat aktivasi', '0', 'select 1 from public.activation_log where invitation_id = $1'),
+        (50, 'A', 'Akun A menulis riwayat aktivasi', 'ditolak', 'delete from public.activation_log where invitation_id = $1'),
+        (51, '-', 'Tanpa akun: membuka daftar admin', 'ditolak', 'select * from public.admin_list_invitations()')
       ) as daftar (nomor, pelaku, nama, harapan, perintah)
       order by nomor
     loop

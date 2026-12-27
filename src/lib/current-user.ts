@@ -12,10 +12,15 @@ export const getCurrentUser = cache(async () => {
   const { sub: id, email = "" } = data.claims;
   const { data: profile, error } = await supabase
     .from("profiles")
-    .select("full_name")
+    .select("full_name, role")
     .eq("id", id)
     .maybeSingle();
   if (error) throw new Error(`Profil gagal dibaca: ${error.message}`);
 
-  return { id, email, name: profile?.full_name ?? "" };
+  return {
+    id,
+    email,
+    name: profile?.full_name ?? "",
+    isAdmin: profile?.role === "admin",
+  };
 });
