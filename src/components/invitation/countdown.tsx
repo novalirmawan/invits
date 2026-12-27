@@ -48,7 +48,11 @@ export function Countdown({
       {units.map(([label, value]) => (
         <div key={label} className="flex flex-col-reverse">
           <dt className={labelClassName}>{label}</dt>
-          <dd className={`overflow-clip ${numberClassName}`}>
+          <dd
+            // Empat angka atau lebih: tema bisa mengecilkan hurufnya.
+            data-panjang={(value !== null && value > 999) || undefined}
+            className={`overflow-clip ${numberClassName}`}
+          >
             {/* Kunci berganti bersama angkanya, supaya animasinya terulang. */}
             <span key={value} className="animasi-angka inline-block">
               {value === null ? "–" : String(value).padStart(2, "0")}

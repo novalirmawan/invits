@@ -65,8 +65,8 @@ Keputusan: gaya "Modern Luxury Minimalist" sesuai spesifikasi pemilik (gading, c
 
 **Mempercantik kedua tema undangan** (animasi elegan saat menggulir dan menekan, tampilan tetap jelas)
 - [x] **T1: Minimalis Elegan.** Sampul dengan foto gapura dan ranting yang tumbuh, kartu acara berbentuk gapura, galeri dengan foto utama besar, amplop berlipat, dan animasi saat menggulir, menekan tombol, serta mengirim RSVP.
-- [ ] **T2: Modern Mewah.** Foto besar bergaya majalah, garis emas, dan gerakan khasnya sendiri.
-- [ ] **T3: Pemeriksaan akhir** dengan data sulit dan kecepatan, lalu perbarui gambar tema di halaman depan.
+- [x] **T2: Modern Mewah.** Wajah di sampul terlihat, nama menumpang di foto mempelai, foto sampul menjadi latar hitung mundur, galeri selebar layar, tulisan naik per kata, serta cincin dan garis emas yang tergambar.
+- [x] **T3: Pemeriksaan akhir.** Nama sangat panjang, tanpa foto, 1 sampai 10 foto, 3 acara, dan acara yang sudah lewat lolos di 320px sampai 1280px. Kecepatan 98-99 dan aksesibilitas 100 (simulasi HP). Gambar tema di halaman depan dan gambar pratinjau link diperbarui.
 - [ ] Gambar laptop masih gambaran. Sesuaikan setelah dashboard dirapikan.
 
 ## Catatan

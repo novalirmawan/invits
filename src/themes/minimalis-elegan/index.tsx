@@ -15,6 +15,7 @@ import {
   formatTimeRange,
 } from "@/lib/format-date";
 import {
+  fitLongWord,
   getMainEvent,
   getSections,
   instagramUrl,
@@ -76,7 +77,12 @@ export function MinimalisElegan({
   const mainEvent = getMainEvent(invitation);
   // Nama mengecil bila ada kata panjang, supaya hurufnya tidak terpotong.
   const longestWord = longestWordLength(`${bride.nickname} ${groom.nickname}`);
-  const nameSize = `min(${(148 / longestWord).toFixed(1)}vw, clamp(3rem, 7vw, 4.5rem))`;
+  const nameSize = `min(${(138 / longestWord).toFixed(1)}vw, clamp(3rem, 7vw, 4.5rem))`;
+  const closingNameSize = fitLongWord(
+    `${bride.nickname} ${groom.nickname}`,
+    10,
+    "3rem",
+  );
 
   return (
     <div
@@ -86,7 +92,7 @@ export function MinimalisElegan({
       <OpeningGate
         coverClassName="bg-minimalis-gading"
         coverOpenClassName="opacity-0 duration-700"
-        buttonClassName={`${buttonClass} sampul-masuk mb-10 [--tunda:700ms]`}
+        buttonClassName={`${buttonClass} sampul-masuk tombol-buka mb-10 [--tunda:700ms]`}
         musicUrl={invitation.music?.url}
         musicButtonClassName="border border-minimalis-daun bg-minimalis-gading text-minimalis-sage focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-minimalis-sage"
         cover={
@@ -159,8 +165,8 @@ export function MinimalisElegan({
           />
           <h1
             data-muncul="naik"
-            style={delay(150)}
-            className={`${headingClass} wrap-anywhere`}
+            style={{ fontSize: closingNameSize, ...delay(150) }}
+            className="font-minimalis-serif leading-tight text-balance wrap-anywhere"
           >
             {bride.nickname} &amp; {groom.nickname}
           </h1>
@@ -308,7 +314,10 @@ export function MinimalisElegan({
             <p className="mx-auto max-w-md text-balance whitespace-pre-line">
               {invitation.closingText}
             </p>
-            <p className="mt-6 font-minimalis-serif text-4xl leading-tight text-balance wrap-anywhere md:text-5xl">
+            <p
+              style={{ fontSize: closingNameSize }}
+              className="mt-6 font-minimalis-serif leading-tight text-balance wrap-anywhere"
+            >
               {bride.nickname} &amp; {groom.nickname}
             </p>
           </div>
@@ -345,7 +354,10 @@ function PersonProfile({ person }: { person: Person }) {
         </div>
       )}
       <div data-muncul="naik" style={delay(250)}>
-        <h2 className="font-minimalis-serif text-3xl leading-tight wrap-anywhere md:text-4xl">
+        <h2
+          style={{ fontSize: fitLongWord(person.fullName, 8.3, "2.25rem") }}
+          className="font-minimalis-serif leading-tight wrap-anywhere"
+        >
           {person.fullName}
         </h2>
         <p className="mt-3 empty:hidden">{person.parentsLabel}</p>

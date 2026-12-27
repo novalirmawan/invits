@@ -20,6 +20,12 @@
   opacity: 0;
 }
 
+/* Tombol pembuka tetap terlihat walau nama di sampul sangat panjang. */
+.efek-tekan.tombol-buka {
+  position: sticky;
+  bottom: 1.25rem;
+}
+
 /* Foto galeri membuka dan menutup dengan halus. */
 .dialog-galeri {
   opacity: 0;

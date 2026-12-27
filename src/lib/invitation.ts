@@ -27,3 +27,12 @@ export function instagramUrl(username: string): string {
 export function longestWordLength(text: string): number {
   return Math.max(...text.split(/\s+/).map((word) => word.length));
 }
+
+/**
+ * Ukuran huruf yang mengecil kalau ada kata sangat panjang, supaya kata itu
+ * tidak terpotong di HP. `vw` adalah ukuran biasanya di HP.
+ */
+export function fitLongWord(text: string, vw: number, max: string): string {
+  const fitting = Math.min(vw, 144 / longestWordLength(text));
+  return `min(${fitting.toFixed(1)}vw, ${max})`;
+}

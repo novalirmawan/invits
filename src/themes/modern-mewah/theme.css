@@ -1,0 +1,168 @@
+/* Gerakan khas Modern Mewah: tulisan naik dari balik garis, cincin emas yang
+   bertaut, dan foto yang bergerak pelan seperti film. */
+
+/* Baris galeri selalu penuh berapa pun jumlah fotonya: sisa ruang dibagi rata.
+   Setiap tiga foto ada satu yang lebar, bergantian di kiri dan kanan. */
+.galeri-mewah {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.galeri-mewah > li {
+  flex: 1 1 40%;
+  height: 62vw;
+}
+
+.galeri-mewah > li:nth-child(3n + 1) {
+  flex-basis: 100%;
+  height: 115vw;
+}
+
+@media (width >= 48rem) {
+  .galeri-mewah > li {
+    flex-basis: 20%;
+    height: clamp(20rem, 36vw, 30rem);
+  }
+
+  .galeri-mewah > li:nth-child(3n + 1) {
+    flex-basis: 20%;
+    height: clamp(20rem, 36vw, 30rem);
+  }
+
+  .galeri-mewah > li:nth-child(6n + 1),
+  .galeri-mewah > li:nth-child(6n) {
+    flex-basis: 46%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Potongannya diberi ruang supaya ekor huruf seperti "g" tidak terpangkas. */
+  .kata {
+    clip-path: inset(-0.4em -0.3em -0.22em);
+  }
+
+  [data-animasi] [data-muncul="kata"]:not([data-terlihat]) .kata-isi {
+    translate: 0 135%;
+  }
+
+  :is([data-langsung], [data-muncul="kata"][data-terlihat]) .kata-isi {
+    animation: kata-naik 1100ms cubic-bezier(0.2, 0.8, 0.2, 1)
+      calc(var(--tunda, 0ms) + var(--urutan, 0) * var(--jarak, 90ms)) backwards;
+  }
+
+  @keyframes kata-naik {
+    from {
+      translate: 0 135%;
+    }
+  }
+
+  /* Garis emas tergambar dari kiri. */
+  [data-muncul="garis"] {
+    transform-origin: left;
+  }
+
+  [data-animasi] [data-muncul="garis"]:not([data-terlihat]) {
+    transform: scaleX(0);
+  }
+
+  [data-muncul="garis"][data-terlihat] {
+    animation: garis-emas 1400ms cubic-bezier(0.65, 0, 0.15, 1)
+      var(--tunda, 0ms) backwards;
+  }
+
+  @keyframes garis-emas {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  /* Dua cincin digambar sambil mendekat sampai bertaut. */
+  [data-animasi] [data-muncul="cincin"]:not([data-terlihat]) {
+    visibility: hidden;
+  }
+
+  :is([data-langsung], [data-muncul="cincin"][data-terlihat]) circle {
+    stroke-dasharray: 1;
+    animation:
+      garis-digambar 2400ms cubic-bezier(0.5, 0, 0.2, 1) 200ms backwards,
+      cincin-bertaut 2800ms cubic-bezier(0.3, 0, 0.1, 1) 200ms backwards;
+  }
+
+  circle.cincin-kiri {
+    --geser: -34px;
+  }
+
+  circle.cincin-kanan {
+    --geser: 34px;
+  }
+
+  @keyframes cincin-bertaut {
+    from {
+      transform: translateX(var(--geser));
+    }
+  }
+
+  /* Sampul: foto mendekat pelan, isinya masuk berurutan. */
+  .sampul-film {
+    animation: foto-film 9000ms cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  }
+
+  @keyframes foto-film {
+    from {
+      scale: 1.14;
+    }
+  }
+
+  .sampul-menyusul {
+    animation: undangan-naik 1100ms cubic-bezier(0.2, 0.7, 0.2, 1)
+      var(--tunda, 0ms) backwards;
+  }
+
+  /* Kilau sesekali di tombol pembuka, supaya mudah ditemukan. */
+  .tombol-kilau {
+    isolation: isolate;
+  }
+
+  .tombol-kilau::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgb(255 255 255 / 0.55) 50%,
+      transparent 60%
+    );
+    transform: translateX(-100%);
+    animation: kilau 5s ease-in-out 1800ms infinite;
+  }
+
+  [data-terbuka] .tombol-kilau::before {
+    animation: none;
+  }
+
+  @keyframes kilau {
+    30%,
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Foto latar bergerak lebih lambat daripada halaman saat digulir. */
+  @supports (animation-timeline: view()) {
+    .latar-paralaks {
+      animation: paralaks linear both;
+      animation-timeline: view();
+    }
+
+    @keyframes paralaks {
+      from {
+        transform: translateY(-9%);
+      }
+      to {
+        transform: translateY(9%);
+      }
+    }
+  }
+}
