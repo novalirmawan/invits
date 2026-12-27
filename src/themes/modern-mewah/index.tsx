@@ -7,6 +7,7 @@ import { Gallery } from "@/components/invitation/gallery";
 import { GuestName } from "@/components/invitation/guest-name";
 import { OpeningGate } from "@/components/invitation/opening-gate";
 import { Rsvp } from "@/components/invitation/rsvp";
+import { ScrollHint } from "@/components/invitation/scroll-hint";
 import { SectionNav } from "@/components/invitation/section-nav";
 import { googleCalendarUrl } from "@/lib/calendar";
 import {
@@ -157,25 +158,13 @@ export function ModernMewah({
           </>
         }
       >
-        <section
-          className={`${containerClass} ${invitation.openingText ? "py-24 md:py-40" : "pt-24"}`}
-        >
-          <h1 className="sr-only">
-            {bride.nickname} &amp; {groom.nickname}
-          </h1>
-          <p
-            data-muncul="kata"
-            className="max-w-4xl font-mewah-serif text-3xl leading-snug text-pretty whitespace-pre-line md:text-5xl md:leading-tight"
-          >
-            <RisingWords text={invitation.openingText} />
-          </p>
-        </section>
+        <Opening invitation={invitation} />
 
         <section
           id="mempelai"
           tabIndex={-1}
           aria-label="Profil mempelai"
-          className="mx-auto grid max-w-6xl gap-20 pb-24 outline-none md:grid-cols-2 md:gap-10 md:px-10 md:pb-40"
+          className="mx-auto grid max-w-6xl gap-20 py-24 outline-none md:grid-cols-2 md:gap-10 md:px-10 md:py-40"
         >
           <PersonProfile person={bride} />
           <PersonProfile person={groom} isOffset />
@@ -338,6 +327,105 @@ export function ModernMewah({
 }
 
 /** Dua lingkaran cincin yang saling bertaut. */
+/** Pembuka selayar penuh, seperti judul film di atas foto pasangan. */
+function Opening({ invitation }: { invitation: Invitation }) {
+  const { bride, groom, gallery, coverPhotoUrl, openingText } = invitation;
+  const mainEvent = getMainEvent(invitation);
+  // Foto galeri didahulukan, karena foto sampul baru saja dilihat tamu.
+  const photoUrl = gallery[0]?.url ?? coverPhotoUrl;
+
+  return (
+    <section
+      className={`relative flex min-h-svh flex-col overflow-clip text-center ${photoUrl ? "justify-end" : "justify-center"}`}
+    >
+      <div aria-hidden="true" className="absolute inset-0">
+        {photoUrl ? (
+          // Menempel di layar, supaya foto tidak melar kalau teksnya panjang.
+          <div
+            data-muncul="film"
+            className="sticky top-0 h-svh overflow-hidden"
+          >
+            <Image
+              src={photoUrl}
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-[50%_25%]"
+            />
+          </div>
+        ) : (
+          <Rings
+            appears="gulir"
+            className="absolute top-1/2 left-1/2 w-[150vw] max-w-[70rem] -translate-1/2 text-mewah-emas/45"
+          />
+        )}
+      </div>
+      <div
+        className={`relative px-5 pb-22 md:pb-28 ${
+          photoUrl
+            ? "mt-[24svh] bg-linear-to-t from-mewah-obsidian from-35% via-mewah-obsidian/80 via-75% to-transparent pt-24"
+            : "pt-24"
+        }`}
+      >
+        <GoldLine className="garis-tengah mx-auto w-20" />
+        <h1
+          data-muncul="kata"
+          style={{
+            fontSize: fitLongWord(
+              `${bride.nickname} &_${groom.nickname}`,
+              13.5,
+              "6.5rem",
+            ),
+            ...delay(300),
+          }}
+          className="mt-5 font-mewah-serif leading-[1.05] tracking-tight wrap-anywhere"
+        >
+          <span className="kata inline-block">
+            <span className="kata-isi inline-block">{bride.nickname}</span>
+          </span>{" "}
+          <span className="kata inline-block">
+            <span
+              className="kata-isi inline-block"
+              style={{ "--urutan": 2 } as CSSProperties}
+            >
+              <span className="text-mewah-emas italic">&amp;</span>
+              {"\u00a0"}
+              {groom.nickname}
+            </span>
+          </span>
+        </h1>
+        {openingText && (
+          <p
+            data-muncul="kata"
+            style={delay(700)}
+            className="mx-auto mt-4 max-w-2xl font-mewah-serif text-lg leading-normal text-balance whitespace-pre-line md:text-2xl md:leading-relaxed"
+          >
+            <RisingWords text={openingText} />
+          </p>
+        )}
+        {mainEvent && (
+          <p
+            data-muncul="naik"
+            style={delay(1000)}
+            className="mt-4 text-mewah-emas"
+          >
+            {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
+          </p>
+        )}
+        <div data-muncul="naik" style={delay(1300)} className="mt-5">
+          <ScrollHint className="text-mewah-krem/80" />
+        </div>
+      </div>
+      {photoUrl && (
+        <div
+          aria-hidden="true"
+          className="pembuka-gelap pointer-events-none absolute inset-0 bg-mewah-obsidian opacity-0"
+        />
+      )}
+    </section>
+  );
+}
+
 function Rings({
   className,
   appears,

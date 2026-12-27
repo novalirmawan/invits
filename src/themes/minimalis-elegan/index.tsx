@@ -7,6 +7,7 @@ import { Gallery } from "@/components/invitation/gallery";
 import { GuestName } from "@/components/invitation/guest-name";
 import { OpeningGate } from "@/components/invitation/opening-gate";
 import { Rsvp } from "@/components/invitation/rsvp";
+import { ScrollHint } from "@/components/invitation/scroll-hint";
 import { SectionNav } from "@/components/invitation/section-nav";
 import { googleCalendarUrl } from "@/lib/calendar";
 import {
@@ -18,6 +19,7 @@ import {
   fitLongWord,
   getMainEvent,
   getSections,
+  initial,
   instagramUrl,
   longestWordLength,
 } from "@/lib/invitation";
@@ -30,6 +32,7 @@ import type {
 } from "@/types/invitation";
 import type { ThemeProps } from "../types";
 import { Branch } from "./branch";
+import { Wreath } from "./wreath";
 
 const serif = Gilda_Display({
   weight: "400",
@@ -158,32 +161,52 @@ export function MinimalisElegan({
           </>
         }
       >
-        <section className="mx-auto max-w-2xl px-6 pt-16 pb-24 text-center md:pt-24 md:pb-32">
-          <Branch
-            grows="gulir"
-            className="mx-auto -my-6 w-24 rotate-[52deg] text-minimalis-sage md:w-28"
-          />
+        <section className="flex min-h-svh flex-col items-center justify-center bg-minimalis-kabut px-6 pt-12 pb-28 text-center [border-radius:0_0_50%_50%/0_0_2.5rem_2.5rem] md:pb-32 md:[border-radius:0_0_50%_50%/0_0_5rem_5rem]">
+          <Wreath className="w-[min(16rem,36svh)] text-minimalis-sage md:w-[min(20rem,38svh)]">
+            <p
+              aria-hidden="true"
+              data-muncul="naik"
+              style={delay(900)}
+              className="font-minimalis-serif text-5xl leading-none text-minimalis-arang md:text-6xl"
+            >
+              {initial(bride.nickname)}
+              <span className="mx-2 text-3xl text-minimalis-sage">&amp;</span>
+              {initial(groom.nickname)}
+            </p>
+          </Wreath>
           <h1
             data-muncul="naik"
-            style={{ fontSize: closingNameSize, ...delay(150) }}
-            className="font-minimalis-serif leading-tight text-balance wrap-anywhere"
+            style={{ fontSize: closingNameSize, ...delay(500) }}
+            className="mt-6 max-w-2xl font-minimalis-serif leading-tight text-balance wrap-anywhere"
           >
             {bride.nickname} &amp; {groom.nickname}
           </h1>
           <p
             data-muncul="naik"
-            style={delay(350)}
-            className="mx-auto mt-6 max-w-md text-lg text-balance whitespace-pre-line empty:hidden"
+            style={delay(700)}
+            className="mt-4 max-w-md text-lg text-balance whitespace-pre-line empty:hidden"
           >
             {invitation.openingText}
           </p>
+          {mainEvent && (
+            <p
+              data-muncul="naik"
+              style={delay(900)}
+              className="mt-5 flex items-center gap-3 font-semibold whitespace-nowrap text-minimalis-sage before:h-px before:w-6 before:bg-current after:h-px after:w-6 after:bg-current"
+            >
+              {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
+            </p>
+          )}
+          <div data-muncul="naik" style={delay(1200)} className="mt-8">
+            <ScrollHint className="text-minimalis-sage" />
+          </div>
         </section>
 
         <section
           id="mempelai"
           tabIndex={-1}
           aria-label="Profil mempelai"
-          className="mx-auto scroll-mt-12 outline-none grid max-w-5xl gap-10 px-6 pb-24 md:grid-cols-[1fr_auto_1fr] md:gap-8 md:pb-36"
+          className="mx-auto grid max-w-5xl gap-10 px-6 py-24 outline-none md:grid-cols-[1fr_auto_1fr] md:gap-8 md:py-36"
         >
           <PersonProfile person={bride} />
           <p

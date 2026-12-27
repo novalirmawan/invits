@@ -61,6 +61,10 @@
     transform-origin: left;
   }
 
+  [data-muncul="garis"].garis-tengah {
+    transform-origin: center;
+  }
+
   [data-animasi] [data-muncul="garis"]:not([data-terlihat]) {
     transform: scaleX(0);
   }
@@ -146,6 +150,31 @@
     30%,
     100% {
       transform: translateX(100%);
+    }
+  }
+
+  /* Pembuka: foto mendekat pelan, lalu menggelap saat digulir pergi. */
+  [data-muncul="film"][data-terlihat] img {
+    animation: film-mendekat 14s cubic-bezier(0.2, 0.5, 0.4, 1) forwards;
+  }
+
+  @keyframes film-mendekat {
+    to {
+      scale: 1.12;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .pembuka-gelap {
+      animation: menggelap linear both;
+      animation-timeline: view();
+      animation-range: exit 35% exit 95%;
+    }
+
+    @keyframes menggelap {
+      to {
+        opacity: 0.9;
+      }
     }
   }
 

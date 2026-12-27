@@ -69,12 +69,34 @@ export const sampleInvitation: Invitation = {
     },
   ],
   gallery: [
-    { id: "gapura", url: "/demo/galeri-gapura.svg", caption: "Gapura bunga di taman" },
-    { id: "cincin", url: "/demo/galeri-cincin.svg", caption: "Sepasang cincin" },
+    // Foto pertama juga dipakai di pembuka tema Modern Mewah.
+    {
+      id: "pasangan",
+      url: "/landing/pasangan.jpg",
+      caption: "Anindya dan Raka",
+    },
+    {
+      id: "gapura",
+      url: "/demo/galeri-gapura.svg",
+      caption: "Gapura bunga di taman",
+    },
+    {
+      id: "cincin",
+      url: "/demo/galeri-cincin.svg",
+      caption: "Sepasang cincin",
+    },
     { id: "buket", url: "/demo/galeri-buket.svg", caption: "Buket bunga" },
     { id: "surat", url: "/demo/galeri-surat.svg", caption: "Surat undangan" },
-    { id: "lilin", url: "/demo/galeri-lilin.svg", caption: "Lilin di malam hari" },
-    { id: "bukit", url: "/demo/galeri-bukit.svg", caption: "Pagi di perbukitan" },
+    {
+      id: "lilin",
+      url: "/demo/galeri-lilin.svg",
+      caption: "Lilin di malam hari",
+    },
+    {
+      id: "bukit",
+      url: "/demo/galeri-bukit.svg",
+      caption: "Pagi di perbukitan",
+    },
   ],
   music: { title: "Melodi contoh", url: "/musik/melodi-contoh.mp3" },
   // Nama bank dan nomor sengaja karangan, supaya tidak ada yang salah transfer.

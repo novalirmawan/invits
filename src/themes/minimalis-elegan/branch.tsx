@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 
 const LEAVES = 9;
+export const LEAF_PATH = "M0 0C18 -20 52 -20 78 0C52 14 18 14 0 0Z";
 
 /** Titik dan arah pada batang melengkung (kurva Bezier kuadratik). */
 function pointOnStem(t: number) {
@@ -57,7 +58,7 @@ export function Branch({ className, grows }: Props) {
             <path
               className="ranting-daun"
               style={{ "--urutan": i } as CSSProperties}
-              d="M0 0C18 -20 52 -20 78 0C52 14 18 14 0 0Z"
+              d={LEAF_PATH}
               fill="currentColor"
               fillOpacity={i % 3 === 0 ? 0.55 : 0.85}
             />

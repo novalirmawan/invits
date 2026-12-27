@@ -36,3 +36,8 @@ export function fitLongWord(text: string, vw: number, max: string): string {
   const fitting = Math.min(vw, 144 / longestWordLength(text));
   return `min(${fitting.toFixed(1)}vw, ${max})`;
 }
+
+/** Huruf pertama nama panggilan, untuk hiasan inisial. */
+export function initial(nickname: string): string {
+  return ([...nickname.trim()][0] ?? "").toUpperCase();
+}
