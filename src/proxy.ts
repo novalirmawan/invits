@@ -7,8 +7,10 @@ export async function proxy(request: NextRequest) {
   if (/^\/(login|register|(dashboard|admin)(\/.*)?)$/.test(pathname)) {
     return handleAccount(request);
   }
-  // Password bisa diganti dengan atau tanpa masuk akun.
-  if (/^\/(forgot|reset)-password$/.test(pathname)) return NextResponse.next();
+  // Bisa dibuka dengan atau tanpa masuk akun.
+  if (/^\/(privacy|terms|(forgot|reset)-password)$/.test(pathname)) {
+    return NextResponse.next();
+  }
   return showInvitation(request);
 }
 

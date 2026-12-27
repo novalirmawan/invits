@@ -78,7 +78,7 @@ Keputusan: masa aktif dipilih saat mengaktifkan (1, 3, 6, 12 bulan, atau tanggal
 - [x] **Kecepatan pindah halaman.** Server Vercel dipindah ke Singapura (`vercel.json`), data satu halaman dibaca bersamaan, dan hati Invits digambar sebagai animasi tunggu di dashboard, admin, dan undangan tamu.
 - [x] **5B: Pengguna, tema, dan musik.** `/admin/pengguna` berisi daftar pengguna dan jumlah undangannya. `/admin/katalog` untuk menyembunyikan tema dan musik (undangan yang sudah memakainya tidak berubah), serta menambah, mengganti judul, dan menghapus musik bawaan.
 - [x] **5C: Hapus undangan** di bagian bawah Info dasar, dengan mengetik alamatnya. Foto, lagu, acara, amplop, tamu, dan RSVP ikut terhapus, dan jatah uji coba tidak kembali.
-- [ ] **5D: Privasi dan syarat** di `/privacy` dan `/terms`.
+- [x] **5D: Privasi dan syarat** di `/privacy` dan `/terms`, dengan link di footer dan halaman daftar. Isinya masih draf (`src/data/legal.ts`) dan perlu diperiksa orang yang paham hukum sebelum dibuka untuk umum. Kontak umum ada di `src/data/contact.ts`.
 - [ ] **5E: Domain dan email** (SMTP sendiri dan email bergaya Invits).
 - [ ] **5F: Pemeriksaan akhir.**
 
@@ -106,12 +106,11 @@ Keputusan: masa aktif dipilih saat mengaktifkan (1, 3, 6, 12 bulan, atau tanggal
 - Kolom `content` bisa ditulis bebas oleh pemiliknya lewat API. Selalu baca lewat `readContent()` di `src/lib/invitation-content.ts`, termasuk nanti di `/[slug]`.
 - Tabel `events` juga bisa ditulis pemiliknya lewat API. Saat ditampilkan ke tamu, periksa lagi link petanya dengan `parseMapsUrl()`. Kalau kosong, buat pencarian peta dari nama tempat dan alamat.
 - Titik peta disimpan di `maps_url` sebagai link Google Maps berisi koordinat (`toPinUrl()`), jadi tidak ada kolom baru. Alamat layanan petanya ada di `src/lib/map-provider.ts`.
-- Untuk Milestone 5: sebut OpenStreetMap di halaman privasi, karena kata pencarian tempat dikirim ke sana. Layanan gratisnya punya batas pemakaian wajar, jadi ganti penyedia kalau pelanggan sudah ramai.
+- Kebijakan privasi menyebut semua layanan pihak lain dan data yang disimpan. Perbarui kalau ada layanan atau data baru (misalnya pengirim email). Layanan gratis OpenStreetMap punya batas pemakaian wajar, jadi ganti penyedia kalau pelanggan sudah ramai.
 - Data dari database diubah jadi bentuk data tema lewat `buildInvitation()` di `src/lib/build-invitation.ts`. Pakai fungsi yang sama untuk `/[slug]` (3G), dan `getMissingItems()` untuk memeriksa kelengkapan sebelum terbit.
 - Setiap tema punya halaman pratinjau sendiri di `src/app/(layar)/dashboard/pratinjau/[id]/`, supaya hanya huruf tema itu yang diunduh. Tambahkan juga di sana saat membuat tema baru.
 - RSVP dikirim browser tamu langsung ke Supabase (`src/lib/rsvp-api.ts`), bukan lewat server kita, supaya database melihat alamat internet tamu yang asli. Demo dan pratinjau memakai formulir yang sama tanpa menyimpan.
 - Foto disimpan di bucket publik `photos` dengan alamat `<id undangan>/<id acak>.jpg`. Database menjaga pemilik folder, bentuk alamat, 2 MB per file, 10 foto galeri, dan 30 file per undangan.
-- Menghapus undangan belum ikut menghapus file fotonya di Storage. Kerjakan bersama tombol hapus undangan.
 - Foto diperkecil lagi oleh Vercel lewat `next/image`, yang punya jatah bulanan di paket gratis. Pantau pemakaiannya saat pelanggan mulai ramai.
 - Tombol di sampul tema harus `relative`, supaya tidak tertutup foto sampul.
 - Izin unggah musik diatur di satu fungsi database: `private.can_upload_music()`. Saat paket berbayar dibuat (Milestone 6), ganti isinya, lalu kunci juga tampilannya di `music-upload.tsx`.

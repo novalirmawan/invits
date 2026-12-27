@@ -1,6 +1,7 @@
-import { MessageCircle } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
+import { contactEmail, operatorName } from "@/data/contact";
 import { sections } from "@/data/landing";
 import { getAdminNumber } from "@/lib/admin-contact";
 import { container } from "./styles";
@@ -10,12 +11,19 @@ const helpLinks = [
   { href: "/#cara", label: "Cara Penggunaan" },
   { href: "/login", label: "Masuk" },
   { href: "/forgot-password", label: "Lupa password" },
+  { href: "/terms", label: "Syarat & Ketentuan" },
+  { href: "/privacy", label: "Kebijakan Privasi" },
 ];
 
 const linkClass =
   "inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline";
 
-export function Footer() {
+type Props = {
+  /** "/" kalau dipasang di luar halaman depan */
+  sectionBase?: "" | "/";
+};
+
+export function Footer({ sectionBase = "" }: Props) {
   const number = getAdminNumber();
   return (
     <footer className="border-t border-invits-garis bg-invits-gading">
@@ -34,7 +42,7 @@ export function Footer() {
           <ul className="mt-2">
             {sections.map(({ id, label }) => (
               <li key={id}>
-                <a href={`#${id}`} className={linkClass}>
+                <a href={`${sectionBase}#${id}`} className={linkClass}>
                   {label}
                 </a>
               </li>
@@ -53,27 +61,41 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        {number && (
-          <div className="col-span-2 lg:col-span-1">
-            <h2 className="font-semibold">Hubungi Kami</h2>
-            <a
-              href={`https://wa.me/${number}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${linkClass} mt-2`}
-            >
-              <MessageCircle
-                aria-hidden
-                strokeWidth={1.5}
-                className="size-5 text-invits-emas"
-              />
-              WhatsApp
-            </a>
-          </div>
-        )}
+        <div className="col-span-2 lg:col-span-1">
+          <h2 className="font-semibold">Hubungi Kami</h2>
+          <ul className="mt-2">
+            {number && (
+              <li>
+                <a
+                  href={`https://wa.me/${number}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  <MessageCircle
+                    aria-hidden
+                    strokeWidth={1.5}
+                    className="size-5 text-invits-emas"
+                  />
+                  WhatsApp
+                </a>
+              </li>
+            )}
+            <li>
+              <a href={`mailto:${contactEmail}`} className={linkClass}>
+                <Mail
+                  aria-hidden
+                  strokeWidth={1.5}
+                  className="size-5 text-invits-emas"
+                />
+                {contactEmail}
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
       <p className="border-t border-invits-garis py-5 text-center text-sm text-invits-redup">
-        © 2026 Invits. All rights reserved.
+        © 2026 {operatorName} All rights reserved.
       </p>
     </footer>
   );

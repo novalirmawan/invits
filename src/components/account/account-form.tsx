@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import type { AccountFormState } from "@/app/(akun)/actions";
 import { noticeClass } from "@/components/form-styles";
@@ -10,6 +11,9 @@ import {
   PasswordField,
   SubmitButton,
 } from "./fields";
+
+const consentLinkClass =
+  "-my-3 inline-block py-3 font-medium text-invits-arang underline underline-offset-4";
 
 type Props = {
   mode: "login" | "register";
@@ -44,6 +48,19 @@ export function AccountForm({ mode, action }: Props) {
       {isRegister && <NameField defaultValue={state.name} />}
       <EmailField defaultValue={state.email} />
       <PasswordField isNew={isRegister} />
+      {isRegister && (
+        <p className="text-sm text-invits-redup">
+          Dengan membuat akun, Anda menyetujui{" "}
+          <Link href="/terms" className={consentLinkClass}>
+            Syarat & Ketentuan
+          </Link>{" "}
+          dan{" "}
+          <Link href="/privacy" className={consentLinkClass}>
+            Kebijakan Privasi
+          </Link>{" "}
+          Invits.
+        </p>
+      )}
       <FormError>{state.error}</FormError>
       <SubmitButton isPending={isPending}>
         {isRegister ? "Buat Akun" : "Masuk"}
