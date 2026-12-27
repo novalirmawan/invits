@@ -67,6 +67,7 @@ Keputusan: gaya "Modern Luxury Minimalist" sesuai spesifikasi pemilik (gading, c
 
 ## Catatan
 
+- Halaman Invits selalu dibuka di tab yang sama, supaya tombol kembali di HP berfungsi. Tab baru hanya untuk situs lain, misalnya WhatsApp dan Google Maps.
 - Huruf dan warna merek dipasang lewat `brandClass` di `src/components/brand/fonts.ts`, per kelompok halaman. Jangan dipasang di layout utama, supaya undangan tamu tetap ringan.
 - Isi halaman depan diatur di `src/data/landing.ts`. Gambar `public/landing/tema-*.webp` adalah tangkapan layar sampul demo (360x760, dua kali lipat). Ambil ulang setelah tampilan tema berubah.
 - Acara contoh bertanggal 11 September 2027. Setelah tanggal itu, hitung mundur demo berganti menjadi pesan terima kasih.

@@ -50,9 +50,8 @@ export default async function PublishPage({
                 className="min-h-12 rounded-lg border border-invits-cokelat px-5 font-semibold text-invits-cokelat"
               />
               <a
-                href={url}
-                target="_blank"
-                rel="noopener"
+                // Tanpa domain, supaya tetap di tab dan alamat yang sama.
+                href={`/${invitation.slug}`}
                 className={textLinkClass}
               >
                 Buka undangan

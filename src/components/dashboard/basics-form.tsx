@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { startTransition, useActionState, useState } from "react";
 import type { SaveState } from "@/app/dashboard/invitations/actions";
 import { inputClass } from "@/components/form-styles";
@@ -138,14 +139,12 @@ export function BasicsForm({
                 />
                 {theme.name}
               </label>
-              <a
+              <Link
                 href={`/demo/${theme.id}`}
-                target="_blank"
-                rel="noopener"
                 className="inline-flex min-h-11 items-center text-sm underline underline-offset-4"
               >
                 Contoh<span className="sr-only"> tema {theme.name}</span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
