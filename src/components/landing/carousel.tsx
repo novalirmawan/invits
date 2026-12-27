@@ -49,9 +49,12 @@ export function Carousel({ label, children }: Props) {
     "inline-flex size-12 items-center justify-center rounded-full border border-invits-garis bg-white shadow-sm transition hover:border-invits-taupe disabled:opacity-40 disabled:shadow-none";
 
   return (
-    <div role="group" aria-label={label}>
+    <div>
       <ul
         ref={listRef}
+        // Supaya tombol panah di keyboard juga bisa menggesernya.
+        tabIndex={canGo.back || canGo.next ? 0 : undefined}
+        aria-label={label}
         className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pt-1 pb-6 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:scroll-px-0 lg:px-0"
       >
         {children}

@@ -3,6 +3,7 @@ import type { Invitation, Wish } from "@/types/invitation";
 // Data karangan untuk halaman demo. Bukan data pelanggan atau tamu asli.
 export const sampleInvitation: Invitation = {
   eventType: "wedding",
+  coverPhotoUrl: "/landing/pasangan.jpg",
   bride: {
     fullName: "Anindya Larasati",
     nickname: "Anindya",

@@ -1,9 +1,10 @@
 import { ArrowRight, Gem, Heart, Play, Zap } from "lucide-react";
 import Link from "next/link";
 import { demoUrl } from "@/data/landing";
+import { FlowerBranch } from "./flower-branch";
 import { PhoneMockup } from "./phone-mockup";
 import { container, outlineButton, solidButton } from "./styles";
-import { Decoration, ReadyCover } from "./theme-cover";
+import { ReadyCover } from "./theme-cover";
 
 const benefits = [
   { icon: Gem, label: "Desain Premium" },
@@ -58,10 +59,7 @@ export function Hero() {
           </ul>
         </div>
         <div className="relative mx-auto w-full max-w-lg px-2 pb-4">
-          <Decoration
-            src="/landing/ranting-putih.svg"
-            className="-top-4 -left-10 w-[46%] -rotate-20 sm:-left-14"
-          />
+          <FlowerBranch className="top-[26%] -left-[30%] w-[82%] -rotate-68" />
           <PhoneMockup className="relative z-10 ml-[14%] w-[50%] -rotate-3">
             <ReadyCover
               slug="minimalis-elegan"
@@ -77,10 +75,7 @@ export function Hero() {
               sizes="(min-width: 64rem) 13rem, 43vw"
             />
           </PhoneMockup>
-          <Decoration
-            src="/landing/ranting-putih.svg"
-            className="-right-6 -bottom-8 z-20 w-[36%] rotate-12 -scale-x-100"
-          />
+          <FlowerBranch className="-right-[14%] bottom-[2%] z-20 w-[62%] -rotate-38" />
         </div>
       </div>
     </section>

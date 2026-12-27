@@ -1,9 +1,15 @@
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import type { Metadata } from "next";
+import { Faq } from "@/components/landing/faq";
+import { Features } from "@/components/landing/features";
+import { FinalCta } from "@/components/landing/final-cta";
 import { Footer } from "@/components/landing/footer";
 import { Hero } from "@/components/landing/hero";
+import { HowItWorks } from "@/components/landing/how-it-works";
 import { Navbar } from "@/components/landing/navbar";
+import { Pricing } from "@/components/landing/pricing";
 import { TemplateGallery } from "@/components/landing/template-gallery";
+import { Testimonials } from "@/components/landing/testimonials";
 import { sections } from "@/data/landing";
 
 const serif = Cormorant_Garamond({
@@ -29,6 +35,12 @@ export default function Home() {
       <main>
         <Hero />
         <TemplateGallery />
+        <Features />
+        <HowItWorks />
+        <Pricing />
+        <Testimonials />
+        <Faq />
+        <FinalCta />
       </main>
       <Footer />
     </div>

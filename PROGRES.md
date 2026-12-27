@@ -55,9 +55,10 @@ Keputusan: link pribadi berisi kode pendek supaya jawaban tidak ganda, tamu tanp
 Keputusan: gaya "Modern Luxury Minimalist" sesuai spesifikasi pemilik (gading, cokelat tua, champagne; Cormorant Garamond dan DM Sans). Teks hanya menyebut pernikahan. Tema yang belum ada diberi label "Segera hadir". Harga dan testimoni ditandai sebagai contoh. FAQ, harga, dan galeri tema jadi bagian di halaman depan dulu.
 
 - [x] **L1:** logo, menu atas, pembuka, galeri tema dengan saringan kategori, dan footer.
-- [ ] **L2:** fitur, cara kerja, harga, testimoni, FAQ, dan ajakan terakhir.
-- [ ] **L3:** animasi halus, pratinjau link, kecepatan (sekarang 90), dan aksesibilitas.
-- [ ] Foto asli dari pemilik di `public/landing`.
+- [x] **L2:** fitur, cara kerja, harga, testimoni, FAQ, dan ajakan terakhir. Foto pemilik sudah dipasang, juga sebagai foto sampul di kedua demo.
+- [ ] **L3:** animasi halus, pratinjau link, kecepatan (Lighthouse sekarang 99), dan aksesibilitas.
+- [ ] **Sebelum menerima pembayaran:** isi harga asli lalu ubah `arePricesExamples` jadi `false`. Setelah ada testimoni asli, ganti isinya lalu ubah `areTestimonialsExamples`. Keduanya di `src/data/landing.ts`.
+- [ ] Gambar laptop masih gambaran. Sesuaikan setelah dashboard dirapikan.
 
 ## Catatan
 

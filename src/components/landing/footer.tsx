@@ -5,8 +5,9 @@ import { sections } from "@/data/landing";
 import { getAdminNumber } from "@/lib/admin-contact";
 import { container } from "./styles";
 
-const accountLinks = [
-  { href: "/register", label: "Daftar" },
+const helpLinks = [
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#cara", label: "Cara Penggunaan" },
   { href: "/login", label: "Masuk" },
   { href: "/forgot-password", label: "Lupa password" },
 ];
@@ -40,10 +41,10 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <nav aria-label="Akun">
-          <h2 className="font-semibold">Akun</h2>
+        <nav aria-label="Bantuan">
+          <h2 className="font-semibold">Bantuan</h2>
           <ul className="mt-2">
-            {accountLinks.map(({ href, label }) => (
+            {helpLinks.map(({ href, label }) => (
               <li key={href}>
                 <Link href={href} className={linkClass}>
                   {label}
