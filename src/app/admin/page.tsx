@@ -1,13 +1,8 @@
-import { Search } from "lucide-react";
 import Form from "next/form";
 import Link from "next/link";
-import {
-  cardClass,
-  inputClass,
-  primaryButtonClass,
-  smallButtonClass,
-  textLinkClass,
-} from "@/components/form-styles";
+import { SearchButton } from "@/components/admin/search-button";
+import { cardClass, inputClass, textLinkClass } from "@/components/form-styles";
+import { FilterLink } from "@/components/dashboard/filter-link";
 import { StatusBadge } from "@/components/dashboard/status-badge";
 import {
   ADMIN_PAGE_SIZE,
@@ -43,7 +38,6 @@ function toKeyword(input: string): string {
 }
 
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
-  await requireAdmin();
   const query = await searchParams;
   const input = typeof query.cari === "string" ? query.cari : "";
   const status = isLiveStatus(query.status) ? query.status : undefined;
@@ -51,11 +45,10 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
     Math.max(1, Math.floor(Number(query.halaman)) || 1),
     9999,
   );
-  const { invitations, total } = await searchInvitations(
-    toKeyword(input),
-    status,
-    page,
-  );
+  const [{ invitations, total }] = await Promise.all([
+    searchInvitations(toKeyword(input), status, page),
+    requireAdmin(),
+  ]);
   const now = new Date().getTime();
   const lastPage = Math.ceil(total / ADMIN_PAGE_SIZE);
 
@@ -89,10 +82,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
             placeholder="Nama, link, atau email"
             className={inputClass}
           />
-          <button type="submit" className={primaryButtonClass}>
-            <Search aria-hidden className="size-5 sm:hidden" />
-            <span className="sr-only sm:not-sr-only">Cari</span>
-          </button>
+          <SearchButton />
         </div>
       </Form>
 
@@ -100,14 +90,13 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         <ul className="flex flex-wrap gap-2">
           {[undefined, ...(Object.keys(filters) as LiveStatus[])].map((key) => (
             <li key={key ?? "semua"}>
-              <Link
+              <FilterLink
                 href={link(key)}
-                aria-current={key === status ? "true" : undefined}
-                scroll={false}
-                className={`${smallButtonClass} aria-current:border-invits-cokelat aria-current:bg-invits-cokelat aria-current:text-white`}
+                isCurrent={key === status}
+                keepScroll
               >
                 {key ? filters[key] : "Semua"}
-              </Link>
+              </FilterLink>
             </li>
           ))}
         </ul>
@@ -138,20 +127,16 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       {lastPage > 1 && (
         <nav
           aria-label="Halaman undangan"
-          className="mt-5 flex flex-wrap items-center gap-x-5"
+          className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2"
         >
           {page > 1 && (
-            <Link href={link(status, page - 1)} className={textLinkClass}>
-              Lebih baru
-            </Link>
+            <FilterLink href={link(status, page - 1)}>Lebih baru</FilterLink>
           )}
           <span>
             Halaman {page} dari {lastPage}
           </span>
           {page < lastPage && (
-            <Link href={link(status, page + 1)} className={textLinkClass}>
-              Lebih lama
-            </Link>
+            <FilterLink href={link(status, page + 1)}>Lebih lama</FilterLink>
           )}
         </nav>
       )}

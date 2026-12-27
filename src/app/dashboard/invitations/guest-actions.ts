@@ -2,7 +2,7 @@
 
 import type { PostgrestError } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
-import { getCurrentUser } from "@/lib/current-user";
+import { requireUser } from "@/lib/current-user";
 import {
   cleanGuestName,
   guestKey,
@@ -89,7 +89,7 @@ export async function updateGuest(
   nameInput: string,
   groupInput: string,
 ): Promise<Result> {
-  await getCurrentUser();
+  await requireUser();
   const name = cleanGuestName(String(nameInput));
   const group = readGroup(groupInput);
   if (!name) return { error: `Isi nama, maksimal ${MAX_NAME_LENGTH} huruf.` };
@@ -110,7 +110,7 @@ export async function updateGuest(
 }
 
 export async function deleteGuest(id: string): Promise<Result> {
-  await getCurrentUser();
+  await requireUser();
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("guests")
@@ -127,7 +127,7 @@ export async function setGuestSent(
   id: string,
   isSent: boolean,
 ): Promise<Result> {
-  await getCurrentUser();
+  await requireUser();
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("guests")
@@ -145,7 +145,7 @@ export async function saveGuestMessage(
   invitationId: string,
   text: string,
 ): Promise<Result> {
-  const user = await getCurrentUser();
+  const user = await requireUser();
   const message = String(text).replace(/\r\n/g, "\n").trim();
   if (message.length > MAX_MESSAGE_LENGTH) {
     return { error: `Pesan maksimal ${MAX_MESSAGE_LENGTH} huruf.` };

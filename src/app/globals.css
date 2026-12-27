@@ -96,3 +96,32 @@ html:has(dialog[open]) {
 html:has([data-tema="modern-mewah"]) {
   background: #121210;
 }
+
+/* Lambang Invits yang digambar berulang selama menunggu. */
+@keyframes gambar-logo {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  55%,
+  75% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes redup-logo {
+  50% {
+    opacity: 0.45;
+  }
+}
+.logo-memuat path {
+  stroke-dasharray: 100;
+  animation: gambar-logo 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-memuat path {
+    stroke-dasharray: none;
+    animation: redup-logo 2s ease-in-out infinite;
+  }
+}

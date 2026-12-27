@@ -1,11 +1,12 @@
 import "server-only";
 import { cache } from "react";
-import { getCurrentUser } from "./current-user";
+import { requireUser } from "./current-user";
 import type { EventInput } from "./event-input";
 import type { GiftInput } from "./gift-input";
 import type { Guest } from "./guest-input";
 import { type InvitationContent, readContent } from "./invitation-content";
 import {
+  type CustomMusicRow,
   type EventRow,
   toCustomMusic,
   toEventInput,
@@ -72,7 +73,7 @@ type InvitationListRow = InvitationRow & {
 };
 
 export async function getMyInvitations(): Promise<InvitationListItem[]> {
-  const user = await getCurrentUser();
+  const user = await requireUser();
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("invitations")
@@ -95,107 +96,117 @@ export async function getMyInvitations(): Promise<InvitationListItem[]> {
   });
 }
 
-/** `null` kalau tidak ada atau milik akun lain. */
-export const getMyInvitation = cache(
-  async (id: string): Promise<InvitationSummary | null> => {
-    const user = await getCurrentUser();
+type InvitationDetailRow = InvitationRow &
+  Omit<InvitationPhotos, "gallery"> &
+  CustomMusicRow & { content: unknown; guest_message: string | null };
+
+const uuidPattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Satu baris berisi semua isian, supaya halaman edit tidak bertanya berkali-kali.
+const getMyRow = cache(
+  async (id: string): Promise<InvitationDetailRow | null> => {
+    const user = await requireUser();
+    if (!uuidPattern.test(id)) return null;
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("invitations")
-      .select(summaryColumns)
+      .select(
+        `${summaryColumns}, content, guest_message, custom_music_path, custom_music_title, cover:cover_path, bride:bride_photo_path, groom:groom_photo_path`,
+      )
       .eq("id", id)
       .eq("user_id", user.id)
       .maybeSingle()
-      .overrideTypes<InvitationRow, { merge: false }>();
-    // 22P02: id di alamat bukan UUID.
-    if (error && error.code !== "22P02") {
-      throw new Error(`Undangan gagal dibaca: ${error.message}`);
-    }
-    return data ? toSummary(data) : null;
+      .overrideTypes<InvitationDetailRow, { merge: false }>();
+    if (error) throw new Error(`Undangan gagal dibaca: ${error.message}`);
+    return data;
   },
 );
+
+/**
+ * Data di tabel lain dibaca bersamaan dengan undangannya, bukan bergantian.
+ * RLS menjaga isinya, dan hasilnya `null` kalau bukan milik akun ini.
+ */
+export async function withMyInvitation<T>(
+  id: string,
+  load: (supabase: Awaited<ReturnType<typeof createClient>>) => Promise<T>,
+): Promise<T | null> {
+  await requireUser();
+  if (!uuidPattern.test(id)) return null;
+  const supabase = await createClient();
+  const [invitation, result] = await Promise.all([
+    getMyRow(id),
+    load(supabase),
+  ]);
+  return invitation && result;
+}
 
 /** `null` kalau tidak ada atau milik akun lain. */
-export const getMyInvitationContent = cache(
-  async (id: string): Promise<InvitationContent | null> => {
-    const invitation = await getMyInvitation(id);
-    if (!invitation) return null;
+export async function getMyInvitation(
+  id: string,
+): Promise<InvitationSummary | null> {
+  const row = await getMyRow(id);
+  return row && toSummary(row);
+}
 
-    const supabase = await createClient();
-    const { data, error } = await supabase
-      .from("invitations")
-      .select("content")
-      .eq("id", invitation.id)
-      .single();
-    if (error) throw new Error(`Isi undangan gagal dibaca: ${error.message}`);
-    return readContent(data.content);
-  },
-);
+/** `null` kalau tidak ada atau milik akun lain. */
+export async function getMyInvitationContent(
+  id: string,
+): Promise<InvitationContent | null> {
+  const row = await getMyRow(id);
+  return row && readContent(row.content);
+}
 
 /** Berurutan menurut waktu. `null` kalau undangannya bukan milik akun ini. */
-export const getMyEvents = cache(
-  async (id: string): Promise<EventInput[] | null> => {
-    const invitation = await getMyInvitation(id);
-    if (!invitation) return null;
-
-    const supabase = await createClient();
+export const getMyEvents = cache((id: string): Promise<EventInput[] | null> =>
+  withMyInvitation(id, async (supabase) => {
     const { data, error } = await supabase
       .from("events")
       .select(
         "id, name, starts_at, ends_at, time_zone, venue, address, maps_url, is_main",
       )
-      .eq("invitation_id", invitation.id)
+      .eq("invitation_id", id)
       .order("starts_at")
       .order("sort_order")
       .overrideTypes<EventRow[], { merge: false }>();
     if (error) throw new Error(`Acara gagal dibaca: ${error.message}`);
-
     return data.map(toEventInput);
-  },
+  }),
 );
 
 /** `null` kalau undangannya bukan milik akun ini. */
 export const getMyPhotos = cache(
   async (id: string): Promise<InvitationPhotos | null> => {
-    const invitation = await getMyInvitation(id);
-    if (!invitation) return null;
-
-    const supabase = await createClient();
-    const [paths, gallery] = await Promise.all([
-      supabase
-        .from("invitations")
-        .select("cover:cover_path, bride:bride_photo_path, groom:groom_photo_path")
-        .eq("id", invitation.id)
-        .single(),
-      supabase
-        .from("gallery_items")
-        .select("id, path:image_path, caption")
-        .eq("invitation_id", invitation.id)
-        .order("sort_order")
-        .order("created_at"),
+    const [row, gallery] = await Promise.all([
+      getMyRow(id),
+      withMyInvitation(id, async (supabase) => {
+        const { data, error } = await supabase
+          .from("gallery_items")
+          .select("id, path:image_path, caption")
+          .eq("invitation_id", id)
+          .order("sort_order")
+          .order("created_at");
+        if (error) throw new Error(`Foto gagal dibaca: ${error.message}`);
+        return data;
+      }),
     ]);
-    const error = paths.error ?? gallery.error;
-    if (error) throw new Error(`Foto gagal dibaca: ${error.message}`);
-    return { ...paths.data!, gallery: gallery.data ?? [] };
+    if (!row || !gallery) return null;
+    return { cover: row.cover, bride: row.bride, groom: row.groom, gallery };
   },
 );
 
 /** `null` kalau undangannya bukan milik akun ini. */
-export const getMyGifts = cache(
-  async (id: string): Promise<GiftInput[] | null> => {
-    const invitation = await getMyInvitation(id);
-    if (!invitation) return null;
-
-    const supabase = await createClient();
+export const getMyGifts = cache((id: string): Promise<GiftInput[] | null> =>
+  withMyInvitation(id, async (supabase) => {
     const { data, error } = await supabase
       .from("gift_accounts")
       .select("id, type, holder, provider, number:account_number, address")
-      .eq("invitation_id", invitation.id)
+      .eq("invitation_id", id)
       .order("sort_order")
       .order("created_at");
     if (error) throw new Error(`Amplop gagal dibaca: ${error.message}`);
     return data.map(toGiftInput);
-  },
+  }),
 );
 
 type GuestRow = {
@@ -208,80 +219,57 @@ type GuestRow = {
 };
 
 /** Urut menurut nama. `null` kalau undangannya bukan milik akun ini. */
-export async function getMyGuests(id: string): Promise<Guest[] | null> {
-  const invitation = await getMyInvitation(id);
-  if (!invitation) return null;
-
-  const supabase = await createClient();
-  // Batasnya 1.000 tamu, sama dengan batas baris Supabase per permintaan.
-  const { data, error } = await supabase
-    .from("guests")
-    .select(
-      "id, name, group_name, code, whatsapp_sent_at, rsvps(attendance, guest_count)",
-    )
-    .eq("invitation_id", invitation.id)
-    .overrideTypes<GuestRow[], { merge: false }>();
-  if (error) throw new Error(`Daftar tamu gagal dibaca: ${error.message}`);
-  return data
-    .map((row): Guest => {
-      const answer = row.rsvps[0];
-      return {
-        id: row.id,
-        name: row.name,
-        group: row.group_name ?? "",
-        code: row.code,
-        isSent: row.whatsapp_sent_at !== null,
-        answer: answer
-          ? { attendance: answer.attendance, guestCount: answer.guest_count }
-          : null,
-      };
-    })
-    .sort((a, b) => a.name.localeCompare(b.name, "id"));
+export function getMyGuests(id: string): Promise<Guest[] | null> {
+  return withMyInvitation(id, async (supabase) => {
+    // Batasnya 1.000 tamu, sama dengan batas baris Supabase per permintaan.
+    const { data, error } = await supabase
+      .from("guests")
+      .select(
+        "id, name, group_name, code, whatsapp_sent_at, rsvps(attendance, guest_count)",
+      )
+      .eq("invitation_id", id)
+      .overrideTypes<GuestRow[], { merge: false }>();
+    if (error) throw new Error(`Daftar tamu gagal dibaca: ${error.message}`);
+    return data
+      .map((row): Guest => {
+        const answer = row.rsvps[0];
+        return {
+          id: row.id,
+          name: row.name,
+          group: row.group_name ?? "",
+          code: row.code,
+          isSent: row.whatsapp_sent_at !== null,
+          answer: answer
+            ? { attendance: answer.attendance, guestCount: answer.guest_count }
+            : null,
+        };
+      })
+      .sort((a, b) => a.name.localeCompare(b.name, "id"));
+  });
 }
 
 /** Pesan buatan sendiri. `null` berarti memakai pesan bawaan. */
 export async function getMyGuestMessage(id: string): Promise<string | null> {
-  const invitation = await getMyInvitation(id);
-  if (!invitation) return null;
-
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("invitations")
-    .select("guest_message")
-    .eq("id", invitation.id)
-    .single();
-  if (error) throw new Error(`Pesan gagal dibaca: ${error.message}`);
-  return data.guest_message || null;
+  return (await getMyRow(id))?.guest_message || null;
 }
 
 /** Semua isian untuk ditampilkan. `null` kalau bukan milik akun ini. */
 export async function getMyInvitationSource(id: string) {
-  const [invitation, content, events, photos, gifts] = await Promise.all([
-    getMyInvitation(id),
-    getMyInvitationContent(id),
+  const [row, events, photos, gifts] = await Promise.all([
+    getMyRow(id),
     getMyEvents(id),
     getMyPhotos(id),
     getMyGifts(id),
   ]);
-  if (!invitation || !content || !events || !photos || !gifts) return null;
-  const music =
-    (await getMyCustomMusic(id)) ?? (await getMusic(invitation.musicId));
-  return { content, events, photos, gifts, music };
+  if (!row || !events || !photos || !gifts) return null;
+  const music = toCustomMusic(row) ?? (await getMusic(row.music_id));
+  return { content: readContent(row.content), events, photos, gifts, music };
 }
 
 /** Lagu unggahan sendiri, kalau undangannya memakai itu. */
 export async function getMyCustomMusic(id: string): Promise<Music | undefined> {
-  const invitation = await getMyInvitation(id);
-  if (!invitation) return undefined;
-
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("invitations")
-    .select("custom_music_path, custom_music_title")
-    .eq("id", invitation.id)
-    .single();
-  if (error) throw new Error(`Musik gagal dibaca: ${error.message}`);
-  return toCustomMusic(data);
+  const row = await getMyRow(id);
+  return row ? toCustomMusic(row) : undefined;
 }
 
 async function getMusic(id: string | null): Promise<Music | undefined> {
@@ -299,7 +287,7 @@ async function getMusic(id: string | null): Promise<Music | undefined> {
 
 /** Uji coba gratis hanya 1 kali per akun. */
 export async function hasUsedTrial(): Promise<boolean> {
-  const user = await getCurrentUser();
+  const user = await requireUser();
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("profiles")

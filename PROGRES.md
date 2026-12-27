@@ -75,6 +75,7 @@ Keputusan: gaya "Modern Luxury Minimalist" sesuai spesifikasi pemilik (gading, c
 Keputusan: masa aktif dipilih saat mengaktifkan (1, 3, 6, 12 bulan, atau tanggal sendiri) dan menambah sisa waktu, admin tidak bisa membaca tamu dan RSVP pelanggan, menghapus undangan tidak mengembalikan uji coba, dan pembayaran tetap manual.
 
 - [x] **5A: Aktivasi undangan.** `/admin` khusus admin: cari undangan (nama, link, atau email), saring status, aktifkan, perpanjang, dan nonaktifkan. Setiap perubahan tercatat di tabel `activation_log` oleh database.
+- [x] **Kecepatan pindah halaman.** Server Vercel dipindah ke Singapura (`vercel.json`), data satu halaman dibaca bersamaan, dan hati Invits digambar sebagai animasi tunggu di dashboard, admin, dan undangan tamu.
 - [ ] **5B: Pengguna, tema, dan musik.**
 - [ ] **5C: Hapus undangan** beserta foto, lagu, dan daftar tamunya.
 - [ ] **5D: Privasi dan syarat** di `/privacy` dan `/terms`.
@@ -118,3 +119,6 @@ Keputusan: masa aktif dipilih saat mengaktifkan (1, 3, 6, 12 bulan, atau tanggal
 - Untuk Milestone 5: sebut tanggung jawab hak cipta lagu di syarat layanan.
 - Kolom dengan saran memakai `suggest-field.tsx`, bukan `<datalist>`, karena bentuk dan cara membuka `<datalist>` berbeda di setiap browser.
 - Supabase mengirim paling banyak 1.000 baris untuk setiap permintaan. Data yang bisa lebih banyak harus diambil bertahap, seperti di `src/lib/rsvp-recap.ts`.
+- Server Vercel (`regions` di `vercel.json`) harus dekat dengan wilayah Supabase. Kalau Supabase dipindah, ubah keduanya.
+- Halaman edit baru: baca data tabel lain lewat `withMyInvitation()` supaya tidak bergantian. Kalau hanya perlu id akun, pakai `requireUser()`, bukan `getCurrentUser()` yang membaca database.
+- Animasi tunggu: `LogoLoader` untuk halaman (lewat `loading.tsx`), `LinkPending` di dalam `<Link>` untuk saringan yang tidak berpindah halaman.

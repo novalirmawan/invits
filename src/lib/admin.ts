@@ -51,9 +51,10 @@ async function listInvitations(args: {
   page_number?: number;
   target?: string;
 }) {
-  await requireAdmin();
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("admin_list_invitations", args);
+  // 42501: database menolak karena bukan admin.
+  if (error?.code === "42501") notFound();
   // 22P02: id di alamat bukan UUID.
   if (error?.code === "22P02") return { invitations: [], total: 0 };
   if (error) throw new Error(`Daftar undangan gagal dibaca: ${error.message}`);
@@ -101,7 +102,6 @@ export type ActivationLogRow = {
 
 /** 50 perubahan terakhir, terbaru dulu. */
 export async function getActivationLog(id: string) {
-  await requireAdmin();
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("activation_log")
@@ -112,6 +112,7 @@ export async function getActivationLog(id: string) {
     .order("id", { ascending: false })
     .limit(50)
     .overrideTypes<ActivationLogRow[], { merge: false }>();
+  if (error?.code === "22P02") return [];
   if (error) throw new Error(`Riwayat gagal dibaca: ${error.message}`);
   return data;
 }

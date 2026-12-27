@@ -1,5 +1,6 @@
 "use client";
 
+import { LogoLoader } from "@/components/brand/logo-loader";
 import Link from "next/link";
 import { useActionState, useEffect, useSyncExternalStore } from "react";
 import { resetPassword } from "@/app/(akun)/actions";
@@ -45,11 +46,7 @@ export function ResetPasswordForm() {
   }
 
   if (hash === null) {
-    return (
-      <p role="status" className="mt-8">
-        Memuat…
-      </p>
-    );
+    return <LogoLoader className="min-h-40 text-invits-emas" />;
   }
 
   const params = new URLSearchParams(hash.slice(1));

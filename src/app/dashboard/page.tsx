@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { LogoLoader } from "@/components/brand/logo-loader";
 import { InvitationCard } from "@/components/dashboard/invitation-card";
 import {
   primaryButtonClass,
@@ -17,7 +18,7 @@ export const metadata: Metadata = { title: "Dashboard | Invits" };
 
 export default function DashboardPage() {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<LogoLoader />}>
       <Dashboard />
     </Suspense>
   );
@@ -103,22 +104,6 @@ function Empty() {
       >
         Buat Undangan
       </Link>
-    </div>
-  );
-}
-
-function Loading() {
-  return (
-    <div role="status">
-      <span className="sr-only">Memuat…</span>
-      <div
-        aria-hidden
-        className="animate-pulse space-y-4 motion-reduce:animate-none"
-      >
-        <div className="h-10 w-48 rounded-xl bg-invits-garis" />
-        <div className="h-5 w-60 rounded-xl bg-invits-garis" />
-        <div className="h-80 rounded-3xl bg-invits-garis" />
-      </div>
     </div>
   );
 }

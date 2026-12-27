@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { type ComponentType, Suspense } from "react";
+import { InvitationLoader } from "@/components/brand/logo-loader";
 import { formatDate } from "@/lib/format-date";
 import { parseGuestCode, parseGuestName } from "@/lib/guest-name";
 import { getMainEvent } from "@/lib/invitation";
@@ -59,13 +60,7 @@ type Props = RouteProps & { themeId: string; Theme: ComponentType<ThemeProps> };
 
 export function GuestPage(props: Props) {
   return (
-    <Suspense
-      fallback={
-        <p role="status" className="p-6">
-          Memuat undangan…
-        </p>
-      }
-    >
+    <Suspense fallback={<InvitationLoader themeId={props.themeId} />}>
       <Guest {...props} />
     </Suspense>
   );

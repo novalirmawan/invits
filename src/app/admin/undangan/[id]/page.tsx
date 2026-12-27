@@ -27,11 +27,13 @@ const formatWib = (iso: string) => formatDateTime(iso, "Asia/Jakarta");
 export default async function AdminInvitationPage({
   params,
 }: PageProps<"/admin/undangan/[id]">) {
-  await requireAdmin();
   const { id } = await params;
-  const invitation = await getAdminInvitation(id);
+  const [invitation, log] = await Promise.all([
+    getAdminInvitation(id),
+    getActivationLog(id),
+    requireAdmin(),
+  ]);
   if (!invitation) notFound();
-  const log = await getActivationLog(invitation.id);
 
   const now = new Date().getTime();
   const { expiresAt } = invitation;

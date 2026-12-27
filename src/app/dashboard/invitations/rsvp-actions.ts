@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getCurrentUser } from "@/lib/current-user";
+import { requireUser } from "@/lib/current-user";
 import { createClient } from "@/lib/supabase/server";
 
 type Result = { error?: string };
@@ -14,7 +14,7 @@ export async function setWishVisibility(
   id: string,
   isVisible: boolean,
 ): Promise<Result> {
-  await getCurrentUser();
+  await requireUser();
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("rsvps")
@@ -31,7 +31,7 @@ export async function setWishVisibility(
 }
 
 export async function deleteRsvp(id: string): Promise<Result> {
-  await getCurrentUser();
+  await requireUser();
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("rsvps")

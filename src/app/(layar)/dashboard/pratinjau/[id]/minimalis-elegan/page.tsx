@@ -6,5 +6,11 @@ export const metadata = previewMetadata;
 export default function Page(
   props: PageProps<"/dashboard/pratinjau/[id]/minimalis-elegan">,
 ) {
-  return <PreviewPage Theme={MinimalisElegan} {...props} />;
+  return (
+    <PreviewPage
+      themeId="minimalis-elegan"
+      Theme={MinimalisElegan}
+      {...props}
+    />
+  );
 }

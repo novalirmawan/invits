@@ -24,17 +24,7 @@ export default function InvitationLayout({ children, params }: Props) {
         <Suspense>
           <InvitationMenu params={params} />
         </Suspense>
-        <div className="min-w-0 lg:col-start-2">
-          <Suspense
-            fallback={
-              <p role="status" className="mt-8">
-                Memuat…
-              </p>
-            }
-          >
-            {children}
-          </Suspense>
-        </div>
+        <div className="min-w-0 lg:col-start-2">{children}</div>
       </div>
     </>
   );

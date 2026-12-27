@@ -1,6 +1,6 @@
 import "server-only";
 import type { Attendance } from "@/types/invitation";
-import { getMyInvitation } from "./invitations";
+import { withMyInvitation } from "./invitations";
 import { createClient } from "./supabase/server";
 
 export type RsvpRow = {
@@ -49,7 +49,11 @@ export async function getRsvpTotals(
       .order("id")
       .range(start, start + MAX_ROWS - 1)
       .overrideTypes<
-        { invitation_id: string; attendance: Attendance; guest_count: number }[],
+        {
+          invitation_id: string;
+          attendance: Attendance;
+          guest_count: number;
+        }[],
         { merge: false }
       >();
     if (error) throw new Error(`RSVP gagal dihitung: ${error.message}`);
@@ -72,33 +76,31 @@ export async function getRsvpTotals(
 }
 
 /** Satu halaman jawaban, terbaru dulu. `null` kalau bukan milik akun ini. */
-export async function getMyRsvps(
+export function getMyRsvps(
   id: string,
   filter: RsvpFilter,
   page: number,
 ): Promise<{ rows: RsvpRow[]; total: number } | null> {
-  const invitation = await getMyInvitation(id);
-  if (!invitation) return null;
+  return withMyInvitation(id, async (supabase) => {
+    let query = supabase
+      .from("rsvps")
+      .select(
+        "id, name, attendance, guest_count, message, is_visible, created_at",
+        { count: "exact" },
+      )
+      .eq("invitation_id", id);
+    if (filter === "disembunyikan") query = query.eq("is_visible", false);
+    else if (filter !== "semua") query = query.eq("attendance", filter);
 
-  const supabase = await createClient();
-  let query = supabase
-    .from("rsvps")
-    .select(
-      "id, name, attendance, guest_count, message, is_visible, created_at",
-      { count: "exact" },
-    )
-    .eq("invitation_id", invitation.id);
-  if (filter === "disembunyikan") query = query.eq("is_visible", false);
-  else if (filter !== "semua") query = query.eq("attendance", filter);
-
-  const start = (page - 1) * RSVPS_PER_PAGE;
-  const { data, count, error } = await query
-    .order("created_at", { ascending: false })
-    .order("id", { ascending: false })
-    .range(start, start + RSVPS_PER_PAGE - 1)
-    .overrideTypes<RsvpRow[], { merge: false }>();
-  // PGRST103: halaman yang diminta melewati jawaban terakhir.
-  if (error?.code === "PGRST103") return { rows: [], total: 0 };
-  if (error) throw new Error(`RSVP gagal dibaca: ${error.message}`);
-  return { rows: data, total: count ?? 0 };
+    const start = (page - 1) * RSVPS_PER_PAGE;
+    const { data, count, error } = await query
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .range(start, start + RSVPS_PER_PAGE - 1)
+      .overrideTypes<RsvpRow[], { merge: false }>();
+    // PGRST103: halaman yang diminta melewati jawaban terakhir.
+    if (error?.code === "PGRST103") return { rows: [], total: 0 };
+    if (error) throw new Error(`RSVP gagal dibaca: ${error.message}`);
+    return { rows: data, total: count ?? 0 };
+  });
 }

@@ -4,7 +4,7 @@ import type { PostgrestError } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getMissingItems } from "@/lib/build-invitation";
-import { getCurrentUser } from "@/lib/current-user";
+import { requireUser } from "@/lib/current-user";
 import { CUSTOM_MUSIC_ID } from "@/lib/custom-music";
 import {
   type EventInput,
@@ -81,7 +81,7 @@ export async function createInvitation(
   _previous: SaveState,
   formData: FormData,
 ): Promise<SaveState> {
-  const user = await getCurrentUser();
+  const user = await requireUser();
   const { values, error: invalid } = parseBasics(formData);
   if (!values) return { error: invalid };
 
@@ -102,7 +102,7 @@ export async function updateBasics(
   _previous: SaveState,
   formData: FormData,
 ): Promise<SaveState> {
-  const user = await getCurrentUser();
+  const user = await requireUser();
   const { values, error: invalid } = parseBasics(formData);
   if (!values) return { error: invalid };
 
@@ -147,7 +147,7 @@ export async function updateContent(
   _previous: SaveState,
   input: unknown,
 ): Promise<SaveState> {
-  const user = await getCurrentUser();
+  const user = await requireUser();
   const values = readContent(input);
 
   const people = [
@@ -155,9 +155,9 @@ export async function updateContent(
     ["pria", "groom"],
   ] as const;
   for (const [label, key] of people) {
-    const typed = (input as Record<string, { instagram?: unknown } | undefined>)?.[
-      key
-    ]?.instagram;
+    const typed = (
+      input as Record<string, { instagram?: unknown } | undefined>
+    )?.[key]?.instagram;
     if (typeof typed === "string" && typed.trim() && !parseInstagram(typed)) {
       return {
         error: `Instagram mempelai ${label} belum benar. Contoh: nama.akun`,
@@ -234,7 +234,9 @@ function parseEvent(input: Partial<Record<keyof EventInput, unknown>> | null) {
     return { error: "link peta harus berasal dari Google Maps" };
   }
   if (mapsUrl && mapsUrl.length > eventLimits.mapsUrl) {
-    return { error: "link peta terlalu panjang. Pakai link dari tombol Bagikan" };
+    return {
+      error: "link peta terlalu panjang. Pakai link dari tombol Bagikan",
+    };
   }
 
   return {
@@ -258,7 +260,7 @@ export async function updateEvents(
   _previous: SaveState,
   input: EventInput[],
 ): Promise<SaveState> {
-  const user = await getCurrentUser();
+  const user = await requireUser();
   if (!Array.isArray(input) || input.length > eventLimits.count) {
     return { error: `Paling banyak ${eventLimits.count} acara.` };
   }
@@ -341,7 +343,7 @@ export async function updateGifts(
   _previous: SaveState,
   input: GiftInput[],
 ): Promise<SaveState> {
-  const user = await getCurrentUser();
+  const user = await requireUser();
   if (!Array.isArray(input) || input.length > giftLimits.count) {
     return { error: `Paling banyak ${giftLimits.count} amplop.` };
   }
@@ -390,7 +392,7 @@ async function replaceRows(
 
 /** Terbitkan dengan uji coba 3 hari. Batasnya dijaga fungsi di database. */
 export async function startTrial(id: string): Promise<SaveState> {
-  await getCurrentUser();
+  await requireUser();
   const source = await getMyInvitationSource(id);
   if (!source) return { error: "Undangan tidak ditemukan." };
   if (getMissingItems(source).some(({ isRequired }) => isRequired)) {

@@ -2,9 +2,10 @@ import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { LogoLoader } from "@/components/brand/logo-loader";
 import { BasicsForm } from "@/components/dashboard/basics-form";
 import { textLinkClass } from "@/components/form-styles";
-import { getCurrentUser } from "@/lib/current-user";
+import { requireUser } from "@/lib/current-user";
 import { getCatalog } from "@/lib/invitations";
 import { createInvitation } from "../actions";
 
@@ -23,13 +24,7 @@ export default function NewInvitationPage() {
       <p className="mt-1.5 text-invits-redup">
         Semua pilihan ini bisa diubah lagi nanti.
       </p>
-      <Suspense
-        fallback={
-          <p role="status" className="mt-8">
-            Memuat…
-          </p>
-        }
-      >
+      <Suspense fallback={<LogoLoader />}>
         <NewInvitation />
       </Suspense>
     </>
@@ -37,6 +32,6 @@ export default function NewInvitationPage() {
 }
 
 async function NewInvitation() {
-  await getCurrentUser();
+  await requireUser();
   return <BasicsForm action={createInvitation} {...await getCatalog()} />;
 }

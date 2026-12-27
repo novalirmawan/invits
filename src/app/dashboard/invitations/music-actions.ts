@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getCurrentUser } from "@/lib/current-user";
+import { requireUser } from "@/lib/current-user";
 import {
   type AudioFormat,
   audioContentTypes,
@@ -36,8 +36,10 @@ async function getCurrentPath(
 export async function startMusicUpload(
   id: string,
   format: AudioFormat,
-): Promise<{ path: string; url: string; error?: undefined } | { error: string }> {
-  await getCurrentUser();
+): Promise<
+  { path: string; url: string; error?: undefined } | { error: string }
+> {
+  await requireUser();
   if (!(await getMyInvitation(id))) return notFound;
   if (!Object.hasOwn(audioContentTypes, format)) return failed;
 
@@ -66,7 +68,7 @@ export async function finishMusicUpload(
   id: string,
   input: { path: string; title: string; hasConsent: boolean },
 ): Promise<SaveState> {
-  await getCurrentUser();
+  await requireUser();
   if (!(await getMyInvitation(id))) return notFound;
   if (input?.hasConsent !== true) {
     return { error: "Centang dulu pernyataan hak pakai lagu." };

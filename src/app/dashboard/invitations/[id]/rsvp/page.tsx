@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RsvpControls } from "@/components/dashboard/rsvp-controls";
-import {
-  cardClass,
-  cardTitleClass,
-  smallButtonClass,
-  textLinkClass,
-} from "@/components/form-styles";
+import { cardClass, cardTitleClass } from "@/components/form-styles";
 import { formatDateTime } from "@/lib/format-date";
 import { parseGuestName } from "@/lib/guest-name";
-import { getMyInvitation } from "@/lib/invitations";
+import { getMyInvitation, withMyInvitation } from "@/lib/invitations";
 import {
   getMyRsvps,
   getRsvpTotals,
@@ -20,6 +14,7 @@ import {
   rsvpFilters,
   type RsvpRow,
 } from "@/lib/rsvp-recap";
+import { FilterLink } from "@/components/dashboard/filter-link";
 import { PageIntro } from "@/components/dashboard/page-intro";
 
 export const metadata: Metadata = { title: "RSVP | Invits" };
@@ -35,13 +30,12 @@ export default async function RsvpPage({
     999,
   );
 
-  const invitation = await getMyInvitation(id);
-  if (!invitation) notFound();
-  const [totals, list] = await Promise.all([
-    getRsvpTotals([invitation.id]),
+  const [invitation, totals, list] = await Promise.all([
+    getMyInvitation(id),
+    withMyInvitation(id, () => getRsvpTotals([id])),
     getMyRsvps(id, filter, page),
   ]);
-  if (!list) notFound();
+  if (!invitation || !totals || !list) notFound();
 
   const total = totals.get(invitation.id);
   if (!total) {
@@ -87,14 +81,13 @@ export default async function RsvpPage({
           <ul className="flex flex-wrap gap-2">
             {Object.entries(rsvpFilters).map(([key, label]) => (
               <li key={key}>
-                <Link
+                <FilterLink
                   href={link(key as RsvpFilter)}
-                  aria-current={key === filter ? "true" : undefined}
-                  scroll={false}
-                  className={`${smallButtonClass} aria-current:border-invits-cokelat aria-current:bg-invits-cokelat aria-current:text-white`}
+                  isCurrent={key === filter}
+                  keepScroll
                 >
                   {label}
-                </Link>
+                </FilterLink>
               </li>
             ))}
           </ul>
@@ -113,12 +106,10 @@ export default async function RsvpPage({
         {(page > 1 || page < lastPage) && (
           <nav
             aria-label="Halaman jawaban"
-            className="mt-4 flex flex-wrap items-center gap-x-5"
+            className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2"
           >
             {page > 1 && (
-              <Link href={link(filter, page - 1)} className={textLinkClass}>
-                Lebih baru
-              </Link>
+              <FilterLink href={link(filter, page - 1)}>Lebih baru</FilterLink>
             )}
             {lastPage > 0 && (
               <span>
@@ -126,9 +117,7 @@ export default async function RsvpPage({
               </span>
             )}
             {page < lastPage && (
-              <Link href={link(filter, page + 1)} className={textLinkClass}>
-                Lebih lama
-              </Link>
+              <FilterLink href={link(filter, page + 1)}>Lebih lama</FilterLink>
             )}
           </nav>
         )}

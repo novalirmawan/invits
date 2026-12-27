@@ -2,7 +2,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
-import { getCurrentUser } from "@/lib/current-user";
+import { requireUser } from "@/lib/current-user";
 import { getMyInvitation } from "@/lib/invitations";
 import {
   type GalleryPhoto,
@@ -80,7 +80,7 @@ export async function uploadPhoto(
   slot: PhotoSlot,
   formData: FormData,
 ): Promise<PhotoResult> {
-  await getCurrentUser();
+  await requireUser();
   const column = getSlotColumn(slot);
   if (!column || !(await getMyInvitation(id))) return notFound;
 
@@ -101,7 +101,7 @@ export async function removePhoto(
   id: string,
   slot: PhotoSlot,
 ): Promise<SaveState> {
-  await getCurrentUser();
+  await requireUser();
   const column = getSlotColumn(slot);
   if (!column || !(await getMyInvitation(id))) return notFound;
 
@@ -138,14 +138,13 @@ async function setSlot(
 }
 
 type GalleryResult =
-  | { photo: GalleryPhoto; error?: undefined }
-  | { error: string };
+  { photo: GalleryPhoto; error?: undefined } | { error: string };
 
 export async function addGalleryPhoto(
   id: string,
   formData: FormData,
 ): Promise<GalleryResult> {
-  await getCurrentUser();
+  await requireUser();
   if (!(await getMyInvitation(id))) return notFound;
 
   const supabase = await createClient();
@@ -183,7 +182,7 @@ export async function removeGalleryPhoto(
   id: string,
   photoId: string,
 ): Promise<SaveState> {
-  await getCurrentUser();
+  await requireUser();
   if (!(await getMyInvitation(id))) return notFound;
 
   const supabase = await createClient();
@@ -205,7 +204,7 @@ export async function updateGallery(
   _previous: SaveState,
   input: { id: string; caption: string }[],
 ): Promise<SaveState> {
-  await getCurrentUser();
+  await requireUser();
   if (!(await getMyInvitation(id))) return notFound;
   if (!Array.isArray(input) || input.length > MAX_GALLERY_PHOTOS) {
     return galleryFull;
