@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { inputClass, primaryButtonClass } from "@/components/form-styles";
+import {
+  errorClass,
+  inputClass,
+  primaryButtonClass,
+} from "@/components/form-styles";
 
 export function NameField({ defaultValue }: { defaultValue?: string }) {
   return (
@@ -73,7 +77,7 @@ export function PasswordField({
         </button>
       </div>
       {isNew && (
-        <p id="password-hint" className="mt-1.5 text-sm text-stone-600">
+        <p id="password-hint" className="mt-1.5 text-sm text-invits-redup">
           Minimal 8 karakter.
         </p>
       )}
@@ -83,7 +87,7 @@ export function PasswordField({
 
 export function FormError({ children }: { children?: string }) {
   return (
-    <p role="alert" className="text-red-800 empty:hidden">
+    <p role="alert" className={errorClass}>
       {children}
     </p>
   );

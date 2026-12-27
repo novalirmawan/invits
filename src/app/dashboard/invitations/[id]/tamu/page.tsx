@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { GuestForm } from "@/components/dashboard/guest-form";
 import { GuestList } from "@/components/dashboard/guest-list";
 import { GuestMessageForm } from "@/components/dashboard/guest-message-form";
-import { textLinkClass } from "@/components/form-styles";
+import { noticeClass, textLinkClass } from "@/components/form-styles";
 import { defaultGuestMessage, guestLink } from "@/lib/guest-message";
 import { getLiveStatus } from "@/lib/invitation-status";
 import {
@@ -14,6 +14,7 @@ import {
   getMyInvitationContent,
 } from "@/lib/invitations";
 import { getSiteUrl } from "@/lib/site-url";
+import { PageIntro } from "@/components/dashboard/page-intro";
 
 export const metadata: Metadata = { title: "Tamu | Invits" };
 
@@ -46,10 +47,10 @@ export default async function GuestsPage({
   const example = guests[0] ?? { name: "Budi Santoso", code: "contoh12" };
 
   return (
-    <div className="mt-6 max-w-2xl">
-      <p className="text-stone-600">
+    <div className="max-w-2xl space-y-5">
+      <PageIntro title="Daftar tamu">
         Daftar ini hanya bisa dilihat oleh Anda.
-      </p>
+      </PageIntro>
       <GuestForm invitationId={id} groupSuggestions={suggestions} />
       <GuestMessageForm
         invitationId={id}
@@ -61,7 +62,7 @@ export default async function GuestsPage({
         }}
       />
       {!isLive && guests.length > 0 && (
-        <div className="mt-8 rounded-lg bg-invits-krem p-4">
+        <div className={noticeClass}>
           <p>
             Undangan belum bisa dibuka tamu, jadi tombol Kirim belum tersedia.
           </p>

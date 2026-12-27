@@ -1,3 +1,4 @@
+import { successClass } from "@/components/form-styles";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BasicsForm } from "@/components/dashboard/basics-form";
@@ -7,6 +8,7 @@ import {
   getMyInvitation,
 } from "@/lib/invitations";
 import { updateBasics } from "../actions";
+import { PageIntro } from "@/components/dashboard/page-intro";
 
 export const metadata: Metadata = { title: "Info dasar | Invits" };
 
@@ -25,11 +27,14 @@ export default async function BasicsPage({
   return (
     <>
       {baru !== undefined && (
-        <p role="status" className="mt-6 rounded-lg bg-invits-krem p-4">
+        <p role="status" className={`${successClass} mt-6 max-w-2xl`}>
           Undangan berhasil dibuat dan tersimpan sebagai draf. Hanya Anda yang
           bisa melihatnya. Lanjutkan dengan mengisi bagian Mempelai.
         </p>
       )}
+      <PageIntro title="Info dasar">
+        Nama, alamat link, tema, dan musik undangan.
+      </PageIntro>
       <BasicsForm
         action={updateBasics.bind(null, invitation.id)}
         invitation={invitation}

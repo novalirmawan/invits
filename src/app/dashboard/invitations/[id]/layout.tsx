@@ -48,7 +48,7 @@ async function InvitationHeader({ params }: Pick<Props, "params">) {
   const now = new Date().getTime();
   return (
     <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2">
-      <h1 className="min-w-0 font-invits-serif text-4xl leading-tight font-semibold break-words text-invits-cokelat-tua">
+      <h1 className="min-w-0 font-invits-serif text-4xl leading-tight font-semibold break-words text-invits-cokelat-tua lining-nums">
         {invitation.title}
       </h1>
       <StatusBadge status={getLiveStatus(invitation, now)}>

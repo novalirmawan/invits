@@ -2,7 +2,11 @@
 
 import dynamic from "next/dynamic";
 import { useId, useMemo, useState } from "react";
-import { inputClass, textLinkClass } from "@/components/form-styles";
+import {
+  inputClass,
+  secondaryButtonClass,
+  textLinkClass,
+} from "@/components/form-styles";
 import {
   eventLimits,
   type MapPin,
@@ -48,14 +52,17 @@ export function LocationField({ mapsUrl, onChange, suggestedQuery }: Props) {
   return (
     <fieldset>
       <legend className="font-medium">Lokasi di peta (tidak wajib)</legend>
-      <div className="mt-1.5 divide-y divide-stone-300 rounded-lg border border-stone-400 bg-white">
+      <div className="mt-1.5 divide-y divide-invits-garis rounded-xl border border-invits-tepi bg-white">
         {(
           [
             ["pin", "Pilih di peta"],
             ["link", "Tempel link Google Maps"],
           ] as const
         ).map(([value, label]) => (
-          <label key={value} className="flex min-h-12 items-center gap-3 px-3.5">
+          <label
+            key={value}
+            className="flex min-h-12 items-center gap-3 px-3.5"
+          >
             <input
               type="radio"
               name={name}
@@ -87,16 +94,13 @@ export function LocationField({ mapsUrl, onChange, suggestedQuery }: Props) {
         )}
       </div>
       {!mapsUrl && (
-        <p className="mt-2 text-sm text-stone-600">
+        <p className="mt-2 text-sm text-invits-redup">
           Kalau kosong, peta dicari dari nama tempat dan alamat.
         </p>
       )}
     </fieldset>
   );
 }
-
-const outlineButtonClass =
-  "min-h-12 rounded-lg border border-invits-cokelat px-5 font-semibold text-invits-cokelat disabled:opacity-60";
 
 function PinPicker({ mapsUrl, onChange, suggestedQuery }: Props) {
   const queryId = useId();
@@ -166,7 +170,7 @@ function PinPicker({ mapsUrl, onChange, suggestedQuery }: Props) {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className={`${outlineButtonClass} w-full sm:w-auto`}
+          className={`${secondaryButtonClass} w-full sm:w-auto`}
         >
           {pin ? "Ubah Titik" : "Buka Peta"}
         </button>
@@ -200,17 +204,17 @@ function PinPicker({ mapsUrl, onChange, suggestedQuery }: Props) {
             type="button"
             onClick={search}
             disabled={isSearching || !query.trim()}
-            className={outlineButtonClass}
+            className={`${secondaryButtonClass} disabled:opacity-60`}
           >
             Cari
           </button>
         </div>
       </div>
-      <p role="status" className="text-sm text-stone-600 empty:hidden">
+      <p role="status" className="text-sm text-invits-redup empty:hidden">
         {isSearching && !message ? "Mencari…" : message}
       </p>
       {places.length > 0 && (
-        <ul className="divide-y divide-stone-300 rounded-lg border border-stone-400 bg-white">
+        <ul className="divide-y divide-invits-garis rounded-xl border border-invits-tepi bg-white">
           {places.map((place) => (
             <li key={place.id}>
               <button
@@ -231,7 +235,7 @@ function PinPicker({ mapsUrl, onChange, suggestedQuery }: Props) {
       )}
       <LocationMap pin={pin} focusKey={focusKey} onPick={pick} />
       {status || (
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-invits-redup">
           Perbesar peta, lalu ketuk tempat acaranya.
         </p>
       )}

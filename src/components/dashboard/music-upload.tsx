@@ -1,5 +1,6 @@
 "use client";
 
+import { errorClass } from "@/components/form-styles";
 import { useState, useTransition } from "react";
 import {
   finishMusicUpload,
@@ -59,10 +60,10 @@ export function MusicUpload({
     <section
       // Tersimpan sendiri, jadi tidak dihitung sebagai perubahan formulir.
       onChange={(event) => event.stopPropagation()}
-      className="mt-5 rounded-lg bg-invits-krem p-4"
+      className="mt-5 rounded-2xl bg-invits-krem p-4 sm:p-5"
     >
       <h2 className="font-semibold">Pakai lagu sendiri</h2>
-      <p className="mt-1 text-sm text-stone-600">
+      <p className="mt-1 text-sm text-invits-redup">
         File MP3 atau M4A, paling besar 10 MB.
         {hasCustomMusic && " Lagu Anda yang lama akan dihapus saat diganti."}
       </p>
@@ -85,7 +86,7 @@ export function MusicUpload({
       <p role="status" className="mt-2 text-sm empty:hidden">
         {message}
       </p>
-      <p role="alert" className="mt-2 text-sm text-red-800 empty:hidden">
+      <p role="alert" className={`${errorClass} mt-3 text-sm`}>
         {error}
       </p>
     </section>

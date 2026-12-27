@@ -3,8 +3,12 @@
 import { type FormEvent, useState, useTransition } from "react";
 import { saveGuestMessage } from "@/app/dashboard/invitations/guest-actions";
 import {
+  cardClass,
+  cardTitleClass,
+  errorClass,
   inputClass,
   primaryButtonClass,
+  successClass,
   textLinkClass,
 } from "@/components/form-styles";
 import {
@@ -28,7 +32,9 @@ export function GuestMessageForm({
   example,
 }: Props) {
   const [text, setText] = useState(message);
-  const [result, setResult] = useState<{ error?: string; message?: string }>({});
+  const [result, setResult] = useState<{ error?: string; message?: string }>(
+    {},
+  );
   const [isPending, startTransition] = useTransition();
 
   function handleSubmit(event: FormEvent) {
@@ -49,18 +55,18 @@ export function GuestMessageForm({
   }
 
   return (
-    <details className="mt-10 border-y border-stone-300">
-      <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
-        Pesan undangan WhatsApp
-        <span className="font-normal underline underline-offset-4">
+    <details className={cardClass}>
+      <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+        <span className={cardTitleClass}>Pesan undangan WhatsApp</span>
+        <span className="underline decoration-invits-taupe underline-offset-4">
           Ubah
         </span>
       </summary>
-      <form onSubmit={handleSubmit} className="max-w-lg pt-2 pb-6">
+      <form onSubmit={handleSubmit} className="pt-4">
         <label htmlFor="guest-message" className="font-medium">
           Isi pesan
         </label>
-        <p id="guest-message-hint" className="text-sm text-stone-600">
+        <p id="guest-message-hint" className="text-sm text-invits-redup">
           {NAME_TOKEN} otomatis menjadi nama tamu, dan {LINK_TOKEN} menjadi link
           pribadinya. Jangan hapus {LINK_TOKEN}.
         </p>
@@ -78,10 +84,10 @@ export function GuestMessageForm({
           className={`${inputClass} py-2.5`}
         />
         <p className="mt-5 font-medium">Contoh untuk {example.name}</p>
-        <p className="mt-1.5 rounded-lg bg-invits-krem p-4 whitespace-pre-line wrap-anywhere">
+        <p className="mt-1.5 rounded-2xl bg-invits-krem p-4 whitespace-pre-line wrap-anywhere">
           {fillGuestMessage(text, example)}
         </p>
-        <p role="alert" className="mt-4 text-red-800 empty:hidden">
+        <p role="alert" className={`${errorClass} mt-4`}>
           {result.error}
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
@@ -105,7 +111,7 @@ export function GuestMessageForm({
             </button>
           )}
         </div>
-        <p role="status" className="mt-3 empty:hidden">
+        <p role="status" className={`${successClass} mt-3`}>
           {result.message}
         </p>
       </form>

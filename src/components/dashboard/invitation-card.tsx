@@ -71,7 +71,7 @@ export function InvitationCard({ invitation, totals, now }: Props) {
         <StatusBadge status={status}>
           {describeStatus(invitation, now)}
         </StatusBadge>
-        <h3 className="mt-3 font-invits-serif text-3xl leading-tight font-semibold break-words text-invits-cokelat-tua">
+        <h3 className="mt-3 font-invits-serif text-3xl leading-tight font-semibold break-words text-invits-cokelat-tua lining-nums">
           {title}
         </h3>
         {isLive ? (

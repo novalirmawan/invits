@@ -61,12 +61,13 @@ Keputusan: gaya "Modern Luxury Minimalist" sesuai spesifikasi pemilik (gading, c
 - [x] **D1: Akun.** Daftar, masuk, lupa password, dan password baru memakai gaya merek, dengan foto di layar lebar. Warna, huruf, dan tombol dashboard ikut berubah, susunannya belum.
 - [x] **D2: Dashboard.** Kartu undangan dengan foto sampul, status, sisa hari, tanggal acara, ringkasan RSVP, dan tombol sesuai status.
 - [x] **D3: Menu edit.** Sembilan menu dalam dua kelompok, dengan tanda yang sudah terisi. Di HP berupa satu tombol yang menempel di atas, di laptop berupa menu samping.
-- [ ] **D4: Halaman isian.** Formulir, tombol, dan pesan diseragamkan, termasuk halaman "tidak ditemukan".
+- [x] **D4: Halaman isian.** Semua halaman edit memakai kartu, tombol, dan kotak pesan yang sama. Tombol simpan menempel di bawah layar saat ada perubahan. Pilihan tema bergambar, dan halaman "tidak ditemukan" ikut dirapikan.
 - [ ] Setelah itu: kedua tema undangan.
 - [ ] Gambar laptop masih gambaran. Sesuaikan setelah dashboard dirapikan.
 
 ## Catatan
 
+- Gaya bersama dashboard ada di `src/components/form-styles.ts`. Tema baru perlu gambar `public/landing/tema-<id>.webp` dan didaftarkan di `themeCovers` (`basics-form.tsx`).
 - Halaman Invits selalu dibuka di tab yang sama, supaya tombol kembali di HP berfungsi. Tab baru hanya untuk situs lain, misalnya WhatsApp dan Google Maps, dan untuk alamat undangan di kartu dashboard (permintaan pemilik).
 - Huruf dan warna merek dipasang lewat `brandClass` di `src/components/brand/fonts.ts`, per kelompok halaman. Jangan dipasang di layout utama, supaya undangan tamu tetap ringan.
 - Isi halaman depan diatur di `src/data/landing.ts`. Gambar `public/landing/tema-*.webp` adalah tangkapan layar sampul demo (360x760, dua kali lipat). Ambil ulang setelah tampilan tema berubah.

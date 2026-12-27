@@ -5,7 +5,7 @@ import {
   deleteRsvp,
   setWishVisibility,
 } from "@/app/dashboard/invitations/rsvp-actions";
-import { textLinkClass } from "@/components/form-styles";
+import { errorClass, smallButtonClass } from "@/components/form-styles";
 
 type Props = {
   id: string;
@@ -30,16 +30,18 @@ export function RsvpControls({ id, name, hasMessage, isVisible }: Props) {
 
   return (
     <>
-      <div className="mt-1 flex flex-wrap gap-x-5">
+      <div className="mt-3 flex flex-wrap gap-2.5">
         {hasMessage && (
           <button
             type="button"
             disabled={isPending}
             onClick={() => run(() => setWishVisibility(id, !isVisible))}
-            className={`${textLinkClass} disabled:opacity-60`}
+            className={smallButtonClass}
           >
-            {isVisible ? "Sembunyikan" : "Tampilkan"}
-            <span className="sr-only"> ucapan dari {name}</span>
+            <span>
+              {isVisible ? "Sembunyikan" : "Tampilkan"}
+              <span className="sr-only"> ucapan dari {name}</span>
+            </span>
           </button>
         )}
         <button
@@ -51,12 +53,14 @@ export function RsvpControls({ id, name, hasMessage, isVisible }: Props) {
             );
             if (isSure) run(() => deleteRsvp(id));
           }}
-          className={`${textLinkClass} text-red-800 disabled:opacity-60`}
+          className={`${smallButtonClass} text-red-800`}
         >
-          Hapus<span className="sr-only"> jawaban dari {name}</span>
+          <span>
+            Hapus<span className="sr-only"> jawaban dari {name}</span>
+          </span>
         </button>
       </div>
-      <p role="alert" className="text-sm text-red-800 empty:hidden">
+      <p role="alert" className={`${errorClass} mt-3 text-sm`}>
         {error}
       </p>
     </>

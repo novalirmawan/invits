@@ -111,7 +111,7 @@ function Loading() {
         className="animate-pulse space-y-4 motion-reduce:animate-none"
       >
         <div className="h-10 w-48 rounded-xl bg-invits-garis" />
-        <div className="h-5 w-60 rounded-lg bg-invits-garis" />
+        <div className="h-5 w-60 rounded-xl bg-invits-garis" />
         <div className="h-80 rounded-3xl bg-invits-garis" />
       </div>
     </div>

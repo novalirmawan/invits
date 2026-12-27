@@ -2,8 +2,14 @@
 
 import { startTransition, useActionState, useState } from "react";
 import type { SaveState } from "@/app/dashboard/invitations/actions";
-import { inputClass, textLinkClass } from "@/components/form-styles";
+import {
+  cardClass,
+  cardTitleClass,
+  inputClass,
+} from "@/components/form-styles";
 import { type GiftInput, giftLimits, giftTypes } from "@/lib/gift-input";
+import { AddButton } from "./add-button";
+import { ItemButtons } from "./item-buttons";
 import { SaveBar } from "./save-bar";
 import { SuggestField } from "./suggest-field";
 import { TextField } from "./text-field";
@@ -55,9 +61,9 @@ export function GiftsForm({ action, gifts: savedGifts, next }: Props) {
         setIsDirty(false);
         startTransition(() => submit(gifts));
       }}
-      className="mt-2 max-w-lg"
+      className="mt-6 max-w-2xl space-y-5"
     >
-      <ol className="divide-y divide-stone-300">
+      <ol className="space-y-5 empty:hidden">
         {gifts.map((gift, index) => {
           const field = (
             key: "provider" | "holder" | "number" | "address",
@@ -70,8 +76,8 @@ export function GiftsForm({ action, gifts: savedGifts, next }: Props) {
           });
           const isBank = gift.type === "bank";
           return (
-            <li key={gift.id} className="space-y-5 py-7">
-              <h2 className="text-lg font-semibold">Amplop {index + 1}</h2>
+            <li key={gift.id} className={`${cardClass} space-y-5`}>
+              <h2 className={cardTitleClass}>Amplop {index + 1}</h2>
               <label className="block font-medium">
                 Jenis
                 <select
@@ -123,41 +129,24 @@ export function GiftsForm({ action, gifts: savedGifts, next }: Props) {
                   />
                 </>
               )}
-              <div className="flex gap-6">
-                {index > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => moveUp(index)}
-                    className={textLinkClass}
-                  >
-                    Naikkan<span className="sr-only"> amplop {index + 1}</span>
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() =>
-                    change(gifts.filter(({ id }) => id !== gift.id))
-                  }
-                  className={`${textLinkClass} text-red-800`}
-                >
-                  Hapus<span className="sr-only"> amplop {index + 1}</span>
-                </button>
-              </div>
+              <ItemButtons
+                itemName={`amplop ${index + 1}`}
+                onMoveUp={index > 0 ? () => moveUp(index) : undefined}
+                onRemove={() =>
+                  change(gifts.filter(({ id }) => id !== gift.id))
+                }
+              />
             </li>
           );
         })}
       </ol>
 
       {gifts.length < giftLimits.count ? (
-        <button
-          type="button"
-          onClick={() => change([...gifts, createGift()])}
-          className="mt-3 mb-10 min-h-12 w-full rounded-lg border border-invits-cokelat px-5 font-semibold text-invits-cokelat sm:w-auto"
-        >
+        <AddButton onClick={() => change([...gifts, createGift()])}>
           Tambah Amplop
-        </button>
+        </AddButton>
       ) : (
-        <p className="mt-3 mb-10 text-stone-600">
+        <p className="text-invits-redup">
           Paling banyak {giftLimits.count} amplop.
         </p>
       )}

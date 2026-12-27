@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { GiftsForm } from "@/components/dashboard/gifts-form";
 import { getMyGifts } from "@/lib/invitations";
 import { updateGifts } from "../../actions";
+import { PageIntro } from "@/components/dashboard/page-intro";
 
 export const metadata: Metadata = { title: "Amplop digital | Invits" };
 
@@ -14,11 +15,11 @@ export default async function GiftsPage({
   if (!gifts) notFound();
   return (
     <>
-      <p className="mt-6 text-stone-600">
+      <PageIntro title="Amplop digital">
         Tidak wajib. Tambahkan rekening, e-wallet, atau alamat kirim kado. Kalau
         kosong, bagian ini tidak tampil di undangan. Siapa pun yang membuka
         undangan bisa melihat isinya.
-      </p>
+      </PageIntro>
       <GiftsForm
         action={updateGifts.bind(null, id)}
         gifts={gifts}

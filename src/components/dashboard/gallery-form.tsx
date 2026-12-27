@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  cardClass,
+  cardTitleClass,
+  errorClass,
+} from "@/components/form-styles";
 import Image from "next/image";
 import {
   startTransition,
@@ -12,7 +17,6 @@ import {
   removeGalleryPhoto,
   updateGallery,
 } from "@/app/dashboard/invitations/photo-actions";
-import { textLinkClass } from "@/components/form-styles";
 import {
   type GalleryPhoto,
   MAX_CAPTION_LENGTH,
@@ -20,6 +24,7 @@ import {
   photoUrl,
 } from "@/lib/photos";
 import { FilePicker } from "./file-picker";
+import { ItemButtons } from "./item-buttons";
 import { SaveBar } from "./save-bar";
 import { TextField } from "./text-field";
 import { photoAccept, uploadCompressed } from "./upload-photo";
@@ -103,9 +108,9 @@ export function GalleryForm({ invitationId, savedPhotos, next }: Props) {
   }
 
   return (
-    <section className="py-7">
-      <h2 className="text-lg font-semibold">Galeri</h2>
-      <p className="mt-1 text-sm text-stone-600">
+    <section className={cardClass}>
+      <h2 className={cardTitleClass}>Galeri</h2>
+      <p className="mt-1 text-sm text-invits-redup">
         {photos.length} dari {MAX_GALLERY_PHOTOS} foto. Anda bisa memilih
         beberapa foto sekaligus.
       </p>
@@ -117,7 +122,7 @@ export function GalleryForm({ invitationId, savedPhotos, next }: Props) {
             submit(photos.map(({ id, caption }) => ({ id, caption }))),
           );
         }}
-        className="mt-4 space-y-6"
+        className="mt-5 space-y-6"
       >
         {photos.length > 0 && (
           <ol className="space-y-6">
@@ -128,9 +133,9 @@ export function GalleryForm({ invitationId, savedPhotos, next }: Props) {
                   alt={`Foto galeri ${index + 1}`}
                   width={96}
                   height={120}
-                  className="aspect-4/5 w-24 shrink-0 self-start rounded-lg bg-invits-krem object-cover"
+                  className="aspect-4/5 w-24 shrink-0 self-start rounded-2xl bg-invits-krem object-cover"
                 />
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 space-y-3">
                   <TextField
                     label={`Keterangan foto ${index + 1}`}
                     placeholder="Boleh dikosongkan"
@@ -144,27 +149,12 @@ export function GalleryForm({ invitationId, savedPhotos, next }: Props) {
                       )
                     }
                   />
-                  <div className="flex gap-6">
-                    {index > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => moveUp(index)}
-                        disabled={isBusy}
-                        className={textLinkClass}
-                      >
-                        Naikkan
-                        <span className="sr-only"> foto {index + 1}</span>
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => remove(photo, index)}
-                      disabled={isBusy}
-                      className={`${textLinkClass} text-red-800`}
-                    >
-                      Hapus<span className="sr-only"> foto {index + 1}</span>
-                    </button>
-                  </div>
+                  <ItemButtons
+                    itemName={`foto ${index + 1}`}
+                    onMoveUp={index > 0 ? () => moveUp(index) : undefined}
+                    onRemove={() => remove(photo, index)}
+                    disabled={isBusy}
+                  />
                 </div>
               </li>
             ))}
@@ -185,7 +175,7 @@ export function GalleryForm({ invitationId, savedPhotos, next }: Props) {
           </p>
           <p
             role="alert"
-            className="mt-2 text-sm whitespace-pre-line text-red-800 wrap-anywhere empty:hidden"
+            className={`${errorClass} mt-3 text-sm whitespace-pre-line`}
           >
             {error}
           </p>

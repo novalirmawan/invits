@@ -1,4 +1,4 @@
-import { primaryButtonClass } from "@/components/form-styles";
+import { noticeClass, primaryButtonClass } from "@/components/form-styles";
 import { getAdminNumber } from "@/lib/admin-contact";
 
 type Props = { title: string; url: string };
@@ -7,7 +7,7 @@ export function ActivateLink({ title, url }: Props) {
   const number = getAdminNumber();
   if (!number) {
     return (
-      <p className="rounded-lg bg-invits-krem p-4">
+      <p className={noticeClass}>
         Nomor WhatsApp admin belum tersedia. Silakan coba lagi nanti.
       </p>
     );

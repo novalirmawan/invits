@@ -2,9 +2,13 @@
 
 import { useActionState } from "react";
 import type { SaveState } from "@/app/dashboard/invitations/actions";
-import { primaryButtonClass } from "@/components/form-styles";
+import { errorClass, primaryButtonClass } from "@/components/form-styles";
 
-export function PublishButton({ action }: { action: () => Promise<SaveState> }) {
+export function PublishButton({
+  action,
+}: {
+  action: () => Promise<SaveState>;
+}) {
   const [state, submit, isPending] = useActionState(action, {});
   return (
     <form
@@ -16,7 +20,7 @@ export function PublishButton({ action }: { action: () => Promise<SaveState> }) 
         if (!isSure) event.preventDefault();
       }}
     >
-      <p role="alert" className="mb-3 text-red-800 empty:hidden">
+      <p role="alert" className={`${errorClass} mb-3`}>
         {state.error}
       </p>
       <button

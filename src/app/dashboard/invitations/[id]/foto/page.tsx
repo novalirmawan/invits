@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { GalleryForm } from "@/components/dashboard/gallery-form";
 import { PhotoField } from "@/components/dashboard/photo-field";
 import { getMyPhotos } from "@/lib/invitations";
+import { PageIntro } from "@/components/dashboard/page-intro";
 
 export const metadata: Metadata = { title: "Foto | Invits" };
 
@@ -13,12 +14,12 @@ export default async function PhotosPage({
   const photos = await getMyPhotos(id);
   if (!photos) notFound();
   return (
-    <div className="max-w-lg">
-      <p className="mt-6 text-stone-600">
+    <div className="max-w-2xl">
+      <PageIntro title="Foto">
         Foto langsung tersimpan setelah diunggah. Ukurannya dikecilkan otomatis,
         jadi tidak perlu diubah dulu.
-      </p>
-      <div className="divide-y divide-stone-300">
+      </PageIntro>
+      <div className="mt-6 space-y-5">
         <PhotoField
           invitationId={id}
           slot="cover"

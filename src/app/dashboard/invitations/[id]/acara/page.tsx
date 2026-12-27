@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { EventsForm } from "@/components/dashboard/events-form";
 import { getMyEvents } from "@/lib/invitations";
 import { updateEvents } from "../../actions";
+import { PageIntro } from "@/components/dashboard/page-intro";
 
 export const metadata: Metadata = { title: "Acara | Invits" };
 
@@ -14,10 +15,10 @@ export default async function EventsPage({
   if (!events) notFound();
   return (
     <>
-      <p className="mt-6 text-stone-600">
+      <PageIntro title="Jadwal acara">
         Tambahkan akad, resepsi, atau acara lain. Di undangan, urutannya
         mengikuti waktu acara.
-      </p>
+      </PageIntro>
       <EventsForm
         action={updateEvents.bind(null, id)}
         events={events}

@@ -1,14 +1,16 @@
 "use client";
 
+import { cardClass, cardTitleClass } from "@/components/form-styles";
 import { startTransition, useActionState, useState } from "react";
 import type { SaveState } from "@/app/dashboard/invitations/actions";
-import { textLinkClass } from "@/components/form-styles";
 import {
   contentLimits,
   type InvitationContent,
   type PersonContent,
   type StoryContent,
 } from "@/lib/invitation-content";
+import { AddButton } from "./add-button";
+import { ItemButtons } from "./item-buttons";
 import { SaveBar } from "./save-bar";
 import { TextField } from "./text-field";
 
@@ -66,7 +68,7 @@ export function ContentForm({ action, content, next }: Props) {
         }));
         startTransition(() => submit({ ...draft, loveStory }));
       }}
-      className="mt-8 max-w-lg space-y-12"
+      className="mt-6 max-w-2xl space-y-5"
     >
       <PersonFields
         heading="Mempelai wanita"
@@ -81,8 +83,8 @@ export function ContentForm({ action, content, next }: Props) {
         onChange={(groom) => change({ groom })}
       />
 
-      <section className="space-y-5">
-        <h2 className="text-lg font-semibold">Kata pembuka dan penutup</h2>
+      <section className={`${cardClass} space-y-5`}>
+        <h2 className={cardTitleClass}>Kata pembuka dan penutup</h2>
         <TextField
           label="Kata pembuka"
           isMultiline
@@ -99,12 +101,12 @@ export function ContentForm({ action, content, next }: Props) {
         />
       </section>
 
-      <section>
-        <h2 className="text-lg font-semibold">Kisah cinta</h2>
-        <p className="mt-1 text-stone-600">
+      <section className={cardClass}>
+        <h2 className={cardTitleClass}>Kisah cinta</h2>
+        <p className="mt-1 text-invits-redup">
           Tidak wajib. Kalau kosong, bagian ini tidak tampil di undangan.
         </p>
-        <ol className="divide-y divide-stone-300">
+        <ol className="mb-5 divide-y divide-invits-garis">
           {stories.map((story, index) => (
             <li key={story.key} className="space-y-5 py-6">
               <h3 className="font-semibold">Cerita {index + 1}</h3>
@@ -129,44 +131,29 @@ export function ContentForm({ action, content, next }: Props) {
                 value={story.text}
                 onChange={(text) => changeStory(story.key, { text })}
               />
-              <div className="flex gap-6">
-                {index > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => moveStoryUp(index)}
-                    className={textLinkClass}
-                  >
-                    Naikkan<span className="sr-only"> cerita {index + 1}</span>
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() =>
-                    changeStories(stories.filter(({ key }) => key !== story.key))
-                  }
-                  className={`${textLinkClass} text-red-800`}
-                >
-                  Hapus<span className="sr-only"> cerita {index + 1}</span>
-                </button>
-              </div>
+              <ItemButtons
+                itemName={`cerita ${index + 1}`}
+                onMoveUp={index > 0 ? () => moveStoryUp(index) : undefined}
+                onRemove={() =>
+                  changeStories(stories.filter(({ key }) => key !== story.key))
+                }
+              />
             </li>
           ))}
         </ol>
         {stories.length < contentLimits.storyCount ? (
-          <button
-            type="button"
+          <AddButton
             onClick={() =>
               changeStories([
                 ...stories,
                 { key: crypto.randomUUID(), title: "", date: "", text: "" },
               ])
             }
-            className="mt-3 min-h-12 w-full rounded-lg border border-invits-cokelat px-5 font-semibold text-invits-cokelat sm:w-auto"
           >
             Tambah Cerita
-          </button>
+          </AddButton>
         ) : (
-          <p className="mt-3 text-stone-600">
+          <p className="text-invits-redup">
             Paling banyak {contentLimits.storyCount} cerita.
           </p>
         )}
@@ -201,9 +188,14 @@ function PersonFields({
     value: person[key],
     onChange: (value: string) => onChange({ ...person, [key]: value }),
   });
+  // Legend dibuat mengambang supaya tidak menempel di garis tepi kartu.
   return (
-    <fieldset className="space-y-5">
-      <legend className="text-lg font-semibold">{heading}</legend>
+    <fieldset
+      className={`${cardClass} min-w-0 space-y-5 [&>legend+*]:clear-both`}
+    >
+      <legend className={`${cardTitleClass} float-left mb-5 w-full`}>
+        {heading}
+      </legend>
       <TextField
         label="Nama lengkap"
         placeholder={examples[0]}

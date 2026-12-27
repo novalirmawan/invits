@@ -46,7 +46,7 @@ export function PreviewFrame({ url }: { url: string }) {
         <div
           role="group"
           aria-label="Ukuran layar"
-          className="flex rounded-lg border border-invits-cokelat p-1"
+          className="flex rounded-full border border-invits-tepi bg-white p-1"
         >
           {Object.entries(screens).map(([key, { label }]) => (
             <button
@@ -54,7 +54,7 @@ export function PreviewFrame({ url }: { url: string }) {
               type="button"
               aria-pressed={key === screen}
               onClick={() => setScreen(key as Screen)}
-              className="min-h-11 rounded-md px-5 font-medium text-invits-cokelat aria-pressed:bg-invits-cokelat aria-pressed:text-white"
+              className="min-h-11 rounded-full px-5 font-medium text-invits-cokelat aria-pressed:bg-invits-cokelat aria-pressed:text-white"
             >
               {label}
             </button>
@@ -67,7 +67,7 @@ export function PreviewFrame({ url }: { url: string }) {
       <div ref={outerRef} className="mt-4">
         <div
           style={{ width: width * scale, height: height * scale }}
-          className="mx-auto overflow-hidden rounded-lg outline outline-stone-400"
+          className="mx-auto overflow-hidden rounded-2xl outline outline-invits-tepi"
         >
           <div
             ref={frameRef}

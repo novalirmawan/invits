@@ -83,7 +83,7 @@ export default function LocationMap({ pin, focusKey, onPick }: Props) {
       role="region"
       aria-label="Peta lokasi"
       // isolate: lapisan peta tidak menutupi bagian halaman lain.
-      className="isolate h-80 w-full rounded-lg border border-stone-400"
+      className="isolate h-80 w-full rounded-xl border border-invits-tepi"
     />
   );
 }

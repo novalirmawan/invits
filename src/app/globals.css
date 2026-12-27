@@ -19,10 +19,10 @@
   --font-invits-sans: var(--huruf-invits-sans), sans-serif;
 }
 
-/* Menu edit undangan menempel di atas pada HP, jangan sampai menutupi kolom
-   isian yang sedang dituju. */
+/* Menu edit undangan menempel di atas pada HP, dan tombol simpan di bawah.
+   Keduanya jangan sampai menutupi kolom isian yang sedang dituju. */
 html:has([data-menu-undangan]) {
-  scroll-padding-top: 5rem;
+  scroll-padding-block: 5rem 7rem;
 }
 
 /* Menu halaman depan bergulir halus ke bagiannya. */

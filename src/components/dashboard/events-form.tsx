@@ -1,14 +1,21 @@
 "use client";
 
+import { Trash2 } from "lucide-react";
 import { startTransition, useActionState, useState } from "react";
 import type { SaveState } from "@/app/dashboard/invitations/actions";
-import { inputClass, textLinkClass } from "@/components/form-styles";
+import {
+  cardClass,
+  cardTitleClass,
+  inputClass,
+  smallButtonClass,
+} from "@/components/form-styles";
 import {
   type EventInput,
   eventLimits,
   timeZoneOptions,
 } from "@/lib/event-input";
 import type { TimeZone } from "@/types/invitation";
+import { AddButton } from "./add-button";
 import { LocationField } from "./location-field";
 import { SaveBar } from "./save-bar";
 import { TextField } from "./text-field";
@@ -73,18 +80,19 @@ export function EventsForm({ action, events: savedEvents, next }: Props) {
         setIsDirty(false);
         startTransition(() => submit(events));
       }}
-      className="mt-2 max-w-lg"
+      className="mt-6 max-w-2xl space-y-5"
     >
-      <ol className="divide-y divide-stone-300">
+      <ol className="space-y-5 empty:hidden">
         {events.map((event, index) => {
           const field = (key: "name" | "venue" | "address") => ({
             value: event[key],
             maxLength: eventLimits[key],
-            onChange: (value: string) => changeEvent(event.id, { [key]: value }),
+            onChange: (value: string) =>
+              changeEvent(event.id, { [key]: value }),
           });
           return (
-            <li key={event.id} className="space-y-5 py-7">
-              <h2 className="text-lg font-semibold">Acara {index + 1}</h2>
+            <li key={event.id} className={`${cardClass} space-y-5`}>
+              <h2 className={cardTitleClass}>Acara {index + 1}</h2>
               <TextField
                 label="Nama acara"
                 placeholder={index === 0 ? "Akad Nikah" : "Resepsi"}
@@ -113,7 +121,7 @@ export function EventsForm({ action, events: savedEvents, next }: Props) {
                   onChange={(endTime) => changeEvent(event.id, { endTime })}
                 />
               </div>
-              <p className="-mt-3 text-sm text-stone-600">
+              <p className="-mt-3 text-sm text-invits-redup">
                 Jam selesai boleh kosong. Di undangan tertulis “sampai selesai”.
               </p>
               <label className="block font-medium">
@@ -170,8 +178,9 @@ export function EventsForm({ action, events: savedEvents, next }: Props) {
               <button
                 type="button"
                 onClick={() => removeEvent(event.id)}
-                className={`${textLinkClass} text-red-800`}
+                className={`${smallButtonClass} text-red-800`}
               >
+                <Trash2 aria-hidden className="size-4" />
                 Hapus Acara {index + 1}
               </button>
             </li>
@@ -180,15 +189,13 @@ export function EventsForm({ action, events: savedEvents, next }: Props) {
       </ol>
 
       {events.length < eventLimits.count ? (
-        <button
-          type="button"
+        <AddButton
           onClick={() => change([...events, createEvent(events.at(-1))])}
-          className="mt-3 mb-10 min-h-12 w-full rounded-lg border border-invits-cokelat px-5 font-semibold text-invits-cokelat sm:w-auto"
         >
           Tambah Acara
-        </button>
+        </AddButton>
       ) : (
-        <p className="mt-3 mb-10 text-stone-600">
+        <p className="text-invits-redup">
           Paling banyak {eventLimits.count} acara.
         </p>
       )}

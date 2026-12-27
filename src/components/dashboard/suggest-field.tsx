@@ -63,7 +63,8 @@ export function SuggestField({
       event.preventDefault();
       if (!isListVisible) return open();
       const step = event.key === "ArrowDown" ? 1 : -1;
-      const next = (Math.max(active, step === 1 ? -1 : 0) + step) % options.length;
+      const next =
+        (Math.max(active, step === 1 ? -1 : 0) + step) % options.length;
       setActive(next < 0 ? options.length - 1 : next);
     }
     if (event.key === "Enter" && isListVisible && options[active]) {
@@ -103,7 +104,7 @@ export function SuggestField({
       </label>
       {/* Di atas kolom, supaya tidak tertutup daftar yang terbuka. */}
       {hint && (
-        <p id={`${id}-hint`} className="text-sm text-stone-600">
+        <p id={`${id}-hint`} className="text-sm text-invits-redup">
           {hint}
         </p>
       )}
@@ -138,7 +139,7 @@ export function SuggestField({
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-stone-600"
+          className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-invits-redup"
         >
           <path
             d="M6 9L12 15L18 9"
@@ -157,7 +158,7 @@ export function SuggestField({
           hidden={!isListVisible}
           // Kolom tetap aktif saat daftar ditekan atau digulir.
           onMouseDown={(event) => event.preventDefault()}
-          className="absolute inset-x-0 top-full z-20 mt-1.5 max-h-60 overflow-y-auto overscroll-contain rounded-lg border border-stone-400 bg-white py-1 shadow-lg"
+          className="absolute inset-x-0 top-full z-20 mt-1.5 max-h-60 overflow-y-auto overscroll-contain rounded-xl border border-invits-tepi bg-white py-1 shadow-lg"
         >
           {options.map((option, index) => (
             <li

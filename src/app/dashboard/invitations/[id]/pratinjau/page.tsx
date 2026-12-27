@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PreviewFrame } from "@/components/dashboard/preview-frame";
-import { textLinkClass } from "@/components/form-styles";
+import {
+  noticeClass,
+  secondaryButtonClass,
+  textLinkClass,
+} from "@/components/form-styles";
 import { getMissingItems } from "@/lib/build-invitation";
 import { getMyInvitation, getMyInvitationSource } from "@/lib/invitations";
+import { PageIntro } from "@/components/dashboard/page-intro";
 
 export const metadata: Metadata = { title: "Pratinjau | Invits" };
 
@@ -22,12 +27,12 @@ export default async function PreviewStepPage({
   const previewUrl = `/dashboard/pratinjau/${id}/${invitation.themeId}`;
   return (
     <>
-      <p className="mt-6 text-stone-600">
+      <PageIntro title="Pratinjau">
         Hanya Anda yang bisa melihat pratinjau ini. Isinya mengikuti perubahan
         yang sudah disimpan.
-      </p>
+      </PageIntro>
       {missing.length > 0 && (
-        <div className="mt-5 rounded-lg bg-invits-krem p-4">
+        <div className={`${noticeClass} mt-5 max-w-2xl`}>
           <h2 className="font-semibold">Belum lengkap</h2>
           <ul>
             {missing.map(({ label, path, isRequired }) => (
@@ -42,7 +47,7 @@ export default async function PreviewStepPage({
               </li>
             ))}
           </ul>
-          <p className="text-sm text-stone-600">
+          <p className="text-sm text-invits-redup">
             Nama yang kosong diganti contoh untuk sementara. Foto yang kosong
             tidak ditampilkan.
           </p>
@@ -51,7 +56,7 @@ export default async function PreviewStepPage({
       <PreviewFrame url={previewUrl} />
       <Link
         href={`/dashboard/invitations/${id}/terbitkan`}
-        className={`${textLinkClass} mt-4`}
+        className={`${secondaryButtonClass} mt-6 w-full sm:w-auto`}
       >
         Lanjut ke Terbitkan
       </Link>

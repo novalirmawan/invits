@@ -1,12 +1,18 @@
 "use client";
 
+import {
+  cardClass,
+  cardTitleClass,
+  errorClass,
+  smallButtonClass,
+} from "@/components/form-styles";
+import { ImagePlus, Trash2 } from "lucide-react";
 import Image from "next/image";
 import { useState, useTransition } from "react";
 import {
   removePhoto,
   uploadPhoto,
 } from "@/app/dashboard/invitations/photo-actions";
-import { textLinkClass } from "@/components/form-styles";
 import { type PhotoSlot, photoUrl } from "@/lib/photos";
 import { FilePicker } from "./file-picker";
 import { photoAccept, uploadCompressed } from "./upload-photo";
@@ -60,24 +66,25 @@ export function PhotoField({
   }
 
   return (
-    <section className="flex gap-5 py-7">
+    <section className={`${cardClass} flex gap-4 sm:gap-6`}>
       {url ? (
         <Image
           src={url}
           alt={label}
           width={112}
           height={140}
-          className="aspect-4/5 w-28 shrink-0 self-start rounded-lg bg-invits-krem object-cover"
+          className="aspect-4/5 w-28 shrink-0 self-start rounded-2xl bg-invits-krem object-cover"
         />
       ) : (
-        <div className="flex aspect-4/5 w-28 shrink-0 items-center justify-center self-start rounded-lg bg-invits-krem text-sm text-stone-600">
+        <div className="flex aspect-4/5 w-28 shrink-0 flex-col items-center justify-center gap-2 self-start rounded-2xl border-2 border-dashed border-invits-garis bg-invits-gading text-sm text-invits-redup">
+          <ImagePlus aria-hidden className="size-7" />
           Belum ada
         </div>
       )}
       <div className="min-w-0">
-        <h2 className="font-semibold">{label}</h2>
-        {hint && <p className="mt-1 text-sm text-stone-600">{hint}</p>}
-        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+        <h2 className={cardTitleClass}>{label}</h2>
+        {hint && <p className="mt-1 text-sm text-invits-redup">{hint}</p>}
+        <div className="mt-3 flex flex-wrap items-center gap-2.5">
           <FilePicker
             label={path ? "Ganti Foto" : "Pilih Foto"}
             accept={photoAccept}
@@ -89,16 +96,19 @@ export function PhotoField({
               type="button"
               onClick={remove}
               disabled={isPending}
-              className={`${textLinkClass} text-red-800`}
+              className={`${smallButtonClass} text-red-800`}
             >
-              Hapus<span className="sr-only"> {label.toLowerCase()}</span>
+              <Trash2 aria-hidden className="size-4" />
+              <span>
+                Hapus<span className="sr-only"> {label.toLowerCase()}</span>
+              </span>
             </button>
           )}
         </div>
         <p role="status" className="mt-2 text-sm empty:hidden">
           {message}
         </p>
-        <p role="alert" className="mt-2 text-sm text-red-800 empty:hidden">
+        <p role="alert" className={`${errorClass} mt-3 text-sm`}>
           {error}
         </p>
       </div>

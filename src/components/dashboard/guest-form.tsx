@@ -2,7 +2,14 @@
 
 import { type FormEvent, useState, useTransition } from "react";
 import { addGuests } from "@/app/dashboard/invitations/guest-actions";
-import { inputClass, primaryButtonClass } from "@/components/form-styles";
+import {
+  cardClass,
+  cardTitleClass,
+  errorClass,
+  inputClass,
+  primaryButtonClass,
+  successClass,
+} from "@/components/form-styles";
 import { MAX_GROUP_LENGTH } from "@/lib/guest-input";
 import { SuggestField } from "./suggest-field";
 
@@ -11,7 +18,9 @@ type Props = { invitationId: string; groupSuggestions: string[] };
 export function GuestForm({ invitationId, groupSuggestions }: Props) {
   const [names, setNames] = useState("");
   const [group, setGroup] = useState("");
-  const [result, setResult] = useState<{ error?: string; message?: string }>({});
+  const [result, setResult] = useState<{ error?: string; message?: string }>(
+    {},
+  );
   const [isPending, startTransition] = useTransition();
 
   function handleSubmit(event: FormEvent) {
@@ -29,9 +38,9 @@ export function GuestForm({ invitationId, groupSuggestions }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-6 max-w-lg space-y-5">
+    <form onSubmit={handleSubmit} className={`${cardClass} space-y-5`}>
       <div>
-        <label htmlFor="guest-names" className="font-medium">
+        <label htmlFor="guest-names" className={cardTitleClass}>
           Tambah tamu
         </label>
         <textarea
@@ -44,7 +53,7 @@ export function GuestForm({ invitationId, groupSuggestions }: Props) {
           aria-describedby="guest-names-hint"
           className={`${inputClass} py-2.5`}
         />
-        <p id="guest-names-hint" className="mt-1.5 text-sm text-stone-600">
+        <p id="guest-names-hint" className="mt-1.5 text-sm text-invits-redup">
           Satu nama per baris. Bisa ditempel sekaligus dari Catatan, WhatsApp,
           atau Excel.
         </p>
@@ -59,7 +68,7 @@ export function GuestForm({ invitationId, groupSuggestions }: Props) {
         hint="Ketik nama grup sendiri, atau pilih dari saran."
       />
       <div>
-        <p role="alert" className="mb-3 text-red-800 wrap-anywhere empty:hidden">
+        <p role="alert" className={`${errorClass} mb-3`}>
           {result.error}
         </p>
         <button
@@ -69,7 +78,7 @@ export function GuestForm({ invitationId, groupSuggestions }: Props) {
         >
           {isPending ? "Menambahkan…" : "Tambah ke Daftar"}
         </button>
-        <p role="status" className="mt-3 empty:hidden">
+        <p role="status" className={`${successClass} mt-3`}>
           {result.message}
         </p>
       </div>

@@ -69,7 +69,7 @@ export function TextField({
         />
       )}
       {hint && (
-        <p id={`${id}-hint`} className="mt-1.5 text-sm text-stone-600">
+        <p id={`${id}-hint`} className="mt-1.5 text-sm text-invits-redup">
           {hint}
         </p>
       )}

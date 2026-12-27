@@ -7,6 +7,9 @@ import {
   updateGuest,
 } from "@/app/dashboard/invitations/guest-actions";
 import {
+  cardClass,
+  cardTitleClass,
+  errorClass,
   inputClass,
   primaryButtonClass,
   textLinkClass,
@@ -59,7 +62,11 @@ export function GuestList({
   const [limit, setLimit] = useState(STEP);
 
   if (guests.length === 0) {
-    return <p className="mt-10">Belum ada tamu di daftar.</p>;
+    return (
+      <p className={`${cardClass} text-center text-invits-redup`}>
+        Belum ada tamu di daftar.
+      </p>
+    );
   }
 
   // Grup yang tamunya sudah habis tidak ada lagi di pilihan.
@@ -75,15 +82,15 @@ export function GuestList({
   );
 
   return (
-    <section className="mt-12">
-      <h2 className="text-lg font-semibold">
+    <section className={cardClass}>
+      <h2 className={cardTitleClass}>
         {guests.length} tamu
-        <span className="text-base font-normal text-stone-600">
+        <span className="font-invits-sans text-base font-normal text-invits-redup">
           {" "}
           dari maksimal {MAX_GUESTS.toLocaleString("id-ID")}
         </span>
       </h2>
-      <p className="text-stone-600">
+      <p className="text-invits-redup">
         {guests.filter(({ isSent }) => isSent).length} sudah dikirimi undangan
       </p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -149,14 +156,14 @@ export function GuestList({
         </div>
       </div>
 
-      <p role="status" className="mt-4 text-sm text-stone-600 empty:hidden">
+      <p role="status" className="mt-4 text-sm text-invits-redup empty:hidden">
         {matches.length < guests.length &&
           (matches.length > 0
             ? `${matches.length} tamu cocok`
             : "Tidak ada tamu yang cocok.")}
       </p>
       {matches.length > 0 && (
-        <ul className="mt-4 divide-y divide-stone-300 border-y border-stone-300">
+        <ul className="mt-4 divide-y divide-invits-garis border-t border-invits-garis">
           {matches.slice(0, limit).map((guest) => (
             <GuestItem
               key={guest.id}
@@ -205,7 +212,7 @@ function GuestItem({
   }
 
   const errorText = (
-    <p role="alert" className="text-sm text-red-800 empty:hidden">
+    <p role="alert" className={`${errorClass} text-sm`}>
       {error}
     </p>
   );
@@ -276,7 +283,7 @@ function GuestItem({
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
           <p className="font-medium wrap-anywhere">{guest.name}</p>
-          <p className="text-sm text-stone-600 wrap-anywhere empty:hidden">
+          <p className="text-sm text-invits-redup wrap-anywhere empty:hidden">
             {details.join(" · ")}
           </p>
         </div>
@@ -290,7 +297,7 @@ function GuestItem({
             onClick={() => {
               if (!guest.isSent) run(() => setGuestSent(guest.id, true));
             }}
-            className={`inline-flex min-h-11 shrink-0 items-center rounded-lg border border-invits-cokelat px-4 font-semibold ${
+            className={`inline-flex min-h-11 shrink-0 items-center rounded-full border border-invits-cokelat px-5 font-medium ${
               guest.isSent
                 ? "text-invits-cokelat"
                 : "bg-invits-cokelat text-white"
@@ -303,7 +310,11 @@ function GuestItem({
       </div>
       <div className="flex flex-wrap items-center gap-x-5">
         {link && (
-          <CopyButton text={link} label="Salin Link" className={textLinkClass} />
+          <CopyButton
+            text={link}
+            label="Salin Link"
+            className={textLinkClass}
+          />
         )}
         <button
           type="button"
