@@ -80,7 +80,7 @@ Keputusan: masa aktif dipilih saat mengaktifkan (1, 3, 6, 12 bulan, atau tanggal
 - [x] **5C: Hapus undangan** di bagian bawah Info dasar, dengan mengetik alamatnya. Foto, lagu, acara, amplop, tamu, dan RSVP ikut terhapus, dan jatah uji coba tidak kembali.
 - [x] **5D: Privasi dan syarat** di `/privacy` dan `/terms`, dengan link di footer dan halaman daftar. Isinya masih draf (`src/data/legal.ts`) dan perlu diperiksa orang yang paham hukum sebelum dibuka untuk umum. Kontak umum ada di `src/data/contact.ts`.
 - [ ] **5E: Domain dan email** (SMTP sendiri dan email bergaya Invits).
-- [ ] **5F: Pemeriksaan akhir.**
+- [x] **5F: Pemeriksaan akhir** sebelum domain. Akses silang antar-akun diuji di semua tabel, fungsi, file, dan halaman, begitu juga alur dari daftar sampai diaktifkan admin. Header pengaman ditambahkan di `next.config.ts`. Ulangi singkat setelah 5E.
 
 ## Catatan
 
@@ -123,3 +123,4 @@ Keputusan: masa aktif dipilih saat mengaktifkan (1, 3, 6, 12 bulan, atau tanggal
 - Animasi tunggu: `LogoLoader` untuk halaman (lewat `loading.tsx`), `LinkPending` di dalam `<Link>` untuk saringan yang tidak berpindah halaman.
 - Musik bawaan yang diunggah admin disimpan di `music/bawaan/`, dan alamatnya di database tanpa nama server. Tampilkan lewat `resolveTrackUrl()`.
 - Halaman depan menyimpan daftar tema aktif (`src/lib/active-themes.ts`). Kalau tema diubah langsung di Supabase, halaman depan bisa terlambat sampai satu hari.
+- Menghapus akun di Supabase (Authentication, Users) menghapus isi databasenya, tetapi tidak file foto dan lagunya. Hapus dulu semua undangannya lewat dashboard, baru akunnya.

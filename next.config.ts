@@ -2,7 +2,16 @@ import type { NextConfig } from "next";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 
+const securityHeaders = [
+  // Situs lain tidak boleh membungkus halaman Invits. Pratinjau tetap bisa.
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  // Kode pribadi tamu di alamat undangan tidak ikut terkirim ke situs lain.
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+];
+
 const nextConfig: NextConfig = {
+  headers: async () => [{ source: "/:path*", headers: securityHeaders }],
   cacheComponents: true,
   partialPrefetching: true,
   images: {
