@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+/* Warna dan huruf merek Invits. Emas dibuat lebih tua dari champagne supaya
+   ikon tetap terlihat di latar gading. */
+@theme inline {
+  --color-invits-gading: #f7f4ee;
+  --color-invits-arang: #292725;
+  --color-invits-redup: #655c54;
+  --color-invits-cokelat: #593b2d;
+  --color-invits-cokelat-tua: #432a1f;
+  --color-invits-champagne: #d9c7a3;
+  --color-invits-taupe: #b6a58b;
+  --color-invits-garis: #e7ded2;
+  --color-invits-emas: #a67c37;
+  --font-invits-serif: var(--huruf-invits-serif), serif;
+  --font-invits-sans: var(--huruf-invits-sans), sans-serif;
+}
+
+/* Menu halaman depan bergulir halus ke bagiannya. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-halaman="depan"]) {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Warna dan huruf tema Minimalis Elegan */
 @theme inline {
   --color-minimalis-gading: #faf8f5;

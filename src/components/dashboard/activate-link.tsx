@@ -1,11 +1,7 @@
 import { primaryButtonClass } from "@/components/form-styles";
+import { getAdminNumber } from "@/lib/admin-contact";
 
 type Props = { title: string; url: string };
-
-/** Nomor dari Vercel. "0812-..." ikut diterima, walau yang diminta "62...". */
-function getAdminNumber(): string {
-  return (process.env.ADMIN_WHATSAPP ?? "").replace(/\D/g, "").replace(/^0/, "62");
-}
 
 export function ActivateLink({ title, url }: Props) {
   const number = getAdminNumber();

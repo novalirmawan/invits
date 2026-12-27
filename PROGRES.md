@@ -50,9 +50,18 @@ Keputusan: link pribadi berisi kode pendek supaya jawaban tidak ganda, tamu tanp
 - [x] **4D: Kirim WhatsApp.** Setiap tamu punya link pribadi berkode (`?to=...&k=...`), tombol **Kirim**, dan tanda sudah dikirimi. Kalimat pesannya bisa diubah. Jawaban dengan kode yang sama selalu memperbarui satu jawaban. **Jalankan `20261225060000_kirim_whatsapp.sql` di Supabase.**
 - [x] **4E: Pemeriksaan akhir.** Semua uji lama dijalankan ulang, ditambah spam serentak, satu link dijawab 8 HP bersamaan, nama kembar, dan upaya membaca atau mengubah tamu orang lain. Tidak ada celah baru. `uji-di-supabase.sql` sekarang berisi 45 pemeriksaan. Nilai Lighthouse dengan 1.500 jawaban: kecepatan 95-96, aksesibilitas 100.
 
+## Tampilan: halaman depan
+
+Keputusan: gaya "Modern Luxury Minimalist" sesuai spesifikasi pemilik (gading, cokelat tua, champagne; Cormorant Garamond dan DM Sans). Teks hanya menyebut pernikahan. Tema yang belum ada diberi label "Segera hadir". Harga dan testimoni ditandai sebagai contoh. FAQ, harga, dan galeri tema jadi bagian di halaman depan dulu.
+
+- [x] **L1:** logo, menu atas, pembuka, galeri tema dengan saringan kategori, dan footer.
+- [ ] **L2:** fitur, cara kerja, harga, testimoni, FAQ, dan ajakan terakhir.
+- [ ] **L3:** animasi halus, pratinjau link, kecepatan (sekarang 90), dan aksesibilitas.
+- [ ] Foto asli dari pemilik di `public/landing`.
+
 ## Catatan
 
-- Halaman `/` masih sementara. Landing page dibuat di Milestone 5.
+- Isi halaman depan diatur di `src/data/landing.ts`. Gambar `public/landing/tema-*.webp` adalah tangkapan layar sampul demo (360x760, dua kali lipat). Ambil ulang setelah tampilan tema berubah.
 - Acara contoh bertanggal 11 September 2027. Setelah tanggal itu, hitung mundur demo berganti menjadi pesan terima kasih.
 - Alamat tamu `/<slug>` diarahkan `proxy.ts` ke `src/app/(layar)/tamu/<tema>/[slug]`. Dengan begitu tamu hanya mengunduh huruf satu tema, dan alamat yang tidak ada mendapat kode 404 yang benar. Tema baru perlu halaman di `demo`, `pratinjau`, dan `tamu`.
 - Halaman baru satu kata seperti `/faq` harus masuk daftar alamat terlarang di database (`invitations_slug_reserved`), supaya tidak bentrok dengan undangan.

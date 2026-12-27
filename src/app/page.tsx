@@ -1,38 +1,36 @@
-import Link from "next/link";
-import { themes } from "@/themes";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import type { Metadata } from "next";
+import { Footer } from "@/components/landing/footer";
+import { Hero } from "@/components/landing/hero";
+import { Navbar } from "@/components/landing/navbar";
+import { TemplateGallery } from "@/components/landing/template-gallery";
+import { sections } from "@/data/landing";
 
-// Halaman sementara. Landing page lengkap dibuat di Milestone 5.
+const serif = Cormorant_Garamond({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--huruf-invits-serif",
+});
+const sans = DM_Sans({ subsets: ["latin"], variable: "--huruf-invits-sans" });
+
+export const metadata: Metadata = {
+  title: "Invits | Undangan Digital Elegan untuk Momen Spesialmu",
+  description:
+    "Buat undangan pernikahan digital dengan desain modern, mewah, dan mudah dibagikan. Coba gratis 3 hari.",
+};
+
 export default function Home() {
   return (
-    <main className="mx-auto max-w-md px-6 py-20">
-      <h1 className="text-3xl font-semibold">Invits</h1>
-      <p className="mt-2">Undangan pernikahan digital. Lihat contoh temanya:</p>
-      <ul className="mt-6">
-        {themes.map(({ slug, name }) => (
-          <li key={slug}>
-            <Link
-              href={`/demo/${slug}?to=Budi+Santoso`}
-              className="inline-flex min-h-11 items-center underline underline-offset-4"
-            >
-              {name}
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-8 flex gap-6">
-        {[
-          { href: "/login", label: "Masuk" },
-          { href: "/register", label: "Daftar" },
-        ].map(({ href, label }) => (
-          <Link
-            key={href}
-            href={href}
-            className="inline-flex min-h-11 items-center underline underline-offset-4"
-          >
-            {label}
-          </Link>
-        ))}
-      </p>
-    </main>
+    <div
+      data-halaman="depan"
+      className={`${serif.variable} ${sans.variable} bg-invits-gading font-invits-sans text-invits-arang`}
+    >
+      <Navbar items={sections} />
+      <main>
+        <Hero />
+        <TemplateGallery />
+      </main>
+      <Footer />
+    </div>
   );
 }
