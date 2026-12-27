@@ -13,3 +13,8 @@ export function toSlug(text: string): string {
     .slice(0, SLUG_MAX_LENGTH)
     .replace(/-+$/, "");
 }
+
+/** Alamat yang diketik ulang. Boleh diawali "/" seperti yang tampil di layar. */
+export function toTypedSlug(input: string): string {
+  return input.trim().toLowerCase().replace(/^\//, "");
+}

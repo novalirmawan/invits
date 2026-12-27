@@ -2,12 +2,15 @@ import { successClass } from "@/components/form-styles";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BasicsForm } from "@/components/dashboard/basics-form";
+import { DeleteInvitation } from "@/components/dashboard/delete-invitation";
 import {
   getCatalog,
   getMyCustomMusic,
   getMyInvitation,
 } from "@/lib/invitations";
+import { getLiveStatus } from "@/lib/invitation-status";
 import { updateBasics } from "../actions";
+import { deleteInvitation } from "../delete-action";
 import { PageIntro } from "@/components/dashboard/page-intro";
 
 export const metadata: Metadata = { title: "Info dasar | Invits" };
@@ -23,6 +26,8 @@ export default async function BasicsPage({
     getCatalog(invitation),
     getMyCustomMusic(id),
   ]);
+
+  const status = getLiveStatus(invitation, new Date().getTime());
 
   return (
     <>
@@ -40,6 +45,11 @@ export default async function BasicsPage({
         invitation={invitation}
         customMusic={customMusic}
         {...catalog}
+      />
+      <DeleteInvitation
+        action={deleteInvitation.bind(null, invitation.id)}
+        slug={invitation.slug}
+        isLive={status === "trial" || status === "active"}
       />
     </>
   );

@@ -131,6 +131,7 @@ erDiagram
    - Foto dibatasi JPG/PNG/WebP, maks. 2 MB per file (lebih baik dikompres otomatis di browser sebelum unggah).
    - Lagu unggahan pelanggan dibatasi MP3/M4A, maks. 10 MB, dan 1 lagu per undangan. Pelanggan wajib menyatakan berhak memakai lagunya, dan waktunya dicatat. Nanti hanya untuk pengguna berbayar.
    - File lagu dan foto lama dihapus saat diganti.
+   - Pelanggan bisa menghapus undangannya sendiri dengan mengetik alamatnya. Semua isi, foto, dan lagunya ikut terhapus.
    - Formulir RSVP & ucapan diberi batas panjang teks dan jeda kirim sederhana (*rate limit*) untuk mencegah spam. Batas ini diperiksa di server.
    - Publik hanya bisa membaca ucapan yang berstatus tampil. Ucapan yang disembunyikan tidak boleh ikut terkirim ke browser tamu.
    - Bila `guest_id` dikenali, kiriman RSVP berikutnya memperbarui yang lama supaya jumlah hadir tidak dobel.

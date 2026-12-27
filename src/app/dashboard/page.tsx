@@ -8,6 +8,7 @@ import { InvitationCard } from "@/components/dashboard/invitation-card";
 import {
   primaryButtonClass,
   secondaryButtonClass,
+  successClass,
   textLinkClass,
 } from "@/components/form-styles";
 import { getCurrentUser } from "@/lib/current-user";
@@ -16,16 +17,19 @@ import { getRsvpTotals } from "@/lib/rsvp-recap";
 
 export const metadata: Metadata = { title: "Dashboard | Invits" };
 
-export default function DashboardPage() {
+type Props = PageProps<"/dashboard">;
+
+export default function DashboardPage({ searchParams }: Props) {
   return (
     <Suspense fallback={<LogoLoader />}>
-      <Dashboard />
+      <Dashboard searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Dashboard() {
-  const [user, invitations] = await Promise.all([
+async function Dashboard({ searchParams }: Pick<Props, "searchParams">) {
+  const [{ dihapus }, user, invitations] = await Promise.all([
+    searchParams,
     getCurrentUser(),
     getMyInvitations(),
   ]);
@@ -33,6 +37,11 @@ async function Dashboard() {
   const now = new Date().getTime();
   return (
     <>
+      {dihapus !== undefined && (
+        <p role="status" className={`${successClass} mb-6`}>
+          Undangan dan semua isinya sudah dihapus.
+        </p>
+      )}
       <h1 className="font-invits-serif text-4xl leading-tight font-semibold break-words text-invits-cokelat-tua">
         Halo{user.name && `, ${user.name}`}
       </h1>
