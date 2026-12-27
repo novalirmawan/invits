@@ -59,7 +59,7 @@ Keputusan: gaya "Modern Luxury Minimalist" sesuai spesifikasi pemilik (gading, c
 - [x] **L3:** animasi halus saat digulir (CSS saja, mati kalau pengguna memilih kurangi gerakan), gambar bagikan `public/landing/bagikan.jpg`, ikon situs, dan pemeriksaan akhir. Lighthouse: kecepatan 98, lainnya 100.
 - [ ] **Sebelum menerima pembayaran:** isi harga asli lalu ubah `arePricesExamples` jadi `false`. Setelah ada testimoni asli, ganti isinya lalu ubah `areTestimonialsExamples`. Keduanya di `src/data/landing.ts`.
 - [x] **D1: Akun.** Daftar, masuk, lupa password, dan password baru memakai gaya merek, dengan foto di layar lebar. Warna, huruf, dan tombol dashboard ikut berubah, susunannya belum.
-- [ ] **D2: Dashboard.** Kartu undangan dengan foto sampul, status, sisa hari, dan ringkasan RSVP.
+- [x] **D2: Dashboard.** Kartu undangan dengan foto sampul, status, sisa hari, tanggal acara, ringkasan RSVP, dan tombol sesuai status.
 - [ ] **D3: Menu edit.** Sembilan menu disusun ulang, dengan tanda yang sudah lengkap.
 - [ ] **D4: Halaman isian.** Formulir, tombol, dan pesan diseragamkan, termasuk halaman "tidak ditemukan".
 - [ ] Setelah itu: kedua tema undangan.

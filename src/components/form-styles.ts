@@ -10,3 +10,6 @@ export const textLinkClass =
 /** Kotak keterangan, misalnya "Cek email Anda". */
 export const noticeClass =
   "rounded-2xl border border-invits-garis bg-invits-krem p-5";
+
+export const secondaryButtonClass =
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-invits-tepi bg-white px-6 font-medium text-invits-cokelat transition duration-200 hover:border-invits-cokelat hover:bg-invits-krem active:scale-[0.98] motion-reduce:transition-none";

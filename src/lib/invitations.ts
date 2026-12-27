@@ -13,7 +13,7 @@ import {
 } from "./invitation-rows";
 import type { InvitationPhotos } from "./photos";
 import { createClient } from "./supabase/server";
-import type { Attendance, Music } from "@/types/invitation";
+import type { Attendance, Music, TimeZone } from "@/types/invitation";
 
 export type InvitationStatus = "draft" | "published" | "suspended" | "expired";
 
@@ -58,17 +58,38 @@ function toSummary(row: InvitationRow): InvitationSummary {
 // Admin boleh membaca undangan semua orang, jadi RLS saja tidak cukup di sini:
 // dashboard selalu menyaring milik akun yang sedang masuk.
 
-export async function getMyInvitations(): Promise<InvitationSummary[]> {
+export type InvitationListItem = InvitationSummary & {
+  coverPath: string | null;
+  mainEvent?: { startsAt: string; timeZone: TimeZone };
+};
+
+type InvitationListRow = InvitationRow & {
+  cover_path: string | null;
+  events: { starts_at: string; time_zone: TimeZone }[];
+};
+
+export async function getMyInvitations(): Promise<InvitationListItem[]> {
   const user = await getCurrentUser();
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("invitations")
-    .select(summaryColumns)
+    .select(`${summaryColumns}, cover_path, events(starts_at, time_zone)`)
     .eq("user_id", user.id)
+    .eq("events.is_main", true)
     .order("created_at", { ascending: false })
-    .overrideTypes<InvitationRow[], { merge: false }>();
+    .overrideTypes<InvitationListRow[], { merge: false }>();
   if (error) throw new Error(`Undangan gagal dibaca: ${error.message}`);
-  return data.map(toSummary);
+  return data.map((row) => {
+    const event = row.events[0];
+    return {
+      ...toSummary(row),
+      coverPath: row.cover_path,
+      mainEvent: event && {
+        startsAt: event.starts_at,
+        timeZone: event.time_zone,
+      },
+    };
+  });
 }
 
 /** `null` kalau tidak ada atau milik akun lain. */
