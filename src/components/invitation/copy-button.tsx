@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CheckIcon } from "./check-icon";
 
 type Props = { text: string; label: string; className: string };
 
@@ -35,14 +36,27 @@ export function CopyButton({ text, label, className }: Props) {
     <>
       <button
         type="button"
-        onClick={async () => setResult((await copy(text)) ? "copied" : "failed")}
+        onClick={async () =>
+          setResult((await copy(text)) ? "copied" : "failed")
+        }
         className={className}
       >
-        {result === "copied" ? "Tersalin" : label}
+        {result === "copied" ? (
+          <span className="inline-flex items-center gap-2">
+            <CheckIcon className="size-5" />
+            Tersalin
+          </span>
+        ) : (
+          label
+        )}
       </button>
-      <span role="status" className={result === "failed" ? "mt-2 block text-sm" : "sr-only"}>
+      <span
+        role="status"
+        className={result === "failed" ? "mt-2 block text-sm" : "sr-only"}
+      >
         {result === "copied" && "Berhasil disalin"}
-        {result === "failed" && "Gagal menyalin. Tekan lama teksnya untuk menyalin."}
+        {result === "failed" &&
+          "Gagal menyalin. Tekan lama teksnya untuk menyalin."}
       </span>
     </>
   );

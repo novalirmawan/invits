@@ -62,11 +62,16 @@ Keputusan: gaya "Modern Luxury Minimalist" sesuai spesifikasi pemilik (gading, c
 - [x] **D2: Dashboard.** Kartu undangan dengan foto sampul, status, sisa hari, tanggal acara, ringkasan RSVP, dan tombol sesuai status.
 - [x] **D3: Menu edit.** Sembilan menu dalam dua kelompok, dengan tanda yang sudah terisi. Di HP berupa satu tombol yang menempel di atas, di laptop berupa menu samping.
 - [x] **D4: Halaman isian.** Semua halaman edit memakai kartu, tombol, dan kotak pesan yang sama. Tombol simpan menempel di bawah layar saat ada perubahan. Pilihan tema bergambar, dan halaman "tidak ditemukan" ikut dirapikan.
-- [ ] Setelah itu: kedua tema undangan.
+
+**Mempercantik kedua tema undangan** (animasi elegan saat menggulir dan menekan, tampilan tetap jelas)
+- [x] **T1: Minimalis Elegan.** Sampul dengan foto gapura dan ranting yang tumbuh, kartu acara berbentuk gapura, galeri dengan foto utama besar, amplop berlipat, dan animasi saat menggulir, menekan tombol, serta mengirim RSVP.
+- [ ] **T2: Modern Mewah.** Foto besar bergaya majalah, garis emas, dan gerakan khasnya sendiri.
+- [ ] **T3: Pemeriksaan akhir** dengan data sulit dan kecepatan, lalu perbarui gambar tema di halaman depan.
 - [ ] Gambar laptop masih gambaran. Sesuaikan setelah dashboard dirapikan.
 
 ## Catatan
 
+- Animasi undangan: tandai elemen dengan `data-muncul`, gerakannya ada di `src/components/invitation/animations.css` dan `theme.css` tiap tema. CSS itu harus diimpor dari `globals.css`, bukan dari komponen, supaya undangan tidak mengunduh huruf tema lain. Semua animasi mati kalau tamu memilih "kurangi gerakan".
 - Gaya bersama dashboard ada di `src/components/form-styles.ts`. Tema baru perlu gambar `public/landing/tema-<id>.webp` dan didaftarkan di `themeCovers` (`basics-form.tsx`).
 - Halaman Invits selalu dibuka di tab yang sama, supaya tombol kembali di HP berfungsi. Tab baru hanya untuk situs lain, misalnya WhatsApp dan Google Maps, dan untuk alamat undangan di kartu dashboard (permintaan pemilik).
 - Huruf dan warna merek dipasang lewat `brandClass` di `src/components/brand/fonts.ts`, per kelompok halaman. Jangan dipasang di layout utama, supaya undangan tamu tetap ringan.

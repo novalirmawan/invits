@@ -1,0 +1,171 @@
+/* Animasi bersama untuk semua tema undangan.
+   Tema menandai elemen dengan data-muncul="<jenis>", lalu useScrollReveal
+   memberi data-terlihat saat elemen itu masuk layar. Isi hanya disembunyikan
+   kalau data-animasi terpasang, jadi tanpa JavaScript semuanya tetap tampil. */
+
+/* Riak halus saat tombol ditekan. Di layar sentuh tidak ada efek hover, jadi
+   inilah tanda bahwa ketukan tamu diterima. */
+.efek-tekan {
+  position: relative;
+  overflow: hidden;
+}
+
+.efek-tekan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, currentColor 10%, transparent 10.5%)
+    center / 1000%;
+  opacity: 0;
+}
+
+/* Foto galeri membuka dan menutup dengan halus. */
+.dialog-galeri {
+  opacity: 0;
+}
+
+.dialog-galeri[open] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .efek-tekan::after {
+    transition:
+      background-size 700ms ease-out,
+      opacity 900ms ease-out;
+  }
+
+  .efek-tekan:active::after {
+    background-size: 0%;
+    opacity: 0.3;
+    transition: none;
+  }
+
+  .dialog-galeri {
+    transition:
+      opacity 300ms ease,
+      overlay 300ms allow-discrete,
+      display 300ms allow-discrete;
+  }
+
+  @starting-style {
+    .dialog-galeri[open] {
+      opacity: 0;
+    }
+  }
+
+  .dialog-galeri[open] img {
+    animation: foto-membesar 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  @keyframes foto-membesar {
+    from {
+      scale: 0.92;
+    }
+  }
+
+  /* Muncul saat digulir. Jeda antar elemen diatur lewat --tunda. */
+  [data-animasi] [data-muncul="naik"]:not([data-terlihat]) {
+    opacity: 0;
+  }
+
+  [data-animasi] [data-muncul="naik"][data-terlihat] {
+    animation: undangan-naik 1000ms cubic-bezier(0.2, 0.7, 0.2, 1)
+      var(--tunda, 0ms) backwards;
+  }
+
+  @keyframes undangan-naik {
+    from {
+      opacity: 0;
+      translate: 0 1.75rem;
+    }
+  }
+
+  /* Foto terbuka dari bawah ke atas, sambil gambarnya mengecil perlahan. */
+  [data-animasi] [data-muncul="tirai"]:not([data-terlihat]) > * {
+    clip-path: inset(100% 0 0);
+  }
+
+  [data-animasi] [data-muncul="tirai"][data-terlihat] > * {
+    animation: tirai-terbuka 1300ms cubic-bezier(0.65, 0, 0.15, 1)
+      var(--tunda, 0ms) backwards;
+  }
+
+  [data-animasi] [data-muncul="tirai"][data-terlihat] img {
+    animation: foto-mengecil 2000ms cubic-bezier(0.2, 0.7, 0.2, 1)
+      var(--tunda, 0ms) backwards;
+  }
+
+  @keyframes tirai-terbuka {
+    from {
+      clip-path: inset(100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes foto-mengecil {
+    from {
+      scale: 1.18;
+    }
+  }
+
+  /* Menu bawah dan tombol musik masuk setelah sampul terbuka. */
+  .animasi-menu,
+  [data-dibuka] .menu-undangan {
+    animation: menu-masuk 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 700ms backwards;
+  }
+
+  @keyframes menu-masuk {
+    from {
+      opacity: 0;
+      transform: translateY(5rem);
+    }
+  }
+
+  /* Ikon menu digambar ulang saat bagiannya aktif. */
+  [aria-current] > .ikon-menu path {
+    stroke-dasharray: 1;
+    animation: garis-digambar 900ms ease-out;
+  }
+
+  .animasi-centang path {
+    stroke-dasharray: 1;
+    animation: garis-digambar 600ms ease-out 150ms backwards;
+  }
+
+  @keyframes garis-digambar {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  /* Gelombang suara bergerak selama musik berbunyi. */
+  .animasi-musik path + path {
+    animation: suara 1600ms ease-in-out infinite;
+  }
+
+  @keyframes suara {
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  /* Angka hitung mundur bergulir naik. Tidak memudar, supaya terus terbaca. */
+  .animasi-angka {
+    animation: angka-ganti 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  @keyframes angka-ganti {
+    from {
+      translate: 0 70%;
+    }
+  }
+
+  /* Jawaban terkirim dan isian yang baru muncul. */
+  .animasi-baru {
+    animation: undangan-naik 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}

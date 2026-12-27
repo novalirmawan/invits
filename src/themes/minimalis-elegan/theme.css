@@ -1,0 +1,133 @@
+/* Gerakan khas Minimalis Elegan: ranting yang tumbuh dan lengkungan. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Ranting tumbuh: batang digambar dulu, lalu daunnya membuka satu per satu.
+     Di sampul langsung berjalan, di isi undangan menunggu terlihat. */
+  [data-animasi] [data-muncul="tumbuh"]:not([data-terlihat]) {
+    visibility: hidden;
+  }
+
+  :is([data-tumbuh], [data-muncul="tumbuh"][data-terlihat]) .ranting-batang {
+    stroke-dasharray: 1;
+    animation: batang-tumbuh 1600ms ease-out var(--tunda, 0ms) backwards;
+  }
+
+  :is([data-tumbuh], [data-muncul="tumbuh"][data-terlihat]) .ranting-daun {
+    animation: daun-membuka 900ms cubic-bezier(0.3, 1.3, 0.5, 1)
+      calc(var(--tunda, 0ms) + 250ms + var(--urutan) * 130ms) backwards;
+  }
+
+  @keyframes batang-tumbuh {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes daun-membuka {
+    from {
+      transform: scale(0) rotate(-35deg);
+    }
+  }
+
+  /* Tertiup angin pelan, hanya selama sampul terlihat. */
+  .ranting-tertiup {
+    animation: tertiup 7s ease-in-out infinite alternate;
+  }
+
+  [data-terbuka] .ranting-tertiup {
+    animation: none;
+  }
+
+  @keyframes tertiup {
+    from {
+      transform: rotate(-2deg);
+    }
+    to {
+      transform: rotate(2.5deg);
+    }
+  }
+
+  /* Isi sampul masuk berurutan, foto lebih dulu. */
+  .sampul-masuk {
+    animation: undangan-naik 1000ms cubic-bezier(0.2, 0.7, 0.2, 1)
+      var(--tunda, 0ms) backwards;
+  }
+
+  .sampul-foto img {
+    animation: foto-mengecil 2400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  /* Saat dibuka, kedua ranting menyibak ke samping seperti tirai taman. */
+  .sampul-ranting {
+    transition: transform 1100ms cubic-bezier(0.6, 0, 0.3, 1);
+  }
+
+  [data-terbuka] .sampul-ranting-kanan {
+    transform: translate(60%, -40%);
+  }
+
+  [data-terbuka] .sampul-ranting-kiri {
+    transform: translate(-60%, 40%);
+  }
+
+  /* Garis kisah memanjang mengikuti guliran. */
+  @supports (animation-timeline: view()) {
+    .garis-kisah {
+      transform-origin: top;
+      animation: garis-memanjang linear both;
+      animation-timeline: view();
+      animation-range: cover 25% cover 65%;
+    }
+
+    @keyframes garis-memanjang {
+      from {
+        transform: scaleY(0);
+      }
+    }
+  }
+}
+
+/* Susunan galeri: foto pertama paling besar, dan baris terakhir selalu penuh
+   berapa pun jumlah fotonya. */
+.galeri-minimalis > li {
+  aspect-ratio: 4 / 5;
+}
+
+@media (width < 48rem) {
+  .galeri-minimalis > li:first-child {
+    grid-column: span 2;
+  }
+
+  .galeri-minimalis > li:last-child:nth-child(even) {
+    grid-column: span 2;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (width >= 48rem) {
+  .galeri-minimalis > li:first-child {
+    grid-area: span 2 / span 2;
+    aspect-ratio: auto;
+  }
+
+  .galeri-minimalis > li:only-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .galeri-minimalis > li:last-child:nth-child(2) {
+    grid-row: span 2;
+    aspect-ratio: 2 / 5;
+  }
+
+  /* Sisa satu foto di baris terakhir */
+  .galeri-minimalis > li:last-child:nth-child(3n + 4) {
+    grid-column: 1 / -1;
+    aspect-ratio: 5 / 2;
+  }
+
+  /* Sisa dua foto di baris terakhir */
+  .galeri-minimalis > li:last-child:nth-child(3n + 5) {
+    grid-column: span 2;
+    aspect-ratio: auto;
+  }
+}

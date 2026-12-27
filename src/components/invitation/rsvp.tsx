@@ -12,6 +12,7 @@ import { MAX_NAME_LENGTH } from "@/lib/guest-name";
 import { getWishes, type RsvpAnswer, submitRsvp } from "@/lib/rsvp-api";
 import type { RsvpSource } from "@/themes/types";
 import type { Attendance, Wish, WishPage } from "@/types/invitation";
+import { CheckIcon } from "./check-icon";
 import { useSavedRsvp } from "./use-saved-rsvp";
 
 type ClassNames = Record<
@@ -21,7 +22,9 @@ type ClassNames = Record<
   | "note"
   | "button"
   | "secondaryButton"
-  | "wish",
+  | "wish"
+  /** Lingkaran centang setelah jawaban terkirim */
+  | "check",
   string
 >;
 
@@ -33,6 +36,7 @@ type Props = {
 
 const MAX_MESSAGE_LENGTH = 500;
 const MAX_GUESTS = 5;
+const OWN_WISH_ID = "jawaban-saya";
 const ATTENDANCE_LABEL: Record<Attendance, string> = {
   hadir: "Hadir",
   "tidak-hadir": "Tidak Hadir",
@@ -51,7 +55,8 @@ const NOTES = {
 
 const SEND_ERRORS: Record<string, string> = {
   rate_limited: "Terlalu banyak kiriman. Tunggu 10 menit, lalu coba lagi.",
-  not_active: "Undangan ini sudah tidak aktif, jadi jawaban tidak bisa dikirim.",
+  not_active:
+    "Undangan ini sudah tidak aktif, jadi jawaban tidak bisa dikirim.",
   full: "Undangan ini tidak bisa menerima jawaban lagi. Silakan hubungi pasangan yang mengundang.",
 };
 
@@ -183,9 +188,7 @@ function LiveRsvp({
 }
 
 function withOwnWish(wishes: Wish[], answer: RsvpAnswer | null): Wish[] {
-  return answer?.message
-    ? [{ ...answer, id: "jawaban-saya" }, ...wishes]
-    : wishes;
+  return answer?.message ? [{ ...answer, id: OWN_WISH_ID }, ...wishes] : wishes;
 }
 
 /** Formulir, atau ringkasan kalau jawabannya sudah terkirim. */
@@ -219,7 +222,10 @@ function AnswerArea({
     );
   }
   return (
-    <div className="mt-10 text-center">
+    <div className="animasi-baru mt-10 text-center">
+      <CheckIcon
+        className={`mx-auto mb-4 size-14 rounded-full p-3.5 ${classNames.check}`}
+      />
       <p role="status" className="wrap-anywhere">
         Terima kasih, {answer.name}. Jawaban Anda:{" "}
         <strong>{ATTENDANCE_LABEL[answer.attendance]}</strong>
@@ -252,7 +258,10 @@ function WishList({
       <h3 className={`text-center ${classNames.heading}`}>Ucapan &amp; doa</h3>
       <ul className="mt-6">
         {wishes.map((wish) => (
-          <li key={wish.id} className={`py-5 ${classNames.wish}`}>
+          <li
+            key={wish.id}
+            className={`py-5 ${wish.id === OWN_WISH_ID ? "animasi-baru" : ""} ${classNames.wish}`}
+          >
             <p className="wrap-anywhere">
               <strong>{wish.name}</strong>
               <span className="text-sm">
@@ -337,7 +346,7 @@ function RsvpForm({
           {ATTENDANCE_OPTIONS.map(([value, label]) => (
             <label
               key={value}
-              className={`relative flex min-h-12 cursor-pointer items-center justify-center px-1 text-center ${classNames.option}`}
+              className={`relative flex min-h-12 cursor-pointer items-center justify-center px-1 text-center transition duration-300 active:scale-95 ${classNames.option}`}
             >
               <input
                 type="radio"
@@ -355,7 +364,7 @@ function RsvpForm({
       </fieldset>
 
       {attendance && attendance !== "tidak-hadir" && (
-        <div>
+        <div className="animasi-baru">
           <label htmlFor={`${id}-count`} className="font-semibold">
             Jumlah tamu, termasuk Anda
           </label>

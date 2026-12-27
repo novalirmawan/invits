@@ -2,11 +2,14 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { useBackgroundMusic } from "./use-background-music";
+import { useScrollReveal } from "./use-scroll-reveal";
 
 type Props = {
   cover: ReactNode;
   children: ReactNode;
   coverClassName: string;
+  /** Cara sampul menghilang. Bawaannya bergeser ke atas. */
+  coverOpenClassName?: string;
   buttonClassName: string;
   musicUrl?: string;
   musicButtonClassName: string;
@@ -17,6 +20,7 @@ export function OpeningGate({
   cover,
   children,
   coverClassName,
+  coverOpenClassName = "-translate-y-full duration-1000",
   buttonClassName,
   musicUrl,
   musicButtonClassName,
@@ -24,6 +28,7 @@ export function OpeningGate({
   const [isOpen, setIsOpen] = useState(false);
   const music = useBackgroundMusic();
   const contentRef = useRef<HTMLElement>(null);
+  useScrollReveal(contentRef, isOpen);
 
   function open() {
     setIsOpen(true);
@@ -39,8 +44,9 @@ export function OpeningGate({
     <>
       <header
         inert={isOpen}
-        className={`fixed inset-0 z-50 overflow-y-auto transition-[translate,visibility] duration-1000 ease-in-out motion-reduce:transition-none ${
-          isOpen ? "invisible -translate-y-full" : ""
+        data-terbuka={isOpen || undefined}
+        className={`fixed inset-0 z-50 overflow-y-auto transition-[translate,opacity,visibility] ease-in-out motion-reduce:transition-none ${
+          isOpen ? `invisible ${coverOpenClassName}` : ""
         } ${coverClassName}`}
       >
         <div className="relative flex min-h-full flex-col items-center justify-center">
@@ -54,6 +60,7 @@ export function OpeningGate({
         ref={contentRef}
         tabIndex={-1}
         inert={!isOpen}
+        data-dibuka={isOpen || undefined}
         className={`outline-none ${isOpen ? "" : "h-dvh overflow-hidden"}`}
       >
         {children}
@@ -67,7 +74,7 @@ export function OpeningGate({
               onClick={music.toggle}
               aria-label={music.isPlaying ? "Matikan musik" : "Nyalakan musik"}
               // Di HP, tombol duduk di atas menu bawah.
-              className={`fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-4 z-40 flex size-12 items-center justify-center rounded-full ${musicButtonClassName}`}
+              className={`animasi-menu fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-4 z-40 flex size-12 items-center justify-center rounded-full ${musicButtonClassName}`}
             >
               <MusicIcon isPlaying={music.isPlaying} />
             </button>
@@ -83,7 +90,7 @@ function MusicIcon({ isPlaying }: { isPlaying: boolean }) {
     <svg
       viewBox="0 0 24 24"
       aria-hidden="true"
-      className="size-6"
+      className={`size-6 ${isPlaying ? "animasi-musik" : ""}`}
       fill="none"
       stroke="currentColor"
       strokeWidth="2"

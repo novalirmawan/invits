@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 const LEAVES = 9;
 
 /** Titik dan arah pada batang melengkung (kurva Bezier kuadratik). */
@@ -17,11 +19,25 @@ function pointOnStem(t: number) {
   };
 }
 
-/** Hiasan ranting daun. */
-export function Branch({ className }: { className: string }) {
+type Props = {
+  className: string;
+  /** "sampul" tumbuh saat halaman dibuka, "gulir" saat terlihat di layar */
+  grows: "sampul" | "gulir";
+};
+
+/** Hiasan ranting daun yang tumbuh. Gerakannya ada di theme.css. */
+export function Branch({ className, grows }: Props) {
   return (
-    <svg viewBox="0 0 260 400" aria-hidden="true" className={className}>
+    <svg
+      viewBox="0 0 260 400"
+      aria-hidden="true"
+      data-tumbuh={grows === "sampul" ? "" : undefined}
+      data-muncul={grows === "gulir" ? "tumbuh" : undefined}
+      className={className}
+    >
       <path
+        className="ranting-batang"
+        pathLength={1}
         d="M30 390Q60 180 200 30"
         fill="none"
         stroke="currentColor"
@@ -34,13 +50,18 @@ export function Branch({ className }: { className: string }) {
         const turn = isTip ? 0 : i % 2 ? 42 : -42;
         const scale = 1.15 - t * 0.45;
         return (
-          <path
+          <g
             key={i}
-            d="M0 0C18 -20 52 -20 78 0C52 14 18 14 0 0Z"
-            fill="currentColor"
-            fillOpacity={i % 3 === 0 ? 0.55 : 0.85}
             transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(angle + turn).toFixed(1)}) scale(${scale.toFixed(2)})`}
-          />
+          >
+            <path
+              className="ranting-daun"
+              style={{ "--urutan": i } as CSSProperties}
+              d="M0 0C18 -20 52 -20 78 0C52 14 18 14 0 0Z"
+              fill="currentColor"
+              fillOpacity={i % 3 === 0 ? 0.55 : 0.85}
+            />
+          </g>
         );
       })}
     </svg>

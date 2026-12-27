@@ -1,24 +1,37 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type KeyboardEvent } from "react";
+import {
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from "react";
 import type { GalleryItem } from "@/types/invitation";
 
 type Props = {
   items: GalleryItem[];
   className: string;
+  /** Termasuk bentuk fotonya, misalnya aspect-4/5 */
   itemClassName: string;
+  /** Lebar foto di kisi, supaya browser mengunduh ukuran yang pas */
+  imageSizes: string;
 };
 
 const controlClass =
-  "flex size-12 items-center justify-center rounded-full text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-30";
+  "flex size-12 items-center justify-center rounded-full text-white transition hover:bg-white/15 active:scale-90 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-30";
 
 function photoLabel({ caption }: GalleryItem, index: number) {
   return caption ? `foto: ${caption}` : `foto ${index + 1}`;
 }
 
 /** Kisi foto. Foto yang ditekan membesar dan bisa digeser ke foto lain. */
-export function Gallery({ items, className, itemClassName }: Props) {
+export function Gallery({
+  items,
+  className,
+  itemClassName,
+  imageSizes,
+}: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -53,20 +66,24 @@ export function Gallery({ items, className, itemClassName }: Props) {
     <>
       <ul className={className}>
         {items.map((item, i) => (
-          <li key={item.id}>
+          <li
+            key={item.id}
+            data-muncul="tirai"
+            style={{ "--tunda": `${(i % 2) * 150}ms` } as CSSProperties}
+          >
             <button
               type="button"
               onClick={() => openAt(i)}
               aria-label={`Perbesar ${photoLabel(item, i)}`}
-              className={`relative block aspect-4/5 w-full cursor-zoom-in overflow-hidden ${itemClassName}`}
+              className={`group relative block w-full cursor-zoom-in overflow-hidden ${itemClassName}`}
             >
               <Image
                 src={item.url}
                 alt=""
                 fill
-                sizes="(min-width: 768px) 280px, 50vw"
+                sizes={imageSizes}
                 unoptimized={item.url.endsWith(".svg")}
-                className="object-cover"
+                className="object-cover transition-[scale] duration-700 ease-out group-hover:scale-105 group-active:scale-105 motion-reduce:transition-none"
               />
             </button>
           </li>
@@ -77,7 +94,7 @@ export function Gallery({ items, className, itemClassName }: Props) {
         ref={dialogRef}
         aria-label="Galeri foto"
         onKeyDown={handleKeyDown}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-black text-white open:flex open:flex-col"
+        className="dialog-galeri m-0 h-dvh max-h-none w-screen max-w-none bg-black text-white open:flex open:flex-col"
       >
         <div className="flex items-center justify-between py-2 pr-2 pl-5">
           <p>

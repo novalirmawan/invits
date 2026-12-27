@@ -73,7 +73,7 @@ export function SectionNav({ sections, className, itemClassName }: Props) {
   return (
     <nav
       aria-label="Bagian undangan"
-      className={`fixed inset-x-0 bottom-0 z-30 pb-[env(safe-area-inset-bottom)] md:inset-x-auto md:bottom-4 md:left-1/2 md:-translate-x-1/2 md:pb-0 ${className}`}
+      className={`menu-undangan fixed inset-x-0 bottom-0 z-30 pb-[env(safe-area-inset-bottom)] md:inset-x-auto md:bottom-4 md:left-1/2 md:-translate-x-1/2 md:pb-0 ${className}`}
     >
       <ul className="mx-auto flex max-w-md md:w-md">
         {sections.map((id) => (
@@ -87,14 +87,14 @@ export function SectionNav({ sections, className, itemClassName }: Props) {
               <svg
                 viewBox="0 0 24 24"
                 aria-hidden="true"
-                className="size-6"
+                className="ikon-menu size-6"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                <path d={SECTIONS[id].icon} />
+                <path pathLength={1} d={SECTIONS[id].icon} />
               </svg>
               {SECTIONS[id].label}
             </a>

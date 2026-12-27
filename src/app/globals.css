@@ -1,4 +1,8 @@
 @import "tailwindcss";
+/* Dimuat dari sini, bukan dari komponen tema. Kalau dari komponen, Next.js
+   menggabungnya sehingga satu undangan ikut mengunduh huruf semua tema. */
+@import "../components/invitation/animations.css";
+@import "../themes/minimalis-elegan/theme.css";
 
 /* Warna dan huruf merek Invits. Emas dibuat lebih tua dari champagne supaya
    ikon tetap terlihat di latar gading. */

@@ -55,6 +55,7 @@ const rsvpClassNames = {
   button: buttonClass,
   secondaryButton: outlineButtonClass,
   wish: "border-t border-mewah-krem/20",
+  check: "bg-mewah-emas text-mewah-obsidian",
 };
 
 /** Ukuran nama raksasa mengikuti kata terpanjang agar tidak terpotong. */
@@ -212,7 +213,8 @@ export function ModernMewah({
             <Gallery
               items={gallery}
               className="mt-10 grid grid-flow-dense grid-cols-2 gap-1 md:mt-16 md:grid-cols-4 md:gap-2 [&>li:nth-child(3n+1)]:col-span-2 md:[&>li:nth-child(3n+1)]:row-span-2"
-              itemClassName="focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-mewah-obsidian"
+              itemClassName="focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-mewah-obsidian aspect-4/5"
+              imageSizes="(min-width: 768px) 560px, 100vw"
             />
           </section>
         )}
