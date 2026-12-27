@@ -35,15 +35,16 @@ export function GuestMessageForm({
     event.preventDefault();
     setResult({});
     startTransition(async () => {
-      setResult(
-        await saveGuestMessage(
-          invitationId,
-          // Pesan bawaan tidak disimpan, supaya ikut berubah bersama nama.
-          text.trim() === defaultMessage ? "" : text,
-        ).catch(() => ({
-          error: "Gagal. Periksa internet Anda, lalu coba lagi.",
-        })),
-      );
+      const saved = await saveGuestMessage(
+        invitationId,
+        // Pesan bawaan tidak disimpan, supaya ikut berubah bersama nama.
+        text.trim() === defaultMessage ? "" : text,
+      ).catch(() => ({
+        error: "Gagal. Periksa internet Anda, lalu coba lagi.",
+      }));
+      // Dalam transisi, supaya "Pesan tersimpan" baru muncul setelah tombol
+      // Kirim di daftar tamu memakai pesan yang baru.
+      startTransition(() => setResult(saved));
     });
   }
 

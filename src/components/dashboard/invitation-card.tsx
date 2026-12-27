@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarDays, UsersRound } from "lucide-react";
+import { CalendarDays, ExternalLink, UsersRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { primaryButtonClass, secondaryButtonClass } from "@/components/form-styles";
@@ -77,11 +77,13 @@ export function InvitationCard({ invitation, totals, now }: Props) {
         {isLive ? (
           <a
             href={`/${slug}`}
+            target="_blank"
+            rel="noopener"
             className="inline-flex min-h-11 max-w-full items-center gap-2 underline decoration-invits-taupe underline-offset-4 hover:decoration-current"
           >
             <span className="min-w-0 break-words">/{slug}</span>
-            <ArrowRight aria-hidden className="size-4 shrink-0" />
-            <span className="sr-only">(buka undangan)</span>
+            <ExternalLink aria-hidden className="size-4 shrink-0" />
+            <span className="sr-only">(buka undangan di tab baru)</span>
           </a>
         ) : (
           <p className="mt-1 break-words text-invits-redup">/{slug}</p>

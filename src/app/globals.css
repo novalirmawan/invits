@@ -19,6 +19,12 @@
   --font-invits-sans: var(--huruf-invits-sans), sans-serif;
 }
 
+/* Menu edit undangan menempel di atas pada HP, jangan sampai menutupi kolom
+   isian yang sedang dituju. */
+html:has([data-menu-undangan]) {
+  scroll-padding-top: 5rem;
+}
+
 /* Menu halaman depan bergulir halus ke bagiannya. */
 @media (prefers-reduced-motion: no-preference) {
   html:has([data-halaman="depan"]) {

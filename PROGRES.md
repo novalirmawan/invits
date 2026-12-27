@@ -60,14 +60,14 @@ Keputusan: gaya "Modern Luxury Minimalist" sesuai spesifikasi pemilik (gading, c
 - [ ] **Sebelum menerima pembayaran:** isi harga asli lalu ubah `arePricesExamples` jadi `false`. Setelah ada testimoni asli, ganti isinya lalu ubah `areTestimonialsExamples`. Keduanya di `src/data/landing.ts`.
 - [x] **D1: Akun.** Daftar, masuk, lupa password, dan password baru memakai gaya merek, dengan foto di layar lebar. Warna, huruf, dan tombol dashboard ikut berubah, susunannya belum.
 - [x] **D2: Dashboard.** Kartu undangan dengan foto sampul, status, sisa hari, tanggal acara, ringkasan RSVP, dan tombol sesuai status.
-- [ ] **D3: Menu edit.** Sembilan menu disusun ulang, dengan tanda yang sudah lengkap.
+- [x] **D3: Menu edit.** Sembilan menu dalam dua kelompok, dengan tanda yang sudah terisi. Di HP berupa satu tombol yang menempel di atas, di laptop berupa menu samping.
 - [ ] **D4: Halaman isian.** Formulir, tombol, dan pesan diseragamkan, termasuk halaman "tidak ditemukan".
 - [ ] Setelah itu: kedua tema undangan.
 - [ ] Gambar laptop masih gambaran. Sesuaikan setelah dashboard dirapikan.
 
 ## Catatan
 
-- Halaman Invits selalu dibuka di tab yang sama, supaya tombol kembali di HP berfungsi. Tab baru hanya untuk situs lain, misalnya WhatsApp dan Google Maps.
+- Halaman Invits selalu dibuka di tab yang sama, supaya tombol kembali di HP berfungsi. Tab baru hanya untuk situs lain, misalnya WhatsApp dan Google Maps, dan untuk alamat undangan di kartu dashboard (permintaan pemilik).
 - Huruf dan warna merek dipasang lewat `brandClass` di `src/components/brand/fonts.ts`, per kelompok halaman. Jangan dipasang di layout utama, supaya undangan tamu tetap ringan.
 - Isi halaman depan diatur di `src/data/landing.ts`. Gambar `public/landing/tema-*.webp` adalah tangkapan layar sampul demo (360x760, dua kali lipat). Ambil ulang setelah tampilan tema berubah.
 - Acara contoh bertanggal 11 September 2027. Setelah tanggal itu, hitung mundur demo berganti menjadi pesan terima kasih.

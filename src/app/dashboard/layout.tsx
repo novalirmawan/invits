@@ -7,7 +7,7 @@ export default function DashboardLayout({ children }: LayoutProps<"/dashboard">)
   return (
     <div className={`${brandClass} min-h-svh`}>
       <header className="border-b border-invits-garis">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-3">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
           <Link
             href="/dashboard"
             className="inline-flex min-h-11 items-center"
@@ -24,7 +24,7 @@ export default function DashboardLayout({ children }: LayoutProps<"/dashboard">)
           </form>
         </div>
       </header>
-      <main className="mx-auto max-w-4xl px-5 py-8 sm:py-10">{children}</main>
+      <main className="mx-auto max-w-5xl px-5 py-8 sm:py-10">{children}</main>
     </div>
   );
 }
