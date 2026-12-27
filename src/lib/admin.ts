@@ -15,6 +15,11 @@ export async function requireAdmin() {
 
 export const ADMIN_PAGE_SIZE = 20;
 
+/** Nomor halaman dari alamat, misalnya "?halaman=2" */
+export function readPage(value: unknown): number {
+  return Math.min(Math.max(1, Math.floor(Number(value)) || 1), 9999);
+}
+
 export type AdminInvitation = {
   id: string;
   title: string;
@@ -114,5 +119,49 @@ export async function getActivationLog(id: string) {
     .overrideTypes<ActivationLogRow[], { merge: false }>();
   if (error?.code === "22P02") return [];
   if (error) throw new Error(`Riwayat gagal dibaca: ${error.message}`);
+  return data;
+}
+
+export type AdminUser = {
+  id: string;
+  full_name: string;
+  email: string | null;
+  is_admin: boolean;
+  is_confirmed: boolean;
+  has_used_trial: boolean;
+  created_at: string;
+  invitation_count: number;
+  active_count: number;
+};
+
+export async function searchUsers(search: string, page: number) {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_list_users", {
+    search,
+    page_number: page,
+  });
+  if (error?.code === "42501") notFound();
+  if (error) throw new Error(`Daftar pengguna gagal dibaca: ${error.message}`);
+  const users: (AdminUser & { total: number })[] = data;
+  return { users, total: users[0]?.total ?? 0 };
+}
+
+type CatalogItem = {
+  id: string;
+  isActive: boolean;
+  /** Jumlah undangan yang memakainya */
+  usage: number;
+};
+export type AdminTheme = CatalogItem & { name: string };
+export type AdminTrack = CatalogItem & { title: string; url: string };
+
+export async function getAdminCatalog(): Promise<{
+  themes: AdminTheme[];
+  music: AdminTrack[];
+}> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_list_catalog");
+  if (error?.code === "42501") notFound();
+  if (error) throw new Error(`Katalog gagal dibaca: ${error.message}`);
   return data;
 }

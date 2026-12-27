@@ -86,7 +86,14 @@ begin
         (48, 'B', 'Akun B menonaktifkan undangan A', 'ditolak', 'select public.admin_suspend_invitation($1)'),
         (49, 'A', 'Akun A membaca riwayat aktivasi', '0', 'select 1 from public.activation_log where invitation_id = $1'),
         (50, 'A', 'Akun A menulis riwayat aktivasi', 'ditolak', 'delete from public.activation_log where invitation_id = $1'),
-        (51, '-', 'Tanpa akun: membuka daftar admin', 'ditolak', 'select * from public.admin_list_invitations()')
+        (51, '-', 'Tanpa akun: membuka daftar admin', 'ditolak', 'select * from public.admin_list_invitations()'),
+        (52, 'A', 'Akun A membuka daftar pengguna', 'ditolak', 'select * from public.admin_list_users()'),
+        (53, 'A', 'Akun A membuka katalog admin', 'ditolak', 'select public.admin_list_catalog()'),
+        (54, 'A', 'Akun A menambah musik bawaan', 'ditolak', 'insert into public.music_tracks (title, url) values (''x'', ''/x.mp3'')'),
+        (55, 'A', 'Akun A menyembunyikan musik', '0', 'update public.music_tracks set is_active = false'),
+        (56, 'A', 'Akun A menghapus tema', '0', 'delete from public.themes'),
+        (57, 'A', 'Akun A mengunggah file musik bawaan', 'ditolak', 'insert into storage.objects (bucket_id, name) values (''music'', ''bawaan/'' || gen_random_uuid() || ''.mp3'')'),
+        (58, '-', 'Tanpa akun: membuka daftar pengguna', 'ditolak', 'select * from public.admin_list_users()')
       ) as daftar (nomor, pelaku, nama, harapan, perintah)
       order by nomor
     loop

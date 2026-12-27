@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { cache } from "react";
 import type { Invitation, Music } from "@/types/invitation";
 import { buildInvitation } from "./build-invitation";
+import { resolveTrackUrl } from "./custom-music";
 import { readContent } from "./invitation-content";
 import {
   type CustomMusicRow,
@@ -44,7 +45,11 @@ export const getPublicInvitation = cache(
         events: row.events.map(toEventInput),
         photos: row,
         gifts: row.gifts.map(toGiftInput),
-        music: toCustomMusic(row) ?? row.music ?? undefined,
+        music:
+          toCustomMusic(row) ??
+          (row.music
+            ? { ...row.music, url: resolveTrackUrl(row.music.url) }
+            : undefined),
       }),
     };
   },

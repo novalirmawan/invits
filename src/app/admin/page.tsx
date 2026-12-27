@@ -1,12 +1,12 @@
-import Form from "next/form";
 import Link from "next/link";
-import { SearchButton } from "@/components/admin/search-button";
-import { cardClass, inputClass, textLinkClass } from "@/components/form-styles";
+import { Pagination } from "@/components/admin/pagination";
+import { SearchForm } from "@/components/admin/search-form";
+import { cardClass, textLinkClass } from "@/components/form-styles";
 import { FilterLink } from "@/components/dashboard/filter-link";
 import { StatusBadge } from "@/components/dashboard/status-badge";
 import {
-  ADMIN_PAGE_SIZE,
   type AdminInvitation,
+  readPage,
   requireAdmin,
   searchInvitations,
 } from "@/lib/admin";
@@ -41,16 +41,12 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const query = await searchParams;
   const input = typeof query.cari === "string" ? query.cari : "";
   const status = isLiveStatus(query.status) ? query.status : undefined;
-  const page = Math.min(
-    Math.max(1, Math.floor(Number(query.halaman)) || 1),
-    9999,
-  );
+  const page = readPage(query.halaman);
   const [{ invitations, total }] = await Promise.all([
     searchInvitations(toKeyword(input), status, page),
     requireAdmin(),
   ]);
   const now = new Date().getTime();
-  const lastPage = Math.ceil(total / ADMIN_PAGE_SIZE);
 
   const link = (nextStatus: LiveStatus | undefined, nextPage = 1) => {
     const next = new URLSearchParams();
@@ -65,26 +61,14 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       <h1 className="font-invits-serif text-4xl leading-tight font-semibold text-invits-cokelat-tua">
         Undangan pelanggan
       </h1>
-      <Form action="/admin" className="mt-5">
+      <SearchForm
+        action="/admin"
+        label="Cari undangan"
+        placeholder="Nama, link, atau email"
+        value={input}
+      >
         {status && <input type="hidden" name="status" value={status} />}
-        <label htmlFor="cari" className="font-medium">
-          Cari undangan
-        </label>
-        <div className="flex items-end gap-2">
-          <input
-            id="cari"
-            name="cari"
-            type="search"
-            // Mengikuti alamat saat berpindah halaman.
-            key={input}
-            defaultValue={input}
-            maxLength={200}
-            placeholder="Nama, link, atau email"
-            className={inputClass}
-          />
-          <SearchButton />
-        </div>
-      </Form>
+      </SearchForm>
 
       <nav aria-label="Saring status" className="mt-4">
         <ul className="flex flex-wrap gap-2">
@@ -124,22 +108,11 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         </div>
       )}
 
-      {lastPage > 1 && (
-        <nav
-          aria-label="Halaman undangan"
-          className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2"
-        >
-          {page > 1 && (
-            <FilterLink href={link(status, page - 1)}>Lebih baru</FilterLink>
-          )}
-          <span>
-            Halaman {page} dari {lastPage}
-          </span>
-          {page < lastPage && (
-            <FilterLink href={link(status, page + 1)}>Lebih lama</FilterLink>
-          )}
-        </nav>
-      )}
+      <Pagination
+        page={page}
+        total={total}
+        href={(nextPage) => link(status, nextPage)}
+      />
     </>
   );
 }

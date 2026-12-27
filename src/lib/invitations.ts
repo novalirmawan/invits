@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { requireUser } from "./current-user";
+import { resolveTrackUrl } from "./custom-music";
 import type { EventInput } from "./event-input";
 import type { GiftInput } from "./gift-input";
 import type { Guest } from "./guest-input";
@@ -281,8 +282,10 @@ async function getMusic(id: string | null): Promise<Music | undefined> {
     .eq("id", id)
     .maybeSingle();
   if (error) throw new Error(`Musik gagal dibaca: ${error.message}`);
-  // Kosong kalau musiknya sudah dimatikan admin.
-  return data ?? undefined;
+  // Kosong kalau musiknya sudah dihapus admin.
+  return data
+    ? { title: data.title, url: resolveTrackUrl(data.url) }
+    : undefined;
 }
 
 /** Uji coba gratis hanya 1 kali per akun. */
@@ -303,7 +306,7 @@ export type MusicOption = { id: string; title: string; url: string };
 
 /**
  * Pilihan tema dan musik yang aktif. Pilihan yang sedang dipakai undangan tetap
- * ada walau sudah dimatikan admin, selama masih boleh dibaca.
+ * ada walau sudah disembunyikan admin.
  */
 export async function getCatalog(current?: InvitationSummary) {
   const supabase = await createClient();
@@ -323,6 +326,10 @@ export async function getCatalog(current?: InvitationSummary) {
       .map(({ id, name }): ThemeOption => ({ id, name })),
     music: (music.data ?? [])
       .filter((track) => track.is_active || track.id === current?.musicId)
-      .map(({ id, title, url }): MusicOption => ({ id, title, url })),
+      .map(({ id, title, url }): MusicOption => ({
+        id,
+        title,
+        url: resolveTrackUrl(url),
+      })),
   };
 }

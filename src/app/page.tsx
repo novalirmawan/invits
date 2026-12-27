@@ -11,6 +11,7 @@ import { Pricing } from "@/components/landing/pricing";
 import { TemplateGallery } from "@/components/landing/template-gallery";
 import { Testimonials } from "@/components/landing/testimonials";
 import { sections } from "@/data/landing";
+import { getActiveThemes } from "@/lib/active-themes";
 
 const title = "Invits | Undangan Digital Elegan untuk Momen Spesialmu";
 const description =
@@ -42,13 +43,14 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export default function Home() {
+export default async function Home() {
+  const activeThemes = await getActiveThemes();
   return (
     <div data-halaman="depan" className={brandClass}>
       <Navbar items={sections} />
       <main>
         <Hero />
-        <TemplateGallery />
+        <TemplateGallery activeThemes={activeThemes} />
         <Features />
         <HowItWorks />
         <Pricing />

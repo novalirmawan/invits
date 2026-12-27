@@ -7,10 +7,11 @@ import {
   startMusicUpload,
 } from "@/app/dashboard/invitations/music-actions";
 import {
-  audioContentTypes,
-  detectAudioFormat,
-  MAX_MUSIC_BYTES,
-} from "@/lib/custom-music";
+  titleFromFile,
+  uploadAudio,
+  UploadError,
+  uploadErrorMessage,
+} from "@/lib/upload-audio";
 import { FilePicker } from "./file-picker";
 
 type Props = {
@@ -18,9 +19,6 @@ type Props = {
   hasCustomMusic: boolean;
   onUploaded: () => void;
 };
-
-/** Kesalahan yang pesannya boleh dibaca pelanggan. */
-class UploadError extends Error {}
 
 /** Unggah lagu sendiri. Lagunya langsung terpasang setelah selesai. */
 export function MusicUpload({
@@ -38,20 +36,24 @@ export function MusicUpload({
     setMessage("Memeriksa lagu…");
     startTransition(async () => {
       try {
-        await uploadMusic(invitationId, file, hasConsent, (percent) =>
-          setMessage(`Mengunggah… ${percent}%`),
+        const path = await uploadAudio(
+          file,
+          (format) => startMusicUpload(invitationId, format),
+          (percent) => setMessage(`Mengunggah… ${percent}%`),
         );
+        const result = await finishMusicUpload(invitationId, {
+          path,
+          title: titleFromFile(file),
+          hasConsent,
+        });
+        if (result.error) throw new UploadError(result.error);
         setMessage("Lagu tersimpan dan langsung dipakai.");
         // Lagu berikutnya butuh pernyataan baru.
         setHasConsent(false);
         onUploaded();
       } catch (reason) {
         setMessage("");
-        setError(
-          reason instanceof UploadError
-            ? reason.message
-            : "Lagu gagal diunggah. Periksa internet Anda, lalu coba lagi.",
-        );
+        setError(uploadErrorMessage(reason));
       }
     });
   }
@@ -91,75 +93,4 @@ export function MusicUpload({
       </p>
     </section>
   );
-}
-
-async function uploadMusic(
-  invitationId: string,
-  file: File,
-  hasConsent: boolean,
-  onProgress: (percent: number) => void,
-) {
-  if (file.size > MAX_MUSIC_BYTES) {
-    throw new UploadError("Lagu ini lebih besar dari 10 MB. Pilih file lain.");
-  }
-  const start = new Uint8Array(await file.slice(0, 12).arrayBuffer());
-  const format = detectAudioFormat(start);
-  if (!format) throw new UploadError("Pilih lagu berformat MP3 atau M4A.");
-  if (!(await isPlayable(file))) {
-    throw new UploadError("Lagu ini tidak bisa diputar. Pilih file lain.");
-  }
-
-  const permit = await startMusicUpload(invitationId, format);
-  if (permit.error !== undefined) throw new UploadError(permit.error);
-  await send(permit.url, file, audioContentTypes[format], onProgress);
-
-  const result = await finishMusicUpload(invitationId, {
-    path: permit.path,
-    title: file.name.replace(/\.[a-z0-9]+$/i, ""),
-    hasConsent,
-  });
-  if (result.error) throw new UploadError(result.error);
-}
-
-function isPlayable(file: File): Promise<boolean> {
-  return new Promise((resolve) => {
-    const url = URL.createObjectURL(file);
-    const audio = new Audio();
-    const finish = (result: boolean) => {
-      clearTimeout(timer);
-      URL.revokeObjectURL(url);
-      resolve(result);
-    };
-    // Sebagian HP menunda membaca lagu. Itu bukan tanda filenya rusak.
-    const timer = setTimeout(() => finish(true), 5000);
-    audio.onloadedmetadata = () => finish(true);
-    audio.onerror = () => finish(false);
-    audio.preload = "metadata";
-    audio.src = url;
-  });
-}
-
-/** Memakai XMLHttpRequest karena fetch tidak memberi tahu kemajuan unggahan. */
-function send(
-  url: string,
-  file: File,
-  contentType: string,
-  onProgress: (percent: number) => void,
-): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const request = new XMLHttpRequest();
-    request.open("PUT", url);
-    request.setRequestHeader("content-type", contentType);
-    // Isi file tidak pernah berubah, jadi boleh disimpan browser setahun.
-    request.setRequestHeader("cache-control", "max-age=31536000");
-    request.upload.onprogress = ({ loaded, total }) =>
-      onProgress(Math.round((loaded / total) * 100));
-    request.onload = () =>
-      request.status < 300
-        ? resolve()
-        : reject(new Error(`Unggahan ditolak: ${request.status}`));
-    request.onerror = () => reject(new Error("Unggahan terputus"));
-    // Dibuat dari Blob tanpa jenis, supaya jenis di atas yang dipakai.
-    request.send(file.slice());
-  });
 }

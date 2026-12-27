@@ -18,10 +18,19 @@ import { ReadyCover, SoonCover } from "./theme-cover";
 
 const ALL = "Semua Tema";
 
-export function TemplateGallery() {
+type Props = {
+  /** Kode tema yang boleh dipilih. `null` berarti semuanya. */
+  activeThemes: string[] | null;
+};
+
+export function TemplateGallery({ activeThemes }: Props) {
   const [selected, setSelected] = useState<Category | typeof ALL>(ALL);
   const matches = showcaseThemes.filter(
-    (theme) => selected === ALL || theme.categories.includes(selected),
+    (theme) =>
+      (selected === ALL || theme.categories.includes(selected)) &&
+      (theme.status !== "ready" ||
+        !activeThemes ||
+        activeThemes.includes(theme.slug)),
   );
 
   return (
@@ -79,11 +88,7 @@ function TemplateCard({ theme }: { theme: ShowcaseTheme }) {
       <div className="h-64 overflow-hidden bg-linear-to-b from-[#ece3d7] to-[#e2d6c6] px-[19%] pt-6 lg:h-60">
         <PhoneMockup>
           {theme.status === "ready" ? (
-            <ReadyCover
-              slug={theme.slug}
-              name={theme.name}
-              sizes="10rem"
-            />
+            <ReadyCover slug={theme.slug} name={theme.name} sizes="10rem" />
           ) : (
             <SoonCover cover={theme.cover} couple={theme.couple} />
           )}
@@ -96,10 +101,7 @@ function TemplateCard({ theme }: { theme: ShowcaseTheme }) {
         </p>
         <div className="mt-4 flex min-h-11 items-center">
           {theme.status === "ready" ? (
-            <Link
-              href={demoUrl(theme.slug)}
-              className={smallOutlineButton}
-            >
+            <Link href={demoUrl(theme.slug)} className={smallOutlineButton}>
               Lihat Demo
               <span className="sr-only"> {theme.name}</span>
               <ArrowRight aria-hidden className="size-4" />

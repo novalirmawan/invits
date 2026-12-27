@@ -76,7 +76,7 @@ Keputusan: masa aktif dipilih saat mengaktifkan (1, 3, 6, 12 bulan, atau tanggal
 
 - [x] **5A: Aktivasi undangan.** `/admin` khusus admin: cari undangan (nama, link, atau email), saring status, aktifkan, perpanjang, dan nonaktifkan. Setiap perubahan tercatat di tabel `activation_log` oleh database.
 - [x] **Kecepatan pindah halaman.** Server Vercel dipindah ke Singapura (`vercel.json`), data satu halaman dibaca bersamaan, dan hati Invits digambar sebagai animasi tunggu di dashboard, admin, dan undangan tamu.
-- [ ] **5B: Pengguna, tema, dan musik.**
+- [x] **5B: Pengguna, tema, dan musik.** `/admin/pengguna` berisi daftar pengguna dan jumlah undangannya. `/admin/katalog` untuk menyembunyikan tema dan musik (undangan yang sudah memakainya tidak berubah), serta menambah, mengganti judul, dan menghapus musik bawaan.
 - [ ] **5C: Hapus undangan** beserta foto, lagu, dan daftar tamunya.
 - [ ] **5D: Privasi dan syarat** di `/privacy` dan `/terms`.
 - [ ] **5E: Domain dan email** (SMTP sendiri dan email bergaya Invits).
@@ -122,3 +122,5 @@ Keputusan: masa aktif dipilih saat mengaktifkan (1, 3, 6, 12 bulan, atau tanggal
 - Server Vercel (`regions` di `vercel.json`) harus dekat dengan wilayah Supabase. Kalau Supabase dipindah, ubah keduanya.
 - Halaman edit baru: baca data tabel lain lewat `withMyInvitation()` supaya tidak bergantian. Kalau hanya perlu id akun, pakai `requireUser()`, bukan `getCurrentUser()` yang membaca database.
 - Animasi tunggu: `LogoLoader` untuk halaman (lewat `loading.tsx`), `LinkPending` di dalam `<Link>` untuk saringan yang tidak berpindah halaman.
+- Musik bawaan yang diunggah admin disimpan di `music/bawaan/`, dan alamatnya di database tanpa nama server. Tampilkan lewat `resolveTrackUrl()`.
+- Halaman depan menyimpan daftar tema aktif (`src/lib/active-themes.ts`). Kalau tema diubah langsung di Supabase, halaman depan bisa terlambat sampai satu hari.

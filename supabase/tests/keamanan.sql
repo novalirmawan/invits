@@ -362,6 +362,27 @@ select uji.baris('dua perubahan tercatat atas nama admin', 2, $$select 1 from pu
 select uji.ditolak('admin menghapus riwayat', 'delete from public.activation_log');
 select uji.baris('admin tetap tidak bisa membaca tamu', 0, 'select 1 from public.guests');
 
+-- ===== Pengguna, tema, dan musik bawaan =====
+set role authenticated;
+set request.jwt.claims = '{"sub":"b0000000-0000-0000-0000-000000000000"}';
+select uji.ditolak('B membuka daftar pengguna', 'select * from public.admin_list_users()');
+select uji.ditolak('B membuka katalog admin', 'select public.admin_list_catalog()');
+select uji.ditolak('B mengunggah musik bawaan', $$insert into storage.objects (bucket_id, name) values ('music', 'bawaan/' || gen_random_uuid() || '.mp3')$$);
+set request.jwt.claims = '{"sub":"c0000000-0000-0000-0000-000000000000"}';
+select uji.baris('admin mengunggah musik bawaan', 1, $$insert into storage.objects (bucket_id, name) values ('music', 'bawaan/' || gen_random_uuid() || '.mp3')$$);
+select uji.ditolak('admin mengunggah dengan nama lain', $$insert into storage.objects (bucket_id, name) values ('music', 'bawaan/lagu.mp3')$$);
+select uji.baris('admin melihat semua pengguna', 3, 'select * from public.admin_list_users()');
+select uji.baris('admin mencari pengguna', 1, $$select * from public.admin_list_users('ADMIN@contoh')$$);
+update public.themes set is_active = false;
+update public.music_tracks set is_active = false;
+set request.jwt.claims = '{"sub":"b0000000-0000-0000-0000-000000000000"}';
+select uji.baris('B masih membaca tema tersembunyi yang ia pakai', 1, $$select 1 from public.themes where id in (select theme_id from public.invitations where slug = 'batas-1')$$);
+select uji.baris('B tidak membaca musik tersembunyi yang tidak ia pakai', 0, 'select * from public.music_tracks');
+set role anon;
+set request.jwt.claims = '';
+select uji.baris('pengunjung tidak membaca tema tersembunyi', 0, 'select * from public.themes');
+select uji.ditolak('pengunjung membuka daftar pengguna', 'select * from public.admin_list_users()');
+
 -- ===== Pagar menyeluruh =====
 reset role;
 select uji.baris('semua tabel public memakai RLS', 0,

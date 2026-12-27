@@ -10,6 +10,7 @@ import {
   MAX_MUSIC_TITLE_LENGTH,
 } from "@/lib/custom-music";
 import { getMyInvitation } from "@/lib/invitations";
+import type { UploadPermit } from "@/lib/upload-audio";
 import { createClient } from "@/lib/supabase/server";
 import type { SaveState } from "./actions";
 
@@ -36,9 +37,7 @@ async function getCurrentPath(
 export async function startMusicUpload(
   id: string,
   format: AudioFormat,
-): Promise<
-  { path: string; url: string; error?: undefined } | { error: string }
-> {
+): Promise<UploadPermit> {
   await requireUser();
   if (!(await getMyInvitation(id))) return notFound;
   if (!Object.hasOwn(audioContentTypes, format)) return failed;

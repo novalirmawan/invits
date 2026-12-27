@@ -25,6 +25,26 @@ export function detectAudioFormat(bytes: Uint8Array): AudioFormat | null {
   return text.slice(4, 8) === "ftyp" ? "m4a" : null;
 }
 
+const storagePrefix = "/storage/v1/object/public/music/";
+
 export function customMusicUrl(path: string): string {
-  return `${supabaseUrl}/storage/v1/object/public/music/${path}`;
+  return `${supabaseUrl}${storagePrefix}${path}`;
+}
+
+/** Folder musik bawaan yang diunggah admin */
+export const TRACK_FOLDER = "bawaan";
+
+/** Alamat yang disimpan di database, tanpa nama server Supabase. */
+export function toTrackUrl(path: string): string {
+  return storagePrefix + path;
+}
+
+/** Kebalikannya. `null` untuk musik yang ikut di folder public. */
+export function getTrackPath(url: string): string | null {
+  return url.startsWith(storagePrefix) ? url.slice(storagePrefix.length) : null;
+}
+
+export function resolveTrackUrl(url: string): string {
+  const path = getTrackPath(url);
+  return path ? customMusicUrl(path) : url;
 }
