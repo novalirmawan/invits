@@ -13,6 +13,7 @@ b=f'<rect x="-240" width="{W+480}" height="{H}" fill="url(#langit)"/>'
 for x,y,rx,ry,c,o in [(500,330,420,70,'#fffaf3',.9),(1250,180,520,60,'#fffaf3',.8),(1900,420,460,80,'#fffaf3',.85),(1050,560,420,60,'#f4d3bd',.5),(1650,650,520,55,'#f3cdb5',.45),(420,640,420,60,'#dfe3dc',.7),(2100,160,300,50,'#dbe2e2',.6)]:
     b+=f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{c}" opacity="{o}" filter="url(#kabur)"/>'
 b+='<g filter="url(#air)">'+hill(935,46,1,'#d9d3c2',.75)+hill(985,34,2,'#c3c9ab',.8)+'</g>'
+open('langit.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="2860" height="1600" viewBox="-230 0 2860 1600">{DEFS}{grad}{b}</svg>'); b=''
 def cypress(x,y,h,cols,seed):
     q=random.Random(seed); o=[]
     for i in range(int(h*1.5)):
@@ -41,7 +42,7 @@ for s in(-1,1):
     for i in range(11):
         x=1200+s*(300+i*115+r.uniform(-20,20)); y=1290+r.uniform(-10,60)+i*9
         b+=daunan(r,x,y,80,48,120,['#6f7d54','#84926a','#9ba880','#b4be97'],(12,26))
-open('latar.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="2860" height="1600" viewBox="-230 0 2860 1600">{DEFS}{grad}{b}</svg>')
+open('tanah.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="2860" height="1600" viewBox="-230 0 2860 1600">{DEFS}{grad}{b}</svg>')
 # ---------- paviliun (titik nol di 400,760)
 g='''<linearGradient id="kubah" x1="0" x2="1"><stop offset="0" stop-color="#e9cdb6"/><stop offset=".35" stop-color="#fdf5ea"/><stop offset=".65" stop-color="#f6e4d1"/><stop offset="1" stop-color="#d3a789"/></linearGradient>
 <linearGradient id="tiang" x1="0" x2="1"><stop offset="0" stop-color="#ecd5c0"/><stop offset=".4" stop-color="#fffaf2"/><stop offset="1" stop-color="#d9b397"/></linearGradient>
@@ -106,3 +107,20 @@ for i in range(26):
     x=q.uniform(20,470); y=q.uniform(480,800); n=q.randint(7,15)
     for j in range(n): b+=f'<path d="M0 0C6 -9 17 -8 24 0C17 8 6 8 0 0Z" transform="translate({x+math.sin(j*.7+i)*5:.0f} {y+j*15:.0f}) rotate({50 if j%2 else 130}) scale(.95)" fill="{["#a4674a","#cf9d7e","#b87f5f"][j%3]}"/>'
 sv('pohon',560,1500,b)
+
+# ---------- gumpalan daun untuk dinding dan hutan
+W1={'tua':['#4d5b39','#5f6d47','#74825a','#8b9870'],'muda':['#74825a','#8b9870','#a5b088','#bcc4a0'],'karat':['#a4674a','#b87f5f','#cf9d7e','#e0b99c'],'merah':['#cda28f','#dcb7a5','#e8cdbd','#f3e2d5'],'jauh':['#b9bf9f','#c6cbb0','#d2d6bf','#dfe1cf'],'jauhkarat':['#d8b49c','#e0c1ab','#e8cfbc','#efdccc']}
+for n,c in W1.items():
+    for k in range(3):
+        q=random.Random(k*7+len(n)); sv(f'g-{n}{k}',320,320,daunan(q,160,160,128,118,300,c,(18,36)))
+# sulur bunga yang menjuntai dari atas
+q=random.Random(5); b=''
+for i in range(34):
+    x=20+i*26+q.uniform(-8,8); n=int(9+13*abs(math.sin(i*.55+.4))+q.random()*5)
+    for j in range(n):
+        y=30+j*19; w=(1-j/n)*17+5; 
+        if i%3==1:
+            for k in range(4): b+=f'<ellipse cx="{x+q.uniform(-w,w):.0f}" cy="{y+q.uniform(-6,6):.0f}" rx="{8-j/n*3:.1f}" ry="{6-j/n*2:.1f}" fill="{q.choice(["#e9c3b1","#dda48e","#f5e3d2","#c98570"])}" stroke="#a9715a" stroke-opacity=".4"/>'
+        else:
+            for g in(35,145): b+=f'<path d="M0 0C6 -9 17 -8 24 0C17 8 6 8 0 0Z" transform="translate({x+math.sin(j*.5+i)*6:.0f} {y:.0f}) rotate({g+q.uniform(-12,12):.0f}) scale({1.15-j/n*.5:.2f})" fill="{q.choice(HIJAU)}"/>'
+sv('sulur',920,520,b)

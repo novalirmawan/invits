@@ -24,7 +24,7 @@
 - [x] **2C: Daftar, masuk, keluar,** dan dashboard kosong. Diuji dengan layanan akun Supabase asli di komputer pengembang, termasuk akun B mencoba membuka data akun A.
 - [x] **2D: Lupa password.** Halaman `/forgot-password` dan `/reset-password`. Setelah diganti, akun dikeluarkan dari semua perangkat.
 - [x] **2E: Uji keamanan** di Supabase asli dengan dua akun, dan pemilik dijadikan admin (dijalankan dan dikonfirmasi pemilik). SQL-nya di `supabase/tests/uji-di-supabase.sql`, bisa dijalankan ulang kapan saja.
-- [ ] **Sebelum ada pelanggan asli:** pasang SMTP sendiri. Email bawaan Supabase hanya untuk anggota tim proyek. Login Google ditunda.
+- [x] **SMTP sendiri** sudah dipasang di langkah 5E (Resend). Login Google ditunda.
 
 ## Milestone 3: Membuat undangan
 
@@ -135,5 +135,7 @@ Keputusan: masa aktif dipilih saat mengaktifkan (1, 3, 6, 12 bulan, atau tanggal
 ## Tema baru: Floral Garden
 Gerbang taman terbuka menuju paviliun. Terinspirasi dari contoh pemilik, tetapi semua ilustrasinya buatan sendiri (`scripts/ilustrasi-floral-garden/`).
 - [x] **F1: Sampul dan animasi pembuka** di `/demo/floral-garden`. Belum masuk daftar tema, jadi pelanggan belum melihatnya.
+- [x] **F1b: Pembuka berlapis.** Pandangan menembus gerbang dan dua lorong bunga sampai ke paviliun, lalu panel nama berbingkai emas mengembang (sekitar 13 detik). Tombol "Lewati" dihapus atas permintaan pemilik.
+- [x] **Kredit di akhir semua tema:** logo, "made with love by Invits.net", dan "part of Irmawan Corp." (`src/components/invitation/credit.tsx`). Tema baru wajib memasangnya.
 - [ ] **F2: Bagian lainnya:** mempelai, kisah, acara, galeri, RSVP, amplop, penutup, dan menu bawah.
 - [ ] **F3: Pemeriksaan akhir**, halaman tamu dan pratinjau, SQL pendaftaran tema, dan kartu di halaman depan.

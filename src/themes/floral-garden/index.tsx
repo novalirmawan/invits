@@ -1,6 +1,7 @@
 import { Alex_Brush, Lora } from "next/font/google";
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { Credit } from "@/components/invitation/credit";
 import { GuestName } from "@/components/invitation/guest-name";
 import { OpeningGate } from "@/components/invitation/opening-gate";
 import { ScrollHint } from "@/components/invitation/scroll-hint";
@@ -29,6 +30,9 @@ export function FloralGarden({ invitation, guestName }: ThemeProps) {
   // Nama mengecil bila ada kata panjang atau layarnya pendek.
   const longestWord = longestWordLength(`${bride.nickname} ${groom.nickname}`);
   const nameWidth = Math.min(17, 150 / longestWord).toFixed(1);
+
+  // Di dalam panel, ruangnya lebih sempit daripada di sampul.
+  const nameSize = `min(${Math.min(16, 160 / longestWord).toFixed(1)}vw, 9svh, 4.5rem, ${(50 / longestWord).toFixed(2)}rem)`;
 
   return (
     <div
@@ -121,49 +125,46 @@ export function FloralGarden({ invitation, guestName }: ThemeProps) {
         }
       >
         <GardenScene>
-          <div className="relative flex h-[42%] flex-col items-center justify-center px-6 pt-6 text-center">
-            <span
-              aria-hidden="true"
-              className="taman-nama taman-masuk absolute inset-0 -z-10"
-              style={delay(4100)}
-            />
-            <p className="taman-masuk" style={delay(4300)}>
-              Undangan Pernikahan
-            </p>
-            <h1
-              style={{ fontSize: `min(${nameWidth}vw, 9.5svh, 6rem)` }}
-              className="font-taman-tangan leading-[1.05] text-taman-bata wrap-anywhere md:flex md:gap-[0.25em]"
-            >
-              <span className="taman-masuk block" style={delay(4450)}>
-                {bride.nickname}
-              </span>
-              <span
-                className="taman-masuk block text-[0.6em] text-taman-terakota md:self-center"
-                style={delay(4600)}
-              >
-                &amp;
-              </span>
-              <span className="taman-masuk block" style={delay(4750)}>
-                {groom.nickname}
-              </span>
-            </h1>
-            {mainEvent && (
-              <p className="taman-masuk mt-2 font-semibold" style={delay(5000)}>
-                {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
-              </p>
-            )}
-          </div>
-          <div
-            className="taman-masuk mt-auto self-center pb-20 md:pb-24"
-            style={delay(5400)}
+          <p className="taman-masuk" style={delay(10700)}>
+            Undangan Pernikahan
+          </p>
+          <h1
+            style={{ fontSize: nameSize }}
+            className="mt-3 max-w-full font-taman-tangan leading-[1.15] text-taman-bata wrap-anywhere"
           >
-            <ScrollHint className="rounded-full bg-taman-kertas/90 px-5 pt-1.5 pb-1 text-taman-bata" />
+            <span className="taman-masuk block" style={delay(10950)}>
+              {bride.nickname}
+            </span>
+            <span
+              className="taman-masuk block text-[max(0.6em,1.75rem)] text-taman-terakota"
+              style={delay(11150)}
+            >
+              &amp;
+            </span>
+            <span className="taman-masuk block" style={delay(11350)}>
+              {groom.nickname}
+            </span>
+          </h1>
+          {mainEvent && (
+            <p className="taman-masuk mt-4 font-semibold" style={delay(11600)}>
+              {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
+            </p>
+          )}
+          <div
+            className="taman-masuk mt-[min(2.5rem,4svh)]"
+            style={delay(11900)}
+          >
+            <ScrollHint className="text-taman-bata" />
           </div>
         </GardenScene>
 
         {invitation.openingText && (
           <section className="relative overflow-clip px-6 py-28 text-center md:py-36">
-            <Bouquet shape="spray" onScroll className="mx-auto -mb-6 w-44" />
+            <Bouquet
+              shape="spray"
+              onScroll
+              className="relative mx-auto -mb-8 w-48"
+            />
             <p
               data-muncul="naik"
               className="mx-auto max-w-md text-lg text-balance whitespace-pre-line"
@@ -173,9 +174,10 @@ export function FloralGarden({ invitation, guestName }: ThemeProps) {
           </section>
         )}
         {/* Bagian lain menyusul di langkah F2. */}
-        <p className="px-6 pb-40 text-center text-sm">
+        <p className="px-6 pb-20 text-center text-sm">
           Bagian mempelai, acara, dan lainnya sedang dibuat.
         </p>
+        <Credit className="" logoClassName="text-taman-emas" />
       </OpeningGate>
     </div>
   );

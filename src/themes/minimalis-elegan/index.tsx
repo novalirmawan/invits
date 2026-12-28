@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { CopyButton } from "@/components/invitation/copy-button";
 import { Countdown } from "@/components/invitation/countdown";
+import { Credit } from "@/components/invitation/credit";
 import { Gallery } from "@/components/invitation/gallery";
 import { GuestName } from "@/components/invitation/guest-name";
 import { OpeningGate } from "@/components/invitation/opening-gate";
@@ -324,7 +325,7 @@ export function MinimalisElegan({
           </section>
         )}
 
-        <footer className="relative overflow-clip px-6 pt-16 pb-72 text-center md:pb-52">
+        <footer className="relative overflow-clip px-6 pt-16 pb-64 text-center md:pb-40">
           <Branch
             grows="gulir"
             className="pointer-events-none absolute bottom-10 -left-12 w-36 rotate-12 text-minimalis-daun md:-bottom-16 md:w-72"
@@ -345,6 +346,7 @@ export function MinimalisElegan({
             </p>
           </div>
         </footer>
+        <Credit className="" logoClassName="text-minimalis-sage" />
 
         <SectionNav
           sections={getSections(invitation)}

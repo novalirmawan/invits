@@ -1,4 +1,6 @@
-/* Floral Garden: gerbang taman yang terbuka menuju paviliun. */
+/* Floral Garden: menembus gerbang dan lorong bunga menuju paviliun.
+   Urutan waktu (detik): bunga mekar 0, pintu terbuka 1.4, gerbang lewat 2.3,
+   lorong satu 3.4, lorong dua 4.6, taman lengkap 6.8, panel nama 9.4. */
 .taman {
   --tinggi: max(100svh, 36rem);
   /* Tinggi gambar. Di layar sangat lebar gambarnya membesar supaya penuh. */
@@ -6,7 +8,8 @@
   height: var(--tinggi);
 }
 
-/* Kotak seukuran gambar pemandangan (2860 x 1600), menempel di bawah tengah. */
+/* Kotak seukuran gambar pemandangan (2860 x 1600), menempel di bawah tengah.
+   Semua lapisan membesar dari titik hilang yang sama. */
 .taman-lapis {
   position: absolute;
   bottom: 0;
@@ -14,50 +17,42 @@
   height: var(--t);
   aspect-ratio: 2860 / 1600;
   translate: -50% 0;
+  transform-origin: 50% 64%;
 }
 
-.taman-latar {
-  scale: 1.1;
-  transform-origin: 50% 82%;
-}
-
-.taman-paviliun {
-  transform-origin: 50% 82%;
-}
-
-.taman-pohon {
-  height: min(94%, 60rem);
-}
-
-.taman-pohon-kiri {
-  translate: -66% 0;
-}
-
-.taman-pohon-kanan {
-  translate: 66% 0;
-}
-
-.taman-kabut {
-  background: var(--color-taman-kertas);
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Setelah dilewati, gerbang tidak perlu digambar lagi. */
-.taman-gerbang {
+/* Selama sampul menutup, taman tidak digambar supaya sampul cepat tampil.
+   Gambarnya tetap diunduh dan disiapkan. */
+main:not([data-dibuka]) .taman {
   visibility: hidden;
 }
 
-/* Cahaya lembut di belakang nama supaya tetap terbaca di depan pepohonan. */
-.taman-nama {
-  background: radial-gradient(
-    closest-side,
-    rgb(251 244 234 / 0.9) 45%,
-    rgb(251 244 234 / 0)
-  );
+.taman-latar {
+  scale: 1.12;
 }
 
-.taman-lewati {
+/* Setelah ditembus, lapisan depan tidak perlu digambar lagi. */
+.taman-lewat {
+  visibility: hidden;
+}
+
+.taman-pohon {
+  height: min(100%, 64rem);
+}
+
+.taman-pohon-kiri {
+  translate: -46% 0;
+}
+
+.taman-pohon-kanan {
+  translate: 46% 0;
+}
+
+.taman-sulur {
+  height: 15rem;
+  background: url("/tema/floral-garden/sulur.webp") repeat-x 50% 0 / auto 100%;
+}
+
+.taman-kelopak {
   display: none;
 }
 
@@ -65,13 +60,53 @@
   rotate: var(--putar);
 }
 
+/* Panel nama. Tepi atas dan bawahnya berukir, dibentuk dengan mask. */
+.taman-panel {
+  --lebar: min(100vw - 1.75rem, 29rem);
+  --ukir: calc(var(--lebar) * 0.16);
+  position: absolute;
+  inset: 0;
+  width: var(--lebar);
+  height: min(80%, 44rem);
+  margin: auto;
+}
+
+.taman-panel-kertas {
+  --bentuk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 64'%3E%3Cpath d='M200 0C160 0 140 20 98 18C74 17 62 10 50 22C44 28 46 36 38 40C28 45 0 38 0 64H400C400 38 372 45 362 40C354 36 356 28 350 22C338 10 326 17 302 18C260 20 240 0 200 0Z'/%3E%3C/svg%3E");
+  --bentuk-bawah: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 64'%3E%3Cpath transform='translate(0 64) scale(1 -1)' d='M200 0C160 0 140 20 98 18C74 17 62 10 50 22C44 28 46 36 38 40C28 45 0 38 0 64H400C400 38 372 45 362 40C354 36 356 28 350 22C338 10 326 17 302 18C260 20 240 0 200 0Z'/%3E%3C/svg%3E");
+  position: absolute;
+  inset: 0;
+  background: rgb(255 251 245 / 0.94);
+  mask:
+    var(--bentuk) 50% 0 / 100% var(--ukir) no-repeat,
+    var(--bentuk-bawah) 50% 100% / 100% var(--ukir) no-repeat,
+    linear-gradient(#000 0 0) 50% 50% / 100% calc(100% - var(--ukir) * 2 + 2px)
+      no-repeat;
+}
+
+.taman-panel-tepi {
+  color: var(--color-taman-emas);
+}
+
+.taman-panel-sisi {
+  position: absolute;
+  inset-block: calc(var(--ukir) - 1px);
+  width: calc(var(--lebar) * 0.0075);
+  background: var(--color-taman-emas);
+  margin-inline: calc(var(--lebar) * 0.00125);
+}
+
 @media (width >= 48rem) {
   .taman-pohon-kiri {
-    translate: -18% 0;
+    translate: -14% 0;
   }
 
   .taman-pohon-kanan {
-    translate: 18% 0;
+    translate: 14% 0;
+  }
+
+  .taman-sulur {
+    height: 19rem;
   }
 }
 
@@ -109,7 +144,7 @@
   .taman-pintu-kiri,
   .taman-pintu-kanan {
     transform-origin: 0 50%;
-    animation: pintu-kiri 1900ms cubic-bezier(0.55, 0, 0.3, 1) 1500ms
+    animation: pintu-kiri 2000ms cubic-bezier(0.5, 0, 0.3, 1) 1400ms
       var(--jalan) both;
   }
 
@@ -123,7 +158,7 @@
       transform: perspective(120vh) rotateY(0);
     }
     to {
-      transform: perspective(120vh) rotateY(78deg);
+      transform: perspective(120vh) rotateY(80deg);
     }
   }
 
@@ -132,44 +167,53 @@
       transform: perspective(120vh) rotateY(0);
     }
     to {
-      transform: perspective(120vh) rotateY(-78deg);
+      transform: perspective(120vh) rotateY(-80deg);
     }
   }
 
-  /* Pandangan maju melewati gerbang. */
-  .taman-gerbang {
-    transform-origin: 50% 66%;
-    animation: taman-gerbang-lewat 2300ms cubic-bezier(0.6, 0, 0.7, 0.6) 2500ms
-      var(--jalan) backwards;
+  /* Lapisan membesar melewati tamu. Yang berikutnya sudah mulai mendekat
+     sebelum yang ini hilang, supaya gerakannya mengalir tanpa jeda. */
+  .taman-lewat {
+    animation: taman-lewat var(--lama) cubic-bezier(0.55, 0.05, 0.8, 0.65)
+      var(--mulai) var(--jalan) backwards;
   }
 
-  @keyframes taman-gerbang-lewat {
+  .taman-gerbang,
+  .taman-bunga-depan {
+    --mulai: 2300ms;
+    --lama: 2500ms;
+    --akhir: 2.9;
+  }
+
+  .taman-lorong-satu {
+    --mulai: 3300ms;
+    --lama: 2900ms;
+    --akhir: 4.2;
+  }
+
+  .taman-lorong-dua {
+    --mulai: 4400ms;
+    --lama: 3100ms;
+    --akhir: 5.6;
+  }
+
+  @keyframes taman-lewat {
     from {
       visibility: visible;
       transform: scale(1);
     }
-    60% {
+    72% {
       opacity: 1;
     }
     to {
       visibility: visible;
       opacity: 0;
-      transform: scale(2.6);
-    }
-  }
-
-  .taman-kabut {
-    animation: taman-kabut-hilang 2200ms ease-out 1500ms var(--jalan) backwards;
-  }
-
-  @keyframes taman-kabut-hilang {
-    from {
-      opacity: 0.72;
+      transform: scale(var(--akhir));
     }
   }
 
   .taman-latar {
-    animation: taman-latar-maju 3200ms cubic-bezier(0.45, 0, 0.2, 1) 2400ms
+    animation: taman-latar-maju 5600ms cubic-bezier(0.45, 0, 0.2, 1) 3000ms
       var(--jalan) backwards;
   }
 
@@ -180,26 +224,19 @@
   }
 
   .taman-paviliun {
-    animation: taman-paviliun-maju 3200ms cubic-bezier(0.45, 0, 0.2, 1) 2400ms
+    animation: taman-paviliun-maju 4600ms cubic-bezier(0.5, 0, 0.2, 1) 4000ms
       var(--jalan) backwards;
   }
 
   @keyframes taman-paviliun-maju {
     from {
-      transform: scale(0.6);
+      transform: scale(0.4);
     }
   }
 
   .taman-pohon {
-    animation: taman-pohon-masuk 1800ms cubic-bezier(0.2, 0.7, 0.2, 1) 3900ms
+    animation: taman-pohon-masuk 2000ms cubic-bezier(0.2, 0.7, 0.2, 1) 6500ms
       var(--jalan) backwards;
-  }
-
-  @keyframes taman-pohon-masuk {
-    from {
-      opacity: 0;
-      translate: var(--dari) 0;
-    }
   }
 
   .taman-pohon-kiri {
@@ -210,33 +247,127 @@
     --dari: 100%;
   }
 
+  @keyframes taman-pohon-masuk {
+    from {
+      translate: var(--dari) 0;
+    }
+  }
+
+  .taman-sulur {
+    animation: taman-sulur-turun 2000ms cubic-bezier(0.2, 0.7, 0.2, 1) 6900ms
+      var(--jalan) backwards;
+  }
+
+  @keyframes taman-sulur-turun {
+    from {
+      translate: 0 -100%;
+    }
+  }
+
+  /* Panel mengembang dari tengah, garis emasnya digambar, lalu tulisannya. */
+  .taman-panel-kertas {
+    animation: taman-panel-mekar 1300ms cubic-bezier(0.3, 0.9, 0.3, 1) 9200ms
+      var(--jalan) backwards;
+  }
+
+  @keyframes taman-panel-mekar {
+    from {
+      opacity: 0;
+      transform: scale(0.35, 0.2);
+    }
+    35% {
+      opacity: 1;
+    }
+  }
+
+  .taman-panel-tepi path {
+    stroke-dasharray: 1;
+    animation: taman-garis 1100ms ease-in-out 10200ms var(--jalan) backwards;
+  }
+
+  /* Ujung garis yang membulat tetap terlihat walau belum digambar. */
+  @keyframes taman-garis {
+    from {
+      opacity: 0;
+      stroke-dashoffset: 1;
+    }
+    5% {
+      opacity: 1;
+    }
+  }
+
+  .taman-panel-sisi {
+    animation: taman-sisi 800ms ease-in-out 10900ms var(--jalan) backwards;
+  }
+
+  @keyframes taman-sisi {
+    from {
+      clip-path: inset(50% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
   .taman-masuk {
     animation: undangan-naik 1200ms cubic-bezier(0.2, 0.7, 0.2, 1)
       var(--tunda, 0ms) var(--jalan) backwards;
   }
 
+  .taman-kelopak {
+    display: block;
+    position: absolute;
+    top: -1.5rem;
+    width: 0.8rem;
+    height: 0.6rem;
+    border-radius: 80% 20% 70% 30%;
+    background: #e3a893;
+    opacity: 0;
+    animation: kelopak-jatuh var(--lama) linear var(--tunda) 3 var(--jalan);
+  }
+
+  @keyframes kelopak-jatuh {
+    from {
+      opacity: 0.95;
+      transform: translate(0, 0) rotate(0);
+    }
+    25% {
+      transform: translate(1.8rem, 28svh) rotate(150deg);
+    }
+    50% {
+      transform: translate(-0.6rem, 56svh) rotate(290deg);
+    }
+    75% {
+      transform: translate(2.2rem, 84svh) rotate(450deg);
+    }
+    to {
+      opacity: 0.95;
+      transform: translate(0.4rem, 112svh) rotate(600deg);
+    }
+  }
+
   /* Kupu-kupu datang dari luar layar, lalu melayang di tempat. */
   .taman-kupu {
     animation:
-      kupu-datang 2600ms cubic-bezier(0.3, 0.5, 0.3, 1) var(--tunda, 3500ms)
+      kupu-datang 3400ms cubic-bezier(0.3, 0.5, 0.3, 1) var(--tunda, 3000ms)
         var(--jalan) backwards,
       kupu-melayang 6s ease-in-out infinite alternate var(--jalan);
   }
 
+  .taman-kupu-satu {
+    --asal: -45vw 20vh;
+  }
+
   .taman-kupu-dua {
-    --tunda: 3900ms;
-    --asal: 40vw -14vh;
-    animation-duration: 2800ms, 7s;
+    --tunda: 4400ms;
+    --asal: 45vw -20vh;
+    animation-duration: 3600ms, 7s;
   }
 
   .taman-kupu-tiga {
-    --tunda: 4300ms;
-    --asal: 45vw 12vh;
-    animation-duration: 2600ms, 5s;
-  }
-
-  .taman-kupu-satu {
-    --asal: -45vw 10vh;
+    --tunda: 5600ms;
+    --asal: 50vw 14vh;
+    animation-duration: 3200ms, 5s;
   }
 
   @keyframes kupu-datang {
@@ -271,10 +402,5 @@
     to {
       transform: scaleX(0.28);
     }
-  }
-
-  .taman-lewati {
-    display: block;
-    animation: undangan-naik 600ms ease-out 500ms var(--jalan) backwards;
   }
 }

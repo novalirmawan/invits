@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { CopyButton } from "@/components/invitation/copy-button";
 import { Countdown } from "@/components/invitation/countdown";
+import { Credit } from "@/components/invitation/credit";
 import { Gallery } from "@/components/invitation/gallery";
 import { GuestName } from "@/components/invitation/guest-name";
 import { OpeningGate } from "@/components/invitation/opening-gate";
@@ -299,7 +300,7 @@ export function ModernMewah({
         )}
 
         <footer
-          className={`${containerClass} relative overflow-clip pt-28 pb-48 md:pt-44`}
+          className={`${containerClass} relative overflow-clip pt-28 pb-24 md:pt-44`}
         >
           <Rings
             appears="gulir"
@@ -315,6 +316,7 @@ export function ModernMewah({
             <CoupleNames invitation={invitation} fontSize={fontSize} />
           </div>
         </footer>
+        <Credit className="text-mewah-krem" logoClassName="text-mewah-emas" />
 
         <SectionNav
           sections={getSections(invitation)}
