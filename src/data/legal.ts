@@ -58,6 +58,7 @@ export const privacyPolicy: LegalDocument = {
       items: [
         "Supabase, untuk akun, database, dan penyimpanan file.",
         "Vercel, untuk menjalankan situs.",
+        "Resend, untuk mengirim email akun, seperti konfirmasi dan lupa password. Alamat email Anda dikirim ke layanan itu.",
         "OpenStreetMap, untuk memilih lokasi di peta. Kata yang Anda cari dan alamat IP Anda dikirim ke layanan itu.",
         "WhatsApp, Google Maps, dan Google Calendar, hanya kalau Anda atau tamu menekan tombolnya. Setelah itu berlaku kebijakan privasi masing-masing.",
       ],
