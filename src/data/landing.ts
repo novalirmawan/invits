@@ -134,21 +134,18 @@ export const testimonials: Testimonial[] = [
     text: "Awalnya kami ragu menggunakan undangan digital, ternyata hasilnya jauh lebih bagus dari yang dibayangkan. Desainnya elegan, mudah dibagikan ke keluarga dan teman, serta semua informasi acara tersusun dengan rapi. Praktis banget!",
     photo: "/landing/testimoni-1.jpg",
     photoPosition: "50% 20%",
-    isExample: true,
   },
   {
     name: "Nadia & Rizky",
     text: "Senang sekali memilih undangan digital ini! Tampilannya mewah, animasinya halus, dan musiknya membuat suasana undangan terasa lebih romantis. Banyak teman dan keluarga yang memuji desainnya.",
     photo: "/landing/testimoni-2.jpg",
     photoPosition: "50% 20%",
-    isExample: true,
   },
   {
     name: "Dinda & Fajar",
     text: "Proses pembuatannya cepat dan hasilnya sangat memuaskan. Tamu undangan juga bisa langsung melihat lokasi acara melalui Google Maps dan mengonfirmasi kehadiran. Jadi lebih praktis tanpa harus repot mencetak undangan.",
     photo: "/landing/testimoni-3.jpg",
     photoPosition: "50% 20%",
-    isExample: true,
   },
 ];
 
