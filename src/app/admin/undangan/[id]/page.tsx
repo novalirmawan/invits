@@ -10,6 +10,7 @@ import {
   textLinkClass,
 } from "@/components/form-styles";
 import { StatusBadge } from "@/components/dashboard/status-badge";
+import { currentPrice } from "@/data/price";
 import { activeMonths, extendExpiry, KEEP_EXPIRY } from "@/lib/active-period";
 import {
   type ActivationLogRow,
@@ -113,6 +114,12 @@ export default async function AdminInvitationPage({
             title={invitation.title}
             action={activateInvitation.bind(null, invitation.id, expiresAt)}
             periods={periods}
+            // Undangan baru. Saat memperpanjang, admin memilih sendiri.
+            defaultPeriod={
+              status === "active" || status === "suspended"
+                ? undefined
+                : String(currentPrice.months)
+            }
             buttonLabel={isLive ? "Perpanjang" : "Aktifkan Undangan"}
           />
         ) : (

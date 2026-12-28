@@ -1,8 +1,9 @@
 import { Check } from "lucide-react";
 import Link from "next/link";
-import { arePricesExamples, type Plan, plans } from "@/data/landing";
+import { type Plan, plans } from "@/data/landing";
+import { currentPrice } from "@/data/price";
 import { SectionHeading } from "./section-heading";
-import { container, outlineButton, solidButton } from "./styles";
+import { container, solidButton } from "./styles";
 
 export function Pricing() {
   return (
@@ -14,16 +15,10 @@ export function Pricing() {
       <div className={container}>
         <SectionHeading
           id="judul-harga"
-          title="Pilih Paket yang Sesuai dengan Kebutuhanmu"
-          description="Mulai dari kebutuhan sederhana hingga undangan eksklusif dengan fitur lengkap."
+          title="Satu Harga untuk Satu Undangan"
+          description="Coba gratis 3 hari, lalu aktifkan undanganmu saat sudah cocok."
         />
-        {arePricesExamples && (
-          <p className="mx-auto mt-6 max-w-xl rounded-2xl border border-invits-champagne bg-invits-gading px-5 py-3 text-center text-pretty">
-            Harga contoh, belum berlaku. Saat ini semua fitur yang tersedia bisa
-            dicoba gratis 3 hari.
-          </p>
-        )}
-        <ul className="mx-auto mt-10 grid max-w-md gap-6 lg:max-w-none lg:grid-cols-3 lg:items-center">
+        <ul className="mx-auto mt-10 grid max-w-md gap-6 lg:max-w-none lg:grid-cols-3 lg:items-start">
           {plans.map((plan) => (
             <PricingCard key={plan.name} plan={plan} />
           ))}
@@ -34,30 +29,37 @@ export function Pricing() {
 }
 
 function PricingCard({ plan }: { plan: Plan }) {
-  const { name, description, price, features, isRecommended, isSoon } = plan;
+  const { name, description, features, isAvailable } = plan;
   return (
     <li
       className={`animasi-muncul relative rounded-3xl p-7 sm:p-8 ${
-        isRecommended
-          ? "border-2 border-invits-emas bg-invits-gading shadow-[0_1.5rem_3rem_-1.5rem_rgb(66_42_31/0.4)] lg:py-12"
+        isAvailable
+          ? "border-2 border-invits-emas bg-invits-gading shadow-[0_1.5rem_3rem_-1.5rem_rgb(66_42_31/0.4)]"
           : "border border-invits-garis"
       }`}
     >
-      {isRecommended && (
+      {isAvailable && (
         <p className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-invits-cokelat-tua px-4 py-1 text-sm font-medium text-invits-champagne">
-          Rekomendasi
+          Tersedia sekarang
         </p>
       )}
       <h3 className="font-invits-serif text-3xl font-semibold text-invits-cokelat-tua">
         {name}
       </h3>
       <p className="mt-1 text-invits-redup">{description}</p>
-      <p className="mt-5 flex items-start text-invits-cokelat-tua">
-        <span className="mt-1 mr-1 text-lg font-medium">Rp</span>
-        <span className="text-5xl font-semibold tracking-tight tabular-nums">
-          {price.toLocaleString("id-ID")}
-        </span>
-      </p>
+      {isAvailable && (
+        <p className="mt-5 text-invits-cokelat-tua">
+          <span className="flex items-start">
+            <span className="mt-1 mr-1 text-lg font-medium">Rp</span>
+            <span className="text-5xl font-semibold tracking-tight tabular-nums">
+              {currentPrice.amount.toLocaleString("id-ID")}
+            </span>
+          </span>
+          <span className="mt-1.5 block font-medium">
+            per undangan, aktif {currentPrice.months} bulan
+          </span>
+        </p>
+      )}
       <ul className="mt-6 space-y-3 border-t border-invits-garis pt-6">
         {features.map((feature) => (
           <li key={feature} className="flex gap-3">
@@ -71,18 +73,14 @@ function PricingCard({ plan }: { plan: Plan }) {
         ))}
       </ul>
       <div className="mt-8">
-        {isSoon ? (
+        {isAvailable ? (
+          <Link href="/register" className={`${solidButton} w-full`}>
+            Coba Gratis 3 Hari
+          </Link>
+        ) : (
           <p className="flex min-h-12 items-center justify-center rounded-full bg-invits-garis font-medium">
             Segera hadir
           </p>
-        ) : (
-          <Link
-            href="/register"
-            className={`${isRecommended ? solidButton : outlineButton} w-full`}
-          >
-            Coba Gratis 3 Hari
-            <span className="sr-only">, paket {name}</span>
-          </Link>
         )}
       </div>
     </li>

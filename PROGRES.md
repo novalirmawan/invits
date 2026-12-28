@@ -57,7 +57,8 @@ Keputusan: gaya "Modern Luxury Minimalist" sesuai spesifikasi pemilik (gading, c
 - [x] **L1:** logo, menu atas, pembuka, galeri tema dengan saringan kategori, dan footer.
 - [x] **L2:** fitur, cara kerja, harga, testimoni, FAQ, dan ajakan terakhir. Foto pemilik sudah dipasang, juga sebagai foto sampul di kedua demo.
 - [x] **L3:** animasi halus saat digulir (CSS saja, mati kalau pengguna memilih kurangi gerakan), gambar bagikan `public/landing/bagikan.jpg`, ikon situs, dan pemeriksaan akhir. Lighthouse: kecepatan 98, lainnya 100.
-- [ ] **Sebelum menerima pembayaran:** isi harga asli lalu ubah `arePricesExamples` jadi `false`. Setelah ada testimoni asli, ganti isinya lalu ubah `areTestimonialsExamples`. Keduanya di `src/data/landing.ts`.
+- [x] **Harga:** satu paket, Essential Rp49.000 untuk 6 bulan per undangan dengan semua fitur yang ada. Premium dan Exclusive "Segera hadir", tanpa harga. Ubah di `src/data/price.ts`.
+- [ ] **Testimoni asli:** menunggu nama, cerita, dan foto dari pemilik. Ganti isinya di `src/data/landing.ts`, lalu hapus `isExample` pada yang asli.
 - [x] **D1: Akun.** Daftar, masuk, lupa password, dan password baru memakai gaya merek, dengan foto di layar lebar. Warna, huruf, dan tombol dashboard ikut berubah, susunannya belum.
 - [x] **D2: Dashboard.** Kartu undangan dengan foto sampul, status, sisa hari, tanggal acara, ringkasan RSVP, dan tombol sesuai status.
 - [x] **D3: Menu edit.** Sembilan menu dalam dua kelompok, dengan tanda yang sudah terisi. Di HP berupa satu tombol yang menempel di atas, di laptop berupa menu samping.

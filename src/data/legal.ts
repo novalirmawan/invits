@@ -19,7 +19,7 @@ export type LegalDocument = {
 export const privacyPolicy: LegalDocument = {
   title: "Kebijakan Privasi",
   intro: `Halaman ini menjelaskan data apa yang disimpan ${operatorName} ("Invits", "kami"), untuk apa, dan apa saja hak Anda.`,
-  updatedAt: "27 Desember 2026",
+  updatedAt: "28 Desember 2026",
   sections: [
     {
       id: "data",
@@ -127,7 +127,7 @@ export const privacyPolicy: LegalDocument = {
 export const termsOfService: LegalDocument = {
   title: "Syarat & Ketentuan",
   intro: `Syarat ini berlaku saat Anda memakai layanan undangan digital ${operatorName} ("Invits", "kami"). Dengan membuat akun, Anda menyetujuinya.`,
-  updatedAt: "27 Desember 2026",
+  updatedAt: "28 Desember 2026",
   sections: [
     {
       id: "akun",
@@ -151,8 +151,7 @@ export const termsOfService: LegalDocument = {
       id: "pembayaran",
       title: "Aktivasi dan pembayaran",
       items: [
-        "Untuk saat ini, pengaktifan dan pembayaran dilakukan lewat WhatsApp admin. Harga dan lama masa aktif diberitahukan sebelum Anda membayar.",
-        "Harga yang bertanda contoh di halaman depan belum berlaku.",
+        "Untuk saat ini, pengaktifan dan pembayaran dilakukan lewat WhatsApp admin. Harga dan lama masa aktif tertulis di halaman depan dan di menu Terbitkan, dan berlaku untuk satu undangan.",
         "Kalau undangan tidak bisa kami aktifkan setelah Anda membayar, uang Anda dikembalikan. Permintaan pengembalian karena alasan lain dibicarakan lewat kontak di bawah.",
         "Masa aktif tetap berjalan walaupun undangan dinonaktifkan sementara. Kalau undangan Anda hapus, sisa masa aktifnya hangus.",
       ],

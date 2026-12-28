@@ -1,9 +1,5 @@
 import Image from "next/image";
-import {
-  areTestimonialsExamples,
-  type Testimonial,
-  testimonials,
-} from "@/data/landing";
+import { type Testimonial, testimonials } from "@/data/landing";
 import { Carousel } from "./carousel";
 import { SectionHeading } from "./section-heading";
 import { container } from "./styles";
@@ -20,8 +16,8 @@ export function Testimonials() {
           id="judul-testimoni"
           title="Cerita Indah dari Mereka"
           description={
-            areTestimonialsExamples
-              ? "Contoh tampilan. Cerita pelanggan asli akan menggantikannya."
+            testimonials.some(({ isExample }) => isExample)
+              ? "Yang berlabel Contoh akan diganti dengan cerita pelanggan asli."
               : "Pengalaman pasangan yang sudah memakai Invits."
           }
         />
@@ -43,6 +39,7 @@ function TestimonialCard({
   theme,
   photo,
   photoPosition,
+  isExample,
 }: Testimonial) {
   return (
     <li className="relative w-[82vw] max-w-sm shrink-0 snap-start overflow-hidden rounded-3xl border border-invits-garis bg-white lg:w-[calc((100%-2rem)/3)] lg:max-w-none">
@@ -56,7 +53,7 @@ function TestimonialCard({
             style={{ objectPosition: photoPosition }}
             className="object-cover"
           />
-          {areTestimonialsExamples && (
+          {isExample && (
             <p className="absolute top-3 left-3 rounded-full bg-invits-cokelat-tua px-3 py-0.5 text-sm font-medium text-white">
               Contoh
             </p>

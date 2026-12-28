@@ -1,3 +1,5 @@
+import { priceText } from "./price";
+
 // Isi halaman depan. Teks, kategori, dan tema yang tampil diubah di sini.
 
 /** Bagian yang tampil di menu atas. */
@@ -26,7 +28,11 @@ export type ShowcaseTheme = {
   categories: Category[];
 } & (
   | { status: "ready"; slug: string }
-  | { status: "soon"; cover: "floral" | "green" | "nusantara"; couple: [string, string] }
+  | {
+      status: "soon";
+      cover: "floral" | "green" | "nusantara";
+      couple: [string, string];
+    }
 );
 
 export const showcaseThemes: ShowcaseTheme[] = [
@@ -70,48 +76,35 @@ export const demoUrl = (slug: string) => `/demo/${slug}?to=Budi+Santoso`;
 export type Plan = {
   name: string;
   description: string;
-  /** Rupiah */
-  price: number;
   features: string[];
-  isRecommended?: boolean;
-  /** Belum bisa dipilih */
-  isSoon?: boolean;
+  /** Hanya satu paket yang dijual. Harganya ada di `price.ts`. */
+  isAvailable: boolean;
 };
-
-/** Selama `true`, halaman menulis bahwa harganya belum berlaku. */
-export const arePricesExamples = true;
 
 export const plans: Plan[] = [
   {
     name: "Essential",
-    description: "Untuk undangan simpel dan elegan.",
-    price: 49_000,
+    description: "Semua yang dibutuhkan untuk undanganmu.",
     features: [
-      "Pilihan template standar",
-      "Informasi acara",
-      "Countdown event",
-      "Google Maps",
-      "Musik latar",
+      "Semua tema, bebas diganti kapan saja",
+      "Informasi acara dan Google Maps",
+      "Hitung mundur dan musik latar",
+      "Galeri sampai 10 foto",
+      "RSVP online, ucapan, dan doa",
+      "Amplop digital",
+      "Nama dan link pribadi untuk setiap tamu",
     ],
+    isAvailable: true,
   },
   {
     name: "Premium",
     description: "Untuk pengalaman undangan lebih lengkap.",
-    price: 99_000,
-    features: [
-      "Semua fitur Essential",
-      "RSVP online",
-      "Galeri foto",
-      "Wedding gift",
-      "Ucapan dan doa",
-      "Custom nama tamu",
-    ],
-    isRecommended: true,
+    features: ["Semua fitur Essential", "Fitur tambahan sedang disiapkan"],
+    isAvailable: false,
   },
   {
     name: "Exclusive",
     description: "Untuk pengalaman yang lebih personal.",
-    price: 149_000,
     features: [
       "Semua fitur Premium",
       "Custom desain",
@@ -119,7 +112,7 @@ export const plans: Plan[] = [
       "Domain khusus sesuai ketentuan",
       "Prioritas pengerjaan",
     ],
-    isSoon: true,
+    isAvailable: false,
   },
 ];
 
@@ -130,10 +123,9 @@ export type Testimonial = {
   photo: string;
   /** Bagian foto yang ditampilkan (CSS object-position) */
   photoPosition: string;
+  /** Karangan, jadi diberi label "Contoh". Hapus hanya untuk pelanggan asli. */
+  isExample?: boolean;
 };
-
-/** Selama `true`, setiap testimoni diberi label "Contoh". */
-export const areTestimonialsExamples = true;
 
 export const testimonials: Testimonial[] = [
   {
@@ -142,6 +134,7 @@ export const testimonials: Testimonial[] = [
     theme: "Minimalis Elegan",
     photo: "/landing/pasangan.jpg",
     photoPosition: "50% 20%",
+    isExample: true,
   },
   {
     name: "Dimas & Sinta",
@@ -149,6 +142,7 @@ export const testimonials: Testimonial[] = [
     theme: "Modern Mewah",
     photo: "/landing/cincin.jpg",
     photoPosition: "74% 50%",
+    isExample: true,
   },
   {
     name: "Fajar & Amelia",
@@ -156,6 +150,7 @@ export const testimonials: Testimonial[] = [
     theme: "Minimalis Elegan",
     photo: "/landing/buket.webp",
     photoPosition: "50% 50%",
+    isExample: true,
   },
 ];
 
@@ -164,6 +159,10 @@ export const faqs: { question: string; answer: string }[] = [
     question: "Apakah bisa dicoba gratis?",
     answer:
       "Bisa. Setiap akun mendapat uji coba gratis 3 hari untuk satu undangan, dihitung sejak undangannya diterbitkan. Menyusun undangannya sendiri tidak dibatasi waktu.",
+  },
+  {
+    question: "Berapa harganya?",
+    answer: `${priceText} untuk satu undangan, dihitung sejak undangannya diaktifkan. Semua fitur yang tersedia sudah termasuk.`,
   },
   {
     question: "Apa yang terjadi setelah 3 hari?",

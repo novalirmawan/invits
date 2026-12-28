@@ -14,14 +14,22 @@ type Props = {
   title: string;
   action: (state: AdminState, formData: FormData) => Promise<AdminState>;
   periods: { value: string; label: string; until: string }[];
+  /** Yang langsung terpilih, sesuai paket yang dijual */
+  defaultPeriod?: string;
   buttonLabel: string;
 };
 
 const optionClass =
   "flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border border-invits-garis px-4 py-2.5 transition-colors hover:border-invits-tepi has-checked:border-invits-cokelat has-checked:bg-invits-krem has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-invits-cokelat motion-reduce:transition-none";
 
-export function ActivationForm({ title, action, periods, buttonLabel }: Props) {
-  const [period, setPeriod] = useState("");
+export function ActivationForm({
+  title,
+  action,
+  periods,
+  defaultPeriod = "",
+  buttonLabel,
+}: Props) {
+  const [period, setPeriod] = useState(defaultPeriod);
   const [state, submit, isPending] = useActionState(
     async (previous: AdminState, formData: FormData) => {
       const next = await action(previous, formData);
