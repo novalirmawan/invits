@@ -80,12 +80,13 @@ Keputusan: masa aktif dipilih saat mengaktifkan (1, 3, 6, 12 bulan, atau tanggal
 - [x] **5B: Pengguna, tema, dan musik.** `/admin/pengguna` berisi daftar pengguna dan jumlah undangannya. `/admin/katalog` untuk menyembunyikan tema dan musik (undangan yang sudah memakainya tidak berubah), serta menambah, mengganti judul, dan menghapus musik bawaan.
 - [x] **5C: Hapus undangan** di bagian bawah Info dasar, dengan mengetik alamatnya. Foto, lagu, acara, amplop, tamu, dan RSVP ikut terhapus, dan jatah uji coba tidak kembali.
 - [x] **5D: Privasi dan syarat** di `/privacy` dan `/terms`, dengan link di footer dan halaman daftar. Isinya masih draf (`src/data/legal.ts`) dan perlu diperiksa orang yang paham hukum sebelum dibuka untuk umum. Kontak umum ada di `src/data/contact.ts`.
-- [ ] **5E: Domain dan email.**
+- [x] **5E: Domain dan email.**
   - [x] Domain `invits.net` (dibeli di Dewaweb, DNS diatur di Vercel). `www.invits.net` diarahkan ke sana, dan `invits-beige.vercel.app` tetap aktif.
   - [x] Alamat situs di Supabase (Authentication, URL Configuration).
   - [x] Pengirim email Resend (`noreply@invits.net`) dan sambungannya ke Supabase. Paket gratis: 100 email per hari, 3.000 per bulan.
   - [x] Email konfirmasi dan lupa password bergaya Invits di `supabase/templates/`. Isinya ditempel pemilik di Supabase, jadi perubahan di file ini tidak otomatis terpasang. Resend sudah disebut di kebijakan privasi.
-  - [ ] Uji daftar dan lupa password dengan email lain.
+  - [x] Uji daftar dan lupa password dengan email lain (oleh pemilik).
+  - [x] Pemeriksaan akhir diulang setelah domain terpasang: keamanan antar-akun, alur penuh, dan halaman di https://invits.net.
 - [x] **5F: Pemeriksaan akhir** sebelum domain. Akses silang antar-akun diuji di semua tabel, fungsi, file, dan halaman, begitu juga alur dari daftar sampai diaktifkan admin. Header pengaman ditambahkan di `next.config.ts`. Ulangi singkat setelah 5E.
 
 ## Catatan
