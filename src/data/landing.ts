@@ -119,7 +119,8 @@ export const plans: Plan[] = [
 export type Testimonial = {
   name: string;
   text: string;
-  theme: string;
+  /** Tema yang dipakai, kalau diketahui */
+  theme?: string;
   photo: string;
   /** Bagian foto yang ditampilkan (CSS object-position) */
   photoPosition: string;
@@ -129,27 +130,24 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
-    name: "Rizal & Aisyah",
-    text: "Desainnya elegan, fiturnya lengkap, dan prosesnya sangat mudah. Tamu-tamu juga suka banget dengan undangan digital kami.",
-    theme: "Minimalis Elegan",
-    photo: "/landing/pasangan.jpg",
+    name: "Rina & Budi",
+    text: "Awalnya kami ragu menggunakan undangan digital, ternyata hasilnya jauh lebih bagus dari yang dibayangkan. Desainnya elegan, mudah dibagikan ke keluarga dan teman, serta semua informasi acara tersusun dengan rapi. Praktis banget!",
+    photo: "/landing/testimoni-1.jpg",
     photoPosition: "50% 20%",
     isExample: true,
   },
   {
-    name: "Dimas & Sinta",
-    text: "Isi datanya cukup dari HP. Konfirmasi kehadiran langsung terkumpul, jadi kami tidak perlu bertanya satu per satu.",
-    theme: "Modern Mewah",
-    photo: "/landing/cincin.jpg",
-    photoPosition: "74% 50%",
+    name: "Nadia & Rizky",
+    text: "Senang sekali memilih undangan digital ini! Tampilannya mewah, animasinya halus, dan musiknya membuat suasana undangan terasa lebih romantis. Banyak teman dan keluarga yang memuji desainnya.",
+    photo: "/landing/testimoni-2.jpg",
+    photoPosition: "50% 20%",
     isExample: true,
   },
   {
-    name: "Fajar & Amelia",
-    text: "Setiap tamu mendapat link dengan namanya sendiri. Rasanya tetap personal walaupun dikirim lewat WhatsApp.",
-    theme: "Minimalis Elegan",
-    photo: "/landing/buket.webp",
-    photoPosition: "50% 50%",
+    name: "Dinda & Fajar",
+    text: "Proses pembuatannya cepat dan hasilnya sangat memuaskan. Tamu undangan juga bisa langsung melihat lokasi acara melalui Google Maps dan mengonfirmasi kehadiran. Jadi lebih praktis tanpa harus repot mencetak undangan.",
+    photo: "/landing/testimoni-3.jpg",
+    photoPosition: "50% 20%",
     isExample: true,
   },
 ];

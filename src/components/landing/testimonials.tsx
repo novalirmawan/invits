@@ -62,7 +62,9 @@ function TestimonialCard({
         <blockquote className="grow px-6 pt-5 text-pretty">“{text}”</blockquote>
         <figcaption className="px-6 pt-4 pb-6">
           <span className="block font-semibold">{name}</span>
-          <span className="text-sm text-invits-redup">Tema {theme}</span>
+          {theme && (
+            <span className="text-sm text-invits-redup">Tema {theme}</span>
+          )}
         </figcaption>
       </figure>
     </li>
