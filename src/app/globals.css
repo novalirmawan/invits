@@ -4,6 +4,7 @@
 @import "../components/invitation/animations.css";
 @import "../themes/minimalis-elegan/theme.css";
 @import "../themes/modern-mewah/theme.css";
+@import "../themes/floral-garden/theme.css";
 
 /* Warna dan huruf merek Invits. Emas dibuat lebih tua dari champagne supaya
    ikon tetap terlihat di latar gading. */
@@ -90,6 +91,18 @@ html:has(dialog[open]) {
   --color-mewah-emas: #c6a769;
   --font-mewah-serif: var(--huruf-mewah-serif), serif;
   --font-mewah-sans: var(--huruf-mewah-sans), sans-serif;
+}
+
+/* Warna dan huruf tema Floral Garden */
+@theme inline {
+  --color-taman-kertas: #fbf4ea;
+  --color-taman-tinta: #47302a;
+  --color-taman-bata: #7d412d;
+  --color-taman-terakota: #c9744e;
+  --color-taman-daun: #5d6b45;
+  --color-taman-emas: #c39a56;
+  --font-taman-tangan: var(--huruf-taman-tangan), cursive;
+  --font-taman-serif: var(--huruf-taman-serif), serif;
 }
 
 /* Area di luar halaman ikut gelap saat layar ditarik melewati ujung. */

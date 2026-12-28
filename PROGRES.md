@@ -131,3 +131,9 @@ Keputusan: masa aktif dipilih saat mengaktifkan (1, 3, 6, 12 bulan, atau tanggal
 - Musik bawaan yang diunggah admin disimpan di `music/bawaan/`, dan alamatnya di database tanpa nama server. Tampilkan lewat `resolveTrackUrl()`.
 - Halaman depan menyimpan daftar tema aktif (`src/lib/active-themes.ts`). Kalau tema diubah langsung di Supabase, halaman depan bisa terlambat sampai satu hari.
 - Menghapus akun di Supabase (Authentication, Users) menghapus isi databasenya, tetapi tidak file foto dan lagunya. Hapus dulu semua undangannya lewat dashboard, baru akunnya.
+
+## Tema baru: Floral Garden
+Gerbang taman terbuka menuju paviliun. Terinspirasi dari contoh pemilik, tetapi semua ilustrasinya buatan sendiri (`scripts/ilustrasi-floral-garden/`).
+- [x] **F1: Sampul dan animasi pembuka** di `/demo/floral-garden`. Belum masuk daftar tema, jadi pelanggan belum melihatnya.
+- [ ] **F2: Bagian lainnya:** mempelai, kisah, acara, galeri, RSVP, amplop, penutup, dan menu bawah.
+- [ ] **F3: Pemeriksaan akhir**, halaman tamu dan pratinjau, SQL pendaftaran tema, dan kartu di halaman depan.
