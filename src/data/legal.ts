@@ -26,6 +26,7 @@ export const privacyPolicy: LegalDocument = {
       title: "Data yang kami simpan",
       items: [
         "Akun: nama, email, dan password. Password disimpan dalam bentuk teracak, sehingga kami tidak bisa membacanya. Kalau Anda masuk dengan Google, kami menerima nama, email, alamat foto profil, dan kode akun Google Anda, bukan password Google Anda.",
+        "Isian undangan baru sebelum Anda masuk: nama undangan, alamat link, tema, dan musik. Isian ini disimpan di browser Anda paling lama 1 hari. Kalau Anda mendaftar dengan email, isiannya ikut disimpan bersama akun sampai menjadi draf.",
         "Isi undangan: nama mempelai dan orang tua, kisah, jadwal dan lokasi acara, foto, lagu unggahan, serta nomor rekening, e-wallet, atau alamat kado yang Anda isi.",
         "Daftar tamu: nama, grup, dan tanda sudah dikirimi. Nomor WhatsApp tamu tidak kami simpan.",
         "RSVP: nama, kehadiran, jumlah orang, dan ucapan yang dikirim tamu.",

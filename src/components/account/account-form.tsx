@@ -33,6 +33,12 @@ export function AccountForm({ mode, action }: Props) {
           link itu untuk mengaktifkan akun. Kalau tidak ada, periksa folder
           spam.
         </p>
+        {state.draftTitle && (
+          <p className="mt-2 break-words">
+            Undangan <strong>{state.draftTitle}</strong> menjadi draf setelah
+            Anda masuk.
+          </p>
+        )}
         <p className="mt-2">
           Kalau email ini sudah pernah terdaftar, langsung masuk saja.
         </p>

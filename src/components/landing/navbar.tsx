@@ -66,10 +66,7 @@ export function Navbar({ items }: Props) {
           >
             Masuk
           </Link>
-          <Link
-            href="/register"
-            className={`${smallSolidButton} lg:px-5`}
-          >
+          <Link href="/undangan/baru" className={`${smallSolidButton} lg:px-5`}>
             Buat Undangan
           </Link>
           <button

@@ -33,7 +33,7 @@ export function Hero() {
             dibagikan. Coba gratis 3 hari.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/register" className={solidButton}>
+            <Link href="/undangan/baru" className={solidButton}>
               Buat Undangan Sekarang
               <ArrowRight aria-hidden className="size-5" />
             </Link>

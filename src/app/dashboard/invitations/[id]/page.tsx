@@ -19,7 +19,7 @@ export default async function BasicsPage({
   params,
   searchParams,
 }: PageProps<"/dashboard/invitations/[id]">) {
-  const [{ id }, { baru }] = await Promise.all([params, searchParams]);
+  const [{ id }, { baru, alamat }] = await Promise.all([params, searchParams]);
   const invitation = await getMyInvitation(id);
   if (!invitation) notFound();
   const [catalog, customMusic] = await Promise.all([
@@ -35,6 +35,8 @@ export default async function BasicsPage({
         <p role="status" className={`${successClass} mt-6 max-w-2xl`}>
           Undangan berhasil dibuat dan tersimpan sebagai draf. Hanya Anda yang
           bisa melihatnya. Lanjutkan dengan mengisi bagian Mempelai.
+          {alamat === "diganti" &&
+            ` Alamat yang Anda pilih sudah dipakai, jadi sementara kami pakai /${invitation.slug}. Anda bisa menggantinya di bawah.`}
         </p>
       )}
       <PageIntro title="Info dasar">

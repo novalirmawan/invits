@@ -4,12 +4,19 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { authErrorMessage } from "@/lib/auth-errors";
 import { isGoogleLoginReady } from "@/lib/google-login";
+import {
+  getPendingDraft,
+  openAfterSignIn,
+  toStoredDraft,
+} from "@/lib/pending-draft";
 import { createClient, createStatelessClient } from "@/lib/supabase/server";
 
 export type AccountFormState = {
   error?: string;
   /** Diisi setelah link dikirim ke email ini. */
   sentTo?: string;
+  /** Nama undangan yang ikut tersimpan bersama akun baru. */
+  draftTitle?: string;
   name?: string;
   email?: string;
 };
@@ -46,18 +53,24 @@ export async function register(
   const passwordError = checkNewPassword(password);
   if (passwordError) return fail(passwordError);
 
+  const draft = await getPendingDraft();
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      data: { full_name: name },
+      data: {
+        full_name: name,
+        ...(draft && { new_draft: toStoredDraft(draft) }),
+      },
       emailRedirectTo: await siteUrl("/auth/confirm"),
     },
   });
   if (error) return fail(authErrorMessage(error));
-  if (data.session) redirect("/dashboard");
-  return { sentTo: email };
+  if (data.session && data.user) {
+    redirect(await openAfterSignIn(supabase, data.user));
+  }
+  return { sentTo: email, draftTitle: draft?.values.title };
 }
 
 export async function login(
@@ -69,7 +82,10 @@ export async function login(
   if (!email || !password) return { error: "Isi email dan password.", email };
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
   if (error) {
     const isGoogleHintUseful =
       isGoogleLoginReady && error.code === "invalid_credentials";
@@ -82,7 +98,7 @@ export async function login(
       email,
     };
   }
-  redirect("/dashboard");
+  redirect(await openAfterSignIn(supabase, data.user));
 }
 
 export async function logout() {

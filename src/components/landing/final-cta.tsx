@@ -30,7 +30,7 @@ export function FinalCta() {
             spesial dalam hidupmu.
           </p>
           <Link
-            href="/register"
+            href="/undangan/baru"
             className="mt-8 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-invits-gading px-6 font-medium text-invits-cokelat-tua transition duration-200 hover:bg-white active:scale-[0.98] motion-reduce:transition-none max-sm:w-full"
           >
             Mulai Buat Undangan Sekarang

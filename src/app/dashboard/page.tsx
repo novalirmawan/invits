@@ -56,10 +56,7 @@ async function Dashboard({ searchParams }: Pick<Props, "searchParams">) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">Undangan saya</h2>
           {invitations.length > 0 && (
-            <Link
-              href="/dashboard/invitations/new"
-              className={secondaryButtonClass}
-            >
+            <Link href="/undangan/baru" className={secondaryButtonClass}>
               <Plus aria-hidden className="size-5" />
               Buat Undangan
             </Link>
@@ -108,7 +105,7 @@ function Empty() {
         nanti.
       </p>
       <Link
-        href="/dashboard/invitations/new"
+        href="/undangan/baru"
         className={`${primaryButtonClass} mt-6 w-full sm:w-auto`}
       >
         Buat Undangan

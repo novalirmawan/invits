@@ -15,6 +15,7 @@ import type {
   MusicOption,
   ThemeOption,
 } from "@/lib/invitations";
+import type { BasicsValues } from "@/lib/basics-input";
 import { CUSTOM_MUSIC_ID } from "@/lib/custom-music";
 import { SLUG_MAX_LENGTH, SLUG_MIN_LENGTH, toSlug } from "@/lib/slug";
 import type { Music } from "@/types/invitation";
@@ -28,6 +29,10 @@ type Props = {
   music: MusicOption[];
   /** Kosong berarti undangan baru */
   invitation?: InvitationSummary;
+  /** Isian undangan baru yang pernah ditulis tetapi belum tersimpan */
+  draft?: BasicsValues;
+  /** Tulisan tombol untuk undangan baru */
+  createLabel?: string;
   /** Lagu unggahan sendiri yang sedang dipakai */
   customMusic?: Music;
 };
@@ -44,19 +49,28 @@ export function BasicsForm({
   themes,
   music,
   invitation,
+  draft,
+  createLabel = "Buat Undangan",
   customMusic,
 }: Props) {
   const [state, formAction, isPending] = useActionState(action, {});
   const [isDirty, setIsDirty] = useState(false);
-  const [title, setTitle] = useState(invitation?.title ?? "");
-  const [slug, setSlug] = useState(invitation?.slug ?? "");
+  const [title, setTitle] = useState(invitation?.title ?? draft?.title ?? "");
+  const [slug, setSlug] = useState(invitation?.slug ?? draft?.slug ?? "");
   // Alamat mengikuti nama, sampai pengguna mengubahnya sendiri.
-  const [isSlugCustom, setIsSlugCustom] = useState(Boolean(invitation));
+  const [isSlugCustom, setIsSlugCustom] = useState(
+    Boolean(invitation) || (draft && draft.slug !== toSlug(draft.title)),
+  );
+  // Tema atau musik di draf bisa saja sudah disembunyikan admin.
+  const draftTheme = themes.find(({ id }) => id === draft?.theme_id);
   const [themeId, setThemeId] = useState(
-    invitation?.themeId ?? themes[0]?.id ?? "",
+    invitation?.themeId ?? draftTheme?.id ?? themes[0]?.id ?? "",
   );
   const [musicId, setMusicId] = useState(() => {
     if (customMusic) return CUSTOM_MUSIC_ID;
+    if (draft) {
+      return music.find(({ id }) => id === draft.music_id)?.id ?? "";
+    }
     return invitation ? (invitation.musicId ?? "") : (music[0]?.id ?? "");
   });
   const track =
@@ -234,7 +248,7 @@ export function BasicsForm({
         state={state}
         isPending={isPending}
         isDirty={isDirty}
-        label={invitation ? "Simpan Perubahan" : "Buat Undangan"}
+        label={invitation ? "Simpan Perubahan" : createLabel}
         next={
           invitation && {
             href: `/dashboard/invitations/${invitation.id}/mempelai`,

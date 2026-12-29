@@ -1,6 +1,29 @@
 export const SLUG_MIN_LENGTH = 3;
 export const SLUG_MAX_LENGTH = 60;
 
+/** Sama dengan aturan invitations_slug_reserved di database. */
+export const reservedSlugs = new Set([
+  "admin",
+  "login",
+  "register",
+  "dashboard",
+  "demo",
+  "api",
+  "pricing",
+  "faq",
+  "terms",
+  "privacy",
+  "forgot-password",
+  "reset-password",
+  "auth",
+  "logout",
+  "musik",
+  "www",
+  "help",
+  "support",
+  "invits",
+]);
+
 /** Ubah teks bebas menjadi alamat link: "Rina & Budi" jadi "rina-dan-budi". */
 export function toSlug(text: string): string {
   return text

@@ -6,6 +6,7 @@ import {
   isGoogleLoginReady,
   readAttempt,
 } from "@/lib/google-login";
+import { openAfterSignIn } from "@/lib/pending-draft";
 import { createClient } from "@/lib/supabase/server";
 
 /** Tempat Google mengembalikan pengguna setelah memilih akun. */
@@ -46,13 +47,13 @@ async function signIn(request: NextRequest): Promise<string> {
       attempt.verifier,
     );
     const supabase = await createClient();
-    const { error } = await supabase.auth.signInWithIdToken({
+    const { data, error } = await supabase.auth.signInWithIdToken({
       provider: "google",
       token,
       nonce: attempt.nonce,
     });
     if (error) throw error;
-    return "/dashboard";
+    return await openAfterSignIn(supabase, data.user);
   } catch (error) {
     console.error("Masuk dengan Google gagal:", error);
     return "/login?pesan=google-gagal";

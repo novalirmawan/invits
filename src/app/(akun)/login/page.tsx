@@ -5,6 +5,7 @@ import { AccountForm } from "@/components/account/account-form";
 import { login } from "../actions";
 import { AccountHeading } from "@/components/account/account-heading";
 import { GoogleLogin } from "@/components/account/google-login";
+import { PendingDraftNotice } from "@/components/account/pending-draft-notice";
 import { noticeClass, textLinkClass } from "@/components/form-styles";
 import { isGoogleLoginReady } from "@/lib/google-login";
 
@@ -34,21 +35,16 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
       </AccountHeading>
       <Suspense>
         <Notice searchParams={searchParams} />
+        <PendingDraftNotice />
       </Suspense>
       {isGoogleLoginReady && <GoogleLogin />}
       <AccountForm mode="login" action={login} />
-      <Link
-        href="/forgot-password"
-        className={`${textLinkClass} mt-3`}
-      >
+      <Link href="/forgot-password" className={`${textLinkClass} mt-3`}>
         Lupa password?
       </Link>
       <p className="mt-3 border-t border-invits-garis pt-4">
         Belum punya akun?{" "}
-        <Link
-          href="/register"
-          className={textLinkClass}
-        >
+        <Link href="/register" className={textLinkClass}>
           Daftar
         </Link>
       </p>

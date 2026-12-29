@@ -4,7 +4,11 @@ import { cookieOptions, supabaseKey, supabaseUrl } from "@/lib/supabase/config";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (/^\/(login|register|(dashboard|admin)(\/.*)?)$/.test(pathname)) {
+  if (
+    /^\/(login|register|undangan\/baru|(dashboard|admin)(\/.*)?)$/.test(
+      pathname,
+    )
+  ) {
     return handleAccount(request);
   }
   // Bisa dibuka dengan atau tanpa masuk akun.
@@ -85,9 +89,12 @@ async function handleAccount(request: NextRequest) {
 
   const { data } = await supabase.auth.getClaims();
   const isSignedIn = Boolean(data?.claims);
-  const needsAccount = !/^\/(login|register)$/.test(request.nextUrl.pathname);
+  const { pathname } = request.nextUrl;
+  const needsAccount = !/^\/(login|register)$/.test(pathname);
+  // Formulir undangan baru terbuka untuk semua. Sesinya cukup diperbarui.
+  const isOpenToAll = pathname === "/undangan/baru";
 
-  if (request.method === "GET" && isSignedIn !== needsAccount) {
+  if (request.method === "GET" && !isOpenToAll && isSignedIn !== needsAccount) {
     const redirect = NextResponse.redirect(
       new URL(needsAccount ? "/login" : "/dashboard", request.url),
     );
@@ -102,5 +109,10 @@ async function handleAccount(request: NextRequest) {
 
 export const config = {
   // Satu kata tanpa titik bisa berupa alamat undangan, contoh "/rina-dan-budi".
-  matcher: ["/dashboard/:path*", "/admin/:path*", "/:slug([a-zA-Z0-9-]+)"],
+  matcher: [
+    "/dashboard/:path*",
+    "/admin/:path*",
+    "/undangan/baru",
+    "/:slug([a-zA-Z0-9-]+)",
+  ],
 };

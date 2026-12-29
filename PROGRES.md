@@ -149,3 +149,11 @@ Urutan: Google, lalu Facebook, lalu TikTok kalau memang dibutuhkan pengguna. Mil
 - [x] **G2: Kunci Google.** Pemilik membuat kunci di Google Cloud, lalu mengisinya di Supabase dan Vercel.
 - [x] **G3: Uji di HP asli**, termasuk dengan email yang sudah pernah didaftarkan.
 - Facebook dan TikTok **ditunda** atas permintaan pemilik.
+
+## Alur "Buat Undangan" yang baru
+- [x] **Isi formulir dulu, akun belakangan.** Semua tombol "Buat Undangan" membuka `/undangan/baru`, untuk yang sudah maupun belum masuk. Yang belum masuk diarahkan ke halaman daftar, lalu isiannya otomatis menjadi draf setelah masuk. Tidak ada SQL baru.
+  - Isian disimpan di cookie 1 hari (`src/lib/pending-draft.ts`). Saat mendaftar dengan email, isiannya juga dititipkan ke data akun, karena link konfirmasi bisa dibuka di browser lain.
+  - Setiap isian punya nomor. Nomor yang terakhir dipakai dicatat di data akun, supaya satu isian tidak menjadi dua draf.
+  - Alamat yang sudah dipakai diberi akhiran `-2` dan seterusnya, lalu pengguna diberi tahu.
+  - Cara masuk baru (misalnya Facebook) wajib memakai `openAfterSignIn()` untuk menentukan halaman tujuan.
+  - `reservedSlugs` di `src/lib/slug.ts` harus sama dengan aturan `invitations_slug_reserved` di database.

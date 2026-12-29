@@ -74,7 +74,7 @@ function PricingCard({ plan }: { plan: Plan }) {
       </ul>
       <div className="mt-8">
         {isAvailable ? (
-          <Link href="/register" className={`${solidButton} w-full`}>
+          <Link href="/undangan/baru" className={`${solidButton} w-full`}>
             Coba Gratis 3 Hari
           </Link>
         ) : (
