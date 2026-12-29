@@ -29,14 +29,15 @@ export function ReadyCover({
 }
 
 const styles = {
-  floral: "bg-[#fdf5f1] text-[#5b3a34]",
   green: "bg-linear-to-b from-[#1d3a2c] to-[#12271d] text-[#f1ead9]",
   nusantara: "bg-linear-to-b from-[#3a2115] to-[#23130c] text-[#f0d9a8]",
 };
 
 /** Gambaran sampul untuk tema yang belum jadi. */
-export function SoonCover({ cover, couple }: Pick<SoonTheme, "cover" | "couple">) {
-  const branch = cover === "floral" ? "merah-muda" : "daun";
+export function SoonCover({
+  cover,
+  couple,
+}: Pick<SoonTheme, "cover" | "couple">) {
   return (
     <div
       className={`relative flex size-full items-center justify-center ${styles[cover]}`}
@@ -49,11 +50,11 @@ export function SoonCover({ cover, couple }: Pick<SoonTheme, "cover" | "couple">
       ) : (
         <>
           <Decoration
-            src={`/landing/ranting-${branch}.svg`}
+            src="/landing/ranting-daun.svg"
             className="-top-[6%] -right-[16%] w-[72%] rotate-180"
           />
           <Decoration
-            src={`/landing/ranting-${branch}.svg`}
+            src="/landing/ranting-daun.svg"
             className="-bottom-[6%] -left-[16%] w-[72%]"
           />
         </>

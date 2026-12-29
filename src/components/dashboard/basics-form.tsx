@@ -33,7 +33,11 @@ type Props = {
 };
 
 /** Tema yang gambar sampulnya ada di public/landing */
-const themeCovers = new Set(["minimalis-elegan", "modern-mewah"]);
+const themeCovers = new Set([
+  "minimalis-elegan",
+  "modern-mewah",
+  "floral-garden",
+]);
 
 export function BasicsForm({
   action,

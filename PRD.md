@@ -86,7 +86,7 @@ erDiagram
 | Tabel | Menyimpan Apa? | Kenapa Penting untuk Skalabilitas? |
 | :--- | :--- | :--- |
 | `profiles` | Akun pengguna, nama, role (`user` / `admin`), `trial_used_at` | Membedakan pelanggan biasa dengan pemilik platform. |
-| `themes` | Kode tema (`minimalis-elegan`, `modern-mewah`, dll.), nama, status aktif | Tambah tema baru cukup tambah baris & 1 komponen desain. |
+| `themes` | Kode tema (`minimalis-elegan`, `modern-mewah`, `floral-garden`, dll.), nama, status aktif | Tambah tema baru cukup tambah baris & 1 komponen desain. |
 | `music_tracks` | Judul lagu, link audio bawaan, status aktif | Hemat storage & aman dari file audio rusak/kebesaran. |
 | `invitations` | Pemilik (`user_id`), `slug`, `event_type` (default `wedding`), `theme_id`, `music_id`, lagu unggahan sendiri (opsional), data mempelai, judul/cover, `status`, `trial_started_at`, `expires_at` | Kolom `event_type` & `theme_id` membuat aplikasi siap dipakai untuk acara & tema baru di masa depan. |
 | `events` | Nama sesi (Akad/Resepsi), tanggal, jam, lokasi, link Google Maps | Mendukung 1, 2, 3, atau lebih sesi acara per undangan. |
@@ -152,6 +152,7 @@ Kedua tema menerima **struktur data yang sama persis** agar pelanggan bisa berga
 | :--- | :--- | :--- | :--- |
 | **Minimalis Elegan** | `minimalis-elegan` | Bersih, lapang (*whitespace*), lembut, cocok untuk pernikahan intimate / garden / modern | Latar putih gading (`#FAF8F5`), teks arang hangat (`#2B2926`), aksen hijau sage/champagne lembut; font judul serif halus + teks isi sans-serif rapi. |
 | **Modern Mewah** | `modern-mewah` | Kontras tinggi, editorial, berkelas, cocok untuk resepsi ballroom / malam hari | Latar hitam obsidian (`#121210`) atau charcoal pekat (`#1B1B18`), teks krem hangat (`#F4EFE6`), aksen emas lembut (`#C6A769`); font judul editorial serif + teks isi sans-serif bersih. |
+| **Floral Garden** (tambahan) | `floral-garden` | Romantis, penuh bunga, pembuka berlapis menembus gerbang taman | Latar krem (`#FBF4EA`), cokelat bata (`#7D412D`), hijau daun (`#5D6B45`), aksen emas (`#C39A56`); nama bertulisan tangan + teks isi serif. |
 
 ---
 

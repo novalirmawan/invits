@@ -30,7 +30,7 @@ export type ShowcaseTheme = {
   | { status: "ready"; slug: string }
   | {
       status: "soon";
-      cover: "floral" | "green" | "nusantara";
+      cover: "green" | "nusantara";
       couple: [string, string];
     }
 );
@@ -50,10 +50,9 @@ export const showcaseThemes: ShowcaseTheme[] = [
   },
   {
     name: "Floral Garden",
-    categories: ["Floral"],
-    status: "soon",
-    cover: "floral",
-    couple: ["Dimas", "Sinta"],
+    categories: ["Floral", "Elegant"],
+    status: "ready",
+    slug: "floral-garden",
   },
   {
     name: "Modern Green",
