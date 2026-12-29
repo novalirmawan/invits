@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { connection, NextResponse, type NextRequest } from "next/server";
 import {
   ATTEMPT_COOKIE,
   ATTEMPT_COOKIE_PATH,
@@ -12,6 +12,9 @@ import { cookieOptions } from "@/lib/supabase/config";
 const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export async function GET(request: NextRequest) {
+  // Tanpa ini, Next.js menyiapkan satu jawaban saat pemasangan, ketika alamat
+  // situsnya belum diketahui, lalu memberikannya ke semua orang.
+  await connection();
   if (!isGoogleLoginReady) {
     return NextResponse.redirect(new URL("/login", request.url));
   }

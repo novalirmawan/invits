@@ -145,5 +145,6 @@ Gerbang taman terbuka menuju paviliun. Terinspirasi dari contoh pemilik, tetapi 
 Urutan: Google, lalu Facebook, lalu TikTok kalau memang dibutuhkan pengguna. Milestone 6 (pembayaran) sudah disetujui, tetapi menunggu pemilik siap.
 
 - [x] **G1: Tombol dan proses masuk.** Dijalankan lewat `invits.net/auth/google`, bukan cara bawaan Supabase, supaya Google menampilkan `invits.net`. Email yang sama masuk ke akun yang sama, dan jatah uji coba tidak bertambah. Tombolnya tersembunyi sampai `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` diisi di Vercel.
+  - Perbaikan: `/auth/google` memakai `connection()`, karena Next.js sempat menyimpan pengalihannya saat pemasangan dan membuat putaran tanpa henti. Uji rute semacam ini dengan `VERCEL_PROJECT_PRODUCTION_URL` terisi.
 - [ ] **G2: Kunci Google.** Pemilik membuat kunci di Google Cloud, lalu mengisinya di Supabase dan Vercel.
 - [ ] **G3: Uji di HP asli**, termasuk dengan email yang sudah pernah didaftarkan.
