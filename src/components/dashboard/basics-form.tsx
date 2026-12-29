@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import type { SaveState } from "@/app/dashboard/invitations/actions";
 import {
   cardClass,
@@ -17,6 +17,7 @@ import type {
 } from "@/lib/invitations";
 import type { BasicsValues } from "@/lib/basics-input";
 import { CUSTOM_MUSIC_ID } from "@/lib/custom-music";
+import { forgetForm, rememberTyped, useThemePick } from "@/lib/form-memory";
 import { SLUG_MAX_LENGTH, SLUG_MIN_LENGTH, toSlug } from "@/lib/slug";
 import type { Music } from "@/types/invitation";
 import { MusicPreview } from "./music-preview";
@@ -31,6 +32,8 @@ type Props = {
   invitation?: InvitationSummary;
   /** Isian undangan baru yang pernah ditulis tetapi belum tersimpan */
   draft?: BasicsValues;
+  /** Tema yang dipilih sebelum formulir ini dibuka */
+  initialThemeId?: string;
   /** Tulisan tombol untuk undangan baru */
   createLabel?: string;
   /** Lagu unggahan sendiri yang sedang dipakai */
@@ -50,6 +53,7 @@ export function BasicsForm({
   music,
   invitation,
   draft,
+  initialThemeId,
   createLabel = "Buat Undangan",
   customMusic,
 }: Props) {
@@ -61,10 +65,12 @@ export function BasicsForm({
   const [isSlugCustom, setIsSlugCustom] = useState(
     Boolean(invitation) || (draft && draft.slug !== toSlug(draft.title)),
   );
-  // Tema atau musik di draf bisa saja sudah disembunyikan admin.
-  const draftTheme = themes.find(({ id }) => id === draft?.theme_id);
+  // Tema atau musik pilihan ini bisa saja sudah disembunyikan admin.
+  const chosenTheme = [initialThemeId, draft?.theme_id].find((chosen) =>
+    themes.some(({ id }) => id === chosen),
+  );
   const [themeId, setThemeId] = useState(
-    invitation?.themeId ?? draftTheme?.id ?? themes[0]?.id ?? "",
+    invitation?.themeId ?? chosenTheme ?? themes[0]?.id ?? "",
   );
   const [musicId, setMusicId] = useState(() => {
     if (customMusic) return CUSTOM_MUSIC_ID;
@@ -73,6 +79,34 @@ export function BasicsForm({
     }
     return invitation ? (invitation.musicId ?? "") : (music[0]?.id ?? "");
   });
+  // Formulir yang pernah dibuka disimpan browser. Tema yang baru dipilih dari
+  // halaman lain tetap harus berlaku, tanpa menghapus isian yang ada.
+  const pick = useThemePick();
+  const [usedPick, setUsedPick] = useState<typeof pick>(null);
+  if (!invitation && pick !== usedPick) {
+    setUsedPick(pick);
+    if (pick && themes.some(({ id }) => id === pick.themeId)) {
+      setThemeId(pick.themeId);
+    }
+    if (pick?.typed) {
+      setTitle(pick.typed.title);
+      setSlug(pick.typed.slug);
+      setIsSlugCustom(pick.typed.isSlugCustom);
+      setMusicId(pick.typed.musicId);
+    }
+  }
+  const shouldRemember = !invitation && (isDirty || Boolean(state.error));
+  useEffect(() => {
+    if (shouldRemember) {
+      rememberTyped({
+        title,
+        slug,
+        isSlugCustom: Boolean(isSlugCustom),
+        musicId,
+      });
+    }
+  }, [shouldRemember, title, slug, isSlugCustom, musicId]);
+
   const track =
     musicId === CUSTOM_MUSIC_ID
       ? customMusic
@@ -90,6 +124,7 @@ export function BasicsForm({
         event.preventDefault();
         const formData = new FormData(event.currentTarget);
         setIsDirty(false);
+        if (!invitation) forgetForm();
         startTransition(() => formAction(formData));
       }}
       className="mt-6 max-w-2xl space-y-5"
@@ -187,7 +222,7 @@ export function BasicsForm({
                 </span>
               </label>
               <Link
-                href={`/demo/${theme.id}`}
+                href={`/demo/${theme.id}${invitation ? "?dari=edit" : ""}`}
                 className={`${textLinkClass} mt-1 px-1 text-sm`}
               >
                 Contoh<span className="sr-only"> tema {theme.name}</span>

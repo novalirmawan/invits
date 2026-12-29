@@ -157,3 +157,11 @@ Urutan: Google, lalu Facebook, lalu TikTok kalau memang dibutuhkan pengguna. Mil
   - Alamat yang sudah dipakai diberi akhiran `-2` dan seterusnya, lalu pengguna diberi tahu.
   - Cara masuk baru (misalnya Facebook) wajib memakai `openAfterSignIn()` untuk menentukan halaman tujuan.
   - `reservedSlugs` di `src/lib/slug.ts` harus sama dengan aturan `invitations_slug_reserved` di database.
+
+## Tombol "Gunakan Tema" dan musik demo
+- [x] **Tombol "Gunakan Tema"** di kartu tema, di bar atas demo, dan di akhir demo. Membuka `/undangan/baru?tema=...` dengan tema itu terpilih. Bar bersembunyi selama animasi pembuka (`src/app/demo/demo.css`, waktunya mengikuti menu bawah tiap tema).
+  - Tidak tampil untuk tema yang disembunyikan admin, dan di demo yang dibuka dari menu Edit (`?dari=edit`).
+  - Isian yang sudah diketik diingat selama berpindah halaman (`src/lib/form-memory.ts`).
+  - Halaman demo tema baru cukup memakai `DemoPage`, dan temanya wajib menampilkan `beforeCredit` sebelum kredit.
+- [x] **Musik demo dipilih admin** di Tema & musik. Pengguna perlu menjalankan `supabase/migrations/20261229010000_musik_demo.sql`. Kalau belum dipilih atau sedang disembunyikan, demo memakai "Melodi contoh".
+  - Lagu komersial perlu izin pemegang hak sebelum dipakai. Pemilik sudah diingatkan soal "Cantik - Kahitna".

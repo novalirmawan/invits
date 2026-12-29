@@ -8,7 +8,12 @@ import { MusicPreview } from "@/components/dashboard/music-preview";
 import { getAdminCatalog, requireAdmin } from "@/lib/admin";
 import { resolveTrackUrl } from "@/lib/custom-music";
 import { themes as builtThemes } from "@/themes";
-import { deleteTrack, setThemeActive, setTrackActive } from "./actions";
+import {
+  deleteTrack,
+  setDemoTrack,
+  setThemeActive,
+  setTrackActive,
+} from "./actions";
 
 export const metadata: Metadata = { title: "Tema & musik | Admin Invits" };
 
@@ -66,7 +71,21 @@ export default async function CatalogPage() {
                   title={track.title}
                   url={resolveTrackUrl(track.url)}
                 />
+                {track.isDemo && (
+                  <p className="mt-2 text-sm font-medium">
+                    {track.isActive
+                      ? "Diputar di semua demo tema"
+                      : "Musik demo, tetapi sedang disembunyikan. Demo memakai Melodi contoh."}
+                  </p>
+                )}
                 <div className="mt-1 flex flex-wrap gap-x-2">
+                  {track.isActive && !track.isDemo && (
+                    <ActionButton
+                      action={setDemoTrack.bind(null, track.id)}
+                      label="Jadikan musik demo"
+                      subject={track.title}
+                    />
+                  )}
                   <ActionButton
                     action={setTrackActive.bind(
                       null,

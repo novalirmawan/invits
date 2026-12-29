@@ -78,7 +78,7 @@ const notices = new Map([
 ]);
 
 async function NewInvitation({ searchParams }: Pick<Props, "searchParams">) {
-  const [{ pesan }, draft, catalog, isSignedIn] = await Promise.all([
+  const [{ pesan, tema }, draft, catalog, isSignedIn] = await Promise.all([
     searchParams,
     getPendingDraft(),
     getCatalog(),
@@ -95,6 +95,8 @@ async function NewInvitation({ searchParams }: Pick<Props, "searchParams">) {
       <BasicsForm
         // Isian yang baru disimpan harus menggantikan formulir yang lama.
         key={draft?.id ?? "kosong"}
+        // Dari tombol "Gunakan Tema"
+        initialThemeId={typeof tema === "string" ? tema : undefined}
         action={startInvitation}
         draft={draft?.values}
         createLabel={isSignedIn ? "Buat Undangan" : "Simpan & Lanjutkan"}

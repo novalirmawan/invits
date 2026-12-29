@@ -93,7 +93,8 @@ begin
         (55, 'A', 'Akun A menyembunyikan musik', '0', 'update public.music_tracks set is_active = false'),
         (56, 'A', 'Akun A menghapus tema', '0', 'delete from public.themes'),
         (57, 'A', 'Akun A mengunggah file musik bawaan', 'ditolak', 'insert into storage.objects (bucket_id, name) values (''music'', ''bawaan/'' || gen_random_uuid() || ''.mp3'')'),
-        (58, '-', 'Tanpa akun: membuka daftar pengguna', 'ditolak', 'select * from public.admin_list_users()')
+        (58, '-', 'Tanpa akun: membuka daftar pengguna', 'ditolak', 'select * from public.admin_list_users()'),
+        (59, 'A', 'Akun A memilih musik demo', 'ditolak', 'select public.admin_set_demo_track(gen_random_uuid())')
       ) as daftar (nomor, pelaku, nama, harapan, perintah)
       order by nomor
     loop

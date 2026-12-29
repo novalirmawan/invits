@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Invitation, WishPage } from "@/types/invitation";
 
 /** Dari mana RSVP berasal. Contoh dan pratinjau tidak menyimpan jawaban. */
@@ -12,4 +13,6 @@ export type ThemeProps = {
   rsvp: RsvpSource;
   /** Berupa Promise karena nama baru diketahui saat link dibuka. */
   guestName: Promise<string | null>;
+  /** Isi tambahan sebelum kredit Invits. Hanya dipakai halaman demo. */
+  beforeCredit?: ReactNode;
 };

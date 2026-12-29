@@ -45,7 +45,7 @@ export function OpeningGate({
       <header
         inert={isOpen}
         data-terbuka={isOpen || undefined}
-        className={`fixed inset-0 z-50 overflow-y-auto transition-[translate,opacity,visibility] ease-in-out motion-reduce:transition-none ${
+        className={`fixed inset-x-0 top-(--bar-demo,0px) bottom-0 z-50 overflow-y-auto transition-[translate,opacity,visibility] ease-in-out motion-reduce:transition-none ${
           isOpen ? `invisible ${coverOpenClassName}` : ""
         } ${coverClassName}`}
       >

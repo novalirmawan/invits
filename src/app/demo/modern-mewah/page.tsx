@@ -1,8 +1,19 @@
 import { ModernMewah } from "@/themes/modern-mewah";
 import { DemoPage, demoMetadata } from "../demo-page";
 
-export const metadata = demoMetadata("Modern Mewah");
+const name = "Modern Mewah";
 
-export default function Page({ searchParams }: PageProps<"/demo/modern-mewah">) {
-  return <DemoPage Theme={ModernMewah} searchParams={searchParams} />;
+export const metadata = demoMetadata(name);
+
+export default function Page({
+  searchParams,
+}: PageProps<"/demo/modern-mewah">) {
+  return (
+    <DemoPage
+      Theme={ModernMewah}
+      slug="modern-mewah"
+      name={name}
+      searchParams={searchParams}
+    />
+  );
 }

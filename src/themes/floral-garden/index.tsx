@@ -57,6 +57,7 @@ export function FloralGarden({
   calendarPath,
   rsvp,
   guestName,
+  beforeCredit,
 }: ThemeProps) {
   const { bride, groom, events } = invitation;
   const mainEvent = getMainEvent(invitation);
@@ -372,6 +373,7 @@ export function FloralGarden({
             </p>
           </CarvedPanel>
         </footer>
+        {beforeCredit}
         <Credit className="" logoClassName="text-taman-emas" />
 
         <SectionNav

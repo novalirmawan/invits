@@ -2,6 +2,7 @@
 
 import { revalidatePath, updateTag } from "next/cache";
 import { THEMES_TAG } from "@/lib/active-themes";
+import { DEMO_MUSIC_TAG } from "@/lib/demo-music";
 import { requireAdmin } from "@/lib/admin";
 import {
   type AudioFormat,
@@ -64,6 +65,18 @@ export async function setTrackActive(
     .update({ is_active: isActive })
     .eq("id", id);
   if (error) return fail(error);
+  updateTag(DEMO_MUSIC_TAG);
+  revalidatePath("/admin", "layout");
+  return {};
+}
+
+/** Musik ini diputar di semua demo tema, menggantikan yang sebelumnya. */
+export async function setDemoTrack(id: string): Promise<AdminState> {
+  await requireAdmin();
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_set_demo_track", { target: id });
+  if (error) return fail(error);
+  updateTag(DEMO_MUSIC_TAG);
   revalidatePath("/admin", "layout");
   return {};
 }
@@ -92,6 +105,7 @@ export async function renameTrack(
     .update({ title })
     .eq("id", id);
   if (error) return fail(error);
+  updateTag(DEMO_MUSIC_TAG);
   revalidatePath("/admin", "layout");
   return {};
 }
@@ -113,6 +127,7 @@ export async function deleteTrack(id: string): Promise<AdminState> {
     // Sisa file ini dibersihkan saat unggahan berikutnya.
     if (removal.error) console.error("File musik:", removal.error.message);
   }
+  updateTag(DEMO_MUSIC_TAG);
   revalidatePath("/admin", "layout");
   return {};
 }

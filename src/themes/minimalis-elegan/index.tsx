@@ -76,6 +76,7 @@ export function MinimalisElegan({
   calendarPath,
   rsvp,
   guestName,
+  beforeCredit,
 }: ThemeProps) {
   const { bride, groom, events } = invitation;
   const mainEvent = getMainEvent(invitation);
@@ -120,7 +121,7 @@ export function MinimalisElegan({
               className={`relative w-full max-w-2xl px-6 pb-8 text-center ${invitation.coverPhotoUrl ? "pt-9" : "pt-20"}`}
             >
               {invitation.coverPhotoUrl && (
-                <div className="relative mx-auto mb-7 aspect-4/5 h-[min(31svh,24rem)]">
+                <div className="relative mx-auto mb-[min(1.75rem,2.5svh)] aspect-4/5 h-[min(31svh-1.5*var(--bar-demo,0px),24rem)]">
                   <ArchLine />
                   <div className="sampul-foto size-full overflow-hidden rounded-t-full">
                     <Image
@@ -152,7 +153,10 @@ export function MinimalisElegan({
                   {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
                 </p>
               )}
-              <div className="sampul-masuk mt-8" style={delay(500)}>
+              <div
+                className="sampul-masuk mt-[min(2rem,2.5svh)]"
+                style={delay(500)}
+              >
                 <p className="text-sm">Kepada Yth. Bapak/Ibu/Saudara/i</p>
                 <p className="mt-1 font-minimalis-serif text-2xl leading-snug wrap-anywhere">
                   <GuestName guestName={guestName} />
@@ -346,6 +350,7 @@ export function MinimalisElegan({
             </p>
           </div>
         </footer>
+        {beforeCredit}
         <Credit className="" logoClassName="text-minimalis-sage" />
 
         <SectionNav

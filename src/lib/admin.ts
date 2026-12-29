@@ -153,7 +153,12 @@ type CatalogItem = {
   usage: number;
 };
 export type AdminTheme = CatalogItem & { name: string };
-export type AdminTrack = CatalogItem & { title: string; url: string };
+export type AdminTrack = CatalogItem & {
+  title: string;
+  url: string;
+  /** Diputar di semua demo tema */
+  isDemo: boolean;
+};
 
 export async function getAdminCatalog(): Promise<{
   themes: AdminTheme[];

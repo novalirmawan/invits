@@ -89,6 +89,7 @@ export function ModernMewah({
   calendarPath,
   rsvp,
   guestName,
+  beforeCredit,
 }: ThemeProps) {
   const { bride, groom, events, loveStory, gallery, gifts } = invitation;
   const mainEvent = getMainEvent(invitation);
@@ -316,6 +317,7 @@ export function ModernMewah({
             <CoupleNames invitation={invitation} fontSize={fontSize} />
           </div>
         </footer>
+        {beforeCredit}
         <Credit className="text-mewah-krem" logoClassName="text-mewah-emas" />
 
         <SectionNav

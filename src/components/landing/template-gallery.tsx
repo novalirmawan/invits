@@ -10,10 +10,11 @@ import {
   type ShowcaseTheme,
   showcaseThemes,
 } from "@/data/landing";
+import { UseThemeLink } from "@/components/use-theme-link";
 import { Carousel } from "./carousel";
 import { PhoneMockup } from "./phone-mockup";
 import { SectionHeading } from "./section-heading";
-import { container, smallOutlineButton } from "./styles";
+import { container, smallSolidButton } from "./styles";
 import { ReadyCover, SoonCover } from "./theme-cover";
 
 const ALL = "Semua Tema";
@@ -99,13 +100,23 @@ function TemplateCard({ theme }: { theme: ShowcaseTheme }) {
         <p className="mt-1.5 rounded-full bg-invits-garis px-3 py-0.5 text-sm">
           {theme.categories[0]}
         </p>
-        <div className="mt-4 flex min-h-11 items-center">
+        <div className="mt-4 flex grow flex-col items-center justify-center gap-1">
           {theme.status === "ready" ? (
-            <Link href={demoUrl(theme.slug)} className={smallOutlineButton}>
-              Lihat Demo
-              <span className="sr-only"> {theme.name}</span>
-              <ArrowRight aria-hidden className="size-4" />
-            </Link>
+            <>
+              <UseThemeLink
+                slug={theme.slug}
+                name={theme.name}
+                className={smallSolidButton}
+              />
+              <Link
+                href={demoUrl(theme.slug)}
+                className="inline-flex min-h-11 items-center gap-1.5 px-3 text-sm font-medium underline-offset-4 hover:underline"
+              >
+                Lihat Demo
+                <span className="sr-only"> {theme.name}</span>
+                <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </>
           ) : (
             <p className="text-sm text-invits-redup">Segera hadir</p>
           )}
