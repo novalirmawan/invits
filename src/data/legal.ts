@@ -19,13 +19,13 @@ export type LegalDocument = {
 export const privacyPolicy: LegalDocument = {
   title: "Kebijakan Privasi",
   intro: `Halaman ini menjelaskan data apa yang disimpan ${operatorName} ("Invits", "kami"), untuk apa, dan apa saja hak Anda.`,
-  updatedAt: "28 Desember 2026",
+  updatedAt: "29 Desember 2026",
   sections: [
     {
       id: "data",
       title: "Data yang kami simpan",
       items: [
-        "Akun: nama, email, dan password. Password disimpan dalam bentuk teracak, sehingga kami tidak bisa membacanya.",
+        "Akun: nama, email, dan password. Password disimpan dalam bentuk teracak, sehingga kami tidak bisa membacanya. Kalau Anda masuk dengan Google, kami menerima nama, email, alamat foto profil, dan kode akun Google Anda, bukan password Google Anda.",
         "Isi undangan: nama mempelai dan orang tua, kisah, jadwal dan lokasi acara, foto, lagu unggahan, serta nomor rekening, e-wallet, atau alamat kado yang Anda isi.",
         "Daftar tamu: nama, grup, dan tanda sudah dikirimi. Nomor WhatsApp tamu tidak kami simpan.",
         "RSVP: nama, kehadiran, jumlah orang, dan ucapan yang dikirim tamu.",
@@ -59,6 +59,7 @@ export const privacyPolicy: LegalDocument = {
         "Supabase, untuk akun, database, dan penyimpanan file.",
         "Vercel, untuk menjalankan situs.",
         "Resend, untuk mengirim email akun, seperti konfirmasi dan lupa password. Alamat email Anda dikirim ke layanan itu.",
+        "Google, hanya kalau Anda memilih masuk dengan Google. Google mengetahui bahwa Anda masuk ke Invits.",
         "OpenStreetMap, untuk memilih lokasi di peta. Kata yang Anda cari dan alamat IP Anda dikirim ke layanan itu.",
         "WhatsApp, Google Maps, dan Google Calendar, hanya kalau Anda atau tamu menekan tombolnya. Setelah itu berlaku kebijakan privasi masing-masing.",
       ],

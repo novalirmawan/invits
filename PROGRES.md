@@ -139,3 +139,11 @@ Gerbang taman terbuka menuju paviliun. Terinspirasi dari contoh pemilik, tetapi 
 - [x] **Kredit di akhir semua tema:** logo, "made with love by Invits.net", dan "part of Irmawan Corp." (`src/components/invitation/credit.tsx`). Tema baru wajib memasangnya.
 - [x] **F2: Bagian lainnya:** mempelai, kisah, hitung mundur, acara, galeri, RSVP, amplop, penutup, dan menu bawah (menu baru muncul setelah pembuka selesai). Gambar taman baru diunduh setelah sampul tampil, supaya nilai kecepatannya tetap 97–98. Kisi galeri dipakai bersama Minimalis Elegan (`src/components/invitation/gallery.css`).
 - [x] **F3: Dibuka untuk pelanggan:** halaman tamu, pratinjau, pilihan tema, halaman admin, dan kartu di halaman depan. Pengguna perlu menjalankan `supabase/migrations/20261229000000_tema_floral_garden.sql`, lalu menekan **Tampilkan** di halaman admin. Sampai itu dilakukan, temanya tersembunyi dari pelanggan dan halaman depan. Desainnya mungkin berubah setelah ada masukan pengguna asli.
+
+## Masuk dengan Google
+
+Urutan: Google, lalu Facebook, lalu TikTok kalau memang dibutuhkan pengguna. Milestone 6 (pembayaran) sudah disetujui, tetapi menunggu pemilik siap.
+
+- [x] **G1: Tombol dan proses masuk.** Dijalankan lewat `invits.net/auth/google`, bukan cara bawaan Supabase, supaya Google menampilkan `invits.net`. Email yang sama masuk ke akun yang sama, dan jatah uji coba tidak bertambah. Tombolnya tersembunyi sampai `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` diisi di Vercel.
+- [ ] **G2: Kunci Google.** Pemilik membuat kunci di Google Cloud, lalu mengisinya di Supabase dan Vercel.
+- [ ] **G3: Uji di HP asli**, termasuk dengan email yang sudah pernah didaftarkan.

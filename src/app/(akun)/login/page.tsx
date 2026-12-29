@@ -4,7 +4,9 @@ import { Suspense } from "react";
 import { AccountForm } from "@/components/account/account-form";
 import { login } from "../actions";
 import { AccountHeading } from "@/components/account/account-heading";
+import { GoogleLogin } from "@/components/account/google-login";
 import { noticeClass, textLinkClass } from "@/components/form-styles";
+import { isGoogleLoginReady } from "@/lib/google-login";
 
 export const metadata: Metadata = { title: "Masuk | Invits" };
 
@@ -17,6 +19,11 @@ const notices = new Map([
     "link-tidak-berlaku",
     "Link ini sudah dipakai atau kedaluwarsa. Coba masuk dulu. Kalau belum bisa, daftar lagi dengan email yang sama.",
   ],
+  ["google-batal", "Masuk dengan Google dibatalkan. Anda bisa mencoba lagi."],
+  [
+    "google-gagal",
+    "Masuk dengan Google belum berhasil. Coba lagi, atau masuk dengan email dan password.",
+  ],
 ]);
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
@@ -28,6 +35,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
       <Suspense>
         <Notice searchParams={searchParams} />
       </Suspense>
+      {isGoogleLoginReady && <GoogleLogin />}
       <AccountForm mode="login" action={login} />
       <Link
         href="/forgot-password"

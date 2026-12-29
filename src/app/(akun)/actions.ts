@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { authErrorMessage } from "@/lib/auth-errors";
+import { isGoogleLoginReady } from "@/lib/google-login";
 import { createClient, createStatelessClient } from "@/lib/supabase/server";
 
 export type AccountFormState = {
@@ -69,7 +70,18 @@ export async function login(
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { error: authErrorMessage(error), email };
+  if (error) {
+    const isGoogleHintUseful =
+      isGoogleLoginReady && error.code === "invalid_credentials";
+    return {
+      error:
+        authErrorMessage(error) +
+        (isGoogleHintUseful
+          ? " Kalau dulu mendaftar lewat Google, tekan tombol Google."
+          : ""),
+      email,
+    };
+  }
   redirect("/dashboard");
 }
 
