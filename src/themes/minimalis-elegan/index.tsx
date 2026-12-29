@@ -280,7 +280,7 @@ export function MinimalisElegan({
             <Heading>Galeri</Heading>
             <Gallery
               items={invitation.gallery}
-              className="galeri-minimalis mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5"
+              className="galeri-kisi mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5"
               imageSizes="(min-width: 768px) 640px, 100vw"
               itemClassName="h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-minimalis-sage"
             />

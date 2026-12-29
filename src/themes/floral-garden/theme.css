@@ -23,7 +23,12 @@
 /* Selama sampul menutup, taman tidak digambar supaya sampul cepat tampil.
    Gambarnya tetap diunduh dan disiapkan. */
 main:not([data-dibuka]) .taman {
-  visibility: hidden;
+  opacity: 0;
+}
+
+/* Bagian di bawahnya juga belum disusun sampai undangan dibuka. */
+[data-tema="floral-garden"] main:not([data-dibuka]) > :not(.taman) {
+  content-visibility: hidden;
 }
 
 .taman-latar {
@@ -64,9 +69,13 @@ main:not([data-dibuka]) .taman {
 .taman-panel {
   --lebar: min(100vw - 1.75rem, 29rem);
   --ukir: calc(var(--lebar) * 0.16);
-  position: absolute;
-  inset: 0;
   width: var(--lebar);
+}
+
+/* Di pembuka, bawahnya diberi ruang untuk menu. */
+.taman-panel-nama {
+  position: absolute;
+  inset: 0 0 3.5rem;
   height: min(80%, 44rem);
   margin: auto;
 }
@@ -265,7 +274,7 @@ main:not([data-dibuka]) .taman {
   }
 
   /* Panel mengembang dari tengah, garis emasnya digambar, lalu tulisannya. */
-  .taman-panel-kertas {
+  .taman .taman-panel-kertas {
     animation: taman-panel-mekar 1300ms cubic-bezier(0.3, 0.9, 0.3, 1) 9200ms
       var(--jalan) backwards;
   }
@@ -280,7 +289,7 @@ main:not([data-dibuka]) .taman {
     }
   }
 
-  .taman-panel-tepi path {
+  .taman .taman-panel-tepi path {
     stroke-dasharray: 1;
     animation: taman-garis 1100ms ease-in-out 10200ms var(--jalan) backwards;
   }
@@ -296,7 +305,7 @@ main:not([data-dibuka]) .taman {
     }
   }
 
-  .taman-panel-sisi {
+  .taman .taman-panel-sisi {
     animation: taman-sisi 800ms ease-in-out 10900ms var(--jalan) backwards;
   }
 
@@ -307,6 +316,34 @@ main:not([data-dibuka]) .taman {
     to {
       clip-path: inset(0);
     }
+  }
+
+  /* Panel penutup: gerakannya sama, tetapi mulai saat terlihat di layar. */
+  [data-animasi]
+    [data-muncul="panel"]:not([data-terlihat])
+    > :not(:last-child) {
+    visibility: hidden;
+  }
+
+  [data-muncul="panel"][data-terlihat] {
+    & .taman-panel-kertas {
+      animation: taman-panel-mekar 1200ms cubic-bezier(0.3, 0.9, 0.3, 1)
+        backwards;
+    }
+
+    & .taman-panel-tepi path {
+      stroke-dasharray: 1;
+      animation: taman-garis 1100ms ease-in-out 700ms backwards;
+    }
+
+    & .taman-panel-sisi {
+      animation: taman-sisi 800ms ease-in-out 1300ms backwards;
+    }
+  }
+
+  /* Menu baru masuk setelah pembuka hampir selesai, supaya tamannya utuh. */
+  [data-tema="floral-garden"] [data-dibuka] .menu-undangan {
+    animation-delay: 11800ms;
   }
 
   .taman-masuk {

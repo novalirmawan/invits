@@ -137,5 +137,5 @@ Gerbang taman terbuka menuju paviliun. Terinspirasi dari contoh pemilik, tetapi 
 - [x] **F1: Sampul dan animasi pembuka** di `/demo/floral-garden`. Belum masuk daftar tema, jadi pelanggan belum melihatnya.
 - [x] **F1b: Pembuka berlapis.** Pandangan menembus gerbang dan dua lorong bunga sampai ke paviliun, lalu panel nama berbingkai emas mengembang (sekitar 13 detik). Tombol "Lewati" dihapus atas permintaan pemilik.
 - [x] **Kredit di akhir semua tema:** logo, "made with love by Invits.net", dan "part of Irmawan Corp." (`src/components/invitation/credit.tsx`). Tema baru wajib memasangnya.
-- [ ] **F2: Bagian lainnya:** mempelai, kisah, acara, galeri, RSVP, amplop, penutup, dan menu bawah.
+- [x] **F2: Bagian lainnya:** mempelai, kisah, hitung mundur, acara, galeri, RSVP, amplop, penutup, dan menu bawah (menu baru muncul setelah pembuka selesai). Gambar taman baru diunduh setelah sampul tampil, supaya nilai kecepatannya tetap 97–98. Kisi galeri dipakai bersama Minimalis Elegan (`src/components/invitation/gallery.css`).
 - [ ] **F3: Pemeriksaan akhir**, halaman tamu dan pratinjau, SQL pendaftaran tema, dan kartu di halaman depan.

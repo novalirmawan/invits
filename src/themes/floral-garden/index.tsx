@@ -1,15 +1,36 @@
 import { Alex_Brush, Lora } from "next/font/google";
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { Countdown } from "@/components/invitation/countdown";
 import { Credit } from "@/components/invitation/credit";
+import { Gallery } from "@/components/invitation/gallery";
 import { GuestName } from "@/components/invitation/guest-name";
 import { OpeningGate } from "@/components/invitation/opening-gate";
+import { Rsvp } from "@/components/invitation/rsvp";
 import { ScrollHint } from "@/components/invitation/scroll-hint";
+import { SectionNav } from "@/components/invitation/section-nav";
 import { formatDate } from "@/lib/format-date";
-import { getMainEvent, initial, longestWordLength } from "@/lib/invitation";
+import {
+  getMainEvent,
+  getSections,
+  initial,
+  longestWordLength,
+} from "@/lib/invitation";
 import type { ThemeProps } from "../types";
 import { Bouquet } from "./bouquet";
+import { CarvedPanel } from "./carved-panel";
 import { GardenScene } from "./garden-scene";
+import {
+  buttonClass,
+  delay,
+  EventCard,
+  FlowerWall,
+  GardenView,
+  GiftCard,
+  Heading,
+  outlineButtonClass,
+  PersonProfile,
+  StoryEntry,
+} from "./sections";
 
 const script = Alex_Brush({
   weight: "400",
@@ -18,14 +39,26 @@ const script = Alex_Brush({
 });
 const serif = Lora({ subsets: ["latin"], variable: "--huruf-taman-serif" });
 
-const buttonClass =
-  "efek-tekan inline-flex min-h-12 items-center justify-center rounded-full bg-taman-bata px-8 font-semibold text-taman-kertas transition duration-300 active:scale-[0.97] hover:bg-taman-tinta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-taman-bata";
+const rsvpClassNames = {
+  heading: "font-taman-tangan text-4xl text-taman-bata",
+  field:
+    "rounded-xl border border-taman-bata/60 bg-white focus-visible:outline-2 focus-visible:outline-taman-bata",
+  option:
+    "rounded-xl border border-taman-bata/60 bg-white has-checked:border-taman-bata has-checked:bg-taman-bata has-checked:text-taman-kertas has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-taman-bata",
+  note: "rounded-xl bg-taman-embun",
+  button: buttonClass,
+  secondaryButton: outlineButtonClass,
+  wish: "border-t border-taman-emas/50",
+  check: "bg-taman-embun text-taman-daun",
+};
 
-/** Jeda sebelum animasi mulai, supaya elemen muncul berurutan */
-const delay = (ms: number) => ({ "--tunda": `${ms}ms` }) as CSSProperties;
-
-export function FloralGarden({ invitation, guestName }: ThemeProps) {
-  const { bride, groom } = invitation;
+export function FloralGarden({
+  invitation,
+  calendarPath,
+  rsvp,
+  guestName,
+}: ThemeProps) {
+  const { bride, groom, events } = invitation;
   const mainEvent = getMainEvent(invitation);
   // Nama mengecil bila ada kata panjang atau layarnya pendek.
   const longestWord = longestWordLength(`${bride.nickname} ${groom.nickname}`);
@@ -159,7 +192,7 @@ export function FloralGarden({ invitation, guestName }: ThemeProps) {
         </GardenScene>
 
         {invitation.openingText && (
-          <section className="relative overflow-clip px-6 py-28 text-center md:py-36">
+          <section className="relative overflow-clip px-6 pt-24 pb-12 text-center md:pt-32">
             <Bouquet
               shape="spray"
               onScroll
@@ -173,12 +206,199 @@ export function FloralGarden({ invitation, guestName }: ThemeProps) {
             </p>
           </section>
         )}
-        {/* Bagian lain menyusul di langkah F2. */}
-        <p className="px-6 pb-20 text-center text-sm">
-          Bagian mempelai, acara, dan lainnya sedang dibuat.
-        </p>
+        <section
+          id="mempelai"
+          tabIndex={-1}
+          aria-label="Profil mempelai"
+          className="mx-auto grid max-w-5xl gap-10 px-6 pt-8 pb-24  outline-none md:grid-cols-[1fr_auto_1fr] md:gap-8 md:pb-36"
+        >
+          <PersonProfile person={bride} />
+          <p
+            aria-hidden="true"
+            data-muncul="naik"
+            className="text-center font-taman-tangan text-7xl leading-none text-taman-terakota md:self-center md:text-8xl"
+          >
+            &amp;
+          </p>
+          <PersonProfile person={groom} />
+        </section>
+
+        {invitation.loveStory.length > 0 && (
+          <section className="relative overflow-clip bg-taman-embun px-6 py-24 md:py-32">
+            <SideBouquets />
+            <div className="relative mx-auto max-w-xl">
+              <Heading>Kisah kami</Heading>
+              <ol className="relative mt-12">
+                <span
+                  aria-hidden="true"
+                  className="garis-kisah absolute inset-y-2 left-6 w-px bg-taman-emas"
+                />
+                {invitation.loveStory.map((item, index) => (
+                  <StoryEntry key={item.id} item={item} index={index} />
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
+
+        {mainEvent && (
+          <section className="relative overflow-clip px-6 pt-24 pb-[92vw] text-center md:pt-32 md:pb-[34rem]">
+            <GardenView />
+            <div className="relative">
+              <Heading>Menuju hari bahagia</Heading>
+              <p
+                data-muncul="naik"
+                style={delay(100)}
+                className="mt-3 mb-8 font-semibold"
+              >
+                {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
+              </p>
+              <Countdown
+                target={mainEvent.startsAt}
+                className="mx-auto grid max-w-md grid-cols-4 gap-2 *:aspect-3/4 *:items-center *:justify-center *:rounded-[50%] *:border *:border-taman-emas *:bg-white/95 md:gap-4"
+                numberClassName="text-3xl leading-tight font-semibold tabular-nums text-taman-bata data-panjang:text-xl md:text-4xl md:data-panjang:text-3xl"
+                labelClassName="text-sm"
+              />
+            </div>
+          </section>
+        )}
+
+        {events.length > 0 && (
+          <section
+            id="acara"
+            tabIndex={-1}
+            className="mx-auto max-w-5xl px-6 py-24 outline-none md:py-36"
+          >
+            <Heading>Waktu &amp; tempat</Heading>
+            <ul className="mt-12 flex flex-wrap justify-center gap-8 *:w-full *:max-w-sm md:gap-10">
+              {events.map((event, index) => (
+                <EventCard
+                  key={event.id}
+                  index={index}
+                  event={event}
+                  invitation={invitation}
+                  calendarPath={calendarPath}
+                />
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {invitation.gallery.length > 0 && (
+          <section
+            id="galeri"
+            tabIndex={-1}
+            className="relative overflow-clip bg-taman-embun px-4 py-24 outline-none md:px-6 md:py-32"
+          >
+            <SideBouquets />
+            <div className="relative mx-auto max-w-5xl">
+              <Heading>Galeri</Heading>
+              <Gallery
+                items={invitation.gallery}
+                className="galeri-kisi mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5"
+                imageSizes="(min-width: 768px) 640px, 100vw"
+                itemClassName="h-full rounded-3xl border-4 border-white shadow-md shadow-taman-bata/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-taman-bata"
+              />
+            </div>
+          </section>
+        )}
+
+        <section
+          id="rsvp"
+          tabIndex={-1}
+          className="mx-auto max-w-xl px-6 py-24 outline-none md:py-32"
+        >
+          <Bouquet
+            shape="spray"
+            onScroll
+            className="relative mx-auto -mt-8 -mb-8 w-44"
+          />
+          <Heading>Konfirmasi kehadiran</Heading>
+          <div data-muncul="naik" style={delay(150)}>
+            <Rsvp
+              guestName={guestName}
+              source={rsvp}
+              classNames={rsvpClassNames}
+            />
+          </div>
+        </section>
+
+        {invitation.gifts.length > 0 && (
+          <section
+            id="hadiah"
+            tabIndex={-1}
+            className="bg-taman-embun px-6 py-24 outline-none md:py-32"
+          >
+            <Heading>Amplop digital</Heading>
+            <p
+              data-muncul="naik"
+              style={delay(100)}
+              className="mx-auto mt-4 max-w-md text-center text-balance"
+            >
+              Doa Anda sudah lebih dari cukup. Jika ingin mengirim tanda kasih,
+              silakan melalui pilihan berikut.
+            </p>
+            <ul className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-5 *:w-full *:max-w-sm md:*:w-80">
+              {invitation.gifts.map((gift, index) => (
+                <GiftCard key={gift.id} gift={gift} index={index} />
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <footer className="relative flex min-h-svh items-center overflow-clip py-16">
+          <FlowerWall />
+          <CarvedPanel
+            onScroll
+            className="relative mx-auto flex min-h-[min(34rem,75svh)] py-28"
+          >
+            <p
+              data-muncul="naik"
+              style={delay(900)}
+              className="max-w-xs text-balance whitespace-pre-line wrap-anywhere"
+            >
+              {invitation.closingText}
+            </p>
+            <p
+              data-muncul="naik"
+              style={{ fontSize: nameSize, ...delay(1100) }}
+              className="mt-6 max-w-full font-taman-tangan leading-[1.15] text-taman-bata wrap-anywhere"
+            >
+              <span className="block">{bride.nickname}</span>
+              <span className="block text-[max(0.6em,1.75rem)] text-taman-terakota">
+                &amp;
+              </span>
+              <span className="block">{groom.nickname}</span>
+            </p>
+          </CarvedPanel>
+        </footer>
         <Credit className="" logoClassName="text-taman-emas" />
+
+        <SectionNav
+          sections={getSections(invitation)}
+          className="border-t border-taman-emas/50 bg-taman-kertas/95 backdrop-blur-sm md:rounded-full md:border md:px-4"
+          itemClassName="relative transition duration-300 after:absolute after:inset-x-4 after:top-0 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-taman-bata after:transition-transform after:duration-500 active:scale-90 aria-current:after:scale-x-100 hover:text-taman-bata focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-taman-bata aria-current:font-bold aria-current:text-taman-bata"
+        />
       </OpeningGate>
     </div>
+  );
+}
+
+/** Buket di sudut atas bagian berlatar hijau. */
+function SideBouquets() {
+  return (
+    <>
+      <Bouquet
+        shape="corner"
+        onScroll
+        className="absolute -top-8 -left-10 w-36 md:w-72"
+      />
+      <Bouquet
+        shape="corner"
+        onScroll
+        startMs={150}
+        className="absolute -top-8 -right-10 w-36 -scale-x-100 md:w-72"
+      />
+    </>
   );
 }

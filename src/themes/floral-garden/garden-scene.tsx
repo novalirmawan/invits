@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { ART, Bouquet } from "./bouquet";
+import { CarvedPanel } from "./carved-panel";
 
 /** Kalau jaringan lambat, animasi tetap mulai setelah selama ini. */
 const MAX_WAIT_MS = 6000;
@@ -32,17 +33,33 @@ const PETALS = [
  */
 export function GardenScene({ children }: { children: ReactNode }) {
   const sceneRef = useRef<HTMLElement>(null);
+  const [isLoading, setIsLoading] = useState(false);
   const [isReady, setIsReady] = useState(false);
+
+  // Sampul didahulukan: gambar taman baru diunduh setelah halaman selesai dimuat.
+  useEffect(() => {
+    const start = () => setIsLoading(true);
+    const timer = setTimeout(
+      start,
+      document.readyState === "complete" ? 0 : 3000,
+    );
+    window.addEventListener("load", start);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("load", start);
+    };
+  }, []);
 
   // Gambar disiapkan selama tamu masih melihat sampul.
   useEffect(() => {
+    if (!isLoading) return;
     const images = [...(sceneRef.current?.querySelectorAll("img") ?? [])];
     const timer = setTimeout(() => setIsReady(true), MAX_WAIT_MS);
     Promise.allSettled(images.map((image) => image.decode())).then(() =>
       setIsReady(true),
     );
     return () => clearTimeout(timer);
-  }, []);
+  }, [isLoading]);
 
   return (
     <section
@@ -50,138 +67,110 @@ export function GardenScene({ children }: { children: ReactNode }) {
       data-siap={isReady || undefined}
       className="taman relative isolate overflow-clip bg-taman-kertas"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {/* Lapisan paling belakang */}
-        <div className="taman-lapis taman-latar">
-          <Backdrop name="latar" />
-        </div>
-        <div className="taman-lapis taman-paviliun">
-          <img
-            src={`${ART}/paviliun.webp`}
-            alt=""
-            fetchPriority="low"
-            width={800}
-            height={820}
-            className="absolute top-[33.75%] left-[36.01%] w-[27.97%] max-w-none"
-          />
-          <img
-            src={`${ART}/kolam.webp`}
-            alt=""
-            fetchPriority="low"
-            width={720}
-            height={220}
-            className="absolute top-[82%] left-[37.41%] w-[25.17%] max-w-none"
-          />
-        </div>
+      {isLoading && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+        >
+          {/* Lapisan paling belakang */}
+          <div className="taman-lapis taman-latar">
+            <Backdrop name="latar" />
+          </div>
+          <div className="taman-lapis taman-paviliun">
+            <img
+              src={`${ART}/paviliun.webp`}
+              alt=""
+              fetchPriority="low"
+              width={800}
+              height={820}
+              className="absolute top-[33.75%] left-[36.01%] w-[27.97%] max-w-none"
+            />
+            <img
+              src={`${ART}/kolam.webp`}
+              alt=""
+              fetchPriority="low"
+              width={720}
+              height={220}
+              className="absolute top-[82%] left-[37.41%] w-[25.17%] max-w-none"
+            />
+          </div>
 
-        {/* Bingkai taman yang masuk setelah pandangan sampai di paviliun */}
-        <Tree className="taman-pohon-kiri left-0" />
-        <Tree className="taman-pohon-kanan right-0" mirrored />
-        <div className="taman-sulur absolute inset-x-0 -top-5" />
-        <Bouquet
-          shape="spray"
-          startMs={8000}
-          className="absolute -bottom-20 left-1/2 w-52 -translate-x-1/2 md:w-72"
-        />
-        <Bouquet
-          shape="corner"
-          startMs={7600}
-          className="absolute -bottom-6 -left-8 w-52 -scale-y-100 md:w-88"
-        />
-        <Bouquet
-          shape="corner"
-          startMs={7750}
-          className="absolute -right-8 -bottom-6 w-52 -scale-100 md:w-88"
-        />
-
-        {/* Lapisan yang ditembus, dari yang terjauh */}
-        <div className="taman-lapis taman-lewat taman-lorong-dua">
-          <Backdrop name="lorong-dua" />
-        </div>
-        <div className="taman-lapis taman-lewat taman-lorong-satu">
-          <Backdrop name="lorong-satu" />
-        </div>
-        <div className="taman-lapis taman-lewat taman-gerbang">
-          <Door className="taman-pintu-kiri left-[41.19%]" />
-          <Door className="taman-pintu-kanan left-[49.72%]" mirrored />
-          <Backdrop name="gerbang" />
-        </div>
-        <div className="taman-lewat taman-bunga-depan absolute inset-0">
+          {/* Bingkai taman yang masuk setelah pandangan sampai di paviliun */}
+          <Tree className="taman-pohon-kiri left-0" />
+          <Tree className="taman-pohon-kanan right-0" mirrored />
+          <div className="taman-sulur absolute inset-x-0 -top-5" />
           <Bouquet
-            shape="corner"
-            startMs={250}
-            className="absolute -top-10 -left-10 w-52 md:w-96"
+            shape="spray"
+            startMs={8000}
+            className="absolute -bottom-20 left-1/2 w-52 -translate-x-1/2 md:w-72"
           />
           <Bouquet
             shape="corner"
-            startMs={400}
-            className="absolute -top-10 -right-10 w-52 -scale-x-100 md:w-96"
+            startMs={7600}
+            className="absolute -bottom-6 -left-8 w-52 -scale-y-100 md:w-88"
           />
           <Bouquet
             shape="corner"
-            startMs={550}
-            className="absolute -bottom-10 -left-10 w-52 -scale-y-100 md:w-96"
+            startMs={7750}
+            className="absolute -right-8 -bottom-6 w-52 -scale-100 md:w-88"
           />
-          <Bouquet
-            shape="corner"
-            startMs={700}
-            className="absolute -right-10 -bottom-10 w-52 -scale-100 md:w-96"
-          />
-        </div>
 
-        {PETALS.map(({ left, delay, fall }) => (
-          <span
-            key={left}
-            className="taman-kelopak"
-            style={
-              {
-                left: `${left}%`,
-                "--tunda": `${delay}ms`,
-                "--lama": `${fall}ms`,
-              } as CSSProperties
-            }
-          />
-        ))}
-        <Butterfly className="taman-kupu-satu top-[52%] left-[14%] w-12 text-taman-terakota md:left-[34%] md:w-16" />
-        <Butterfly className="taman-kupu-dua top-[34%] left-[74%] w-10 text-taman-emas md:left-[62%] md:w-14" />
-        <Butterfly className="taman-kupu-tiga top-[72%] left-[70%] w-9 text-taman-bata md:left-[58%] md:w-12" />
-      </div>
+          {/* Lapisan yang ditembus, dari yang terjauh */}
+          <div className="taman-lapis taman-lewat taman-lorong-dua">
+            <Backdrop name="lorong-dua" />
+          </div>
+          <div className="taman-lapis taman-lewat taman-lorong-satu">
+            <Backdrop name="lorong-satu" />
+          </div>
+          <div className="taman-lapis taman-lewat taman-gerbang">
+            <Door className="taman-pintu-kiri left-[41.19%]" />
+            <Door className="taman-pintu-kanan left-[49.72%]" mirrored />
+            <Backdrop name="gerbang" />
+          </div>
+          <div className="taman-lewat taman-bunga-depan absolute inset-0">
+            <Bouquet
+              shape="corner"
+              startMs={250}
+              className="absolute -top-10 -left-10 w-52 md:w-96"
+            />
+            <Bouquet
+              shape="corner"
+              startMs={400}
+              className="absolute -top-10 -right-10 w-52 -scale-x-100 md:w-96"
+            />
+            <Bouquet
+              shape="corner"
+              startMs={550}
+              className="absolute -bottom-10 -left-10 w-52 -scale-y-100 md:w-96"
+            />
+            <Bouquet
+              shape="corner"
+              startMs={700}
+              className="absolute -right-10 -bottom-10 w-52 -scale-100 md:w-96"
+            />
+          </div>
 
-      <div className="taman-panel">
-        <div aria-hidden="true" className="taman-panel-kertas" />
-        <PanelEdge className="top-0" />
-        <PanelEdge className="bottom-0 -scale-y-100" />
-        <span aria-hidden="true" className="taman-panel-sisi left-0" />
-        <span aria-hidden="true" className="taman-panel-sisi right-0" />
-        <div className="relative flex size-full flex-col items-center justify-center px-8 text-center">
-          {children}
+          {PETALS.map(({ left, delay, fall }) => (
+            <span
+              key={left}
+              className="taman-kelopak"
+              style={
+                {
+                  left: `${left}%`,
+                  "--tunda": `${delay}ms`,
+                  "--lama": `${fall}ms`,
+                } as CSSProperties
+              }
+            />
+          ))}
+          <Butterfly className="taman-kupu-satu top-[52%] left-[14%] w-12 text-taman-terakota md:left-[34%] md:w-16" />
+          <Butterfly className="taman-kupu-dua top-[34%] left-[74%] w-10 text-taman-emas md:left-[62%] md:w-14" />
+          <Butterfly className="taman-kupu-tiga top-[72%] left-[70%] w-9 text-taman-bata md:left-[58%] md:w-12" />
         </div>
-      </div>
+      )}
+
+      <CarvedPanel className="taman-panel-nama">{children}</CarvedPanel>
     </section>
-  );
-}
-
-/** Garis berukir di tepi panel. Bentuknya sama dengan mask di theme.css. */
-function PanelEdge({ className }: { className: string }) {
-  return (
-    <svg
-      viewBox="0 0 400 64"
-      aria-hidden="true"
-      className={`taman-panel-tepi absolute inset-x-0 w-full overflow-visible ${className}`}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3"
-      strokeLinecap="round"
-    >
-      {[1, -1].map((side) => (
-        <path
-          key={side}
-          pathLength={1}
-          transform={side === 1 ? undefined : "translate(400) scale(-1 1)"}
-          d="M200 2C160 2 140 22 98 20C74 19 62 12 50 24C44 30 46 38 38 42C28 47 2 40 2 64"
-        />
-      ))}
-    </svg>
   );
 }
 

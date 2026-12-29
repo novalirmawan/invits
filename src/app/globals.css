@@ -2,6 +2,7 @@
 /* Dimuat dari sini, bukan dari komponen tema. Kalau dari komponen, Next.js
    menggabungnya sehingga satu undangan ikut mengunduh huruf semua tema. */
 @import "../components/invitation/animations.css";
+@import "../components/invitation/gallery.css";
 @import "../themes/minimalis-elegan/theme.css";
 @import "../themes/modern-mewah/theme.css";
 @import "../themes/floral-garden/theme.css";
@@ -96,6 +97,7 @@ html:has(dialog[open]) {
 /* Warna dan huruf tema Floral Garden */
 @theme inline {
   --color-taman-kertas: #fbf4ea;
+  --color-taman-embun: #edf0df;
   --color-taman-tinta: #47302a;
   --color-taman-bata: #7d412d;
   --color-taman-terakota: #c9744e;
