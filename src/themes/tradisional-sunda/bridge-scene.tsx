@@ -1,0 +1,196 @@
+"use client";
+
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import { ART, CarvedCorner, Cloud, delay, Flowers, Lantern } from "./ornaments";
+
+/** Kalau jaringan lambat, gambar diam dipakai setelah menunggu selama ini. */
+const MAX_WAIT_MS = 2500;
+
+/** Titik jatuh, jeda, dan lama jatuhnya bunga kamboja. */
+const FALLING = [
+  { left: 6, delay: 2600, fall: 8000 },
+  { left: 20, delay: 5200, fall: 10000 },
+  { left: 35, delay: 3800, fall: 8000 },
+  { left: 63, delay: 4600, fall: 10000 },
+  { left: 79, delay: 3000, fall: 8000 },
+  { left: 92, delay: 5800, fall: 10000 },
+];
+
+/**
+ * Pembuka tema: berjalan menembus gapura dan jembatan menuju rumah panggung.
+ * Perjalanannya video pendek dari adegan 3D (scripts/ilustrasi-tradisional-
+ * sunda). Sesudahnya tampil gambar diam yang lebih tajam, dan hiasannya
+ * bergerak dengan CSS. Tanpa animasi, yang tampil langsung gambar diamnya.
+ */
+export function BridgeScene({ children }: { children: ReactNode }) {
+  const sceneRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [videoUrl, setVideoUrl] = useState<string>();
+  const [phase, setPhase] = useState<"menunggu" | "video" | "gambar">(
+    "menunggu",
+  );
+  const [isOpen, setIsOpen] = useState(false);
+
+  // Sampul didahulukan: adegan baru diunduh setelah halaman selesai dimuat.
+  useEffect(() => {
+    const start = () => setIsLoading(true);
+    const timer = setTimeout(
+      start,
+      document.readyState === "complete" ? 0 : 3000,
+    );
+    window.addEventListener("load", start);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("load", start);
+    };
+  }, []);
+
+  // Videonya diunduh utuh dulu, supaya tidak tersendat di tengah jalan.
+  useEffect(() => {
+    if (!isLoading) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const shape = matchMedia("(max-aspect-ratio: 1/1)").matches
+      ? "tegak"
+      : "lebar";
+    const abort = new AbortController();
+    let url: string | undefined;
+    fetch(`${ART}/jalan-${shape}.mp4`, { signal: abort.signal })
+      .then((response) => (response.ok ? response.blob() : Promise.reject()))
+      .then((blob) => {
+        url = URL.createObjectURL(blob);
+        setVideoUrl(url);
+      })
+      .catch(() => {});
+    return () => {
+      abort.abort();
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [isLoading]);
+
+  // Tombol "Buka Undangan" ada di OpeningGate, yang menandai <main>.
+  useEffect(() => {
+    const main = sceneRef.current?.closest("main");
+    if (!main) return;
+    const check = () => setIsOpen(main.hasAttribute("data-dibuka"));
+    const observer = new MutationObserver(check);
+    observer.observe(main, { attributeFilter: ["data-dibuka"] });
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen || phase !== "menunggu") return;
+    const showStill = () => setPhase("gambar");
+    const timer = setTimeout(showStill, MAX_WAIT_MS);
+    // HP dalam mode hemat daya bisa menolak memutar video.
+    if (videoUrl) videoRef.current?.play().catch(showStill);
+    return () => clearTimeout(timer);
+  }, [isOpen, phase, videoUrl]);
+
+  return (
+    <section
+      ref={sceneRef}
+      data-adegan={phase}
+      className="sunda-adegan relative isolate flex flex-col items-center justify-end overflow-clip bg-sunda-gading"
+    >
+      {isLoading && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 overflow-clip"
+        >
+          <Backdrop name="awal" />
+          <video
+            ref={videoRef}
+            src={videoUrl}
+            muted
+            playsInline
+            preload="auto"
+            onPlaying={() =>
+              setPhase((now) => (now === "menunggu" ? "video" : now))
+            }
+            className="sunda-gambar"
+          />
+          <Backdrop name="akhir" className="sunda-akhir" />
+          <Cloud className="top-[7%] left-[3%] w-28 md:top-[9%] md:left-[17%] md:w-52" />
+          <Cloud
+            order={2}
+            className="top-[13%] right-[2%] w-24 -scale-x-100 md:top-[7%] md:right-[16%] md:w-44"
+          />
+          {FALLING.map((flower, index) => (
+            <span
+              key={index}
+              className="sunda-jatuh"
+              style={
+                {
+                  left: `${flower.left}%`,
+                  "--lama": `${flower.fall}ms`,
+                  ...delay(flower.delay),
+                } as CSSProperties
+              }
+            />
+          ))}
+          <Lantern
+            order={1}
+            className="top-0 left-[27%] w-7 md:left-[23%] md:w-16"
+          />
+          <Lantern
+            order={2}
+            className="top-0 right-[27%] w-7 md:right-[23%] md:w-16"
+          />
+          <CarvedCorner className="top-0 left-0 w-[36%] md:w-[24%]" />
+          <CarvedCorner
+            order={3}
+            className="top-0 right-0 w-[36%] -scale-x-100 md:w-[24%]"
+          />
+          <CarvedCorner
+            order={1}
+            className="bottom-0 left-0 w-[30%] -scale-y-100 md:w-[17%]"
+          />
+          <CarvedCorner
+            order={2}
+            className="right-0 bottom-0 w-[30%] -scale-100 md:w-[17%]"
+          />
+          <Flowers className="-bottom-2 -left-3 w-[42%] md:w-[21%]" />
+          <Flowers
+            order={2}
+            className="-right-3 -bottom-2 w-[42%] -scale-x-100 md:w-[21%]"
+          />
+        </div>
+      )}
+      <div className="relative w-full max-w-xl px-8 text-center">
+        <div aria-hidden="true" className="sunda-cahaya" />
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/** Gambar pertama atau terakhir dari perjalanan, sesuai bentuk layar. */
+function Backdrop({
+  name,
+  className = "",
+}: {
+  name: "awal" | "akhir";
+  className?: string;
+}) {
+  return (
+    <picture>
+      <source
+        media="(max-aspect-ratio: 1/1)"
+        srcSet={`${ART}/${name}-tegak.webp`}
+      />
+      <img
+        src={`${ART}/${name}-lebar.webp`}
+        alt=""
+        fetchPriority="low"
+        className={`sunda-gambar ${className}`}
+      />
+    </picture>
+  );
+}

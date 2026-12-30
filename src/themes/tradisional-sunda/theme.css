@@ -1,0 +1,312 @@
+/* Tradisional Sunda. Urutan pembuka (detik): berjalan menembus gapura dan
+   jembatan 0-4, ukiran dan lentera 3.1, cahaya di lantai 3.6, tulisan 4,
+   bunga 4.2, menu 5.4. Selesai sebelum 7 detik. */
+[data-tema="tradisional-sunda"] {
+  /* Satu ketukan untuk semua hiasan yang bergoyang. */
+  --ketuk: 2400ms;
+}
+
+.sunda-adegan {
+  --tinggi: max(100svh, 38rem);
+  min-height: var(--tinggi);
+  /* Tulisan mulai di lantai jembatan, di bawah tangga rumah. */
+  padding-top: calc(var(--tinggi) * 0.45);
+  padding-bottom: 5rem;
+}
+
+.sunda-gambar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+/* Cahaya lembut di lantai, sekaligus alas supaya tulisan mudah dibaca. */
+.sunda-cahaya {
+  position: absolute;
+  inset: -5.5rem -20% -7rem;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 246 228 / 0.97) 45%,
+    rgb(255 240 212 / 0.86) 68%,
+    rgb(255 236 200 / 0)
+  );
+}
+
+/* Selama sampul menutup, adegan tidak digambar supaya sampul cepat tampil. */
+main:not([data-dibuka]) .sunda-adegan {
+  opacity: 0;
+}
+
+[data-tema="tradisional-sunda"] main:not([data-dibuka]) > :not(.sunda-adegan) {
+  content-visibility: hidden;
+}
+
+.sunda-bingkai {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Cpath d='M150 5C156 22 176 31 197 34C223 38 237 52 241 74C264 77 284 93 287 122V370Q287 395 262 395H38Q13 395 13 370V122C16 93 36 77 59 74C63 52 77 38 103 34C124 31 144 22 150 5Z'/%3E%3C/svg%3E")
+    50% 50% / 100% 100% no-repeat;
+}
+
+/* Ukiran bergelombang di dasar sampul, bersambung ke samping. */
+.sunda-tepi {
+  --lebar: max(100vw, 22rem);
+  height: calc(var(--lebar) * 0.19);
+  background: url("/tema/tradisional-sunda/ukir-bawah.webp") 50% 0 /
+    var(--lebar) auto repeat-x;
+}
+
+.sunda-pendar {
+  inset: 36% -110% -4%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 196 92 / 0.62),
+    transparent
+  );
+}
+
+.sunda-jatuh {
+  display: none;
+}
+
+@media (width >= 48rem) {
+  .sunda-tepi {
+    --lebar: 34rem;
+  }
+
+  .sunda-cahaya {
+    inset: -7rem -22% -7rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sunda-adegan {
+    --jalan: paused;
+  }
+
+  [data-dibuka] .sunda-adegan:not([data-adegan="menunggu"]) {
+    --jalan: running;
+  }
+
+  /* Gambar diam menggantikan akhir video. Komposisinya persis sama. */
+  .sunda-akhir {
+    animation: sunda-tampil 500ms linear 3900ms var(--jalan) backwards;
+  }
+
+  [data-adegan="gambar"] .sunda-akhir {
+    animation: sunda-mendekat 3400ms cubic-bezier(0.2, 0.6, 0.2, 1) backwards;
+  }
+
+  @keyframes sunda-tampil {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sunda-mendekat {
+    from {
+      opacity: 0;
+      transform: scale(1.22);
+    }
+    25% {
+      opacity: 1;
+    }
+  }
+
+  .sunda-cahaya {
+    animation: sunda-terang 1500ms ease-out 3500ms var(--jalan) backwards;
+  }
+
+  @keyframes sunda-terang {
+    from {
+      opacity: 0;
+      transform: scale(0.5, 0.35);
+    }
+  }
+
+  .sunda-masuk {
+    animation: undangan-naik 1100ms cubic-bezier(0.2, 0.7, 0.2, 1)
+      var(--tunda, 0ms) var(--jalan, running) backwards;
+  }
+
+  /* Ukiran membuka dari tepi layar seperti daun pintu, lalu bernapas pelan. */
+  .sunda-ukir {
+    --mulai: 0ms;
+    transform-origin: 0 0;
+    animation:
+      sunda-ukir-masuk 1500ms cubic-bezier(0.2, 0.8, 0.2, 1)
+        calc(var(--mulai) + var(--giliran) * 110ms) var(--jalan, running)
+        backwards,
+      sunda-ukir-napas var(--ketuk) ease-in-out
+        calc(var(--giliran) * var(--ketuk) * -0.5) infinite alternate
+        var(--jalan, running);
+  }
+
+  .sunda-adegan .sunda-ukir {
+    --mulai: 3000ms;
+  }
+
+  @keyframes sunda-ukir-masuk {
+    from {
+      opacity: 0;
+      translate: -45% -45%;
+      transform: perspective(900px) rotateY(75deg) rotateX(-40deg);
+    }
+  }
+
+  @keyframes sunda-ukir-napas {
+    from {
+      scale: 1;
+    }
+    to {
+      scale: 1.045;
+    }
+  }
+
+  .sunda-mekar {
+    --mulai: 500ms;
+    transform-origin: 0 100%;
+    animation: sunda-mekar 1500ms cubic-bezier(0.25, 1.2, 0.45, 1)
+      calc(var(--mulai) + var(--giliran) * 90ms) var(--jalan, running) backwards;
+  }
+
+  .sunda-adegan .sunda-mekar {
+    --mulai: 3900ms;
+  }
+
+  @keyframes sunda-mekar {
+    from {
+      opacity: 0;
+      transform: scale(0.2) rotate(-38deg);
+    }
+    35% {
+      opacity: 1;
+    }
+  }
+
+  .sunda-goyang {
+    transform-origin: 0 100%;
+    animation: sunda-goyang var(--ketuk) ease-in-out
+      calc(var(--giliran) * var(--ketuk) * -0.5) infinite alternate
+      var(--jalan, running);
+  }
+
+  @keyframes sunda-goyang {
+    from {
+      transform: perspective(700px) rotateX(-7deg) rotateY(9deg) rotate(-2.5deg);
+    }
+    to {
+      transform: perspective(700px) rotateX(7deg) rotateY(-11deg) rotate(3deg)
+        scale(1.03);
+    }
+  }
+
+  .sunda-turun {
+    --mulai: 700ms;
+    animation: sunda-turun 1500ms cubic-bezier(0.25, 1.15, 0.45, 1)
+      calc(var(--mulai) + var(--giliran) * 120ms) var(--jalan, running)
+      backwards;
+  }
+
+  .sunda-adegan .sunda-turun {
+    --mulai: 3200ms;
+  }
+
+  @keyframes sunda-turun {
+    from {
+      transform: translateY(-105%);
+    }
+  }
+
+  .sunda-ayun {
+    transform-origin: 50% 0;
+    animation: sunda-ayun var(--ketuk) ease-in-out
+      calc(var(--giliran) * var(--ketuk) * -0.5) infinite alternate
+      var(--jalan, running);
+  }
+
+  @keyframes sunda-ayun {
+    from {
+      transform: perspective(500px) rotateY(-22deg) rotate(4.5deg);
+    }
+    to {
+      transform: perspective(500px) rotateY(22deg) rotate(-4.5deg);
+    }
+  }
+
+  .sunda-pendar {
+    animation: sunda-pendar var(--ketuk) ease-in-out
+      calc(var(--giliran) * var(--ketuk) * -0.5) infinite alternate
+      var(--jalan, running);
+  }
+
+  @keyframes sunda-pendar {
+    from {
+      opacity: 0.45;
+    }
+  }
+
+  .sunda-awan {
+    --mulai: 200ms;
+    animation:
+      sunda-tampil 1400ms ease-out var(--mulai) var(--jalan, running) backwards,
+      sunda-awan calc(var(--ketuk) * 2) ease-in-out
+        calc(var(--giliran) * var(--ketuk) * -0.5) infinite alternate
+        var(--jalan, running);
+  }
+
+  .sunda-adegan .sunda-awan {
+    --mulai: 3300ms;
+  }
+
+  @keyframes sunda-awan {
+    from {
+      translate: -0.9rem 0.15rem;
+    }
+    to {
+      translate: 0.9rem -0.25rem;
+    }
+  }
+
+  .sunda-jatuh {
+    display: block;
+    position: absolute;
+    top: -2.5rem;
+    width: 1.5rem;
+    aspect-ratio: 1;
+    background: url("/tema/tradisional-sunda/kamboja.webp") 50% / contain
+      no-repeat;
+    opacity: 0;
+    animation: sunda-jatuh var(--lama) linear var(--tunda) 3 var(--jalan);
+  }
+
+  @keyframes sunda-jatuh {
+    from {
+      opacity: 1;
+      transform: perspective(400px) translate3d(0, 0, 0) rotate3d(1, 1, 0, 0);
+    }
+    25% {
+      transform: perspective(400px) translate3d(2rem, 28svh, 40px)
+        rotate3d(1, 1, 0.4, 170deg);
+    }
+    50% {
+      transform: perspective(400px) translate3d(-0.8rem, 56svh, 0)
+        rotate3d(1, 1, 0.4, 350deg);
+    }
+    75% {
+      transform: perspective(400px) translate3d(2.2rem, 84svh, 60px)
+        rotate3d(1, 1, 0.4, 530deg);
+    }
+    to {
+      opacity: 1;
+      transform: perspective(400px) translate3d(0.2rem, 114svh, 0)
+        rotate3d(1, 1, 0.4, 720deg);
+    }
+  }
+
+  [data-tema="tradisional-sunda"] [data-dibuka] .menu-undangan {
+    animation-delay: 5400ms;
+  }
+}
