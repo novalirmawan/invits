@@ -7,6 +7,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { Butterfly } from "./butterfly";
 import {
   ART,
   Branch,
@@ -116,7 +117,7 @@ export function BridgeScene({ children }: { children: ReactNode }) {
     <section
       ref={sceneRef}
       data-adegan={phase}
-      className="sunda-adegan relative isolate flex flex-col items-center justify-end overflow-clip bg-sunda-gading"
+      className="sunda-adegan relative isolate flex flex-col items-center overflow-clip md:justify-end bg-sunda-gading"
     >
       {isLoading && (
         <div
@@ -163,6 +164,22 @@ export function BridgeScene({ children }: { children: ReactNode }) {
             order={2}
             className="top-[13%] right-[15%] w-7 md:top-[14%] md:right-[13%] md:w-14"
           />
+          <Butterfly
+            route="atap"
+            color="biru"
+            className="top-[30%] left-[22%] w-10 md:left-[30%] md:w-10"
+          />
+          <Butterfly
+            route="dahan"
+            color="putih"
+            order={1}
+            className="top-[24%] right-[16%] w-9 md:right-[20%] md:w-9"
+          />
+          <Butterfly
+            route="pagar"
+            order={2}
+            className="right-[7%] bottom-[34%] w-10 md:right-[14%] md:w-11"
+          />
           <Carving shape="atas" className="top-0 md:-top-[17vw]" />
           <Carving shape="bawah" className="bottom-0 md:-bottom-[10vw]" />
         </div>
@@ -177,6 +194,10 @@ export function BridgeScene({ children }: { children: ReactNode }) {
           <Flowers
             order={2}
             className="-right-[9%] bottom-[10%] w-[30%] -scale-x-100 md:-right-[3%] md:bottom-[9%] md:w-[19%]"
+          />
+          <Butterfly
+            route="hinggap"
+            className="bottom-[19%] left-[11%] w-11 md:bottom-[27%] md:left-[8%] md:w-14"
           />
         </>
       )}

@@ -113,20 +113,12 @@ def sampul():
 
 
 def pembuka(folder):
-    """Gambar diam di awal dan akhir perjalanan."""
-    for nama, kiri, lebar_potong, ukuran in (
-        ("tegak", 25.5 / 1251, 1200 / 1251, (1080, 1800)),
-        ("lebar", 99 / 2000, 1802 / 2000, (1920, 1200)),
-    ):
-        img = baca(nama)
-        l = img.shape[1]
-        a, b = round(kiri * l), round((kiri + lebar_potong) * l)
-        akhir = cv2.resize(img[:, a:b], ukuran, interpolation=cv2.INTER_AREA)
-        awal = cv2.imread(f"{folder}/{nama}-001.png")
-        for judul, isi, mutu in (("akhir", akhir, 68), ("awal", awal, 64)):
+    """Gambar diam di awal dan akhir perjalanan, dari perjalanan.py."""
+    for bentuk in ("tegak", "lebar"):
+        for judul, sumber, mutu in (("akhir", "akhir", 68), ("awal", "001", 64)):
             cv2.imwrite(
-                str(TUJUAN / f"{judul}-{nama}.webp"),
-                isi.clip(0, 255).astype(np.uint8),
+                str(TUJUAN / f"{judul}-{bentuk}.webp"),
+                cv2.imread(f"{folder}/{bentuk}-{sumber}.png"),
                 [cv2.IMWRITE_WEBP_QUALITY, mutu],
             )
 

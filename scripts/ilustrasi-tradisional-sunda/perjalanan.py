@@ -2,9 +2,9 @@
 
 Gambar rumah dipasang pada ruang 3D sederhana: lantai dan pagar sebagai bidang
 yang memanjang ke depan, tiang pagar dan rumah sebagai papan tegak, lalu langit dan gunung di kejauhan. Kamera maju sampai tepat di titik pandang
-gambarnya, jadi gambar terakhir sama persis dengan aslinya.
+gambarnya. Semak dan dahan di tepi jembatan dari tumbuhan.py.
 
-    python perjalanan.py <folder sementara> <tegak|lebar> [nomor gambar ...]
+    python perjalanan.py <folder sementara> <tegak|lebar> [nomor gambar ... | akhir]
 """
 import sys
 from functools import partial
@@ -14,6 +14,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+import tumbuhan
+
 SINI = Path(__file__).parent
 JUMLAH = 96  # 4 detik, 24 gambar per detik
 RAPAT = 1.5  # digambar lebih besar dulu supaya tepinya halus
@@ -22,7 +24,7 @@ SUB = (-0.3, 0, 0.3)  # kabur gerak
 # Ukuran dalam piksel gambar selebar L. Tinggi mata kamera = 1 satuan.
 BENTUK = {
     "tegak": dict(
-        L=1251, keluar=(720, 1200), potong=(25.5, 0, 1200), cx=626, yh=985, f=1251,
+        L=1251, keluar=(720, 1200), akhir=(1080, 1800), potong=(25.5, 110, 1200), cx=626, yh=985, f=1251,
         w=0.811, periode=2.04, dekat=1.64, rumah=9.8, mundur=5.2,
         rumah_poli=[(626, 325), (612, 400), (560, 475), (480, 560), (400, 615), (300, 660),
                     (170, 690), (62, 688), (66, 712), (195, 815), (195, 985), (180, 995),
@@ -40,10 +42,19 @@ BENTUK = {
                        (404, 1245), (401, 1130), (407, 1092), (373, 1095), (373, 1074),
                        (366, 1070)])],
         lereng=(262, 652), cermin=(183, 138, 800, 985, 1060),
+        # Tumbuhan: jenis, sisi, jarak tepi dalam dari tengah, kedalaman, puncak, ukuran.
+        tanaman=[("dahan", 1, 0.3, -3.9, -2.0, 0.95), ("dahan", -1, 0.42, -3.3, -2.2, 1.0),
+                 ("dahan", 1, 0.42, -2.6, -2.2, 1.0), ("dahan", -1, 0.36, -2.0, -2.1, 1.0),
+                 ("dahan", 1, 0.45, -1.3, -2.2, 1.0), ("dahan", -1, 0.42, -0.6, -2.2, 1.0),
+                 ("dahan", 1, 0.5, 0.1, -2.1, 1.0), ("dahan", -1, 0.55, 0.8, -2.1, 1.0),
+                 ("dahan", 1, 0.62, 2.1, -1.9, 0.9), ("dahan", -1, 0.82, 2.7, -2.0, 0.9),
+                 ("semak", -1, 0.85, 1.5, -0.2, 0.8), ("semak", 1, 0.86, 2.0, -0.2, 0.85),
+                 ("semak", -1, 0.9, 3.1, -0.28, 0.9), ("semak", 1, 0.92, 3.7, -0.25, 0.9),
+                 ("semak", -1, 1.0, 5.2, -0.16, 0.9), ("semak", 1, 1.02, 6.0, -0.12, 0.9)],
         lampu=[(383, 815), (869, 815), (626, 780), (626, 880)],
     ),
     "lebar": dict(
-        L=2000, keluar=(1280, 800), potong=(99, 0, 1802), cx=1000, yh=630, f=1000,
+        L=2000, keluar=(1280, 800), akhir=(1920, 1200), potong=(99, 0, 1802), cx=1000, yh=630, f=1000,
         w=1.218, periode=2.86, dekat=2.03, rumah=13, mundur=6.4,
         rumah_poli=[(1000, 20), (988, 75), (940, 150), (860, 230), (780, 275), (690, 300),
                     (570, 322), (482, 316), (490, 345), (603, 430), (603, 585), (592, 592),
@@ -58,6 +69,15 @@ BENTUK = {
                        (794, 790), (794, 808), (780, 821), (766, 820), (766, 800), (764, 690),
                        (772, 662), (745, 655), (745, 645), (738, 642)])],
         cermin=(588, 425, 425, 612, 692),
+        tanaman=[("dahan", 1, 0.75, -4.9, -1.75, 1.0), ("dahan", -1, 0.8, -4.1, -1.9, 1.1),
+                 ("dahan", 1, 0.8, -3.2, -1.9, 1.1), ("dahan", -1, 0.75, -2.3, -1.8, 1.1),
+                 ("dahan", 1, 0.85, -1.4, -1.9, 1.1), ("dahan", -1, 0.85, -0.6, -1.9, 1.1),
+                 ("dahan", 1, 0.95, 0.4, -1.9, 1.1), ("dahan", -1, 1.0, 1.0, -1.9, 1.1),
+                 ("dahan", 1, 2.1, 3.4, -2.2, 1.2), ("dahan", -1, 2.4, 4.0, -2.3, 1.2),
+                 ("semak", -1, 1.25, 1.2, -0.15, 0.95), ("semak", 1, 1.25, 1.5, -0.15, 1.0),
+                 ("semak", -1, 1.3, 2.6, -0.25, 1.1), ("semak", 1, 1.3, 3.0, -0.25, 1.1),
+                 ("semak", -1, 1.45, 4.6, -0.25, 1.2), ("semak", 1, 1.45, 5.2, -0.22, 1.2),
+                 ("semak", -1, 1.6, 7.4, -0.12, 1.2), ("semak", 1, 1.6, 8.2, -0.1, 1.2)],
         lampu=[(782, 437), (1222, 437), (1000, 403), (1000, 500)],
     ),
 }
@@ -206,6 +226,11 @@ class Adegan:
             for z, p in b["tiang"]
         ]
 
+        self.tumbuhan = {
+            nama: (Tekstur(g, 1), g.shape[1::-1], m)
+            for nama, (g, m) in tumbuhan.buat(baca("hiasan")).items()
+        }
+
     def gambar(self, d, buka, ukuran, potong):
         """Satu gambar saat kamera berjarak d dari titik akhirnya."""
         b = self.b
@@ -238,6 +263,30 @@ class Adegan:
             terang -= 0.42 * (1 - buka) * np.exp(-jauh * jauh)
         papan(self.rumah, z, terang)
 
+        # Semak dan dahan di luar pagar, dari yang terjauh. Dahannya berayun.
+        for jenis, sisi, tepi, z, puncak, besar in sorted(b["tanaman"], key=lambda v: -v[3]):
+            j = z + d
+            if j < 0.12:
+                continue
+            t, (tw, th), m = self.tumbuhan[jenis]
+            m = m / besar  # piksel tumbuhan per satuan
+            # Batas daerahnya di layar, supaya yang dihitung hanya bagian itu.
+            u0, u1 = sorted((sisi * tepi, sisi * (tepi + tw / m)))
+            v0, v1 = puncak, puncak + th / m
+            i0 = int(np.clip((cx + f * u0 / j - ox) / px - 9, 0, lebar))
+            i1 = int(np.clip((cx + f * u1 / j - ox) / px + 9, 0, lebar))
+            k0 = int(np.clip((yh + f * v0 / j - oy) / px, 0, tinggi))
+            k1 = int(np.clip((yh + f * v1 / j - oy) / px + 1, 0, tinggi))
+            if i1 <= i0 or k1 <= k0:
+                continue
+            potongan = np.s_[k0:k1, i0:i1]
+            ty = (dy[potongan] * j / f - puncak) * m
+            ayun = 14 * np.sin(d * 2.2 + z) * min(d, 1) * (1 - ty / th)
+            tx = (sisi * dx[potongan] * j / f - tepi) * m + ayun
+            isi = t.ambil(tx, ty, px * j / f * m, cv2.BORDER_CONSTANT)
+            isi = isi * float(halus(j, 0.12, 0.4))
+            hasil[potongan] = hasil[potongan] * (1 - isi[..., 3:] / 255) + isi[..., :3]
+
         # Lantai dan pagar: tiap piksel dicari titiknya di ruang 3D.
         zl = f / np.maximum(dy, 1e-3)
         zp = f * w / np.maximum(np.abs(dx), 1e-3)
@@ -255,13 +304,18 @@ class Adegan:
             return isi, sx, sy
 
         ulang = np.maximum(np.ceil((b["dekat"] - Z) / P), 0)
-        isi, _, _ = warnai(Z + ulang * P)
+        Zu = Z + ulang * P
+        isi, _, _ = warnai(Zu)
+        # Cahaya di sambungan lantai dibaurkan supaya garisnya tidak terlihat.
+        c = np.where(di_pagar, 0, 1 - halus(Zu, b["dekat"], b["dekat"] + 0.45 * P))[..., None]
+        isi = isi * (1 - c) + warnai(Zu + P)[0] * c
         # Ukiran di antara dua potongan jembatan dibaurkan tipis.
         dekat_akhir = 1 - halus(d, 0.05, 0.7)
         if dekat_akhir > 0:
             asli, sx, sy = warnai(Z)
             muat = (sx > 0) & (sx < b["L"]) & (sy < self.warna.tingkat[0].shape[0] / self.k - 1)
-            c = (dekat_akhir * muat)[..., None]
+            bawah = self.warna.tingkat[0].shape[0] / self.k
+            c = (dekat_akhir * muat * (halus(bawah - sy, 0, 0.12 * b["L"]) if oy else 1))[..., None]
             isi = isi * (1 - c) + asli * c
         a = np.where(di_pagar, isi[..., 3] / 255, 1.0) * ada
         hasil = hasil * (1 - a[..., None]) + isi[..., :3] * a[..., None]
@@ -308,8 +362,19 @@ def satu(n, bentuk, folder):
     cv2.imwrite(f"{folder}/{bentuk}-{n:03d}.png", kecil.clip(0, 255).round().astype(np.uint8))
 
 
+def akhir(bentuk, folder):
+    """Gambar diam sesudah perjalanan, lebih tajam dari videonya."""
+    b = BENTUK[bentuk]
+    ukuran = tuple(int(v * RAPAT) for v in b["akhir"])
+    img = Adegan(bentuk).gambar(0.0, 1.0, ukuran, b["potong"])
+    img = cv2.resize(img, b["akhir"], interpolation=cv2.INTER_AREA)
+    cv2.imwrite(f"{folder}/{bentuk}-akhir.png", img.clip(0, 255).round().astype(np.uint8))
+
+
 if __name__ == "__main__":
     folder, bentuk = sys.argv[1:3]
+    if sys.argv[3:] == ["akhir"]:
+        sys.exit(akhir(bentuk, folder))
     nomor = [int(v) for v in sys.argv[3:]] or range(1, JUMLAH + 1)
     with Pool(4, _siap, (bentuk,)) as p:
         p.map(partial(satu, bentuk=bentuk, folder=folder), nomor, 1)

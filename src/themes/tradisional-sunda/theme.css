@@ -10,7 +10,7 @@
   --tinggi: max(100svh, 38rem);
   min-height: var(--tinggi);
   /* Tulisan mulai di lantai jembatan, di bawah tangga rumah. */
-  padding-top: calc(var(--tinggi) * 0.5);
+  padding-top: calc(var(--tinggi) * 0.43);
   padding-bottom: 5rem;
 }
 
@@ -71,10 +71,26 @@ main:not([data-dibuka]) .sunda-adegan {
   display: none;
 }
 
+/* Kupu-kupu dilihat agak miring dari atas. */
+.sunda-kupu-badan {
+  transform: perspective(400px) rotateX(38deg) rotate(18deg);
+  transform-style: preserve-3d;
+}
+
+.sunda-sayap {
+  transform-origin: 0 50%;
+  transform: rotateY(-28deg);
+}
+
+.sunda-sayap-kiri {
+  transform-origin: 100% 50%;
+  transform: rotateY(28deg);
+}
+
 /* Di HP yang pendek, tulisan mulai lebih tinggi supaya tetap muat. */
 @media (width < 48rem) and (height < 38.75rem) {
   .sunda-adegan {
-    padding-top: calc(var(--tinggi) * 0.36);
+    padding-top: calc(var(--tinggi) * 0.33);
   }
 }
 
@@ -296,6 +312,191 @@ main:not([data-dibuka]) .sunda-adegan {
     }
     to {
       translate: 0.9rem -0.25rem;
+    }
+  }
+
+  /* Sepuluh kepakan dalam satu ketukan, jadi tetap seirama. */
+  .sunda-sayap {
+    animation: sunda-kepak calc(var(--ketuk) / 20) ease-in-out infinite
+      alternate var(--jalan, running);
+  }
+
+  .sunda-sayap-kiri {
+    animation-name: sunda-kepak-kiri;
+  }
+
+  @keyframes sunda-kepak {
+    from {
+      transform: rotateY(12deg);
+    }
+    to {
+      transform: rotateY(-72deg);
+    }
+  }
+
+  @keyframes sunda-kepak-kiri {
+    from {
+      transform: rotateY(-12deg);
+    }
+    to {
+      transform: rotateY(72deg);
+    }
+  }
+
+  .sunda-kupu {
+    --lama: calc(var(--ketuk) * 6);
+    animation: var(--lama) ease-in-out calc(900ms + var(--giliran) * 350ms)
+      infinite var(--jalan, running) both;
+  }
+
+  [data-rute="atap"] {
+    animation-name: sunda-terbang-atap;
+  }
+
+  [data-rute="dahan"] {
+    --lama: calc(var(--ketuk) * 7);
+    animation-name: sunda-terbang-dahan;
+  }
+
+  [data-rute="pagar"] {
+    --lama: calc(var(--ketuk) * 5);
+    animation-name: sunda-terbang-pagar;
+  }
+
+  /* Terbang di depan tamu selama perjalanan, lalu hinggap di bunga. */
+  [data-rute="hinggap"] {
+    animation: sunda-hinggap 5200ms ease-in-out 400ms var(--jalan) both;
+  }
+
+  [data-rute="sampul"] {
+    animation: sunda-datang 4600ms ease-in-out 900ms both;
+  }
+
+  /* Sesudah hinggap, sayapnya membuka dan menutup pelan. */
+  [data-rute="hinggap"] .sunda-sayap,
+  [data-rute="sampul"] .sunda-sayap {
+    animation-name: sunda-kepak, sunda-kepak;
+    animation-duration: calc(var(--ketuk) / 20), calc(var(--ketuk) / 2);
+    animation-delay: 0ms, calc(var(--ketuk) * 2.3);
+    animation-iteration-count: 46, infinite;
+  }
+
+  [data-rute="hinggap"] .sunda-sayap-kiri,
+  [data-rute="sampul"] .sunda-sayap-kiri {
+    animation-name: sunda-kepak-kiri, sunda-kepak-kiri;
+  }
+
+  @keyframes sunda-hinggap {
+    from {
+      translate: 105vw -46svh;
+      rotate: -70deg;
+      scale: 1.5;
+    }
+    22% {
+      translate: 58vw -30svh;
+      rotate: -35deg;
+      scale: 1.25;
+    }
+    42% {
+      translate: 26vw -44svh;
+      rotate: 10deg;
+      scale: 0.85;
+    }
+    62% {
+      translate: 48vw -52svh;
+      rotate: 40deg;
+      scale: 0.8;
+    }
+    82% {
+      translate: 8vw -26svh;
+      rotate: -50deg;
+      scale: 0.95;
+    }
+  }
+
+  @keyframes sunda-datang {
+    from {
+      translate: 34vw -4svh;
+      rotate: -60deg;
+    }
+    40% {
+      translate: 5vw -15svh;
+      rotate: -30deg;
+    }
+    70% {
+      translate: 10vw -5svh;
+      rotate: 30deg;
+    }
+  }
+
+  @keyframes sunda-terbang-atap {
+    0% {
+      translate: -45vw 14svh;
+      rotate: 50deg;
+    }
+    18% {
+      translate: -4vw 2svh;
+      rotate: 30deg;
+    }
+    36% {
+      translate: 14vw -9svh;
+      rotate: 60deg;
+    }
+    54% {
+      translate: 34vw -4svh;
+      rotate: 95deg;
+    }
+    72% {
+      translate: 44vw 6svh;
+      rotate: 60deg;
+    }
+    100% {
+      translate: 100vw -12svh;
+      rotate: 45deg;
+    }
+  }
+
+  @keyframes sunda-terbang-dahan {
+    0%,
+    100% {
+      translate: 40vw -4svh;
+      rotate: -50deg;
+    }
+    20% {
+      translate: 0vw 0svh;
+      rotate: -40deg;
+    }
+    38% {
+      translate: -16vw 5svh;
+      rotate: -75deg;
+    }
+    55% {
+      translate: -30vw -3svh;
+      rotate: 20deg;
+    }
+    75% {
+      translate: -6vw -8svh;
+      rotate: 70deg;
+    }
+  }
+
+  @keyframes sunda-terbang-pagar {
+    0%,
+    100% {
+      translate: 26vw 8svh;
+      rotate: -40deg;
+    }
+    25% {
+      translate: -1vw 0svh;
+      rotate: -25deg;
+    }
+    45% {
+      translate: 2vw -11svh;
+      rotate: 10deg;
+    }
+    70% {
+      translate: -3vw -18svh;
+      rotate: 35deg;
     }
   }
 

@@ -174,5 +174,6 @@ Berjalan di jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang d
   - Kata pembuka sampai 170 huruf tampil di lantai jembatan. Yang lebih panjang tampil di bawahnya.
 - [x] **S1b: Ilustrasi diganti dengan gambar pemilik.** Gambarnya dipasang pada ruang 3D sederhana (`perjalanan.py`), dan gambar terakhirnya sama persis dengan aslinya. Urutan dan lama animasinya tetap.
 - [x] **S1c: Perbaikan dari uji di HP.** Bingkai ukir atas dan bawah menjadi satu gambar utuh, gapura di tengah jembatan dihapus, dan gorden rumah tidak lagi berlapis.
+- [x] **S1d: Lebih rimbun dan hidup.** Tepi jembatan diisi semak dan dahan dari ranting milik pemilik (`tumbuhan.py`), ditambah kupu-kupu yang terbang dan hinggap di bunga. Tulisan pembuka dinaikkan.
 - [ ] **S2: Bagian lainnya** dengan hiasan yang sama: mempelai, kisah, hitung mundur, acara, galeri, RSVP, amplop, dan penutup.
 - [ ] **S3: Dibuka untuk pelanggan:** halaman tamu, pratinjau, pilihan tema, admin, dan kartu halaman depan menggantikan "Traditional Nusantara". Perlu satu SQL.

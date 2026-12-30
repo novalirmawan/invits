@@ -17,6 +17,7 @@ import {
 } from "@/lib/invitation";
 import type { ThemeProps } from "../types";
 import { BridgeScene } from "./bridge-scene";
+import { Butterfly } from "./butterfly";
 import {
   ArchFrame,
   ART,
@@ -127,6 +128,10 @@ export function TradisionalSunda({
                   order={2}
                   className="-right-[24%] -bottom-[9%] w-[58%] -scale-x-100"
                 />
+                <Butterfly
+                  route="sampul"
+                  className="right-[-14%] bottom-[24%] w-[19%]"
+                />
               </div>
               <div className="relative max-w-full min-w-0 lg:pb-[8svh]">
                 <div className="hidden lg:block">
@@ -165,7 +170,7 @@ export function TradisionalSunda({
             {opening && isShortOpening && (
               <>
                 <p
-                  className="sunda-masuk text-balance whitespace-pre-line"
+                  className="sunda-masuk mx-auto max-w-[16.5rem] text-balance whitespace-pre-line md:max-w-none"
                   style={delay(4000)}
                 >
                   {opening}
