@@ -1,8 +1,7 @@
-"""Perjalanan menembus gapura menuju rumah, dari gambar asli pemilik.
+"""Perjalanan menyusuri jembatan menuju rumah, dari gambar asli pemilik.
 
 Gambar rumah dipasang pada ruang 3D sederhana: lantai dan pagar sebagai bidang
-yang memanjang ke depan, tiang pagar, rumah, dan gapura sebagai papan tegak,
-lalu langit dan gunung di kejauhan. Kamera maju sampai tepat di titik pandang
+yang memanjang ke depan, tiang pagar dan rumah sebagai papan tegak, lalu langit dan gunung di kejauhan. Kamera maju sampai tepat di titik pandang
 gambarnya, jadi gambar terakhir sama persis dengan aslinya.
 
     python perjalanan.py <folder sementara> <tegak|lebar> [nomor gambar ...]
@@ -41,8 +40,7 @@ BENTUK = {
                        (404, 1245), (401, 1130), (407, 1092), (373, 1095), (373, 1074),
                        (366, 1070)])],
         lereng=(262, 652), cermin=(183, 138, 800, 985, 1060),
-        tirai=(448, 552, 772, 994), lampu=[(383, 815), (869, 815), (626, 780), (626, 880)],
-        gapura=[(2.2, 1.15, 1.66), (5.0, 1.22, 2.35)],
+        lampu=[(383, 815), (869, 815), (626, 780), (626, 880)],
     ),
     "lebar": dict(
         L=2000, keluar=(1280, 800), potong=(99, 0, 1802), cx=1000, yh=630, f=1000,
@@ -60,8 +58,7 @@ BENTUK = {
                        (794, 790), (794, 808), (780, 821), (766, 820), (766, 800), (764, 690),
                        (772, 662), (745, 655), (745, 645), (738, 642)])],
         cermin=(588, 425, 425, 612, 692),
-        tirai=(840, 934, 390, 592), lampu=[(782, 437), (1222, 437), (1000, 403), (1000, 500)],
-        gapura=[(2.0, 1.9, 1.3), (5.2, 2.2, 2.75)],
+        lampu=[(782, 437), (1222, 437), (1000, 403), (1000, 500)],
     ),
 }
 
@@ -163,11 +160,12 @@ def latar_kosong(img, b, rumah):
     if "lereng" in b:
         # Lereng gunung diteruskan landai sampai ke belakang rumah.
         x0, y0 = b["lereng"]
-        kabut = np.concatenate([img[:, : int(50 * k)], img[:, -int(50 * k) :]], 1).mean(1)
+        kabut = np.concatenate([img[:, : int(160 * k) : 4], img[:, -int(160 * k) :: 4]], 1)
+        kabut = np.percentile(kabut, 70, axis=1).astype(np.float32)
         kabut = cv2.GaussianBlur(kabut[:, None], (1, 0), 8 * k, sigmaY=8 * k)
         jauh = np.maximum(b["cx"] - x0 - np.abs(x - b["cx"]), 0)
         c = halus(y - y0 - jauh * 0.16, -3, 10)[..., None]
-        isi = isi * (1 - c) + (kabut * 0.8 + isi.mean() * 0.05 + 38) * c
+        isi = isi * (1 - c) + (kabut * 0.85 + 34) * c
 
     # Pohon dan sawah di samping rumah dicerminkan ke belakang rumah.
     sumbu, sumbu_sawah, mulai, atas, bawah = b["cermin"]
@@ -207,26 +205,6 @@ class Adegan:
             (z, Tekstur(pra(np.maximum(isi_poli(p, u, k), isi_poli(cermin(p, b["cx"]), u, k))), k))
             for z, p in b["tiang"]
         ]
-        # Kain tirai dikenali dari warnanya yang pucat dan terang.
-        x0, x1, y0, y1 = b["tirai"]
-        hsv = cv2.cvtColor(img.astype(np.uint8), cv2.COLOR_BGR2HSV)
-        kain = ((hsv[..., 1] < 118) & (hsv[..., 2] > 135)).astype(np.uint8)
-        daerah = np.zeros(u, np.uint8)
-        for a, c in ((x0, x1), (2 * b["cx"] - x1, 2 * b["cx"] - x0)):
-            daerah[int(y0 * k) : int(y1 * k), int(a * k) : int(c * k)] = 1
-        kain = cv2.morphologyEx(kain * daerah, cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8))
-        kain = cv2.morphologyEx(kain, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
-        self.tirai = Tekstur(pra(cv2.GaussianBlur(kain.astype(np.float32), (0, 0), 1)), k)
-
-        # Gapura dari bingkai ukir: bagian tengah dan luarnya tembus pandang.
-        g = baca("ukiran")
-        putih = (g.min(axis=2) > 236).astype(np.uint8)
-        _, label = cv2.connectedComponents(putih)
-        lubang = label == label[g.shape[0] // 2, g.shape[1] // 2]
-        ga = 1 - cv2.dilate(lubang.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32)
-        ga = cv2.GaussianBlur(ga, (0, 0), 0.9)
-        ga[int(1700 * g.shape[1] / 1126) :] = 0
-        self.gapura = Tekstur(np.dstack([g * ga[..., None], ga * 255]), g.shape[1] / 1126)
 
     def gambar(self, d, buka, ukuran, potong):
         """Satu gambar saat kamera berjarak d dari titik akhirnya."""
@@ -251,7 +229,7 @@ class Adegan:
             warna = isi[..., :3] if terang is None else isi[..., :3] * terang[..., None]
             hasil = hasil * (1 - a) + warna
 
-        # Rumah: lampu menyala perlahan dan tirainya tersibak.
+        # Rumah: lampunya menyala perlahan.
         z = b["rumah"]
         s = z / (z + d)
         terang = np.full(x.shape, 0.86 + 0.14 * buka, np.float32)
@@ -259,17 +237,6 @@ class Adegan:
             jauh = np.hypot(x - cx - (lx - cx) * s, y - yh - (ly - yh) * s) / (70 * s * b["L"] / 1251)
             terang -= 0.42 * (1 - buka) * np.exp(-jauh * jauh)
         papan(self.rumah, z, terang)
-        if buka < 1:
-            x0, x1, _, _ = b["tirai"]
-            regang = 1 + ((cx - x0) / (x1 - x0) * 1.02 - 1) * (1 - buka)
-            xs = cx + dx / s
-            kiri = x0 + (xs - x0) / regang
-            kanan = 2 * cx - x0 + (xs - 2 * cx + x0) / regang
-            isi = self.tirai.ambil(
-                np.where(dx < 0, np.minimum(kiri, cx - 1), np.maximum(kanan, cx + 1)),
-                yh + dy / s, px / s, cv2.BORDER_CONSTANT,
-            )
-            hasil = hasil * (1 - isi[..., 3:] / 255) + isi[..., :3] * (0.9 + 0.1 * buka)
 
         # Lantai dan pagar: tiap piksel dicari titiknya di ruang 3D.
         zl = f / np.maximum(dy, 1e-3)
@@ -299,30 +266,17 @@ class Adegan:
         a = np.where(di_pagar, isi[..., 3] / 255, 1.0) * ada
         hasil = hasil * (1 - a[..., None]) + isi[..., :3] * a[..., None]
 
-        # Tiang pagar dan gapura, dari yang terjauh.
-        depan = []
-        for z, t in self.tiang:
-            depan.append((z, "tiang", (z, t)))
+        # Tiang pagar, dari yang terjauh.
         z0, t0 = self.tiang[0]
-        for n in range(1, 5):
-            depan.append((z0 - n * P, "tiang", (z0, t0)))
-        for z, setengah, atas in b["gapura"]:
-            depan.append((z - b["mundur"], "gapura", (setengah, atas)))
-        for z, jenis, isian in sorted(depan, key=lambda v: -v[0]):
+        tiang = self.tiang + [(z0 - n * P, t0) for n in range(1, 5)]
+        asal = {id(t): z for z, t in self.tiang}
+        for z, t in sorted(tiang, key=lambda v: -v[0]):
             j = z + d
             if j < 0.12:
                 continue
             pudar = float(halus(j, 0.12, 0.3))
-            if jenis == "tiang":
-                za, t = isian
-                s = za / j
-                isi = t.ambil(cx + dx / s, yh + dy / s, px / s, cv2.BORDER_CONSTANT)
-            else:
-                setengah, atas = isian
-                m = 563 / setengah  # piksel ukiran per satuan
-                gx, gy = 563 + dx * j / f * m, (atas + dy * j / f) * m
-                isi = self.gapura.ambil(gx, gy, px * j / f * m, cv2.BORDER_CONSTANT)
-                isi = isi * (dy * j / f < 1.0)[..., None]
+            s = asal[id(t)] / j
+            isi = t.ambil(cx + dx / s, yh + dy / s, px / s, cv2.BORDER_CONSTANT)
             hasil = hasil * (1 - isi[..., 3:] / 255 * pudar) + isi[..., :3] * pudar
         return hasil
 

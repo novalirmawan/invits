@@ -86,12 +86,13 @@ def ukiran():
     utuh = tanpa_latar(img, (254, 254, 254), 14, [(l // 2, int(1000 * s))])
     tengah = l // 2
 
-    # Setengah lengkung atas. Setengahnya lagi memakai cerminannya.
-    atas = utuh[: int(405 * s), :tengah]
-    simpan("gapura", atas, 640)
+    # Satu gambar utuh, dan sisi kanannya cermin sisi kiri supaya simetris.
+    def simetris(potongan):
+        kiri = potongan[:, :tengah]
+        return np.hstack([kiri, kiri[:, ::-1]])
 
-    bawah = utuh[int(1722 * s) :, :tengah]
-    simpan("pojok", bawah, 640)
+    simpan("gapura", simetris(utuh[: int(470 * s)]), 1200)
+    simpan("pojok", simetris(utuh[int(1690 * s) :]), 1200)
 
 
 def sampul():

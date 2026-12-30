@@ -10,7 +10,7 @@ import {
 import {
   ART,
   Branch,
-  CarvedCorner,
+  Carving,
   Cloud,
   delay,
   Flowers,
@@ -34,7 +34,7 @@ const FALLING = [
 ];
 
 /**
- * Pembuka tema: berjalan menembus gapura dan jembatan menuju rumah panggung.
+ * Pembuka tema: berjalan di jembatan menuju rumah panggung.
  * Perjalanannya video pendek dari adegan 3D (scripts/ilustrasi-tradisional-
  * sunda). Sesudahnya tampil gambar diam yang lebih tajam, dan hiasannya
  * bergerak dengan CSS. Tanpa animasi, yang tampil langsung gambar diamnya.
@@ -163,21 +163,8 @@ export function BridgeScene({ children }: { children: ReactNode }) {
             order={2}
             className="top-[13%] right-[15%] w-7 md:top-[14%] md:right-[13%] md:w-14"
           />
-          <CarvedCorner className="top-0 left-0 w-[50.2%] md:-top-[13.8vw] md:w-[44%]" />
-          <CarvedCorner
-            order={3}
-            className="top-0 right-0 w-[50.2%] -scale-x-100 md:-top-[13.8vw] md:w-[44%]"
-          />
-          <CarvedCorner
-            shape="bawah"
-            order={1}
-            className="bottom-0 left-0 w-[50.2%] md:-bottom-[10vw]"
-          />
-          <CarvedCorner
-            shape="bawah"
-            order={2}
-            className="right-0 bottom-0 w-[50.2%] -scale-x-100 md:-bottom-[10vw]"
-          />
+          <Carving shape="atas" className="top-0 md:-top-[17vw]" />
+          <Carving shape="bawah" className="bottom-0 md:-bottom-[10vw]" />
         </div>
       )}
       <div className="relative w-full max-w-xl px-8 text-center">

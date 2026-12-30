@@ -20,7 +20,7 @@ import { BridgeScene } from "./bridge-scene";
 import {
   ArchFrame,
   ART,
-  CarvedCorner,
+  Carving,
   Cloud,
   delay,
   Divider,
@@ -403,10 +403,9 @@ function CoverScenery() {
         />
       </picture>
       <div className="sunda-tepi absolute inset-x-0 bottom-0" />
-      <CarvedCorner className="top-0 left-0 w-[50.2%] max-lg:landscape:-top-[21vw] lg:-top-[14.4vw] lg:w-[46%]" />
-      <CarvedCorner
-        order={2}
-        className="top-0 right-0 w-[50.2%] -scale-x-100 max-lg:landscape:-top-[21vw] lg:hidden"
+      <Carving
+        shape="atas"
+        className="top-0 max-lg:landscape:-top-[24vw] lg:-top-[17vw] lg:[clip-path:inset(-100%_50%_-100%_-100%)]"
       />
     </div>
   );

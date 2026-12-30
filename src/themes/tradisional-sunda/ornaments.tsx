@@ -17,26 +17,28 @@ const wave = (order: number) => ({ "--giliran": order }) as CSSProperties;
 type Placed = { className: string; order?: number };
 
 /**
- * Ukiran kayu: setengah lengkung gapura ("atas") atau setengah ukiran dasar
- * ("bawah"). Setengahnya lagi memakai cerminannya.
+ * Ukiran kayu utuh di tepi atas atau bawah. Sedikit lebih lebar dari layar,
+ * jadi ujungnya habis di tepi layar.
  */
-export function CarvedCorner({
-  shape = "atas",
-  className,
-  order = 0,
-}: Placed & { shape?: "atas" | "bawah" }) {
+export function Carving({
+  shape,
+  className = "",
+}: {
+  shape: "atas" | "bawah";
+  className?: string;
+}) {
+  const isTop = shape === "atas";
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute ${className}`}
+      className={`pointer-events-none absolute -inset-x-[3.6%] ${className}`}
     >
       <img
-        src={`${ART}/${shape === "atas" ? "gapura" : "pojok"}.webp`}
+        src={`${ART}/${isTop ? "gapura" : "pojok"}.webp`}
         alt=""
-        width={640}
-        height={shape === "atas" ? 460 : 317}
-        style={wave(order)}
-        className={`sunda-ukir h-auto w-full max-w-none ${shape === "bawah" ? "sunda-ukir-bawah" : ""}`}
+        width={1200}
+        height={isTop ? 501 : 332}
+        className={`sunda-ukir h-auto w-full max-w-none ${isTop ? "" : "sunda-ukir-bawah"}`}
       />
     </div>
   );
