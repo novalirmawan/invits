@@ -167,10 +167,11 @@ Urutan: Google, lalu Facebook, lalu TikTok kalau memang dibutuhkan pengguna. Mil
   - Lagu komersial perlu izin pemegang hak sebelum dipakai. Pemilik sudah diingatkan soal "Cantik - Kahitna".
 
 ## Tema baru: Tradisional Sunda
-Berjalan menembus gapura ukir dan jembatan kayu menuju rumah panggung beratap julang ngapak. Mengikuti gambar acuan pemilik, dan semua ilustrasinya buatan sendiri (`scripts/ilustrasi-tradisional-sunda/`).
+Berjalan menembus gapura ukir dan jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang disiapkan pemilik (`scripts/ilustrasi-tradisional-sunda/asli/`).
 - [x] **S1: Sampul dan animasi pembuka** di `/demo/tradisional-sunda`. Pembuka selesai sebelum 7 detik, tanpa bismillah, dan kata pembukanya sama dengan tema lain. Belum masuk daftar tema, jadi pelanggan belum melihatnya. Bagian sesudah pembuka masih sederhana.
   - Perjalanannya video 4 detik tanpa suara dari adegan 3D, diunduh setelah sampul tampil. Kalau video belum siap dalam 0,9 detik atau ditolak HP (mode hemat daya), gambar diamnya yang mendekat.
   - Semua hiasan memakai satu ketukan (`--ketuk` di `theme.css`) dan `--giliran`, supaya geraknya seirama.
   - Kata pembuka sampai 170 huruf tampil di lantai jembatan. Yang lebih panjang tampil di bawahnya.
+- [x] **S1b: Ilustrasi diganti dengan gambar pemilik.** Gambarnya dipasang pada ruang 3D sederhana (`perjalanan.py`), dan gambar terakhirnya sama persis dengan aslinya. Urutan dan lama animasinya tetap.
 - [ ] **S2: Bagian lainnya** dengan hiasan yang sama: mempelai, kisah, hitung mundur, acara, galeri, RSVP, amplop, dan penutup.
 - [ ] **S3: Dibuka untuk pelanggan:** halaman tamu, pratinjau, pilihan tema, admin, dan kartu halaman depan menggantikan "Traditional Nusantara". Perlu satu SQL.

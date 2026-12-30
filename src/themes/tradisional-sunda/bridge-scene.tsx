@@ -7,7 +7,15 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { ART, CarvedCorner, Cloud, delay, Flowers, Lantern } from "./ornaments";
+import {
+  ART,
+  Branch,
+  CarvedCorner,
+  Cloud,
+  delay,
+  Flowers,
+  Lantern,
+} from "./ornaments";
 
 /** Kalau jaringan lambat, gambar diam dipakai setelah menunggu selama ini. */
 const MAX_WAIT_MS = 900;
@@ -128,10 +136,10 @@ export function BridgeScene({ children }: { children: ReactNode }) {
             className="sunda-gambar"
           />
           <Backdrop name="akhir" className="sunda-akhir" />
-          <Cloud className="top-[7%] left-[3%] w-28 md:top-[9%] md:left-[17%] md:w-52" />
+          <Cloud className="top-[17%] left-[4%] w-20 md:top-[13%] md:left-[21%] md:w-44" />
           <Cloud
             order={2}
-            className="top-[13%] right-[2%] w-24 -scale-x-100 md:top-[7%] md:right-[16%] md:w-44"
+            className="top-[21%] right-[5%] w-16 -scale-x-100 md:top-[17%] md:right-[22%] md:w-36"
           />
           {FALLING.map((flower, index) => (
             <span
@@ -146,31 +154,29 @@ export function BridgeScene({ children }: { children: ReactNode }) {
               }
             />
           ))}
+          <Branch className="top-[14%] -right-[4%] w-[34%] md:top-[12%] md:right-0 md:w-[24%]" />
           <Lantern
             order={1}
-            className="top-0 left-[27%] w-7 md:left-[23%] md:w-16"
+            className="top-[13%] left-[15%] w-7 md:top-[14%] md:left-[13%] md:w-14"
           />
           <Lantern
             order={2}
-            className="top-0 right-[27%] w-7 md:right-[23%] md:w-16"
+            className="top-[13%] right-[15%] w-7 md:top-[14%] md:right-[13%] md:w-14"
           />
-          <CarvedCorner className="top-0 left-0 w-[36%] md:w-[24%]" />
+          <CarvedCorner className="top-0 left-0 w-[50.2%] md:-top-[13.8vw] md:w-[44%]" />
           <CarvedCorner
             order={3}
-            className="top-0 right-0 w-[36%] -scale-x-100 md:w-[24%]"
+            className="top-0 right-0 w-[50.2%] -scale-x-100 md:-top-[13.8vw] md:w-[44%]"
           />
           <CarvedCorner
+            shape="bawah"
             order={1}
-            className="bottom-0 left-0 w-[30%] -scale-y-100 md:w-[17%]"
+            className="bottom-0 left-0 w-[50.2%] md:-bottom-[10vw]"
           />
           <CarvedCorner
+            shape="bawah"
             order={2}
-            className="right-0 bottom-0 w-[30%] -scale-100 md:w-[17%]"
-          />
-          <Flowers className="-bottom-2 -left-3 w-[42%] md:w-[21%]" />
-          <Flowers
-            order={2}
-            className="-right-3 -bottom-2 w-[42%] -scale-x-100 md:w-[21%]"
+            className="right-0 bottom-0 w-[50.2%] -scale-x-100 md:-bottom-[10vw]"
           />
         </div>
       )}
@@ -178,6 +184,15 @@ export function BridgeScene({ children }: { children: ReactNode }) {
         <div aria-hidden="true" className="sunda-cahaya" />
         {children}
       </div>
+      {isLoading && (
+        <>
+          <Flowers className="bottom-[10%] -left-[9%] w-[30%] md:bottom-[9%] md:-left-[3%] md:w-[19%]" />
+          <Flowers
+            order={2}
+            className="-right-[9%] bottom-[10%] w-[30%] -scale-x-100 md:-right-[3%] md:bottom-[9%] md:w-[19%]"
+          />
+        </>
+      )}
     </section>
   );
 }

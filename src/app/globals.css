@@ -110,7 +110,7 @@ html:has(dialog[open]) {
 
 /* Warna dan huruf tema Tradisional Sunda */
 @theme inline {
-  --color-sunda-kertas: #fcf3e4;
+  --color-sunda-kertas: #fef5e4;
   --color-sunda-gading: #f5e4c8;
   --color-sunda-tinta: #3f2013;
   --color-sunda-jati: #6b3312;

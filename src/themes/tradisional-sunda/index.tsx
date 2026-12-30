@@ -122,14 +122,10 @@ export function TradisionalSunda({
                     )}
                   </ArchFrame>
                 </div>
+                <Flowers className="-bottom-[9%] -left-[24%] w-[58%]" />
                 <Flowers
-                  shape="sanding"
-                  className="-bottom-[7%] -left-[20%] w-[60%]"
-                />
-                <Flowers
-                  shape="sanding"
                   order={2}
-                  className="-right-[20%] -bottom-[7%] w-[60%] -scale-x-100"
+                  className="-right-[24%] -bottom-[9%] w-[58%] -scale-x-100"
                 />
               </div>
               <div className="relative max-w-full min-w-0 lg:pb-[8svh]">
@@ -403,19 +399,14 @@ function CoverScenery() {
           src={`${ART}/sampul-lebar.webp`}
           alt=""
           fetchPriority="high"
-          className="absolute inset-x-0 bottom-[min(5vw,calc(38svh-69vw))] sm:bottom-[min(5vw,calc(48svh-69vw))] h-auto w-full lg:bottom-4"
+          className="absolute inset-x-0 bottom-[min(-5vw,calc(30svh-58vw))] h-auto w-full lg:bottom-0"
         />
       </picture>
       <div className="sunda-tepi absolute inset-x-0 bottom-0" />
+      <CarvedCorner className="top-0 left-0 w-[50.2%] max-lg:landscape:-top-[21vw] lg:-top-[14.4vw] lg:w-[46%]" />
       <CarvedCorner
-        shape="gapura"
-        className="top-0 left-0 h-[min(72vw,28svh)] w-[50.3%] lg:hidden"
-      />
-      <CarvedCorner className="top-0 left-0 hidden w-[34%] lg:block" />
-      <CarvedCorner
-        shape="gapura"
         order={2}
-        className="top-0 right-0 h-[min(72vw,28svh)] w-[50.3%] -scale-x-100 lg:hidden"
+        className="top-0 right-0 w-[50.2%] -scale-x-100 max-lg:landscape:-top-[21vw] lg:hidden"
       />
     </div>
   );

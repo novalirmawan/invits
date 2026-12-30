@@ -17,40 +17,33 @@ const wave = (order: number) => ({ "--giliran": order }) as CSSProperties;
 type Placed = { className: string; order?: number };
 
 /**
- * Ukiran kayu untuk sudut kiri atas. Sudut lain memakai cerminannya. Bentuk
- * "gapura" menyambung dengan cerminannya di tengah.
+ * Ukiran kayu: setengah lengkung gapura ("atas") atau setengah ukiran dasar
+ * ("bawah"). Setengahnya lagi memakai cerminannya.
  */
 export function CarvedCorner({
-  shape = "pojok",
+  shape = "atas",
   className,
   order = 0,
-}: Placed & { shape?: "pojok" | "gapura" }) {
+}: Placed & { shape?: "atas" | "bawah" }) {
   return (
     <div
       aria-hidden="true"
       className={`pointer-events-none absolute ${className}`}
     >
       <img
-        src={`${ART}/${shape}.webp`}
+        src={`${ART}/${shape === "atas" ? "gapura" : "pojok"}.webp`}
         alt=""
         width={640}
-        height={shape === "gapura" ? 922 : 747}
+        height={shape === "atas" ? 460 : 317}
         style={wave(order)}
-        className={`sunda-ukir w-full max-w-none ${shape === "gapura" ? "h-full" : "h-auto"}`}
+        className={`sunda-ukir h-auto w-full max-w-none ${shape === "bawah" ? "sunda-ukir-bawah" : ""}`}
       />
     </div>
   );
 }
 
-/**
- * Rangkaian kamboja yang bergoyang. "bunga" untuk sudut kiri bawah layar,
- * "sanding" untuk ditempel di bingkai.
- */
-export function Flowers({
-  shape = "bunga",
-  className,
-  order = 0,
-}: Placed & { shape?: "bunga" | "sanding" }) {
+/** Rangkaian kamboja yang bergoyang. */
+export function Flowers({ className, order = 0 }: Placed) {
   return (
     <div
       aria-hidden="true"
@@ -58,12 +51,33 @@ export function Flowers({
     >
       <div className="sunda-mekar" style={wave(order)}>
         <img
-          src={`${ART}/${shape}.webp`}
+          src={`${ART}/bunga.webp`}
           alt=""
           width={560}
-          height={shape === "bunga" ? 530 : 452}
+          height={465}
           style={wave(order)}
           className="sunda-goyang h-auto w-full max-w-none"
+        />
+      </div>
+    </div>
+  );
+}
+
+/** Ranting daun dari sisi kanan. Sisi kiri memakai cerminannya. */
+export function Branch({ className, order = 0 }: Placed) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute ${className}`}
+    >
+      <div className="sunda-mekar sunda-dari-kanan" style={wave(order)}>
+        <img
+          src={`${ART}/ranting.webp`}
+          alt=""
+          width={480}
+          height={292}
+          style={wave(order)}
+          className="sunda-goyang sunda-dari-kanan h-auto w-full max-w-none"
         />
       </div>
     </div>
@@ -80,11 +94,12 @@ export function Lantern({ className, order = 0 }: Placed) {
     >
       <div className="sunda-ayun relative" style={wave(order)}>
         <span className="sunda-pendar absolute" style={wave(order)} />
+        <span className="absolute bottom-full left-1/2 h-[60svh] w-0.5 -translate-x-1/2 bg-sunda-jati" />
         <img
           src={`${ART}/lentera.webp`}
           alt=""
-          width={200}
-          height={650}
+          width={240}
+          height={491}
           className="relative h-auto w-full"
         />
       </div>
@@ -92,38 +107,17 @@ export function Lantern({ className, order = 0 }: Placed) {
   );
 }
 
-const CLOUD =
-  "M4 66C26 68 34 60 42 54C30 36 52 20 68 32C70 8 108 4 116 26C134 12 160 26 152 48C166 40 180 50 176 60C190 62 204 66 226 62C200 78 40 80 4 66Z";
-
-/** Awan mega mendung: garis lengkung berlapis. */
+/** Awan mega mendung yang bergeser pelan. */
 export function Cloud({ className, order = 0 }: Placed) {
   return (
-    <svg
-      viewBox="0 0 230 80"
-      aria-hidden="true"
+    <img
+      src={`${ART}/awan.webp`}
+      alt=""
+      width={420}
+      height={150}
       style={wave(order)}
-      className={`sunda-awan pointer-events-none absolute text-sunda-emas ${className}`}
-    >
-      <path d={CLOUD} fill="#f3cf98" />
-      <path
-        d={CLOUD}
-        fill="#f9e2bd"
-        transform="translate(20 13) scale(0.82 0.8)"
-      />
-      <path
-        d={CLOUD}
-        fill="#fdf0d9"
-        transform="translate(42 27) scale(0.62 0.6)"
-      />
-      <path
-        d="M104 54C92 54 88 40 100 36C112 32 122 44 114 54M100 47C104 45 107 49 104 52M62 60C52 58 52 46 62 46C70 46 72 55 66 58M146 62C138 58 142 48 150 50C157 52 156 60 151 61"
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity="0.6"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
+      className={`sunda-awan pointer-events-none absolute h-auto max-w-none ${className}`}
+    />
   );
 }
 

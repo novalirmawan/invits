@@ -10,7 +10,7 @@
   --tinggi: max(100svh, 38rem);
   min-height: var(--tinggi);
   /* Tulisan mulai di lantai jembatan, di bawah tangga rumah. */
-  padding-top: calc(var(--tinggi) * 0.45);
+  padding-top: calc(var(--tinggi) * 0.5);
   padding-bottom: 5rem;
 }
 
@@ -26,7 +26,7 @@
 /* Cahaya lembut di lantai, sekaligus alas supaya tulisan mudah dibaca. */
 .sunda-cahaya {
   position: absolute;
-  inset: -5.5rem -20% -7rem;
+  inset: -5.5rem -7% -7rem;
   z-index: -1;
   background: radial-gradient(
     closest-side,
@@ -53,7 +53,7 @@ main:not([data-dibuka]) .sunda-adegan {
 /* Ukiran bergelombang di dasar sampul, bersambung ke samping. */
 .sunda-tepi {
   --lebar: max(100vw, 22rem);
-  height: calc(var(--lebar) * 0.19);
+  height: calc(var(--lebar) * 0.21);
   background: url("/tema/tradisional-sunda/ukir-bawah.webp") 50% 0 /
     var(--lebar) auto repeat-x;
 }
@@ -69,6 +69,13 @@ main:not([data-dibuka]) .sunda-adegan {
 
 .sunda-jatuh {
   display: none;
+}
+
+/* Di HP yang pendek, tulisan mulai lebih tinggi supaya tetap muat. */
+@media (width < 48rem) and (height < 38.75rem) {
+  .sunda-adegan {
+    padding-top: calc(var(--tinggi) * 0.36);
+  }
 }
 
 @media (width >= 48rem) {
@@ -172,6 +179,19 @@ main:not([data-dibuka]) .sunda-adegan {
     }
   }
 
+  .sunda-ukir-bawah {
+    transform-origin: 0 100%;
+    animation-name: sunda-ukir-naik, sunda-ukir-napas;
+  }
+
+  @keyframes sunda-ukir-naik {
+    from {
+      opacity: 0;
+      translate: -45% 45%;
+      transform: perspective(900px) rotateY(75deg) rotateX(40deg);
+    }
+  }
+
   .sunda-mekar {
     --mulai: 500ms;
     transform-origin: 0 100%;
@@ -200,6 +220,10 @@ main:not([data-dibuka]) .sunda-adegan {
       var(--jalan, running);
   }
 
+  .sunda-dari-kanan {
+    transform-origin: 100% 15%;
+  }
+
   @keyframes sunda-goyang {
     from {
       transform: perspective(700px) rotateX(-7deg) rotateY(9deg) rotate(-2.5deg);
@@ -223,7 +247,7 @@ main:not([data-dibuka]) .sunda-adegan {
 
   @keyframes sunda-turun {
     from {
-      transform: translateY(-105%);
+      transform: translateY(-60svh);
     }
   }
 
