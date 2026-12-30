@@ -10,7 +10,10 @@ import {
 import { ART, CarvedCorner, Cloud, delay, Flowers, Lantern } from "./ornaments";
 
 /** Kalau jaringan lambat, gambar diam dipakai setelah menunggu selama ini. */
-const MAX_WAIT_MS = 2500;
+const MAX_WAIT_MS = 900;
+
+/** Sampul muncul bertahap selama ini setelah halaman dimuat. */
+const COVER_MS = 1000;
 
 /** Titik jatuh, jeda, dan lama jatuhnya bunga kamboja. */
 const FALLING = [
@@ -33,19 +36,21 @@ export function BridgeScene({ children }: { children: ReactNode }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [videoUrl, setVideoUrl] = useState<string>();
+  const [hasFailed, setHasFailed] = useState(false);
   const [phase, setPhase] = useState<"menunggu" | "video" | "gambar">(
     "menunggu",
   );
   const [isOpen, setIsOpen] = useState(false);
 
-  // Sampul didahulukan: adegan baru diunduh setelah halaman selesai dimuat.
+  // Sampul didahulukan: adegan baru diunduh setelah sampul selesai tampil.
   useEffect(() => {
-    const start = () => setIsLoading(true);
-    const timer = setTimeout(
-      start,
-      document.readyState === "complete" ? 0 : 3000,
-    );
-    window.addEventListener("load", start);
+    let timer = setTimeout(() => setIsLoading(true), 4000);
+    const start = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => setIsLoading(true), COVER_MS);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start);
     return () => {
       clearTimeout(timer);
       window.removeEventListener("load", start);
@@ -67,7 +72,9 @@ export function BridgeScene({ children }: { children: ReactNode }) {
         url = URL.createObjectURL(blob);
         setVideoUrl(url);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!abort.signal.aborted) setHasFailed(true);
+      });
     return () => {
       abort.abort();
       if (url) URL.revokeObjectURL(url);
@@ -78,7 +85,11 @@ export function BridgeScene({ children }: { children: ReactNode }) {
   useEffect(() => {
     const main = sceneRef.current?.closest("main");
     if (!main) return;
-    const check = () => setIsOpen(main.hasAttribute("data-dibuka"));
+    const check = () => {
+      if (!main.hasAttribute("data-dibuka")) return;
+      setIsOpen(true);
+      setIsLoading(true);
+    };
     const observer = new MutationObserver(check);
     observer.observe(main, { attributeFilter: ["data-dibuka"] });
     return () => observer.disconnect();
@@ -87,11 +98,11 @@ export function BridgeScene({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!isOpen || phase !== "menunggu") return;
     const showStill = () => setPhase("gambar");
-    const timer = setTimeout(showStill, MAX_WAIT_MS);
+    const timer = setTimeout(showStill, hasFailed ? 0 : MAX_WAIT_MS);
     // HP dalam mode hemat daya bisa menolak memutar video.
     if (videoUrl) videoRef.current?.play().catch(showStill);
     return () => clearTimeout(timer);
-  }, [isOpen, phase, videoUrl]);
+  }, [isOpen, phase, videoUrl, hasFailed]);
 
   return (
     <section

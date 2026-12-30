@@ -399,11 +399,11 @@ function CoverScenery() {
       />
       <picture>
         <source media="(width < 64rem)" srcSet={`${ART}/sampul-sempit.webp`} />
-        {}
         <img
           src={`${ART}/sampul-lebar.webp`}
           alt=""
-          className="sampul-masuk absolute inset-x-0 bottom-[min(5vw,calc(38svh-69vw))] sm:bottom-[min(5vw,calc(48svh-69vw))] h-auto w-full lg:bottom-4"
+          fetchPriority="high"
+          className="absolute inset-x-0 bottom-[min(5vw,calc(38svh-69vw))] sm:bottom-[min(5vw,calc(48svh-69vw))] h-auto w-full lg:bottom-4"
         />
       </picture>
       <div className="sunda-tepi absolute inset-x-0 bottom-0" />

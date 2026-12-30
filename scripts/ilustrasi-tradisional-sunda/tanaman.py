@@ -99,7 +99,8 @@ def data_daun(mat, p=1.0, l=0.24):
     k = (mat.name, p, l)
     if k not in _simpan:
         me = bpy.data.meshes.new("daun")
-        me.from_pydata(*_daun(p, l, 0.22, 8), [])if False else me.from_pydata(_daun(p, l, 0.22, 8)[0], [], _daun(p, l, 0.22, 8)[1])
+        titik, sisi = _daun(p, l, 0.22, 8)
+        me.from_pydata(titik, [], sisi)
         me.shade_smooth()
         me.materials.append(mat)
         _simpan[k] = me

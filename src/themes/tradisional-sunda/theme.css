@@ -84,10 +84,16 @@ main:not([data-dibuka]) .sunda-adegan {
 @media (prefers-reduced-motion: no-preference) {
   .sunda-adegan {
     --jalan: paused;
+    --maju: 0ms;
   }
 
   [data-dibuka] .sunda-adegan:not([data-adegan="menunggu"]) {
     --jalan: running;
+  }
+
+  /* Tanpa video, hiasan dan tulisan tidak perlu menunggu perjalanannya. */
+  .sunda-adegan[data-adegan="gambar"] {
+    --maju: 2000ms;
   }
 
   /* Gambar diam menggantikan akhir video. Komposisinya persis sama. */
@@ -96,7 +102,7 @@ main:not([data-dibuka]) .sunda-adegan {
   }
 
   [data-adegan="gambar"] .sunda-akhir {
-    animation: sunda-mendekat 3400ms cubic-bezier(0.2, 0.6, 0.2, 1) backwards;
+    animation: sunda-mendekat 2600ms cubic-bezier(0.2, 0.6, 0.2, 1) backwards;
   }
 
   @keyframes sunda-tampil {
@@ -116,7 +122,8 @@ main:not([data-dibuka]) .sunda-adegan {
   }
 
   .sunda-cahaya {
-    animation: sunda-terang 1500ms ease-out 3500ms var(--jalan) backwards;
+    animation: sunda-terang 1500ms ease-out calc(3500ms - var(--maju))
+      var(--jalan) backwards;
   }
 
   @keyframes sunda-terang {
@@ -128,7 +135,7 @@ main:not([data-dibuka]) .sunda-adegan {
 
   .sunda-masuk {
     animation: undangan-naik 1100ms cubic-bezier(0.2, 0.7, 0.2, 1)
-      var(--tunda, 0ms) var(--jalan, running) backwards;
+      calc(var(--tunda, 0ms) - var(--maju, 0ms)) var(--jalan, running) backwards;
   }
 
   /* Ukiran membuka dari tepi layar seperti daun pintu, lalu bernapas pelan. */
@@ -145,7 +152,7 @@ main:not([data-dibuka]) .sunda-adegan {
   }
 
   .sunda-adegan .sunda-ukir {
-    --mulai: 3000ms;
+    --mulai: calc(3000ms - var(--maju));
   }
 
   @keyframes sunda-ukir-masuk {
@@ -173,7 +180,7 @@ main:not([data-dibuka]) .sunda-adegan {
   }
 
   .sunda-adegan .sunda-mekar {
-    --mulai: 3900ms;
+    --mulai: calc(3900ms - var(--maju));
   }
 
   @keyframes sunda-mekar {
@@ -211,7 +218,7 @@ main:not([data-dibuka]) .sunda-adegan {
   }
 
   .sunda-adegan .sunda-turun {
-    --mulai: 3200ms;
+    --mulai: calc(3200ms - var(--maju));
   }
 
   @keyframes sunda-turun {
@@ -258,7 +265,7 @@ main:not([data-dibuka]) .sunda-adegan {
   }
 
   .sunda-adegan .sunda-awan {
-    --mulai: 3300ms;
+    --mulai: calc(3300ms - var(--maju));
   }
 
   @keyframes sunda-awan {
@@ -279,7 +286,8 @@ main:not([data-dibuka]) .sunda-adegan {
     background: url("/tema/tradisional-sunda/kamboja.webp") 50% / contain
       no-repeat;
     opacity: 0;
-    animation: sunda-jatuh var(--lama) linear var(--tunda) 3 var(--jalan);
+    animation: sunda-jatuh var(--lama) linear calc(var(--tunda) - var(--maju)) 3
+      var(--jalan);
   }
 
   @keyframes sunda-jatuh {
