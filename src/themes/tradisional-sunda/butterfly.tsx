@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { watched } from "./ornaments";
 
 /** Warna sayap: bagian dalam, bagian luar, dan tepinya. */
 const COLORS = {
@@ -61,41 +62,48 @@ export function Butterfly({
   color = "jingga",
   className,
   order = 0,
+  onScroll,
 }: {
   route: Route;
   color?: keyof typeof COLORS;
   className: string;
   order?: number;
+  onScroll?: boolean;
 }) {
   return (
     <div
       aria-hidden="true"
-      data-rute={route}
-      style={{ "--giliran": order } as CSSProperties}
-      className={`sunda-kupu pointer-events-none absolute ${className}`}
+      {...watched(onScroll)}
+      className={`pointer-events-none absolute ${className}`}
     >
-      <div className="sunda-kupu-badan relative">
-        <div className="sunda-sayap absolute left-1/2 w-1/2">
-          <Wing color={color} />
-        </div>
-        <div className="sunda-sayap sunda-sayap-kiri absolute right-1/2 w-1/2">
-          <div className="-scale-x-100">
+      <div
+        data-rute={route}
+        className="sunda-kupu"
+        style={{ "--giliran": order } as CSSProperties}
+      >
+        <div className="sunda-kupu-badan relative">
+          <div className="sunda-sayap absolute left-1/2 w-1/2">
             <Wing color={color} />
           </div>
+          <div className="sunda-sayap sunda-sayap-kiri absolute right-1/2 w-1/2">
+            <div className="-scale-x-100">
+              <Wing color={color} />
+            </div>
+          </div>
+          <svg
+            viewBox="0 0 104 76"
+            className="relative block w-full overflow-visible"
+            fill="none"
+            stroke={COLORS[color][2]}
+            strokeLinecap="round"
+          >
+            <path
+              strokeWidth="1.4"
+              d="M51 26C49 16 44 10 39 8M53 26C55 16 60 10 65 8"
+            />
+            <path strokeWidth="5" d="M52 29V56" />
+          </svg>
         </div>
-        <svg
-          viewBox="0 0 104 76"
-          className="relative block w-full overflow-visible"
-          fill="none"
-          stroke={COLORS[color][2]}
-          strokeLinecap="round"
-        >
-          <path
-            strokeWidth="1.4"
-            d="M51 26C49 16 44 10 39 8M53 26C55 16 60 10 65 8"
-          />
-          <path strokeWidth="5" d="M52 29V56" />
-        </svg>
       </div>
     </div>
   );

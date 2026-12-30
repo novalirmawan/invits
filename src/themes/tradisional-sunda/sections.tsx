@@ -1,3 +1,5 @@
+/* eslint-disable @next/next/no-img-element -- ilustrasi yang sudah diperkecil,
+   dan sebagian berbeda untuk layar sempit */
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { CopyButton } from "@/components/invitation/copy-button";
@@ -20,7 +22,7 @@ import type {
   Person,
   StoryItem,
 } from "@/types/invitation";
-import { ArchFrame, delay, Divider } from "./ornaments";
+import { ArchFrame, ART, Carving, delay, Divider, Flowers } from "./ornaments";
 
 export const buttonClass =
   "efek-tekan inline-flex min-h-12 items-center justify-center rounded-full bg-sunda-jati px-8 font-semibold text-sunda-kertas transition duration-300 active:scale-[0.97] hover:bg-sunda-tinta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sunda-jati";
@@ -42,26 +44,34 @@ export function Heading({ children }: { children: ReactNode }) {
 export function PersonProfile({ person }: { person: Person }) {
   return (
     <article className="text-center">
-      <div data-muncul="naik" className="mx-auto mb-10 w-56 md:w-64">
-        <ArchFrame className="w-full">
-          {person.photoUrl ? (
-            <Image
-              src={person.photoUrl}
-              alt={`Foto ${person.nickname}`}
-              width={400}
-              height={533}
-              unoptimized={person.photoUrl.endsWith(".svg")}
-              className="size-full object-cover"
-            />
-          ) : (
-            <span
-              aria-hidden="true"
-              className="font-sunda-tangan text-8xl text-sunda-jati"
-            >
-              {initial(person.nickname)}
-            </span>
-          )}
-        </ArchFrame>
+      <div className="relative mx-auto mb-14 w-56 md:w-64">
+        <div data-muncul="naik">
+          <ArchFrame className="w-full">
+            {person.photoUrl ? (
+              <Image
+                src={person.photoUrl}
+                alt={`Foto ${person.nickname}`}
+                width={400}
+                height={533}
+                unoptimized={person.photoUrl.endsWith(".svg")}
+                className="size-full object-cover"
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="font-sunda-tangan text-8xl text-sunda-jati"
+              >
+                {initial(person.nickname)}
+              </span>
+            )}
+          </ArchFrame>
+        </div>
+        <Flowers onScroll className="-bottom-[9%] -left-[20%] w-[54%]" />
+        <Flowers
+          onScroll
+          order={2}
+          className="-right-[20%] -bottom-[9%] w-[54%] -scale-x-100"
+        />
       </div>
       <div data-muncul="naik" style={delay(250)}>
         <h2>
@@ -104,11 +114,20 @@ export function PersonProfile({ person }: { person: Person }) {
 
 export function StoryEntry({ item }: { item: StoryItem }) {
   return (
-    <li className="relative pb-10 pl-10 last:pb-0">
+    <li className="relative pb-12 pl-14 last:pb-0">
       <span
         aria-hidden="true"
-        className="absolute top-1.5 left-0 size-4 rotate-45 border-2 border-sunda-emas bg-sunda-kertas"
-      />
+        data-hias=""
+        className="absolute -top-1 left-0 size-10"
+      >
+        <img
+          src={`${ART}/kamboja.webp`}
+          alt=""
+          width={120}
+          height={113}
+          className="sunda-putar h-auto w-full drop-shadow-sm"
+        />
+      </span>
       <div data-muncul="naik">
         <h3 className="text-xl leading-snug font-semibold text-sunda-jati wrap-anywhere">
           {item.title}
@@ -139,23 +158,38 @@ export function EventCard({
     <li
       data-muncul="naik"
       style={delay((index % 2) * 150)}
-      className="flex flex-col items-center rounded-[2rem] border border-sunda-emas/60 bg-white px-6 pt-10 pb-8 text-center"
+      className="relative flex flex-col items-center overflow-clip rounded-[2rem] border border-sunda-emas/60 bg-white px-6 pt-24 pb-8 text-center"
     >
+      <Carving onScroll shape="atas" className="top-0" />
       <h3
-        style={{ fontSize: fitLongWord(event.name, 11, "2.75rem") }}
-        className="max-w-72 font-sunda-tangan leading-tight text-balance text-sunda-jati wrap-anywhere"
+        style={{
+          fontSize: fitLongWord(
+            event.name,
+            10,
+            `${Math.min(2.5, 34 / longestWordLength(event.name)).toFixed(2)}rem`,
+          ),
+        }}
+        className="relative max-w-60 font-sunda-tangan leading-tight text-balance text-sunda-jati wrap-anywhere"
       >
         {event.name}
       </h3>
       <Divider className="my-5" />
       <p className="sr-only">{formatDate(event.startsAt, event.timeZone)}</p>
-      <p aria-hidden="true" className="mb-5">
-        <span className="block">{weekday}</span>
-        <span className="block text-6xl leading-tight font-semibold text-sunda-jati">
-          {day}
-        </span>
-        <span className="block">{monthYear}</span>
-      </p>
+      <div className="relative mb-5 w-full">
+        <Flowers onScroll className="top-1 -left-[16%] w-[40%]" />
+        <Flowers
+          onScroll
+          order={1}
+          className="top-1 -right-[16%] w-[40%] -scale-x-100"
+        />
+        <p aria-hidden="true" className="relative">
+          <span className="block">{weekday}</span>
+          <span className="block text-6xl leading-tight font-semibold text-sunda-jati">
+            {day}
+          </span>
+          <span className="block">{monthYear}</span>
+        </p>
+      </div>
       <p className="font-semibold">{formatTimeRange(event)}</p>
       <div className="mt-4 mb-7 max-w-full">
         <p className="font-semibold wrap-anywhere">{event.venue}</p>
@@ -208,8 +242,14 @@ export function GiftCard({
     <li
       data-muncul="naik"
       style={delay(index * 120)}
-      className="relative overflow-clip rounded-3xl border border-sunda-emas/60 bg-white px-6 py-10 text-center"
+      className="relative overflow-clip rounded-3xl border border-sunda-emas/60 bg-white px-6 py-24 text-center"
     >
+      <Flowers onScroll className="-top-3 -left-5 w-32" />
+      <Flowers
+        onScroll
+        order={1}
+        className="-right-5 -bottom-3 w-32 -scale-x-100"
+      />
       <div className="relative">
         <h3 className="text-2xl font-semibold text-sunda-jati wrap-anywhere">
           {isAddress ? "Kirim kado" : gift.provider}

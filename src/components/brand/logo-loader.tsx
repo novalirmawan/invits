@@ -27,6 +27,7 @@ const themeLoaderClass: Record<string, string> = {
   "minimalis-elegan": "bg-minimalis-gading text-invits-emas",
   "modern-mewah": "bg-mewah-obsidian text-invits-champagne",
   "floral-garden": "bg-taman-kertas text-invits-emas",
+  "tradisional-sunda": "bg-sunda-kertas text-invits-emas",
 };
 
 /** Selayar penuh, dengan latar tema supaya warnanya tidak berkedip. */

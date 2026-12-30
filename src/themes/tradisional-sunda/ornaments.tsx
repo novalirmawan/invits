@@ -14,7 +14,16 @@ export const delay = (ms: number) =>
  */
 const wave = (order: number) => ({ "--giliran": order }) as CSSProperties;
 
-type Placed = { className: string; order?: number };
+type Placed = {
+  className: string;
+  order?: number;
+  /** Baru bergerak saat terlihat di layar. Dipakai di isi undangan. */
+  onScroll?: boolean;
+};
+
+/** Penanda untuk OrnamentWatcher */
+export const watched = (onScroll?: boolean) =>
+  onScroll ? { "data-hias": "" } : {};
 
 /**
  * Ukiran kayu utuh di tepi atas atau bawah. Sedikit lebih lebar dari layar,
@@ -23,14 +32,17 @@ type Placed = { className: string; order?: number };
 export function Carving({
   shape,
   className = "",
+  onScroll,
 }: {
   shape: "atas" | "bawah";
   className?: string;
+  onScroll?: boolean;
 }) {
   const isTop = shape === "atas";
   return (
     <div
       aria-hidden="true"
+      {...watched(onScroll)}
       className={`pointer-events-none absolute -inset-x-[3.6%] ${className}`}
     >
       <img
@@ -45,10 +57,11 @@ export function Carving({
 }
 
 /** Rangkaian kamboja yang bergoyang. */
-export function Flowers({ className, order = 0 }: Placed) {
+export function Flowers({ className, order = 0, onScroll }: Placed) {
   return (
     <div
       aria-hidden="true"
+      {...watched(onScroll)}
       className={`pointer-events-none absolute ${className}`}
     >
       <div className="sunda-mekar" style={wave(order)}>
@@ -66,10 +79,11 @@ export function Flowers({ className, order = 0 }: Placed) {
 }
 
 /** Ranting daun dari sisi kanan. Sisi kiri memakai cerminannya. */
-export function Branch({ className, order = 0 }: Placed) {
+export function Branch({ className, order = 0, onScroll }: Placed) {
   return (
     <div
       aria-hidden="true"
+      {...watched(onScroll)}
       className={`pointer-events-none absolute ${className}`}
     >
       <div className="sunda-mekar sunda-dari-kanan" style={wave(order)}>
@@ -87,36 +101,39 @@ export function Branch({ className, order = 0 }: Placed) {
 }
 
 /** Lentera gantung yang berayun dan berpendar. */
-export function Lantern({ className, order = 0 }: Placed) {
+export function Lantern({ className, order = 0, onScroll }: Placed) {
   return (
     <div
       aria-hidden="true"
-      className={`sunda-turun pointer-events-none absolute ${className}`}
-      style={wave(order)}
+      {...watched(onScroll)}
+      className={`pointer-events-none absolute ${className}`}
     >
-      <div className="sunda-ayun relative" style={wave(order)}>
-        <span className="sunda-pendar absolute" style={wave(order)} />
-        <span className="absolute bottom-full left-1/2 h-[60svh] w-0.5 -translate-x-1/2 bg-sunda-jati" />
-        <img
-          src={`${ART}/lentera.webp`}
-          alt=""
-          width={240}
-          height={491}
-          className="relative h-auto w-full"
-        />
+      <div className="sunda-turun" style={wave(order)}>
+        <div className="sunda-ayun relative" style={wave(order)}>
+          <span className="sunda-pendar absolute" style={wave(order)} />
+          <span className="absolute bottom-full left-1/2 h-[60svh] w-0.5 -translate-x-1/2 bg-sunda-jati" />
+          <img
+            src={`${ART}/lentera.webp`}
+            alt=""
+            width={240}
+            height={491}
+            className="relative h-auto w-full"
+          />
+        </div>
       </div>
     </div>
   );
 }
 
 /** Awan mega mendung yang bergeser pelan. */
-export function Cloud({ className, order = 0 }: Placed) {
+export function Cloud({ className, order = 0, onScroll }: Placed) {
   return (
     <img
       src={`${ART}/awan.webp`}
       alt=""
       width={420}
       height={150}
+      {...watched(onScroll)}
       style={wave(order)}
       className={`sunda-awan pointer-events-none absolute h-auto max-w-none ${className}`}
     />
@@ -194,5 +211,32 @@ export function ArchFrame({
         />
       </svg>
     </div>
+  );
+}
+
+/** Gambar pertama atau terakhir dari perjalanan, sesuai bentuk layar. */
+export function SceneImage({
+  name,
+  className = "",
+  isLazy = false,
+}: {
+  name: "awal" | "akhir";
+  className?: string;
+  isLazy?: boolean;
+}) {
+  return (
+    <picture>
+      <source
+        media="(max-aspect-ratio: 1/1)"
+        srcSet={`${ART}/${name}-tegak.webp`}
+      />
+      <img
+        src={`${ART}/${name}-lebar.webp`}
+        alt=""
+        fetchPriority="low"
+        loading={isLazy ? "lazy" : undefined}
+        className={`sunda-gambar ${className}`}
+      />
+    </picture>
   );
 }

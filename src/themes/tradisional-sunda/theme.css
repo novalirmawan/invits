@@ -36,6 +36,14 @@
   );
 }
 
+/* Penutup memakai pemandangan yang sama dengan pembuka. */
+.sunda-penutup {
+  --tinggi: max(100svh, 40rem);
+  min-height: var(--tinggi);
+  padding-top: calc(var(--tinggi) * 0.46);
+  padding-bottom: max(13rem, 24vw);
+}
+
 /* Selama sampul menutup, adegan tidak digambar supaya sampul cepat tampil. */
 main:not([data-dibuka]) .sunda-adegan {
   opacity: 0;
@@ -87,8 +95,16 @@ main:not([data-dibuka]) .sunda-adegan {
   transform: rotateY(28deg);
 }
 
+/* HP yang dimiringkan: adegan setinggi layar, tulisan di atas menu bawah. */
+@media (orientation: landscape) and (height < 30rem) {
+  .sunda-adegan {
+    --tinggi: 100svh;
+    padding-top: calc(1.75rem + var(--bar-demo, 0px));
+  }
+}
+
 /* Di HP yang pendek, tulisan mulai lebih tinggi supaya tetap muat. */
-@media (width < 48rem) and (height < 38.75rem) {
+@media (width < 48rem) and (height < 38.75rem) and (orientation: portrait) {
   .sunda-adegan {
     padding-top: calc(var(--tinggi) * 0.33);
   }
@@ -101,6 +117,14 @@ main:not([data-dibuka]) .sunda-adegan {
 
   .sunda-cahaya {
     inset: -7rem -22% -7rem;
+  }
+}
+
+/* Di HP yang dimiringkan, ukiran bawah tidak menutupi nama tamu. */
+@media (orientation: landscape) and (height < 30rem) {
+  .sunda-tepi {
+    height: 3rem;
+    background-position: 50% 0;
   }
 }
 
@@ -117,6 +141,11 @@ main:not([data-dibuka]) .sunda-adegan {
   /* Tanpa video, hiasan dan tulisan tidak perlu menunggu perjalanannya. */
   .sunda-adegan[data-adegan="gambar"] {
     --maju: 2000ms;
+  }
+
+  /* Hiasan di luar layar berhenti, dan mulai saat pertama kali terlihat. */
+  [data-tema="tradisional-sunda"] [data-dibuka] [data-jauh] {
+    --jalan: paused;
   }
 
   /* Gambar diam menggantikan akhir video. Komposisinya persis sama. */
@@ -213,6 +242,10 @@ main:not([data-dibuka]) .sunda-adegan {
       calc(var(--mulai) + var(--giliran) * 90ms) var(--jalan, running) backwards;
   }
 
+  [data-hias] .sunda-mekar {
+    --mulai: 150ms;
+  }
+
   .sunda-adegan .sunda-mekar {
     --mulai: calc(3900ms - var(--maju));
   }
@@ -234,6 +267,19 @@ main:not([data-dibuka]) .sunda-adegan {
       var(--jalan, running);
   }
 
+  /* Penanda kisah: kamboja yang mekar sambil berputar. */
+  .sunda-putar {
+    animation: sunda-putar 1200ms cubic-bezier(0.25, 1.2, 0.45, 1) 150ms
+      var(--jalan, running) backwards;
+  }
+
+  @keyframes sunda-putar {
+    from {
+      opacity: 0;
+      transform: scale(0.1) rotate(-200deg);
+    }
+  }
+
   .sunda-dari-kanan {
     transform-origin: 100% 15%;
   }
@@ -253,6 +299,10 @@ main:not([data-dibuka]) .sunda-adegan {
     animation: sunda-turun 1500ms cubic-bezier(0.25, 1.15, 0.45, 1)
       calc(var(--mulai) + var(--giliran) * 120ms) var(--jalan, running)
       backwards;
+  }
+
+  [data-hias] .sunda-turun {
+    --mulai: 100ms;
   }
 
   .sunda-adegan .sunda-turun {

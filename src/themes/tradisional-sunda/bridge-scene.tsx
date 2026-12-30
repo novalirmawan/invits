@@ -16,6 +16,7 @@ import {
   delay,
   Flowers,
   Lantern,
+  SceneImage,
 } from "./ornaments";
 
 /** Kalau jaringan lambat, gambar diam dipakai setelah menunggu selama ini. */
@@ -117,6 +118,7 @@ export function BridgeScene({ children }: { children: ReactNode }) {
     <section
       ref={sceneRef}
       data-adegan={phase}
+      data-hias=""
       className="sunda-adegan relative isolate flex flex-col items-center overflow-clip md:justify-end bg-sunda-gading"
     >
       {isLoading && (
@@ -124,7 +126,7 @@ export function BridgeScene({ children }: { children: ReactNode }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 overflow-clip"
         >
-          <Backdrop name="awal" />
+          <SceneImage name="awal" />
           <video
             ref={videoRef}
             src={videoUrl}
@@ -136,7 +138,7 @@ export function BridgeScene({ children }: { children: ReactNode }) {
             }
             className="sunda-gambar"
           />
-          <Backdrop name="akhir" className="sunda-akhir" />
+          <SceneImage name="akhir" className="sunda-akhir" />
           <Cloud className="top-[17%] left-[4%] w-20 md:top-[13%] md:left-[21%] md:w-44" />
           <Cloud
             order={2}
@@ -202,29 +204,5 @@ export function BridgeScene({ children }: { children: ReactNode }) {
         </>
       )}
     </section>
-  );
-}
-
-/** Gambar pertama atau terakhir dari perjalanan, sesuai bentuk layar. */
-function Backdrop({
-  name,
-  className = "",
-}: {
-  name: "awal" | "akhir";
-  className?: string;
-}) {
-  return (
-    <picture>
-      <source
-        media="(max-aspect-ratio: 1/1)"
-        srcSet={`${ART}/${name}-tegak.webp`}
-      />
-      <img
-        src={`${ART}/${name}-lebar.webp`}
-        alt=""
-        fetchPriority="low"
-        className={`sunda-gambar ${className}`}
-      />
-    </picture>
   );
 }
