@@ -35,6 +35,7 @@ export type StoryItem = {
   /** Teks bebas, contoh "Maret 2023" */
   date?: string;
   text: string;
+  photoUrl?: string;
 };
 
 export type GalleryItem = {

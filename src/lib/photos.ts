@@ -15,6 +15,14 @@ export const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
 
 export const MAX_CAPTION_LENGTH = 150;
 
+const pathPattern =
+  /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\.jpg$/;
+
+/** Bentuk alamatnya sama dengan yang dijaga database untuk kolom foto. */
+export function isPhotoPath(path: unknown): path is string {
+  return typeof path === "string" && pathPattern.test(path);
+}
+
 export function photoUrl(path: string | null): string | undefined {
   return path
     ? `${supabaseUrl}/storage/v1/object/public/photos/${path}`

@@ -31,7 +31,7 @@ Prinsip SaaS pemula: **rilis versi sederhana yang benar-benar berfungsi penuh du
 - **Hitung Mundur (*Countdown*):** menuju acara utama.
 - **Daftar Acara Fleksibel:** bisa lebih dari 1 sesi (misal: Akad Nikah, Resepsi, Ngunduh Mantu) lengkap dengan tombol **"Buka Google Maps"** & **"Simpan ke Kalender"**.
 - **Galeri Foto** (dibatasi kuota, misal maks. 10 foto di paket awal agar penyimpanan hemat).
-- **Kisah Cinta Singkat** (opsional, bisa dinyalakan/dimatikan pelanggan).
+- **Kisah Cinta Singkat** (opsional, bisa dinyalakan/dimatikan pelanggan). Setiap cerita berisi foto (opsional), judul, waktu, dan cerita.
 - **Amplop Digital:** daftar rekening bank / e-wallet dengan tombol **"Salin Nomor"** + alamat kado fisik (opsional).
 - **RSVP & Ucapan Doa:** tamu memilih Hadir / Tidak Hadir / Ragu, jumlah tamu, dan pesan ucapan yang langsung tampil (dengan pembatasan anti-spam sederhana).
 

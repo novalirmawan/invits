@@ -41,38 +41,51 @@ export function Heading({ children }: { children: ReactNode }) {
   );
 }
 
+/** Bingkai gapura dengan kamboja di kedua sudut bawahnya. */
+function FlowerFrame({
+  className,
+  children,
+}: {
+  className: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={`relative ${className}`}>
+      <div data-muncul="naik">
+        <ArchFrame className="w-full">{children}</ArchFrame>
+      </div>
+      <Flowers onScroll className="-bottom-[9%] -left-[20%] w-[54%]" />
+      <Flowers
+        onScroll
+        order={2}
+        className="-right-[20%] -bottom-[9%] w-[54%] -scale-x-100"
+      />
+    </div>
+  );
+}
+
 export function PersonProfile({ person }: { person: Person }) {
   return (
     <article className="text-center">
-      <div className="relative mx-auto mb-14 w-56 md:w-64">
-        <div data-muncul="naik">
-          <ArchFrame className="w-full">
-            {person.photoUrl ? (
-              <Image
-                src={person.photoUrl}
-                alt={`Foto ${person.nickname}`}
-                width={400}
-                height={533}
-                unoptimized={person.photoUrl.endsWith(".svg")}
-                className="size-full object-cover"
-              />
-            ) : (
-              <span
-                aria-hidden="true"
-                className="font-sunda-tangan text-8xl text-sunda-jati"
-              >
-                {initial(person.nickname)}
-              </span>
-            )}
-          </ArchFrame>
-        </div>
-        <Flowers onScroll className="-bottom-[9%] -left-[20%] w-[54%]" />
-        <Flowers
-          onScroll
-          order={2}
-          className="-right-[20%] -bottom-[9%] w-[54%] -scale-x-100"
-        />
-      </div>
+      <FlowerFrame className="mx-auto mb-14 w-56 md:w-64">
+        {person.photoUrl ? (
+          <Image
+            src={person.photoUrl}
+            alt={`Foto ${person.nickname}`}
+            width={400}
+            height={533}
+            unoptimized={person.photoUrl.endsWith(".svg")}
+            className="size-full object-cover"
+          />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="font-sunda-tangan text-8xl text-sunda-jati"
+          >
+            {initial(person.nickname)}
+          </span>
+        )}
+      </FlowerFrame>
       <div data-muncul="naik" style={delay(250)}>
         <h2>
           <span
@@ -128,6 +141,17 @@ export function StoryEntry({ item }: { item: StoryItem }) {
           className="sunda-putar h-auto w-full drop-shadow-sm"
         />
       </span>
+      {item.photoUrl && (
+        <FlowerFrame className="mt-3 mb-12 ml-6 w-44 md:w-52">
+          <Image
+            src={item.photoUrl}
+            alt={`Foto ${item.title}`}
+            width={400}
+            height={533}
+            className="size-full object-cover"
+          />
+        </FlowerFrame>
+      )}
       <div data-muncul="naik">
         <h3 className="text-xl leading-snug font-semibold text-sunda-jati wrap-anywhere">
           {item.title}

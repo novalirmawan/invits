@@ -35,9 +35,10 @@ export function buildInvitation({
     closingText: content.closingText,
     mainEventId: events.find(({ isMain }) => isMain)?.id ?? "",
     events: events.flatMap(toEvent),
-    loveStory: content.loveStory.map((story, index) => ({
+    loveStory: content.loveStory.map(({ photo, ...story }, index) => ({
       ...story,
       id: `cerita-${index + 1}`,
+      photoUrl: photoUrl(photo),
     })),
     gallery: photos.gallery.flatMap(({ id, path, caption }) => {
       const url = photoUrl(path);

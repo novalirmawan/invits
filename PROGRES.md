@@ -209,3 +209,7 @@ Berjalan di jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang d
   - File dibaca di HP pelanggan (`src/lib/read-xlsx.ts`), jadi hanya nama, grup, dan nomornya yang dikirim ke server.
   - Aturan pemilahan baris ada di `checkGuestRows()` (`src/lib/guest-import.ts`), dipakai untuk ringkasan di layar dan dijalankan lagi di server.
   - Tamu dengan nama dan grup yang sama tidak digandakan, dan nomor yang sudah ada tidak ditimpa.
+- [x] **Foto di Kisah cinta.** Setiap cerita berisi foto (tidak wajib), judul, waktu, dan cerita. Bingkainya mengikuti profil mempelai di setiap tema.
+  - Alamat fotonya ada di `content.loveStory[].photo`, jadi tidak perlu SQL.
+  - Foto baru diunggah saat formulir disimpan, 5 foto per tahap, karena database membatasi 30 file per undangan.
+  - File lama dihapus oleh `updateContent()` saat fotonya diganti atau ceritanya dihapus.

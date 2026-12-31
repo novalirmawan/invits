@@ -96,43 +96,58 @@ export function FlowerWall() {
   );
 }
 
+/** Bingkai lonjong bergaris emas dengan buket yang mekar di bawahnya. */
+function OvalFrame({
+  className,
+  children,
+}: {
+  className: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={`relative aspect-3/4 ${className}`}>
+      <span
+        aria-hidden="true"
+        data-muncul="naik"
+        className="absolute -inset-2.5 rounded-[50%] border border-taman-emas"
+      />
+      <div data-muncul="tirai" className="size-full">
+        <div className="flex size-full items-center justify-center overflow-hidden rounded-[50%] border-4 border-white bg-white shadow-lg shadow-taman-bata/20">
+          {children}
+        </div>
+      </div>
+      <Bouquet
+        shape="spray"
+        onScroll
+        startMs={500}
+        className="absolute -bottom-[24%] left-1/2 w-[88%] -translate-x-1/2"
+      />
+    </div>
+  );
+}
+
 export function PersonProfile({ person }: { person: Person }) {
   return (
     <article className="text-center">
-      <div className="relative mx-auto mb-14 aspect-3/4 w-56 md:w-64">
-        <span
-          aria-hidden="true"
-          data-muncul="naik"
-          className="absolute -inset-2.5 rounded-[50%] border border-taman-emas"
-        />
-        <div data-muncul="tirai" className="size-full">
-          <div className="flex size-full items-center justify-center overflow-hidden rounded-[50%] border-4 border-white bg-white shadow-lg shadow-taman-bata/20">
-            {person.photoUrl ? (
-              <Image
-                src={person.photoUrl}
-                alt={`Foto ${person.nickname}`}
-                width={400}
-                height={533}
-                unoptimized={person.photoUrl.endsWith(".svg")}
-                className="size-full object-cover"
-              />
-            ) : (
-              <span
-                aria-hidden="true"
-                className="font-taman-tangan text-8xl text-taman-bata"
-              >
-                {initial(person.nickname)}
-              </span>
-            )}
-          </div>
-        </div>
-        <Bouquet
-          shape="spray"
-          onScroll
-          startMs={500}
-          className="absolute -bottom-[24%] left-1/2 w-[88%] -translate-x-1/2"
-        />
-      </div>
+      <OvalFrame className="mx-auto mb-14 w-56 md:w-64">
+        {person.photoUrl ? (
+          <Image
+            src={person.photoUrl}
+            alt={`Foto ${person.nickname}`}
+            width={400}
+            height={533}
+            unoptimized={person.photoUrl.endsWith(".svg")}
+            className="size-full object-cover"
+          />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="font-taman-tangan text-8xl text-taman-bata"
+          >
+            {initial(person.nickname)}
+          </span>
+        )}
+      </OvalFrame>
       <div data-muncul="naik" style={delay(250)}>
         <h2>
           <span
@@ -196,6 +211,17 @@ export function StoryEntry({
           className="bunga-mekar size-full"
         />
       </span>
+      {item.photoUrl && (
+        <OvalFrame className="mt-3 mb-14 ml-2 w-44 md:w-52">
+          <Image
+            src={item.photoUrl}
+            alt={`Foto ${item.title}`}
+            width={400}
+            height={533}
+            className="size-full object-cover"
+          />
+        </OvalFrame>
+      )}
       <div data-muncul="naik">
         <h3 className="text-xl leading-snug font-semibold text-taman-bata wrap-anywhere">
           {item.title}

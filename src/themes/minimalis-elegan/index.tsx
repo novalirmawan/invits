@@ -367,21 +367,11 @@ function PersonProfile({ person }: { person: Person }) {
   return (
     <article className="text-center">
       {person.photoUrl && (
-        <div className="relative mx-auto mb-8 w-60 md:w-68">
-          <ArchLine />
-          <div data-muncul="tirai">
-            <div className="overflow-hidden rounded-t-full">
-              <Image
-                src={person.photoUrl}
-                alt={`Foto ${person.nickname}`}
-                width={400}
-                height={500}
-                unoptimized={person.photoUrl.endsWith(".svg")}
-                className="aspect-4/5 w-full object-cover"
-              />
-            </div>
-          </div>
-        </div>
+        <ArchPhoto
+          src={person.photoUrl}
+          alt={`Foto ${person.nickname}`}
+          className="mx-auto mb-8 w-60 md:w-68"
+        />
       )}
       <div data-muncul="naik" style={delay(250)}>
         <h2
@@ -418,6 +408,13 @@ function StoryEntry({ item }: { item: StoryItem }) {
       >
         <path d="M4 20C3 9 9 3 20 4C21 15 15 21 4 20Z" fill="currentColor" />
       </svg>
+      {item.photoUrl && (
+        <ArchPhoto
+          src={item.photoUrl}
+          alt={`Foto ${item.title}`}
+          className="mt-3 mb-6 w-52 md:w-60"
+        />
+      )}
       <h3 className="font-minimalis-serif text-2xl">{item.title}</h3>
       {item.date && <p className="text-sm">{item.date}</p>}
       <p className="mt-2 whitespace-pre-line">{item.text}</p>
@@ -555,6 +552,35 @@ function Heading({ children }: { children: ReactNode }) {
 }
 
 /** Garis gapura tipis yang sedikit bergeser di belakang foto. */
+/** Foto berbentuk lengkung dengan garis tipis di belakangnya. */
+function ArchPhoto({
+  src,
+  alt,
+  className,
+}: {
+  src: string;
+  alt: string;
+  className: string;
+}) {
+  return (
+    <div className={`relative ${className}`}>
+      <ArchLine />
+      <div data-muncul="tirai">
+        <div className="overflow-hidden rounded-t-full">
+          <Image
+            src={src}
+            alt={alt}
+            width={400}
+            height={500}
+            unoptimized={src.endsWith(".svg")}
+            className="aspect-4/5 w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ArchLine() {
   return (
     <span

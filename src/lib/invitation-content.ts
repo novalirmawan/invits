@@ -1,11 +1,15 @@
 import type { Person, StoryItem } from "@/types/invitation";
 import { MAX_MUSIC_START } from "./custom-music";
+import { isPhotoPath } from "./photos";
 
 // Isi kolom "content" di tabel invitations. Pemilik undangan bisa menulis JSON
 // apa saja lewat API, jadi selalu baca lewat readContent().
 
 export type PersonContent = Required<Omit<Person, "photoUrl">>;
-export type StoryContent = Required<Omit<StoryItem, "id">>;
+export type StoryContent = Required<Omit<StoryItem, "id" | "photoUrl">> & {
+  /** Alamat file di penyimpanan. Kosong berarti tanpa foto */
+  photo: string;
+};
 
 export type InvitationContent = {
   bride: PersonContent;
@@ -109,8 +113,31 @@ export function readContent(value: unknown): InvitationContent {
         title: readText(story.title, contentLimits.storyTitle),
         date: readText(story.date, contentLimits.storyDate),
         text: readText(story.text, contentLimits.storyText),
+        photo: isPhotoPath(story.photo) ? story.photo : "",
       }))
-      .filter(({ title, date, text }) => title || date || text)
+      .filter(({ title, date, text, photo }) => title || date || text || photo)
       .slice(0, contentLimits.storyCount),
   };
+}
+
+/** Kesalahan yang harus diperbaiki pelanggan sebelum isian bisa disimpan. */
+export function findContentError(input: unknown): string | undefined {
+  const people = [
+    ["wanita", "bride"],
+    ["pria", "groom"],
+  ] as const;
+  for (const [label, key] of people) {
+    const { instagram } = asRecord(asRecord(input)[key]);
+    if (
+      typeof instagram === "string" &&
+      instagram.trim() &&
+      !parseInstagram(instagram)
+    ) {
+      return `Instagram mempelai ${label} belum benar. Contoh: nama.akun`;
+    }
+  }
+  const untitled = readContent(input).loveStory.findIndex(
+    ({ title }) => !title,
+  );
+  if (untitled !== -1) return `Isi judul untuk cerita ke-${untitled + 1}.`;
 }

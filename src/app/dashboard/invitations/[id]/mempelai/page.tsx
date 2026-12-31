@@ -23,6 +23,7 @@ export default async function ContentPage({
         Boleh diisi sebagian dulu, lalu dilanjutkan nanti.
       </PageIntro>
       <ContentForm
+        invitationId={id}
         action={updateContent.bind(null, id)}
         content={content}
         flow={flow}

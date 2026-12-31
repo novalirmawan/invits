@@ -18,11 +18,12 @@ import {
   parseAccountNumber,
 } from "@/lib/gift-input";
 import {
-  parseInstagram,
+  findContentError,
   readContent,
   readMusicStart,
 } from "@/lib/invitation-content";
 import { getMyInvitationSource } from "@/lib/invitations";
+import { removePhotoFiles } from "@/lib/photo-files";
 import { refreshInvitation } from "@/lib/refresh-invitation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -90,25 +91,12 @@ export async function updateContent(
   input: unknown,
 ): Promise<SaveState> {
   const user = await requireUser();
+  const contentError = findContentError(input);
+  if (contentError) return { error: contentError };
   const values = readContent(input);
-
-  const people = [
-    ["wanita", "bride"],
-    ["pria", "groom"],
-  ] as const;
-  for (const [label, key] of people) {
-    const typed = (
-      input as Record<string, { instagram?: unknown } | undefined>
-    )?.[key]?.instagram;
-    if (typeof typed === "string" && typed.trim() && !parseInstagram(typed)) {
-      return {
-        error: `Instagram mempelai ${label} belum benar. Contoh: nama.akun`,
-      };
-    }
-  }
-  const untitled = values.loveStory.findIndex(({ title }) => !title);
-  if (untitled !== -1) {
-    return { error: `Isi judul untuk cerita ke-${untitled + 1}.` };
+  for (const story of values.loveStory) {
+    // Hanya foto di folder undangan ini.
+    if (!story.photo.startsWith(`${id}/`)) story.photo = "";
   }
 
   const supabase = await createClient();
@@ -128,6 +116,15 @@ export async function updateContent(
     .eq("id", id)
     .eq("user_id", user.id);
   if (error) return { error: saveErrorMessage(error) };
+
+  // Foto yang diganti atau ceritanya dihapus tidak disimpan lagi.
+  const kept = new Set(values.loveStory.map(({ photo }) => photo));
+  await removePhotoFiles(
+    supabase,
+    readContent(current.data.content).loveStory.flatMap(({ photo }) =>
+      photo && !kept.has(photo) ? [photo] : [],
+    ),
+  );
 
   refreshInvitation(id);
   return { isSaved: true };

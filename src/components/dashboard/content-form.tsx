@@ -3,8 +3,10 @@
 import { cardClass, cardTitleClass } from "@/components/form-styles";
 import { startTransition, useState } from "react";
 import type { SaveState } from "@/app/dashboard/invitations/actions";
+import { uploadStoryPhoto } from "@/app/dashboard/invitations/photo-actions";
 import {
   contentLimits,
+  findContentError,
   type InvitationContent,
   type PersonContent,
   type StoryContent,
@@ -14,24 +16,86 @@ import { ItemButtons } from "./item-buttons";
 import type { StepFlow } from "@/lib/edit-steps";
 import { useSaveAction } from "./use-save-action";
 import { SaveBar } from "./save-bar";
+import { type NewPhoto, StoryPhotoField } from "./story-photo-field";
 import { TextField } from "./text-field";
+import { sendPhoto } from "./upload-photo";
 
 type Props = {
+  invitationId: string;
   action: (state: SaveState, content: InvitationContent) => Promise<SaveState>;
   content: InvitationContent;
   flow: StepFlow;
 };
 
 /** Kunci hanya untuk React, supaya isian tidak tertukar saat urutan berubah. */
-type KeyedStory = StoryContent & { key: string };
+type KeyedStory = StoryContent & { key: string; newPhoto?: NewPhoto };
 
-export function ContentForm({ action, content, flow }: Props) {
-  const [state, submit, isPending] = useSaveAction(action, flow);
+/**
+ * Penyimpanan tiap undangan punya batas jumlah file, dan foto lama baru
+ * dihapus setelah isian disimpan. Jadi foto baru dikirim bertahap.
+ */
+const PHOTOS_PER_SAVE = 5;
+
+export function ContentForm({ invitationId, action, content, flow }: Props) {
+  const [state, submit, isPending] = useSaveAction(saveWithPhotos, flow);
   const [isDirty, setIsDirty] = useState(false);
   const [draft, setDraft] = useState(content);
   const [stories, setStories] = useState<KeyedStory[]>(() =>
     content.loveStory.map((story, index) => ({ ...story, key: `${index}` })),
   );
+
+  async function saveWithPhotos(
+    previous: SaveState,
+    input: Omit<InvitationContent, "loveStory"> & { loveStory: KeyedStory[] },
+  ): Promise<SaveState> {
+    // Diperiksa sebelum mengunggah, supaya tidak ada foto yang terbuang.
+    const untitled = input.loveStory.findIndex(
+      ({ title, newPhoto }) => newPhoto && !title.trim(),
+    );
+    const error =
+      untitled === -1
+        ? findContentError(input)
+        : `Isi judul untuk cerita ke-${untitled + 1}.`;
+    if (error) return { error };
+
+    const loveStory = [...input.loveStory];
+    let result: SaveState;
+    do {
+      let sent = 0;
+      for (const [index, story] of loveStory.entries()) {
+        const { key, newPhoto } = story;
+        if (!newPhoto || sent === PHOTOS_PER_SAVE) continue;
+        const upload = await sendPhoto(newPhoto.file, (formData) =>
+          uploadStoryPhoto(invitationId, formData),
+        );
+        if (upload.error !== undefined) return { error: upload.error };
+        sent += 1;
+        loveStory[index] = {
+          ...story,
+          photo: upload.path,
+          newPhoto: undefined,
+        };
+        // Kalau simpan gagal, foto yang sudah terkirim tidak dikirim ulang.
+        setStories((current) =>
+          current.map((item) =>
+            item.key === key && item.newPhoto === newPhoto
+              ? { ...item, photo: upload.path, newPhoto: undefined }
+              : item,
+          ),
+        );
+      }
+      result = await action(previous, {
+        ...input,
+        loveStory: loveStory.map(({ title, date, text, photo }) => ({
+          title,
+          date,
+          text,
+          photo,
+        })),
+      });
+    } while (result.isSaved && loveStory.some(({ newPhoto }) => newPhoto));
+    return result;
+  }
 
   function change(values: Partial<InvitationContent>) {
     setDraft((current) => ({ ...current, ...values }));
@@ -43,12 +107,14 @@ export function ContentForm({ action, content, flow }: Props) {
     setIsDirty(true);
   }
 
-  function changeStory(key: string, values: Partial<StoryContent>) {
-    changeStories(
-      stories.map((story) =>
+  function changeStory(key: string, values: Partial<KeyedStory>) {
+    // Dari isi terbaru, karena foto selesai disiapkan beberapa saat kemudian.
+    setStories((current) =>
+      current.map((story) =>
         story.key === key ? { ...story, ...values } : story,
       ),
     );
+    setIsDirty(true);
   }
 
   function moveStoryUp(index: number) {
@@ -62,12 +128,7 @@ export function ContentForm({ action, content, flow }: Props) {
       onSubmit={(event) => {
         event.preventDefault();
         setIsDirty(false);
-        const loveStory = stories.map(({ title, date, text }) => ({
-          title,
-          date,
-          text,
-        }));
-        startTransition(() => submit({ ...draft, loveStory }));
+        startTransition(() => submit({ ...draft, loveStory: stories }));
       }}
       className="mt-6 max-w-2xl space-y-5"
     >
@@ -111,6 +172,15 @@ export function ContentForm({ action, content, flow }: Props) {
           {stories.map((story, index) => (
             <li key={story.key} className="space-y-5 py-6">
               <h3 className="font-semibold">Cerita {index + 1}</h3>
+              <StoryPhotoField
+                storyName={`cerita ${index + 1}`}
+                savedPath={story.photo}
+                newPhoto={story.newPhoto}
+                onPick={(newPhoto) => changeStory(story.key, { newPhoto })}
+                onRemove={() =>
+                  changeStory(story.key, { photo: "", newPhoto: undefined })
+                }
+              />
               <TextField
                 label="Judul"
                 placeholder="Pertama bertemu"
@@ -147,7 +217,13 @@ export function ContentForm({ action, content, flow }: Props) {
             onClick={() =>
               changeStories([
                 ...stories,
-                { key: crypto.randomUUID(), title: "", date: "", text: "" },
+                {
+                  key: crypto.randomUUID(),
+                  title: "",
+                  date: "",
+                  text: "",
+                  photo: "",
+                },
               ])
             }
           >

@@ -10,6 +10,7 @@ import {
   MAX_PHOTO_BYTES,
   type PhotoSlot,
 } from "@/lib/photos";
+import { removePhotoFiles } from "@/lib/photo-files";
 import { refreshInvitation } from "@/lib/refresh-invitation";
 import { createClient } from "@/lib/supabase/server";
 import type { SaveState } from "./actions";
@@ -62,12 +63,6 @@ async function uploadFile(
   return { path };
 }
 
-/** Kegagalan di sini hanya menyisakan file, jadi tidak mengganggu pelanggan. */
-async function removeFile(supabase: SupabaseClient, path: string) {
-  const { error } = await supabase.storage.from("photos").remove([path]);
-  if (error) console.error("File foto gagal dihapus:", error.message);
-}
-
 type PhotoResult = { path: string; error?: undefined } | { error: string };
 
 /** Pasang atau ganti foto sampul dan foto mempelai. */
@@ -86,11 +81,21 @@ export async function uploadPhoto(
 
   const { error } = await setSlot(supabase, id, column, upload.path);
   if (error) {
-    await removeFile(supabase, upload.path);
+    await removePhotoFiles(supabase, [upload.path]);
     return uploadFailed;
   }
   refreshInvitation(id);
   return { path: upload.path };
+}
+
+/** Unggah foto cerita. Dipasang oleh updateContent() saat isian disimpan. */
+export async function uploadStoryPhoto(
+  id: string,
+  formData: FormData,
+): Promise<PhotoResult> {
+  await requireUser();
+  if (!(await getMyInvitation(id))) return notFound;
+  return uploadFile(await createClient(), id, formData);
 }
 
 export async function removePhoto(
@@ -128,7 +133,7 @@ async function setSlot(
   if (result.error) {
     console.error("Foto gagal dipasang:", result.error.message);
   } else if (previous.data.path) {
-    await removeFile(supabase, previous.data.path);
+    await removePhotoFiles(supabase, [previous.data.path]);
   }
   return result;
 }
@@ -165,7 +170,7 @@ export async function addGalleryPhoto(
     .select("id, path:image_path, caption")
     .single();
   if (error) {
-    await removeFile(supabase, upload.path);
+    await removePhotoFiles(supabase, [upload.path]);
     if (error.message.includes("Galeri sudah berisi")) return galleryFull;
     console.error("Foto galeri gagal disimpan:", error.code, error.message);
     return uploadFailed;
@@ -189,7 +194,10 @@ export async function removeGalleryPhoto(
     .eq("id", photoId)
     .select("image_path");
   if (error) return { error: "Foto gagal dihapus. Silakan coba lagi." };
-  for (const { image_path } of data) await removeFile(supabase, image_path);
+  await removePhotoFiles(
+    supabase,
+    data.map(({ image_path }) => image_path),
+  );
   refreshInvitation(id);
   return {};
 }

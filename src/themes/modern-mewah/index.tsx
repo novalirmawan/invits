@@ -225,7 +225,27 @@ export function ModernMewah({
               {loveStory.map((item, index) => (
                 <li key={item.id}>
                   <GoldLine className="mb-6" />
-                  <div data-muncul="naik" style={delay((index % 3) * 150)}>
+                  {item.photoUrl && (
+                    <div data-muncul="tirai">
+                      <div className="relative overflow-hidden">
+                        <Image
+                          src={item.photoUrl}
+                          alt={`Foto ${item.title}`}
+                          width={600}
+                          height={750}
+                          sizes="(min-width: 768px) 360px, 100vw"
+                          className="aspect-4/5 w-full object-cover"
+                        />
+                        {/* Judul ditulis menumpang di kaki foto. */}
+                        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-mewah-obsidian to-transparent" />
+                      </div>
+                    </div>
+                  )}
+                  <div
+                    data-muncul="naik"
+                    style={delay((index % 3) * 150)}
+                    className={item.photoUrl ? "relative -mt-10" : ""}
+                  >
                     {item.date && (
                       <p className="text-mewah-emas">{item.date}</p>
                     )}
