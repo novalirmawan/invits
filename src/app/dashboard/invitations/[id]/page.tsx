@@ -12,6 +12,7 @@ import {
   getCatalog,
   getMyCustomMusic,
   getMyInvitation,
+  getMyMusicStart,
 } from "@/lib/invitations";
 import { getLiveStatus } from "@/lib/invitation-status";
 import { getDemoThemeId } from "@/lib/theme-demo";
@@ -29,9 +30,10 @@ export default async function BasicsPage({
   const [{ id }, { baru, alamat }] = await Promise.all([params, searchParams]);
   const invitation = await getMyInvitation(id);
   if (!invitation) notFound();
-  const [catalog, customMusic, demoThemeId] = await Promise.all([
+  const [catalog, customMusic, musicStart, demoThemeId] = await Promise.all([
     getCatalog(invitation),
     getMyCustomMusic(id),
+    getMyMusicStart(id),
     getDemoThemeId(id),
   ]);
 
@@ -56,6 +58,7 @@ export default async function BasicsPage({
         action={updateBasics.bind(null, invitation.id)}
         invitation={invitation}
         customMusic={customMusic}
+        musicStart={musicStart}
         isDemo={demoThemeId !== null}
         {...catalog}
       />

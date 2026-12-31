@@ -4,7 +4,7 @@ import { cache } from "react";
 import type { Invitation, Music } from "@/types/invitation";
 import { buildInvitation } from "./build-invitation";
 import { resolveTrackUrl } from "./custom-music";
-import { readContent } from "./invitation-content";
+import { readContent, readMusicStart } from "./invitation-content";
 import {
   type CustomMusicRow,
   type EventRow,
@@ -26,16 +26,17 @@ export type PublicRow = InvitationPhotos &
   };
 
 export function toInvitation(row: PublicRow): Invitation {
+  const music =
+    toCustomMusic(row) ??
+    (row.music && { ...row.music, url: resolveTrackUrl(row.music.url) });
   return buildInvitation({
     content: readContent(row.content),
     events: row.events.map(toEventInput),
     photos: row,
     gifts: row.gifts.map(toGiftInput),
-    music:
-      toCustomMusic(row) ??
-      (row.music
-        ? { ...row.music, url: resolveTrackUrl(row.music.url) }
-        : undefined),
+    music: music
+      ? { ...music, startAt: readMusicStart(row.content) }
+      : undefined,
   });
 }
 

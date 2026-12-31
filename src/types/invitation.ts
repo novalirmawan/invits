@@ -62,6 +62,8 @@ export type GiftAccount =
 export type Music = {
   title: string;
   url: string;
+  /** Detik tempat lagu mulai diputar dan diulang. Kosong berarti dari awal */
+  startAt?: number;
 };
 
 export type Invitation = {

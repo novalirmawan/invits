@@ -21,6 +21,7 @@ import { forgetForm, rememberTyped, useThemePick } from "@/lib/form-memory";
 import { SLUG_MAX_LENGTH, SLUG_MIN_LENGTH, toSlug } from "@/lib/slug";
 import type { Music } from "@/types/invitation";
 import { MusicPreview } from "./music-preview";
+import { MusicStart } from "./music-start";
 import { MusicUpload } from "./music-upload";
 import { SaveBar } from "./save-bar";
 
@@ -38,6 +39,8 @@ type Props = {
   createLabel?: string;
   /** Lagu unggahan sendiri yang sedang dipakai */
   customMusic?: Music;
+  /** Detik mulai lagu yang tersimpan */
+  musicStart?: number;
   /** Isi demo tema: nama, alamat, dan temanya tetap */
   isDemo?: boolean;
 };
@@ -59,6 +62,7 @@ export function BasicsForm({
   initialThemeId,
   createLabel = "Buat Undangan",
   customMusic,
+  musicStart = 0,
   isDemo = false,
 }: Props) {
   const [state, formAction, isPending] = useActionState(action, {});
@@ -115,6 +119,8 @@ export function BasicsForm({
     musicId === CUSTOM_MUSIC_ID
       ? customMusic
       : music.find(({ id }) => id === musicId);
+  // Titik mulai yang tersimpan hanya cocok untuk lagu yang tersimpan juga.
+  const savedMusicId = customMusic ? CUSTOM_MUSIC_ID : invitation?.musicId;
   const isLinkShared =
     invitation && invitation.status !== "draft" && slug !== invitation.slug;
 
@@ -274,9 +280,20 @@ export function BasicsForm({
             </option>
           ))}
         </select>
-        {track && (
-          <MusicPreview key={track.url} title={track.title} url={track.url} />
-        )}
+        {track &&
+          (invitation ? (
+            <MusicStart
+              key={track.url}
+              music={{
+                title: track.title,
+                url: track.url,
+                startAt: musicId === savedMusicId ? musicStart : 0,
+              }}
+              onPick={() => setIsDirty(true)}
+            />
+          ) : (
+            <MusicPreview key={track.url} title={track.title} url={track.url} />
+          ))}
         {customMusic && musicId !== CUSTOM_MUSIC_ID && (
           <p role="status" className="mt-2 text-sm text-red-800">
             Lagu unggahan Anda akan dihapus saat perubahan ini disimpan.
@@ -290,7 +307,8 @@ export function BasicsForm({
           />
         ) : (
           <p className="mt-1.5 text-sm text-invits-redup">
-            Lagu sendiri bisa diunggah setelah undangan dibuat.
+            Setelah undangan dibuat, Anda bisa mengunggah lagu sendiri dan
+            memilih lagunya mulai dari bagian mana.
           </p>
         )}
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
+import type { Music } from "@/types/invitation";
 import { useBackgroundMusic } from "./use-background-music";
 import { useScrollReveal } from "./use-scroll-reveal";
 
@@ -11,7 +12,7 @@ type Props = {
   /** Cara sampul menghilang. Bawaannya bergeser ke atas. */
   coverOpenClassName?: string;
   buttonClassName: string;
-  musicUrl?: string;
+  music?: Music;
   musicButtonClassName: string;
 };
 
@@ -22,11 +23,11 @@ export function OpeningGate({
   coverClassName,
   coverOpenClassName = "-translate-y-full duration-1000",
   buttonClassName,
-  musicUrl,
+  music: track,
   musicButtonClassName,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
-  const music = useBackgroundMusic();
+  const music = useBackgroundMusic(track);
   const contentRef = useRef<HTMLElement>(null);
   useScrollReveal(contentRef, isOpen);
 
@@ -65,9 +66,9 @@ export function OpeningGate({
       >
         {children}
       </main>
-      {musicUrl && (
+      {track && (
         <>
-          <audio {...music.audioProps} src={musicUrl} loop preload="none" />
+          <audio {...music.audioProps} />
           {isOpen && (
             <button
               type="button"

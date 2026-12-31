@@ -77,7 +77,7 @@ export function FloralGarden({
         coverClassName="bg-taman-kertas"
         coverOpenClassName="opacity-0 duration-1000"
         buttonClassName={`${buttonClass} sampul-masuk tombol-buka z-10 mb-[min(3rem,5svh)] [--tunda:900ms]`}
-        musicUrl={invitation.music?.url}
+        music={invitation.music}
         musicButtonClassName="border border-taman-emas bg-taman-kertas text-taman-bata focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-taman-bata"
         cover={
           <>

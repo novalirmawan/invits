@@ -17,17 +17,17 @@ import type { SaveState } from "./actions";
 const notFound = { error: "Undangan tidak ditemukan." };
 const failed = { error: "Lagu gagal disimpan. Silakan coba lagi." };
 
-async function getCurrentPath(
+async function getCurrent(
   supabase: Awaited<ReturnType<typeof createClient>>,
   id: string,
-): Promise<string | null> {
+): Promise<{ path: string | null; content: Record<string, unknown> }> {
   const { data, error } = await supabase
     .from("invitations")
-    .select("custom_music_path")
+    .select("path:custom_music_path, content")
     .eq("id", id)
     .single();
   if (error) throw new Error(`Musik gagal dibaca: ${error.message}`);
-  return data.custom_music_path;
+  return data;
 }
 
 /**
@@ -46,11 +46,11 @@ export async function startMusicUpload(
   const bucket = supabase.storage.from("music");
 
   // Bersihkan sisa unggahan yang dulu terputus di tengah jalan.
-  const current = await getCurrentPath(supabase, id);
+  const current = await getCurrent(supabase, id);
   const { data: files } = await bucket.list(id);
   const leftovers = (files ?? [])
     .map(({ name }) => `${id}/${name}`)
-    .filter((path) => path !== current);
+    .filter((path) => path !== current.path);
   if (leftovers.length > 0) await bucket.remove(leftovers);
 
   const path = `${id}/${crypto.randomUUID()}.${format}`;
@@ -88,7 +88,7 @@ export async function finishMusicUpload(
     return { error: "File ini bukan lagu MP3 atau M4A." };
   }
 
-  const previous = await getCurrentPath(supabase, id);
+  const { path: previous, content } = await getCurrent(supabase, id);
   const title =
     String(input.title)
       .trim()
@@ -101,6 +101,8 @@ export async function finishMusicUpload(
       music_id: null,
       custom_music_path: path,
       custom_music_title: title,
+      // Titik mulai lagu sebelumnya tidak cocok lagi.
+      content: { ...content, musicStart: 0 },
     })
     .eq("id", id);
   if (error) {

@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
+import type { Music } from "@/types/invitation";
 
 /** Musik latar yang berhenti saat tamu pindah aplikasi, tab, atau halaman. */
-export function useBackgroundMusic() {
+export function useBackgroundMusic(music: Music | undefined) {
   const audioRef = useRef<HTMLAudioElement>(null);
   /** Pilihan tamu, terpisah dari jeda otomatis saat halaman tersembunyi. */
   const isWanted = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const startAt = music?.startAt ?? 0;
 
   function play() {
     isWanted.current = true;
@@ -20,6 +22,13 @@ export function useBackgroundMusic() {
       isWanted.current = false;
       audioRef.current?.pause();
     }
+  }
+
+  function goToStart() {
+    const audio = audioRef.current;
+    if (!audio || !startAt) return;
+    // Lagu yang ternyata lebih pendek diputar dari awal.
+    audio.currentTime = startAt < audio.duration - 1 ? startAt : 0;
   }
 
   useEffect(() => {
@@ -47,6 +56,17 @@ export function useBackgroundMusic() {
   return {
     audioProps: {
       ref: audioRef,
+      // "#t=" membuat browser langsung mengunduh dari bagian itu.
+      src: startAt ? `${music?.url}#t=${startAt}` : music?.url,
+      preload: "none",
+      // Bawaan browser selalu mengulang dari detik 0, jadi lagu yang punya
+      // titik mulai diulang sendiri di onEnded.
+      loop: !startAt,
+      onLoadedMetadata: goToStart,
+      onEnded: () => {
+        goToStart();
+        if (isWanted.current && !document.hidden) play();
+      },
       onPlay: () => setIsPlaying(true),
       onPause: () => setIsPlaying(false),
     },

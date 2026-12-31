@@ -1,4 +1,5 @@
 import type { Person, StoryItem } from "@/types/invitation";
+import { MAX_MUSIC_START } from "./custom-music";
 
 // Isi kolom "content" di tabel invitations. Pemilik undangan bisa menulis JSON
 // apa saja lewat API, jadi selalu baca lewat readContent().
@@ -73,6 +74,17 @@ function readPerson(value: unknown): PersonContent {
         readText(person.instagram, contentLimits.instagramInput),
       ) ?? "",
   };
+}
+
+/**
+ * Detik mulai lagu. Terpisah dari readContent(), karena disimpan lewat halaman
+ * Info dasar dan tidak boleh tertimpa halaman Mempelai.
+ */
+export function readMusicStart(value: unknown): number {
+  const start = Number(asRecord(value).musicStart);
+  return Number.isInteger(start) && start > 0 && start <= MAX_MUSIC_START
+    ? start
+    : 0;
 }
 
 export function readContent(value: unknown): InvitationContent {

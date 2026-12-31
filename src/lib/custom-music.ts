@@ -4,6 +4,9 @@ import { supabaseUrl } from "./supabase/config";
 export const MAX_MUSIC_BYTES = 10 * 1024 * 1024;
 export const MAX_MUSIC_TITLE_LENGTH = 100;
 
+/** Titik mulai lagu paling jauh, dalam detik (99:59) */
+export const MAX_MUSIC_START = 99 * 60 + 59;
+
 /** Nilai pilihan musik untuk lagu unggahan sendiri. */
 export const CUSTOM_MUSIC_ID = "custom";
 

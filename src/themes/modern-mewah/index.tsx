@@ -103,7 +103,7 @@ export function ModernMewah({
       <OpeningGate
         coverClassName="bg-mewah-obsidian"
         buttonClassName={`${buttonClass} tombol-kilau tombol-buka mx-5 mb-8 w-[calc(100%-2.5rem)] max-w-md md:mb-12`}
-        musicUrl={invitation.music?.url}
+        music={invitation.music}
         musicButtonClassName={`border border-mewah-emas/60 bg-mewah-charcoal text-mewah-emas ${focusClass}`}
         cover={
           <>

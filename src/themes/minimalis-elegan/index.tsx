@@ -98,7 +98,7 @@ export function MinimalisElegan({
         coverClassName="bg-minimalis-gading"
         coverOpenClassName="opacity-0 duration-700"
         buttonClassName={`${buttonClass} sampul-masuk tombol-buka mb-10 [--tunda:700ms]`}
-        musicUrl={invitation.music?.url}
+        music={invitation.music}
         musicButtonClassName="border border-minimalis-daun bg-minimalis-gading text-minimalis-sage focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-minimalis-sage"
         cover={
           <>

@@ -97,7 +97,7 @@ export function TradisionalSunda({
         coverClassName="bg-sunda-kertas"
         coverOpenClassName="opacity-0 duration-1000"
         buttonClassName={`${buttonClass} sampul-masuk tombol-buka z-10 mb-[min(7rem,14svh)] pendek:max-lg:mb-[4svh] [--tunda:900ms] lg:-mt-[9svh] lg:mb-[26svh] lg:ml-[calc(min(62svh,34rem)*0.75+5rem)]`}
-        musicUrl={invitation.music?.url}
+        music={invitation.music}
         musicButtonClassName="border border-sunda-emas bg-sunda-kertas text-sunda-jati focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sunda-jati"
         cover={
           <>

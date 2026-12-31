@@ -186,3 +186,8 @@ Berjalan di jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang d
   - Foto, acara, dan musik yang dikosongkan memakai contoh bawaan (`completeDemo()` di `src/lib/theme-demo.ts`).
   - Setiap aksi yang mengubah isi undangan wajib memanggil `refreshInvitation()`, supaya halaman demonya ikut diperbarui.
 - [x] **E2: Gambar halaman depan.** Kartu tema, dua HP di bagian atas, laptop, dan gambar link dibagikan memakai foto sampul demo tiap tema. Semuanya tangkapan layar (`public/landing/tema-*.webp`, `bagikan.jpg`), jadi perlu diperbarui lagi kalau nama, tanggal, atau foto sampul demo diganti.
+
+## Mulai lagu dari menit dan detik tertentu
+- [x] **"Mulai lagu dari" di Info dasar**, untuk musik bawaan dan lagu unggahan, di semua tema dan di editor demo. Tidak perlu SQL.
+  - Disimpan sebagai detik di `content.musicStart` dan dibaca lewat `readMusicStart()`, terpisah dari isian Mempelai supaya tidak saling menimpa.
+  - Lagu diulang dari titik itu, kembali ke 0:00 saat lagunya diganti, dan paling lambat 10 detik sebelum lagu habis.

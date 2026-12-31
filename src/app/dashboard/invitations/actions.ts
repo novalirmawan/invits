@@ -17,7 +17,11 @@ import {
   isGiftType,
   parseAccountNumber,
 } from "@/lib/gift-input";
-import { parseInstagram, readContent } from "@/lib/invitation-content";
+import {
+  parseInstagram,
+  readContent,
+  readMusicStart,
+} from "@/lib/invitation-content";
 import { getMyInvitationSource } from "@/lib/invitations";
 import { refreshInvitation } from "@/lib/refresh-invitation";
 import { createClient } from "@/lib/supabase/server";
@@ -36,7 +40,7 @@ export async function updateBasics(
   const supabase = await createClient();
   const previous = await supabase
     .from("invitations")
-    .select("path:custom_music_path")
+    .select("path:custom_music_path, content")
     .eq("id", id)
     .eq("user_id", user.id)
     .maybeSingle();
@@ -46,12 +50,23 @@ export async function updateBasics(
   // Lagu sendiri dipasang lewat music-actions.ts, jadi di sini dibiarkan.
   const { music_id, ...others } = values;
   const keepsCustomMusic = music_id === CUSTOM_MUSIC_ID;
+  const content = {
+    ...previous.data.content,
+    musicStart: music_id
+      ? readMusicStart({ musicStart: formData.get("musicStart") })
+      : 0,
+  };
   const { error } = await supabase
     .from("invitations")
     .update(
       keepsCustomMusic
-        ? others
-        : { ...values, custom_music_path: null, custom_music_title: null },
+        ? { ...others, content }
+        : {
+            ...values,
+            content,
+            custom_music_path: null,
+            custom_music_title: null,
+          },
     )
     .eq("id", id)
     .eq("user_id", user.id);

@@ -39,7 +39,7 @@ Prinsip SaaS pemula: **rilis versi sederhana yang benar-benar berfungsi penuh du
 - **Daftar / Masuk / Keluar / Lupa Password** (email + password, bisa ditambah Google Login). Email akun dikirim lewat layanan SMTP sendiri, karena email bawaan Supabase hanya untuk anggota tim proyek.
 - **Formulir Bertahap (*Wizard*):** daripada 1 halaman panjang yang bikin pusing, isi data dibagi per langkah:
   1. Info Dasar & Link Undangan (`slug` unik)
-  2. Pilih Tema & Musik (musik bawaan atau unggah lagu sendiri)
+  2. Pilih Tema & Musik (musik bawaan atau unggah lagu sendiri, dan lagunya mulai dari menit/detik ke berapa)
   3. Data Mempelai
   4. Jadwal Acara & Maps
   5. Galeri & Amplop Digital
@@ -130,7 +130,7 @@ erDiagram
    - Halaman publik `/[slug]` hanya menampilkan undangan berstatus `published` yang belum melewati `expires_at` (bukan `draft`/`suspended`/`expired`) dan **tidak pernah** membocorkan daftar tamu pribadi atau email pemilik.
 3. **Batas Unggahan & Anti-Spam:**
    - Foto dibatasi JPG/PNG/WebP, maks. 2 MB per file (lebih baik dikompres otomatis di browser sebelum unggah).
-   - Lagu unggahan pelanggan dibatasi MP3/M4A, maks. 10 MB, dan 1 lagu per undangan. Pelanggan wajib menyatakan berhak memakai lagunya, dan waktunya dicatat. Nanti hanya untuk pengguna berbayar.
+   - Lagu unggahan pelanggan dibatasi MP3/M4A, maks. 10 MB, dan 1 lagu per undangan. Pelanggan wajib menyatakan berhak memakai lagunya, dan waktunya dicatat. Nanti hanya untuk pengguna berbayar. Titik mulai lagu (menit/detik) bisa dipilih untuk musik bawaan maupun unggahan, dan lagu diulang dari titik itu.
    - File lagu dan foto lama dihapus saat diganti.
    - Pelanggan bisa menghapus undangannya sendiri dengan mengetik alamatnya. Semua isi, foto, dan lagunya ikut terhapus.
    - Formulir RSVP & ucapan diberi batas panjang teks dan jeda kirim sederhana (*rate limit*) untuk mencegah spam. Batas ini diperiksa di server.

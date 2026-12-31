@@ -5,7 +5,11 @@ import { resolveTrackUrl } from "./custom-music";
 import type { EventInput } from "./event-input";
 import type { GiftInput } from "./gift-input";
 import type { Guest } from "./guest-input";
-import { type InvitationContent, readContent } from "./invitation-content";
+import {
+  type InvitationContent,
+  readContent,
+  readMusicStart,
+} from "./invitation-content";
 import {
   type CustomMusicRow,
   type EventRow,
@@ -270,13 +274,24 @@ export async function getMyInvitationSource(id: string) {
   ]);
   if (!row || !events || !photos || !gifts) return null;
   const music = toCustomMusic(row) ?? (await getMusic(row.music_id));
-  return { content: readContent(row.content), events, photos, gifts, music };
+  return {
+    content: readContent(row.content),
+    events,
+    photos,
+    gifts,
+    music: music && { ...music, startAt: readMusicStart(row.content) },
+  };
 }
 
 /** Lagu unggahan sendiri, kalau undangannya memakai itu. */
 export async function getMyCustomMusic(id: string): Promise<Music | undefined> {
   const row = await getMyRow(id);
   return row ? toCustomMusic(row) : undefined;
+}
+
+/** Detik mulai lagu yang sedang dipakai */
+export async function getMyMusicStart(id: string): Promise<number> {
+  return readMusicStart((await getMyRow(id))?.content);
 }
 
 async function getMusic(id: string | null): Promise<Music | undefined> {
