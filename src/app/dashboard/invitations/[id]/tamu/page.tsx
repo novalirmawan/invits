@@ -14,6 +14,7 @@ import {
   getMyInvitationContent,
 } from "@/lib/invitations";
 import { getSiteUrl } from "@/lib/site-url";
+import { getDemoThemeId } from "@/lib/theme-demo";
 import { PageIntro } from "@/components/dashboard/page-intro";
 
 export const metadata: Metadata = { title: "Tamu | Invits" };
@@ -24,15 +25,16 @@ export default async function GuestsPage({
   params,
 }: PageProps<"/dashboard/invitations/[id]/tamu">) {
   const { id } = await params;
-  const [invitation, content, guests, savedMessage, siteUrl] =
+  const [invitation, content, guests, savedMessage, siteUrl, demoThemeId] =
     await Promise.all([
       getMyInvitation(id),
       getMyInvitationContent(id),
       getMyGuests(id),
       getMyGuestMessage(id),
       getSiteUrl(),
+      getDemoThemeId(id),
     ]);
-  if (!invitation || !content || !guests) notFound();
+  if (!invitation || !content || !guests || demoThemeId) notFound();
 
   const usedGroups = [
     ...new Set(guests.map(({ group }) => group).filter(Boolean)),

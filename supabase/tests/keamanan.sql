@@ -374,6 +374,11 @@ select uji.baris('admin mengunggah musik bawaan', 1, $$insert into storage.objec
 select uji.ditolak('admin mengunggah dengan nama lain', $$insert into storage.objects (bucket_id, name) values ('music', 'bawaan/lagu.mp3')$$);
 select uji.baris('admin memilih musik demo', 1, 'select public.admin_set_demo_track((select id from public.music_tracks where is_active limit 1))');
 select uji.baris('musik demo hanya satu', 1, 'select 1 from public.music_tracks where is_demo');
+select uji.baris('admin membuka demo tema', 1, $$select public.admin_open_demo('minimalis-elegan', '{"title":"Demo","content":{"bride":{"nickname":"Contoh"}},"events":[{"name":"Akad","starts_at":"2027-09-11T02:00Z","time_zone":"Asia/Jakarta","venue":"","address":"","is_main":true,"sort_order":0}],"gifts":[]}')$$);
+select uji.baris('membuka lagi tidak membuat demo kedua', 1, $$select 1 from public.theme_demos where invitation_id = public.admin_open_demo('minimalis-elegan', '{}')$$);
+select uji.baris('demo tidak ikut daftar undangan admin', 0, $$select * from public.admin_list_invitations() where title = 'Demo'$$);
+select uji.baris('pengunjung melihat isi demo', 1, $$select 1 where public.get_theme_demo('minimalis-elegan') #>> '{content,bride,nickname}' = 'Contoh'$$);
+select uji.baris('tema tanpa demo sendiri', 1, $$select 1 where public.get_theme_demo('modern-mewah') is null$$);
 select uji.baris('admin melihat semua pengguna', 3, 'select * from public.admin_list_users()');
 select uji.baris('admin mencari pengguna', 1, $$select * from public.admin_list_users('ADMIN@contoh')$$);
 update public.themes set is_active = false;

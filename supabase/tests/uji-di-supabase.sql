@@ -94,7 +94,11 @@ begin
         (56, 'A', 'Akun A menghapus tema', '0', 'delete from public.themes'),
         (57, 'A', 'Akun A mengunggah file musik bawaan', 'ditolak', 'insert into storage.objects (bucket_id, name) values (''music'', ''bawaan/'' || gen_random_uuid() || ''.mp3'')'),
         (58, '-', 'Tanpa akun: membuka daftar pengguna', 'ditolak', 'select * from public.admin_list_users()'),
-        (59, 'A', 'Akun A memilih musik demo', 'ditolak', 'select public.admin_set_demo_track(gen_random_uuid())')
+        (59, 'A', 'Akun A memilih musik demo', 'ditolak', 'select public.admin_set_demo_track(gen_random_uuid())'),
+        (60, 'A', 'Akun A membuka editor demo tema', 'ditolak', 'select public.admin_open_demo(''minimalis-elegan'', ''{}'')'),
+        (61, 'A', 'Akun A mengganti demo tema', 'ditolak', 'insert into public.theme_demos (theme_id, invitation_id) values (''modern-mewah'', $1)'),
+        (62, 'A', 'Akun A membaca daftar demo tema', '0', 'select 1 from public.theme_demos'),
+        (63, '-', 'Tanpa akun: membuka editor demo tema', 'ditolak', 'select public.admin_open_demo(''minimalis-elegan'', ''{}'')')
       ) as daftar (nomor, pelaku, nama, harapan, perintah)
       order by nomor
     loop

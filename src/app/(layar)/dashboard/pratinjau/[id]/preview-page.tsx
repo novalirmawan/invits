@@ -5,6 +5,7 @@ import { InvitationLoader } from "@/components/brand/logo-loader";
 import { buildInvitation } from "@/lib/build-invitation";
 import { parseGuestName } from "@/lib/guest-name";
 import { getMyInvitationSource } from "@/lib/invitations";
+import { completeDemo, getDemoThemeId } from "@/lib/theme-demo";
 import type { ThemeProps } from "@/themes/types";
 
 export const previewMetadata: Metadata = { title: "Pratinjau | Invits" };
@@ -27,11 +28,15 @@ export function PreviewPage(props: Props) {
 
 async function Preview({ Theme, params, searchParams }: Props) {
   const { id } = await params;
-  const source = await getMyInvitationSource(id);
+  const [source, demoThemeId] = await Promise.all([
+    getMyInvitationSource(id),
+    getDemoThemeId(id),
+  ]);
   if (!source) notFound();
+  const invitation = buildInvitation(source);
   return (
     <Theme
-      invitation={buildInvitation(source)}
+      invitation={demoThemeId ? await completeDemo(invitation) : invitation}
       calendarPath={`/dashboard/invitations/${id}/kalender`}
       rsvp={{ mode: "preview", wishes: [], next: null }}
       guestName={searchParams.then(({ to }) => parseGuestName(to))}

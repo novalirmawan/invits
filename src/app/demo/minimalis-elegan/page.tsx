@@ -1,9 +1,10 @@
 import { MinimalisElegan } from "@/themes/minimalis-elegan";
 import { DemoPage, demoMetadata } from "../demo-page";
 
+const slug = "minimalis-elegan";
 const name = "Minimalis Elegan";
 
-export const metadata = demoMetadata(name);
+export const generateMetadata = demoMetadata(slug, name);
 
 export default function Page({
   searchParams,
@@ -11,7 +12,7 @@ export default function Page({
   return (
     <DemoPage
       Theme={MinimalisElegan}
-      slug="minimalis-elegan"
+      slug={slug}
       name={name}
       searchParams={searchParams}
     />

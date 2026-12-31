@@ -1,9 +1,10 @@
 import { FloralGarden } from "@/themes/floral-garden";
 import { DemoPage, demoMetadata } from "../demo-page";
 
+const slug = "floral-garden";
 const name = "Floral Garden";
 
-export const metadata = demoMetadata(name);
+export const generateMetadata = demoMetadata(slug, name);
 
 export default function Page({
   searchParams,
@@ -11,7 +12,7 @@ export default function Page({
   return (
     <DemoPage
       Theme={FloralGarden}
-      slug="floral-garden"
+      slug={slug}
       name={name}
       searchParams={searchParams}
     />

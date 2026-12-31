@@ -35,10 +35,15 @@ const shareSteps: Step[] = [
   { path: "/rsvp", label: "RSVP", Icon: MailCheck },
 ];
 
-type Props = { invitationId: string; progress: EditProgress };
+type Props = {
+  invitationId: string;
+  progress: EditProgress;
+  /** Isi demo tema: tanpa menu terbitkan, tamu, dan RSVP */
+  isDemo: boolean;
+};
 
 /** Di HP berupa tombol yang membuka semua menu, di layar lebar selalu tampil. */
-export function StepNav({ invitationId, progress }: Props) {
+export function StepNav({ invitationId, progress, isDemo }: Props) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -137,12 +142,16 @@ export function StepNav({ invitationId, progress }: Props) {
         }`}
       >
         <p className="flex flex-wrap items-baseline justify-between gap-x-3 px-1 text-sm text-invits-redup">
-          <span className="font-semibold text-invits-arang">Isi undangan</span>
+          <span className="font-semibold text-invits-arang">
+            {isDemo ? "Isi demo" : "Isi undangan"}
+          </span>
           {doneCount} dari {contentSteps.length} terisi
         </p>
         {renderSteps(contentSteps, true)}
-        <p className="mt-4 px-1 text-sm font-semibold">Terbitkan dan tamu</p>
-        {renderSteps(shareSteps)}
+        <p className="mt-4 px-1 text-sm font-semibold">
+          {isDemo ? "Lihat hasil" : "Terbitkan dan tamu"}
+        </p>
+        {renderSteps(isDemo ? shareSteps.slice(0, 1) : shareSteps)}
       </div>
     </nav>
   );

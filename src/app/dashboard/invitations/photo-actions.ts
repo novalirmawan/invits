@@ -1,7 +1,6 @@
 "use server";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/current-user";
 import { getMyInvitation } from "@/lib/invitations";
 import {
@@ -11,6 +10,7 @@ import {
   MAX_PHOTO_BYTES,
   type PhotoSlot,
 } from "@/lib/photos";
+import { refreshInvitation } from "@/lib/refresh-invitation";
 import { createClient } from "@/lib/supabase/server";
 import type { SaveState } from "./actions";
 
@@ -29,10 +29,6 @@ const galleryFull = {
   error: `Galeri sudah berisi ${MAX_GALLERY_PHOTOS} foto.`,
 };
 const uploadFailed = { error: "Foto gagal disimpan. Silakan coba lagi." };
-
-function refresh() {
-  revalidatePath("/dashboard", "layout");
-}
 
 type Upload = { path: string; error?: undefined } | { error: string };
 
@@ -93,7 +89,7 @@ export async function uploadPhoto(
     await removeFile(supabase, upload.path);
     return uploadFailed;
   }
-  refresh();
+  refreshInvitation(id);
   return { path: upload.path };
 }
 
@@ -107,7 +103,7 @@ export async function removePhoto(
 
   const { error } = await setSlot(await createClient(), id, column, null);
   if (error) return { error: "Foto gagal dihapus. Silakan coba lagi." };
-  refresh();
+  refreshInvitation(id);
   return {};
 }
 
@@ -174,7 +170,7 @@ export async function addGalleryPhoto(
     console.error("Foto galeri gagal disimpan:", error.code, error.message);
     return uploadFailed;
   }
-  refresh();
+  refreshInvitation(id);
   return { photo: data };
 }
 
@@ -194,7 +190,7 @@ export async function removeGalleryPhoto(
     .select("image_path");
   if (error) return { error: "Foto gagal dihapus. Silakan coba lagi." };
   for (const { image_path } of data) await removeFile(supabase, image_path);
-  refresh();
+  refreshInvitation(id);
   return {};
 }
 
@@ -232,6 +228,6 @@ export async function updateGallery(
     console.error("Galeri gagal disimpan:", failed.error.message);
     return { error: "Galeri gagal disimpan. Silakan coba lagi." };
   }
-  refresh();
+  refreshInvitation(id);
   return { isSaved: true };
 }

@@ -21,6 +21,7 @@ import {
   type InvitationSummary,
 } from "@/lib/invitations";
 import { getSiteUrl } from "@/lib/site-url";
+import { getDemoThemeId } from "@/lib/theme-demo";
 import { startTrial } from "../../actions";
 import { PageIntro } from "@/components/dashboard/page-intro";
 
@@ -30,8 +31,11 @@ export default async function PublishPage({
   params,
 }: PageProps<"/dashboard/invitations/[id]/terbitkan">) {
   const { id } = await params;
-  const invitation = await getMyInvitation(id);
-  if (!invitation) notFound();
+  const [invitation, demoThemeId] = await Promise.all([
+    getMyInvitation(id),
+    getDemoThemeId(id),
+  ]);
+  if (!invitation || demoThemeId) notFound();
 
   const now = new Date().getTime();
   const status = getLiveStatus(invitation, now);

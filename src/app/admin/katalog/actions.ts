@@ -70,7 +70,7 @@ export async function setTrackActive(
   return {};
 }
 
-/** Musik ini diputar di semua demo tema, menggantikan yang sebelumnya. */
+/** Diputar di demo tema yang belum punya musik sendiri. */
 export async function setDemoTrack(id: string): Promise<AdminState> {
   await requireAdmin();
   const supabase = await createClient();

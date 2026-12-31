@@ -16,7 +16,7 @@ import {
 import type { InvitationPhotos } from "./photos";
 import { createStatelessClient } from "./supabase/server";
 
-type PublicRow = InvitationPhotos &
+export type PublicRow = InvitationPhotos &
   CustomMusicRow & {
     theme_id: string;
     content: unknown;
@@ -24,6 +24,20 @@ type PublicRow = InvitationPhotos &
     gifts: GiftRow[];
     music: Music | null;
   };
+
+export function toInvitation(row: PublicRow): Invitation {
+  return buildInvitation({
+    content: readContent(row.content),
+    events: row.events.map(toEventInput),
+    photos: row,
+    gifts: row.gifts.map(toGiftInput),
+    music:
+      toCustomMusic(row) ??
+      (row.music
+        ? { ...row.music, url: resolveTrackUrl(row.music.url) }
+        : undefined),
+  });
+}
 
 /** Undangan yang sedang aktif, seperti yang dilihat tamu. Selain itu `null`. */
 export const getPublicInvitation = cache(
@@ -38,19 +52,6 @@ export const getPublicInvitation = cache(
     if (!data) return null;
 
     const row = data as PublicRow;
-    return {
-      themeId: row.theme_id,
-      invitation: buildInvitation({
-        content: readContent(row.content),
-        events: row.events.map(toEventInput),
-        photos: row,
-        gifts: row.gifts.map(toGiftInput),
-        music:
-          toCustomMusic(row) ??
-          (row.music
-            ? { ...row.music, url: resolveTrackUrl(row.music.url) }
-            : undefined),
-      }),
-    };
+    return { themeId: row.theme_id, invitation: toInvitation(row) };
   },
 );

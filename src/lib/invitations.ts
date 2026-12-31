@@ -15,6 +15,7 @@ import {
 } from "./invitation-rows";
 import type { InvitationPhotos } from "./photos";
 import { createClient } from "./supabase/server";
+import { getDemoThemes } from "./theme-demo";
 import type { Attendance, Music, TimeZone } from "@/types/invitation";
 
 export type InvitationStatus = "draft" | "published" | "suspended" | "expired";
@@ -76,15 +77,20 @@ type InvitationListRow = InvitationRow & {
 export async function getMyInvitations(): Promise<InvitationListItem[]> {
   const user = await requireUser();
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("invitations")
-    .select(`${summaryColumns}, cover_path, events(starts_at, time_zone)`)
-    .eq("user_id", user.id)
-    .eq("events.is_main", true)
-    .order("created_at", { ascending: false })
-    .overrideTypes<InvitationListRow[], { merge: false }>();
+  const [{ data, error }, demos] = await Promise.all([
+    supabase
+      .from("invitations")
+      .select(`${summaryColumns}, cover_path, events(starts_at, time_zone)`)
+      .eq("user_id", user.id)
+      .eq("events.is_main", true)
+      .order("created_at", { ascending: false })
+      .overrideTypes<InvitationListRow[], { merge: false }>(),
+    getDemoThemes(),
+  ]);
   if (error) throw new Error(`Undangan gagal dibaca: ${error.message}`);
-  return data.map((row) => {
+  // Isi demo tema milik admin diedit lewat halaman admin, bukan di sini.
+  const own = data.filter(({ id }) => !demos.has(id));
+  return own.map((row) => {
     const event = row.events[0];
     return {
       ...toSummary(row),

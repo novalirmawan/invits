@@ -3,18 +3,20 @@ import { type ComponentType, type ReactNode, Suspense } from "react";
 import { onDemandBrandClass } from "@/components/brand/fonts-on-demand";
 import { smallSolidButton, solidButton } from "@/components/landing/styles";
 import { UseThemeLink } from "@/components/use-theme-link";
-import { sampleInvitation, sampleWishes } from "@/data/sample-invitation";
+import { getSampleWishes } from "@/data/sample-invitation";
 import { getActiveThemes } from "@/lib/active-themes";
-import { getDemoMusic } from "@/lib/demo-music";
 import { parseGuestName } from "@/lib/guest-name";
+import { getThemeDemo } from "@/lib/theme-demo";
 import type { ThemeProps } from "@/themes/types";
 import "./demo.css";
 
-export function demoMetadata(themeName: string): Metadata {
-  const { bride, groom } = sampleInvitation;
-  return {
-    title: `The Wedding of ${bride.nickname} & ${groom.nickname}`,
-    description: `Contoh undangan Invits dengan tema ${themeName}.`,
+export function demoMetadata(slug: string, themeName: string) {
+  return async (): Promise<Metadata> => {
+    const { bride, groom } = await getThemeDemo(slug);
+    return {
+      title: `The Wedding of ${bride.nickname} & ${groom.nickname}`,
+      description: `Contoh undangan Invits dengan tema ${themeName}.`,
+    };
   };
 }
 
@@ -28,9 +30,9 @@ type Props = {
 
 /** Isi semua halaman demo. Yang berbeda hanya temanya. */
 export async function DemoPage({ Theme, slug, name, searchParams }: Props) {
-  const [activeThemes, music] = await Promise.all([
+  const [activeThemes, invitation] = await Promise.all([
     getActiveThemes(),
-    getDemoMusic(),
+    getThemeDemo(slug),
   ]);
   // Tema yang disembunyikan admin tidak bisa dipilih.
   const isOffered = !activeThemes || activeThemes.includes(slug);
@@ -56,9 +58,9 @@ export async function DemoPage({ Theme, slug, name, searchParams }: Props) {
         </aside>,
       )}
       <Theme
-        invitation={music ? { ...sampleInvitation, music } : sampleInvitation}
-        calendarPath="/demo/kalender"
-        rsvp={{ mode: "demo", wishes: sampleWishes, next: null }}
+        invitation={invitation}
+        calendarPath={`/demo/kalender/${slug}`}
+        rsvp={{ mode: "demo", wishes: getSampleWishes(invitation), next: null }}
         guestName={searchParams.then(({ to }) => parseGuestName(to))}
         beforeCredit={offer(
           <aside

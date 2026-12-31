@@ -14,6 +14,7 @@ import {
   setThemeActive,
   setTrackActive,
 } from "./actions";
+import { openThemeDemo } from "./demo-actions";
 
 export const metadata: Metadata = { title: "Tema & musik | Admin Invits" };
 
@@ -29,7 +30,8 @@ export default async function CatalogPage() {
       </h1>
       <p className="mt-1.5 text-invits-redup">
         Yang disembunyikan tidak bisa dipilih lagi. Undangan yang sudah
-        memakainya tidak berubah.
+        memakainya tidak berubah. Edit Demo mengubah nama, foto, acara, dan
+        musik di halaman demo tema itu.
       </p>
 
       <section className={`${cardClass} mt-5`}>
@@ -49,11 +51,27 @@ export default async function CatalogPage() {
               )}
               <div className="min-w-0">
                 <ItemHeading title={theme.name} item={theme} />
-                <ActionButton
-                  action={setThemeActive.bind(null, theme.id, !theme.isActive)}
-                  label={theme.isActive ? "Sembunyikan" : "Tampilkan"}
-                  subject={theme.name}
-                />
+                <p className="text-sm text-invits-redup">
+                  Demo: {theme.hasDemo ? "isi sendiri" : "contoh bawaan"}
+                </p>
+                <div className="flex flex-wrap gap-x-2">
+                  {builtThemes.some(({ slug }) => slug === theme.id) && (
+                    <ActionButton
+                      action={openThemeDemo.bind(null, theme.id)}
+                      label="Edit Demo"
+                      subject={theme.name}
+                    />
+                  )}
+                  <ActionButton
+                    action={setThemeActive.bind(
+                      null,
+                      theme.id,
+                      !theme.isActive,
+                    )}
+                    label={theme.isActive ? "Sembunyikan" : "Tampilkan"}
+                    subject={theme.name}
+                  />
+                </div>
               </div>
             </li>
           ))}
@@ -74,7 +92,7 @@ export default async function CatalogPage() {
                 {track.isDemo && (
                   <p className="mt-2 text-sm font-medium">
                     {track.isActive
-                      ? "Diputar di semua demo tema"
+                      ? "Diputar di demo tema yang belum dipilihkan musik"
                       : "Musik demo, tetapi sedang disembunyikan. Demo memakai Melodi contoh."}
                   </p>
                 )}

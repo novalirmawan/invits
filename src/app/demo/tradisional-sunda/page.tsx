@@ -1,9 +1,10 @@
 import { TradisionalSunda } from "@/themes/tradisional-sunda";
 import { DemoPage, demoMetadata } from "../demo-page";
 
+const slug = "tradisional-sunda";
 const name = "Tradisional Sunda";
 
-export const metadata = demoMetadata(name);
+export const generateMetadata = demoMetadata(slug, name);
 
 export default function Page({
   searchParams,
@@ -11,7 +12,7 @@ export default function Page({
   return (
     <DemoPage
       Theme={TradisionalSunda}
-      slug="tradisional-sunda"
+      slug={slug}
       name={name}
       searchParams={searchParams}
     />

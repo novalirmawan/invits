@@ -124,25 +124,30 @@ export const sampleInvitation: Invitation = {
   ],
 };
 
-export const sampleWishes: Wish[] = [
-  {
-    id: "contoh-1",
-    name: "Dimas Contoh",
-    attendance: "hadir",
-    message:
-      "Selamat untuk Anindya dan Raka! Semoga rumah tangganya selalu hangat dan penuh tawa.",
-  },
-  {
-    id: "contoh-2",
-    name: "Keluarga Contoh",
-    attendance: "tidak-hadir",
-    message:
-      "Mohon maaf belum bisa hadir. Doa terbaik dari kami sekeluarga untuk kalian berdua.",
-  },
-  {
-    id: "contoh-3",
-    name: "Tari Contoh",
-    attendance: "hadir",
-    message: "Akhirnya! Sampai jumpa di hari bahagia kalian.",
-  },
-];
+/** Ucapan contoh yang menyebut nama pasangan di demo. */
+export function getSampleWishes({
+  bride,
+  groom,
+}: Pick<Invitation, "bride" | "groom">): Wish[] {
+  return [
+    {
+      id: "contoh-1",
+      name: "Dimas Contoh",
+      attendance: "hadir",
+      message: `Selamat untuk ${bride.nickname} dan ${groom.nickname}! Semoga rumah tangganya selalu hangat dan penuh tawa.`,
+    },
+    {
+      id: "contoh-2",
+      name: "Keluarga Contoh",
+      attendance: "tidak-hadir",
+      message:
+        "Mohon maaf belum bisa hadir. Doa terbaik dari kami sekeluarga untuk kalian berdua.",
+    },
+    {
+      id: "contoh-3",
+      name: "Tari Contoh",
+      attendance: "hadir",
+      message: "Akhirnya! Sampai jumpa di hari bahagia kalian.",
+    },
+  ];
+}

@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { parseBasics, saveErrorMessage } from "@/lib/basics-input";
 import { getMissingItems } from "@/lib/build-invitation";
 import { requireUser } from "@/lib/current-user";
@@ -20,6 +19,7 @@ import {
 } from "@/lib/gift-input";
 import { parseInstagram, readContent } from "@/lib/invitation-content";
 import { getMyInvitationSource } from "@/lib/invitations";
+import { refreshInvitation } from "@/lib/refresh-invitation";
 import { createClient } from "@/lib/supabase/server";
 
 export type SaveState = { error?: string; isSaved?: boolean };
@@ -64,7 +64,7 @@ export async function updateBasics(
     if (removal.error) console.error("Lagu lama:", removal.error.message);
   }
 
-  revalidatePath("/dashboard", "layout");
+  refreshInvitation(id);
   return { isSaved: true };
 }
 
@@ -114,7 +114,7 @@ export async function updateContent(
     .eq("user_id", user.id);
   if (error) return { error: saveErrorMessage(error) };
 
-  revalidatePath("/dashboard", "layout");
+  refreshInvitation(id);
   return { isSaved: true };
 }
 
@@ -313,7 +313,7 @@ async function replaceRows(
     if (error) return { error: saveErrorMessage(error) };
   }
 
-  revalidatePath("/dashboard", "layout");
+  refreshInvitation(id);
   return { isSaved: true };
 }
 
@@ -336,6 +336,6 @@ export async function startTrial(id: string): Promise<SaveState> {
     return { error: "Undangan gagal diterbitkan. Muat ulang, lalu coba lagi." };
   }
 
-  revalidatePath("/dashboard", "layout");
+  refreshInvitation(id);
   return { isSaved: true };
 }

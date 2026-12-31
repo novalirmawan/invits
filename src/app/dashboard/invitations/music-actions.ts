@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/current-user";
 import {
   type AudioFormat,
@@ -10,6 +9,7 @@ import {
   MAX_MUSIC_TITLE_LENGTH,
 } from "@/lib/custom-music";
 import { getMyInvitation } from "@/lib/invitations";
+import { refreshInvitation } from "@/lib/refresh-invitation";
 import type { UploadPermit } from "@/lib/upload-audio";
 import { createClient } from "@/lib/supabase/server";
 import type { SaveState } from "./actions";
@@ -114,6 +114,6 @@ export async function finishMusicUpload(
     if (removal.error) console.error("Lagu lama:", removal.error.message);
   }
 
-  revalidatePath("/dashboard", "layout");
+  refreshInvitation(id);
   return { isSaved: true };
 }

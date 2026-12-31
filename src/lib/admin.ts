@@ -152,11 +152,15 @@ type CatalogItem = {
   /** Jumlah undangan yang memakainya */
   usage: number;
 };
-export type AdminTheme = CatalogItem & { name: string };
+export type AdminTheme = CatalogItem & {
+  name: string;
+  /** Demonya sudah punya isi sendiri. Kosong sebelum SQL demo dijalankan. */
+  hasDemo?: boolean;
+};
 export type AdminTrack = CatalogItem & {
   title: string;
   url: string;
-  /** Diputar di semua demo tema */
+  /** Diputar di demo tema yang belum punya musik sendiri */
   isDemo: boolean;
 };
 

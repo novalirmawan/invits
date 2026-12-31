@@ -87,6 +87,7 @@ erDiagram
 | :--- | :--- | :--- |
 | `profiles` | Akun pengguna, nama, role (`user` / `admin`), `trial_used_at` | Membedakan pelanggan biasa dengan pemilik platform. |
 | `themes` | Kode tema (`minimalis-elegan`, `modern-mewah`, `floral-garden`, `tradisional-sunda`, dll.), nama, status aktif | Tambah tema baru cukup tambah baris & 1 komponen desain. |
+| `theme_demos` | Undangan yang menjadi isi demo sebuah tema | Setiap tema punya nama, foto, acara, dan musik contoh sendiri, diedit admin dengan editor undangan yang sama. |
 | `music_tracks` | Judul lagu, link audio bawaan, status aktif | Hemat storage & aman dari file audio rusak/kebesaran. |
 | `invitations` | Pemilik (`user_id`), `slug`, `event_type` (default `wedding`), `theme_id`, `music_id`, lagu unggahan sendiri (opsional), data mempelai, judul/cover, `status`, `trial_started_at`, `expires_at` | Kolom `event_type` & `theme_id` membuat aplikasi siap dipakai untuk acara & tema baru di masa depan. |
 | `events` | Nama sesi (Akad/Resepsi), tanggal, jam, lokasi, link Google Maps | Mendukung 1, 2, 3, atau lebih sesi acara per undangan. |
@@ -105,7 +106,7 @@ erDiagram
 | Alamat URL | Siapa yang Mengakses? | Fungsi |
 | :--- | :--- | :--- |
 | `/` | Umum | Landing page + katalog demo tema |
-| `/demo/[themeSlug]` | Umum | Demo undangan dengan data contoh |
+| `/demo/[themeSlug]` | Umum | Demo undangan dengan data contoh, bisa berbeda untuk tiap tema |
 | `/login` & `/register` | Umum / Pelanggan | Masuk dan daftar akun baru |
 | `/forgot-password` & `/reset-password` | Umum / Pelanggan | Meminta dan membuat password baru |
 | `/privacy` & `/terms` | Umum | Kebijakan privasi dan syarat layanan |

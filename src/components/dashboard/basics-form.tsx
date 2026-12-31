@@ -38,6 +38,8 @@ type Props = {
   createLabel?: string;
   /** Lagu unggahan sendiri yang sedang dipakai */
   customMusic?: Music;
+  /** Isi demo tema: nama, alamat, dan temanya tetap */
+  isDemo?: boolean;
 };
 
 /** Tema yang gambar sampulnya ada di public/landing */
@@ -57,6 +59,7 @@ export function BasicsForm({
   initialThemeId,
   createLabel = "Buat Undangan",
   customMusic,
+  isDemo = false,
 }: Props) {
   const [state, formAction, isPending] = useActionState(action, {});
   const [isDirty, setIsDirty] = useState(false);
@@ -130,111 +133,121 @@ export function BasicsForm({
       }}
       className="mt-6 max-w-2xl space-y-5"
     >
-      <div className={`${cardClass} space-y-6`}>
-        <div>
-          <label htmlFor="title" className="font-medium">
-            Nama undangan
-          </label>
-          <input
-            id="title"
-            name="title"
-            required
-            maxLength={150}
-            placeholder="Rina & Budi"
-            value={title}
-            onChange={(event) => {
-              setTitle(event.target.value);
-              if (!isSlugCustom) setSlug(toSlug(event.target.value));
-            }}
-            className={inputClass}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="slug" className="font-medium">
-            Alamat link
-          </label>
-          <input
-            id="slug"
-            name="slug"
-            required
-            minLength={SLUG_MIN_LENGTH}
-            maxLength={SLUG_MAX_LENGTH}
-            autoCapitalize="none"
-            autoCorrect="off"
-            spellCheck={false}
-            placeholder="rina-dan-budi"
-            aria-describedby="slug-hint"
-            value={slug}
-            onChange={(event) => {
-              setIsSlugCustom(event.target.value !== "");
-              setSlug(event.target.value);
-            }}
-            onBlur={() => setSlug(toSlug(slug))}
-            className={inputClass}
-          />
-          <p
-            id="slug-hint"
-            className="mt-1.5 text-sm break-words text-invits-redup"
-          >
-            Link undangan Anda nanti berakhiran{" "}
-            <strong className="text-invits-arang">
-              /{toSlug(slug) || "rina-dan-budi"}
-            </strong>
-          </p>
-          {isLinkShared && (
-            <p role="status" className="mt-2 text-sm text-red-800">
-              Link lama yang sudah dikirim ke tamu akan berhenti berfungsi.
-            </p>
-          )}
-        </div>
-      </div>
-
-      <fieldset className={`${cardClass} min-w-0 [&>legend+*]:clear-both`}>
-        <legend className={`${cardTitleClass} float-left mb-4 w-full`}>
-          Tema
-        </legend>
-        <ul className="grid grid-cols-2 gap-3 sm:gap-4">
-          {themes.map((theme) => (
-            <li key={theme.id}>
-              <label className="block cursor-pointer overflow-hidden rounded-2xl border border-invits-garis bg-invits-gading transition-shadow has-checked:border-invits-cokelat has-checked:ring-2 has-checked:ring-invits-cokelat has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-invits-cokelat">
-                <span className="relative block aspect-3/4 bg-invits-krem">
-                  {themeCovers.has(theme.id) && (
-                    <Image
-                      src={`/landing/tema-${theme.id}.webp`}
-                      alt=""
-                      fill
-                      sizes="(min-width: 40rem) 18rem, 45vw"
-                      className="object-cover object-top"
-                    />
-                  )}
-                </span>
-                <span className="flex min-h-14 items-center gap-2.5 px-3 py-2 leading-tight font-medium">
-                  <input
-                    type="radio"
-                    name="themeId"
-                    value={theme.id}
-                    required
-                    checked={theme.id === themeId}
-                    onChange={() => setThemeId(theme.id)}
-                    className="size-5 shrink-0 accent-invits-cokelat"
-                  />
-                  {theme.name}
-                </span>
+      {isDemo ? (
+        <>
+          <input type="hidden" name="title" value={title} />
+          <input type="hidden" name="slug" value={slug} />
+          <input type="hidden" name="themeId" value={themeId} />
+        </>
+      ) : (
+        <>
+          <div className={`${cardClass} space-y-6`}>
+            <div>
+              <label htmlFor="title" className="font-medium">
+                Nama undangan
               </label>
-              <Link
-                href={`/demo/${theme.id}${invitation ? "?dari=edit" : ""}`}
-                className={`${textLinkClass} mt-1 px-1 text-sm`}
+              <input
+                id="title"
+                name="title"
+                required
+                maxLength={150}
+                placeholder="Rina & Budi"
+                value={title}
+                onChange={(event) => {
+                  setTitle(event.target.value);
+                  if (!isSlugCustom) setSlug(toSlug(event.target.value));
+                }}
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="slug" className="font-medium">
+                Alamat link
+              </label>
+              <input
+                id="slug"
+                name="slug"
+                required
+                minLength={SLUG_MIN_LENGTH}
+                maxLength={SLUG_MAX_LENGTH}
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                placeholder="rina-dan-budi"
+                aria-describedby="slug-hint"
+                value={slug}
+                onChange={(event) => {
+                  setIsSlugCustom(event.target.value !== "");
+                  setSlug(event.target.value);
+                }}
+                onBlur={() => setSlug(toSlug(slug))}
+                className={inputClass}
+              />
+              <p
+                id="slug-hint"
+                className="mt-1.5 text-sm break-words text-invits-redup"
               >
-                Contoh<span className="sr-only"> tema {theme.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-3 text-sm text-invits-redup">
-          Tema bisa diganti kapan saja tanpa menghapus isian Anda.
-        </p>
-      </fieldset>
+                Link undangan Anda nanti berakhiran{" "}
+                <strong className="text-invits-arang">
+                  /{toSlug(slug) || "rina-dan-budi"}
+                </strong>
+              </p>
+              {isLinkShared && (
+                <p role="status" className="mt-2 text-sm text-red-800">
+                  Link lama yang sudah dikirim ke tamu akan berhenti berfungsi.
+                </p>
+              )}
+            </div>
+          </div>
+
+          <fieldset className={`${cardClass} min-w-0 [&>legend+*]:clear-both`}>
+            <legend className={`${cardTitleClass} float-left mb-4 w-full`}>
+              Tema
+            </legend>
+            <ul className="grid grid-cols-2 gap-3 sm:gap-4">
+              {themes.map((theme) => (
+                <li key={theme.id}>
+                  <label className="block cursor-pointer overflow-hidden rounded-2xl border border-invits-garis bg-invits-gading transition-shadow has-checked:border-invits-cokelat has-checked:ring-2 has-checked:ring-invits-cokelat has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-invits-cokelat">
+                    <span className="relative block aspect-3/4 bg-invits-krem">
+                      {themeCovers.has(theme.id) && (
+                        <Image
+                          src={`/landing/tema-${theme.id}.webp`}
+                          alt=""
+                          fill
+                          sizes="(min-width: 40rem) 18rem, 45vw"
+                          className="object-cover object-top"
+                        />
+                      )}
+                    </span>
+                    <span className="flex min-h-14 items-center gap-2.5 px-3 py-2 leading-tight font-medium">
+                      <input
+                        type="radio"
+                        name="themeId"
+                        value={theme.id}
+                        required
+                        checked={theme.id === themeId}
+                        onChange={() => setThemeId(theme.id)}
+                        className="size-5 shrink-0 accent-invits-cokelat"
+                      />
+                      {theme.name}
+                    </span>
+                  </label>
+                  <Link
+                    href={`/demo/${theme.id}${invitation ? "?dari=edit" : ""}`}
+                    className={`${textLinkClass} mt-1 px-1 text-sm`}
+                  >
+                    Contoh<span className="sr-only"> tema {theme.name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-invits-redup">
+              Tema bisa diganti kapan saja tanpa menghapus isian Anda.
+            </p>
+          </fieldset>
+        </>
+      )}
 
       <div className={cardClass}>
         <label htmlFor="musicId" className={cardTitleClass}>
@@ -247,7 +260,9 @@ export function BasicsForm({
           onChange={(event) => setMusicId(event.target.value)}
           className={inputClass}
         >
-          <option value="">Tanpa musik</option>
+          <option value="">
+            {isDemo ? "Ikut musik demo bersama" : "Tanpa musik"}
+          </option>
           {customMusic && (
             <option value={CUSTOM_MUSIC_ID}>
               Lagu Anda: {customMusic.title}

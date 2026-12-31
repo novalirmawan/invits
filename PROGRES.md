@@ -178,3 +178,10 @@ Berjalan di jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang d
 - [x] **S2: Bagian lainnya:** mempelai, kisah, hitung mundur, acara, galeri, RSVP, amplop, dan penutup dihias ukiran, kamboja, ranting, lentera, awan, dan kupu-kupu. Hiasan hanya bergerak saat terlihat di layar. HP yang dimiringkan ikut dirapikan.
 - [x] **S2b: Masukan pemilik:** foto sampul samar di balik "Kisah kami", hiasan dan isi masuk lagi saat digulir ke atas (dengan animasi keluar), dan tiga kupu-kupu yang mengikuti tamu dari sesudah pembuka sampai akhir.
 - [x] **S3: Dibuka untuk pelanggan:** halaman tamu, pratinjau, pilihan tema, admin, dan kartu halaman depan menggantikan "Traditional Nusantara". Tampil setelah SQL `20261231000000_tema_tradisional_sunda.sql` dijalankan dan admin menekan Tampilkan.
+
+## Editor demo per tema
+- [x] **E1: Edit Demo di halaman admin** (Tema & musik). Setiap tema punya nama, foto, acara, amplop, dan musik demo sendiri. Pemilik perlu menjalankan `supabase/migrations/20270101000000_demo_tema.sql`. Sebelum itu, semua demo tetap memakai contoh bawaan.
+  - Isi demo disimpan sebagai undangan draf milik admin dan dicatat di tabel `theme_demos`, jadi editornya sama dengan editor undangan. Tidak tampil di dashboard dan daftar admin.
+  - Foto, acara, dan musik yang dikosongkan memakai contoh bawaan (`completeDemo()` di `src/lib/theme-demo.ts`).
+  - Setiap aksi yang mengubah isi undangan wajib memanggil `refreshInvitation()`, supaya halaman demonya ikut diperbarui.
+- [ ] **E2: Gambar halaman depan.** Kartu tema dan dua HP di bagian atas adalah tangkapan layar. Diperbarui setelah pemilik selesai mengisi demo tiap tema.

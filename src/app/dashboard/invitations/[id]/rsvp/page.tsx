@@ -14,6 +14,7 @@ import {
   rsvpFilters,
   type RsvpRow,
 } from "@/lib/rsvp-recap";
+import { getDemoThemeId } from "@/lib/theme-demo";
 import { FilterLink } from "@/components/dashboard/filter-link";
 import { PageIntro } from "@/components/dashboard/page-intro";
 
@@ -30,12 +31,13 @@ export default async function RsvpPage({
     999,
   );
 
-  const [invitation, totals, list] = await Promise.all([
+  const [invitation, totals, list, demoThemeId] = await Promise.all([
     getMyInvitation(id),
     withMyInvitation(id, () => getRsvpTotals([id])),
     getMyRsvps(id, filter, page),
+    getDemoThemeId(id),
   ]);
-  if (!invitation || !totals || !list) notFound();
+  if (!invitation || !totals || !list || demoThemeId) notFound();
 
   const total = totals.get(invitation.id);
   if (!total) {
