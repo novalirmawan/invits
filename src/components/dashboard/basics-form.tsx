@@ -45,6 +45,7 @@ const themeCovers = new Set([
   "minimalis-elegan",
   "modern-mewah",
   "floral-garden",
+  "tradisional-sunda",
 ]);
 
 export function BasicsForm({

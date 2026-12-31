@@ -30,7 +30,7 @@ export type ShowcaseTheme = {
   | { status: "ready"; slug: string }
   | {
       status: "soon";
-      cover: "green" | "nusantara";
+      cover: "green";
       couple: [string, string];
     }
 );
@@ -55,18 +55,17 @@ export const showcaseThemes: ShowcaseTheme[] = [
     slug: "floral-garden",
   },
   {
+    name: "Tradisional Sunda",
+    categories: ["Traditional", "Elegant"],
+    status: "ready",
+    slug: "tradisional-sunda",
+  },
+  {
     name: "Modern Green",
     categories: ["Modern"],
     status: "soon",
     cover: "green",
     couple: ["Fajar", "Amelia"],
-  },
-  {
-    name: "Traditional Nusantara",
-    categories: ["Traditional"],
-    status: "soon",
-    cover: "nusantara",
-    couple: ["Andi", "Rani"],
   },
 ];
 

@@ -9,4 +9,5 @@ export const themes = [
   { slug: "minimalis-elegan", name: "Minimalis Elegan" },
   { slug: "modern-mewah", name: "Modern Mewah" },
   { slug: "floral-garden", name: "Floral Garden" },
+  { slug: "tradisional-sunda", name: "Tradisional Sunda" },
 ];
