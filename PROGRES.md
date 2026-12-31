@@ -184,4 +184,4 @@ Berjalan di jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang d
   - Isi demo disimpan sebagai undangan draf milik admin dan dicatat di tabel `theme_demos`, jadi editornya sama dengan editor undangan. Tidak tampil di dashboard dan daftar admin.
   - Foto, acara, dan musik yang dikosongkan memakai contoh bawaan (`completeDemo()` di `src/lib/theme-demo.ts`).
   - Setiap aksi yang mengubah isi undangan wajib memanggil `refreshInvitation()`, supaya halaman demonya ikut diperbarui.
-- [ ] **E2: Gambar halaman depan.** Kartu tema dan dua HP di bagian atas adalah tangkapan layar. Diperbarui setelah pemilik selesai mengisi demo tiap tema.
+- [x] **E2: Gambar halaman depan.** Kartu tema, dua HP di bagian atas, laptop, dan gambar link dibagikan memakai foto sampul demo tiap tema. Semuanya tangkapan layar (`public/landing/tema-*.webp`, `bagikan.jpg`), jadi perlu diperbarui lagi kalau nama, tanggal, atau foto sampul demo diganti.
