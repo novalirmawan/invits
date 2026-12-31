@@ -101,7 +101,9 @@ export function GuestImport({ invitationId, guests }: Props) {
           label="Unduh Format Excel"
         />
         <FilePicker
-          label={isPending && !chosen ? "Membaca…" : "Pilih File Excel"}
+          label={
+            isPending && !chosen ? "Membaca…" : "Unggah File Excel (.xlsx)"
+          }
           accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
           disabled={isPending}
           onPick={handlePick}
