@@ -226,6 +226,8 @@ type GuestRow = {
   group_name: string | null;
   code: string;
   whatsapp_sent_at: string | null;
+  /** Tidak ada sebelum SQL nomor WhatsApp dijalankan. */
+  whatsapp_number?: string | null;
   rsvps: { attendance: Attendance; guest_count: number }[];
 };
 
@@ -235,9 +237,7 @@ export function getMyGuests(id: string): Promise<Guest[] | null> {
     // Batasnya 1.000 tamu, sama dengan batas baris Supabase per permintaan.
     const { data, error } = await supabase
       .from("guests")
-      .select(
-        "id, name, group_name, code, whatsapp_sent_at, rsvps(attendance, guest_count)",
-      )
+      .select("*, rsvps(attendance, guest_count)")
       .eq("invitation_id", id)
       .overrideTypes<GuestRow[], { merge: false }>();
     if (error) throw new Error(`Daftar tamu gagal dibaca: ${error.message}`);
@@ -249,6 +249,7 @@ export function getMyGuests(id: string): Promise<Guest[] | null> {
           name: row.name,
           group: row.group_name ?? "",
           code: row.code,
+          phone: row.whatsapp_number ?? "",
           isSent: row.whatsapp_sent_at !== null,
           answer: answer
             ? { attendance: answer.attendance, guestCount: answer.guest_count }

@@ -46,7 +46,7 @@ Prinsip SaaS pemula: **rilis versi sederhana yang benar-benar berfungsi penuh du
   6. Periksa & Terbitkan Uji Coba 3 Hari
 - **Ringkasan:** halaman pertama editor. Sebelum terbit berisi daftar langkah dan satu tombol ke langkah berikutnya, setelah terbit berisi Kirim ke Tamu, Lihat RSVP, dan Ubah Isi Undangan.
 - **Pratinjau Langsung (*Live Preview*):** pelanggan bisa melihat tampilan HP & desktop sebelum menerbitkan undangan.
-- **Manajemen Tamu & Kirim WhatsApp:** tambah nama tamu satu-satu atau tempel banyak nama sekaligus → otomatis jadi link personal `?to=...` + tombol kirim pesan template ke WhatsApp.
+- **Manajemen Tamu & Kirim WhatsApp:** tambah nama tamu satu-satu atau tempel banyak nama sekaligus → otomatis jadi link personal `?to=...` + tombol kirim pesan template ke WhatsApp. Nomor WhatsApp tamu boleh diisi supaya chat-nya langsung terbuka, dan bisa diubah kapan saja.
 - **Rekap RSVP & Moderasi Ucapan:** lihat total tamu hadir/tidak hadir dan sembunyikan/hapus ucapan yang tidak pantas.
 
 ### D. Panel Admin Pemilik Platform
@@ -94,7 +94,7 @@ erDiagram
 | `events` | Nama sesi (Akad/Resepsi), tanggal, jam, lokasi, link Google Maps | Mendukung 1, 2, 3, atau lebih sesi acara per undangan. |
 | `gallery_items` | Link foto terkompresi, caption, urutan tampil | Mudah membatasi kuota foto per paket gratis/berbayar. |
 | `gift_accounts` | Jenis (Bank/E-Wallet/Alamat), nama pemilik, nomor rekening | Mendukung lebih dari 1 rekening atau alamat kirim kado. |
-| `guests` | Nama tamu, grup/tag (Keluarga/Kantor), status kirim WA | Fondasi fitur generator link WA & nanti QR Code check-in. |
+| `guests` | Nama tamu, grup/tag (Keluarga/Kantor), nomor WhatsApp (opsional, hanya terlihat pemilik undangan), status kirim WA | Fondasi fitur generator link WA & nanti QR Code check-in. |
 | `rsvps` | `guest_id` (opsional, terhubung ke `guests`), nama pengirim, status hadir, jumlah tamu, ucapan, status tampil | Terpisah dari daftar tamu agar tamu tanpa daftar pun tetap bisa mengisi. |
 
 > [!NOTE]

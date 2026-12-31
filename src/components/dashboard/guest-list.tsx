@@ -18,6 +18,7 @@ import { CopyButton } from "@/components/invitation/copy-button";
 import { type Guest, MAX_GROUP_LENGTH, MAX_GUESTS } from "@/lib/guest-input";
 import { fillGuestMessage, guestLink, whatsAppUrl } from "@/lib/guest-message";
 import { MAX_NAME_LENGTH } from "@/lib/guest-name";
+import { formatPhone } from "@/lib/phone";
 import type { Attendance } from "@/types/invitation";
 import { SuggestField } from "./suggest-field";
 import { TextField } from "./text-field";
@@ -72,6 +73,7 @@ export function GuestList({
   // Grup yang tamunya sudah habis tidak ada lagi di pilihan.
   const activeFilter =
     filter.startsWith("g:") && !groups.includes(filter.slice(2)) ? ALL : filter;
+  const withoutPhone = guests.filter(({ phone }) => !phone).length;
   const query = search.trim().toLowerCase();
   const matches = guests.filter(
     ({ name, group, isSent }) =>
@@ -93,6 +95,12 @@ export function GuestList({
       <p className="text-invits-redup">
         {guests.filter(({ isSent }) => isSent).length} sudah dikirimi undangan
       </p>
+      {withoutPhone > 0 && (
+        <p className="mt-1 text-sm text-invits-redup">
+          {withoutPhone} tamu belum punya nomor WhatsApp. Isi lewat{" "}
+          <strong>Ubah</strong>, atau pilih kontaknya saat mengirim.
+        </p>
+      )}
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="guest-search" className="font-medium">
@@ -196,7 +204,7 @@ function GuestItem({
   groupSuggestions: string[];
   sending: Sending;
 }) {
-  const [draft, setDraft] = useState<{ name: string; group: string }>();
+  const [draft, setDraft] = useState<Pick<Guest, "name" | "group" | "phone">>();
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
 
@@ -223,7 +231,9 @@ function GuestItem({
         <form
           onSubmit={(event: FormEvent) => {
             event.preventDefault();
-            run(() => updateGuest(guest.id, draft.name, draft.group));
+            run(() =>
+              updateGuest(guest.id, draft.name, draft.group, draft.phone),
+            );
           }}
           className="space-y-4"
         >
@@ -233,6 +243,14 @@ function GuestItem({
             onChange={(name) => setDraft({ ...draft, name })}
             maxLength={MAX_NAME_LENGTH}
             isRequired
+          />
+          <TextField
+            type="tel"
+            label="Nomor WhatsApp (tidak wajib)"
+            value={draft.phone}
+            onChange={(phone) => setDraft({ ...draft, phone })}
+            maxLength={40}
+            placeholder="0812 3456 7890"
           />
           <SuggestField
             label="Grup"
@@ -283,6 +301,9 @@ function GuestItem({
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
           <p className="font-medium wrap-anywhere">{guest.name}</p>
+          <p className="text-sm whitespace-nowrap text-invits-redup empty:hidden">
+            {formatPhone(guest.phone)}
+          </p>
           <p className="text-sm text-invits-redup wrap-anywhere empty:hidden">
             {details.join(" · ")}
           </p>
@@ -291,6 +312,7 @@ function GuestItem({
           <a
             href={whatsAppUrl(
               fillGuestMessage(sending.message, { name: guest.name, link }),
+              guest.phone,
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -318,7 +340,13 @@ function GuestItem({
         )}
         <button
           type="button"
-          onClick={() => setDraft({ name: guest.name, group: guest.group })}
+          onClick={() =>
+            setDraft({
+              name: guest.name,
+              group: guest.group,
+              phone: formatPhone(guest.phone),
+            })
+          }
           className={textLinkClass}
         >
           Ubah<span className="sr-only"> {guest.name}</span>

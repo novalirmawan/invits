@@ -197,3 +197,10 @@ Berjalan di jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang d
 - [x] **Penunjuk "Langkah 2 dari 6"** di setiap halaman, dan tombol **Simpan & Lanjut**, **Lewati**, atau **Isi Nanti** selama undangan masih draf. Setelah terbit dan di editor demo, tombolnya **Simpan Perubahan** dan pengguna tetap di halaman itu.
 - [x] **Pratinjau dan Terbitkan menjadi satu halaman** (`/terbitkan`). `/pratinjau` hanya dipakai editor demo.
   - Pindah langkah dilakukan di browser (`use-save-action.ts`), bukan `redirect()` di server, supaya isian tidak tampak kosong saat tombol kembali ditekan.
+
+## Nomor WhatsApp dan Excel untuk daftar tamu
+- [x] **X1: Nomor WhatsApp tamu.** Boleh kosong. Kalau diisi, tombol Kirim langsung membuka chat-nya, dan nomornya bisa diubah lewat **Ubah**. Perlu SQL `20270102000000_nomor_whatsapp_tamu.sql`.
+  - Keputusan lama "nomor tamu tidak disimpan" diganti atas permintaan pemilik. Kebijakan Privasi ikut diperbarui.
+  - Disimpan sebagai angka dengan kode negara (`6281234567890`), dirapikan oleh `src/lib/phone.ts`.
+- [ ] **X2: Unduh daftar tamu dan RSVP ke Excel.**
+- [ ] **X3: Unggah daftar tamu dari Excel**, dengan format yang bisa diunduh.

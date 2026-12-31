@@ -19,7 +19,7 @@ export type LegalDocument = {
 export const privacyPolicy: LegalDocument = {
   title: "Kebijakan Privasi",
   intro: `Halaman ini menjelaskan data apa yang disimpan ${operatorName} ("Invits", "kami"), untuk apa, dan apa saja hak Anda.`,
-  updatedAt: "29 Desember 2026",
+  updatedAt: "31 Desember 2026",
   sections: [
     {
       id: "data",
@@ -28,7 +28,7 @@ export const privacyPolicy: LegalDocument = {
         "Akun: nama, email, dan password. Password disimpan dalam bentuk teracak, sehingga kami tidak bisa membacanya. Kalau Anda masuk dengan Google, kami menerima nama, email, alamat foto profil, dan kode akun Google Anda, bukan password Google Anda.",
         "Isian undangan baru sebelum Anda masuk: nama undangan, alamat link, tema, dan musik. Isian ini disimpan di browser Anda paling lama 1 hari. Kalau Anda mendaftar dengan email, isiannya ikut disimpan bersama akun sampai menjadi draf.",
         "Isi undangan: nama mempelai dan orang tua, kisah, jadwal dan lokasi acara, foto, lagu unggahan, serta nomor rekening, e-wallet, atau alamat kado yang Anda isi.",
-        "Daftar tamu: nama, grup, dan tanda sudah dikirimi. Nomor WhatsApp tamu tidak kami simpan.",
+        "Daftar tamu: nama, grup, nomor WhatsApp kalau Anda mengisinya, dan tanda sudah dikirimi. Nomor itu hanya dipakai untuk membuka chat WhatsApp saat Anda menekan Kirim. Kami tidak menghubungi tamu Anda.",
         "RSVP: nama, kehadiran, jumlah orang, dan ucapan yang dikirim tamu.",
         "Catatan layanan: tanggal mendaftar, pemakaian uji coba, masa aktif undangan, dan waktu Anda menyatakan berhak memakai sebuah lagu.",
         "Catatan teknis: penyedia server kami bisa mencatat alamat internet (IP) dan jenis perangkat. Untuk mencegah spam RSVP, kami juga menyimpan sementara kode acak yang dibuat dari alamat IP pengirim.",
@@ -99,7 +99,7 @@ export const privacyPolicy: LegalDocument = {
       id: "tamu",
       title: "Untuk tamu undangan",
       paragraphs: [
-        "Nama Anda di daftar tamu diisi oleh pemilik undangan. Untuk mengubah atau menghapus nama maupun ucapan, hubungi pemilik undangan lebih dulu. Kalau tidak berhasil, hubungi kami.",
+        "Nama dan nomor WhatsApp Anda di daftar tamu diisi oleh pemilik undangan. Untuk mengubah atau menghapus nama, nomor, maupun ucapan, hubungi pemilik undangan lebih dulu. Kalau tidak berhasil, hubungi kami.",
         "Pemilik undangan bertanggung jawab memastikan ia boleh memasukkan data dan foto orang lain.",
       ],
     },

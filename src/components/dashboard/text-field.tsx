@@ -5,7 +5,7 @@ type Props = {
   label: string;
   value: string;
   onChange: (value: string) => void;
-  type?: "text" | "date" | "time";
+  type?: "text" | "date" | "time" | "tel";
   maxLength?: number;
   placeholder?: string;
   hint?: string;
@@ -60,7 +60,7 @@ export function TextField({
           onChange={(event) => onChange(event.target.value)}
           className={`${inputClass} min-w-0`}
           inputMode={isNumeric ? "numeric" : undefined}
-          autoComplete={isNumeric ? "off" : undefined}
+          autoComplete={isNumeric || type === "tel" ? "off" : undefined}
           {...(isPlain && {
             autoCapitalize: "none",
             autoCorrect: "off",

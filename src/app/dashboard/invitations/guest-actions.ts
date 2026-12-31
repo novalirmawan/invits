@@ -12,6 +12,7 @@ import {
 import { LINK_TOKEN, MAX_MESSAGE_LENGTH } from "@/lib/guest-message";
 import { MAX_NAME_LENGTH } from "@/lib/guest-name";
 import { getMyGuests } from "@/lib/invitations";
+import { parsePhone, PHONE_ERROR } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/server";
 
 type Result = { error?: string; message?: string };
@@ -31,11 +32,15 @@ function readGroup(value: unknown): string {
   return text.replace(/\s+/g, " ").trim();
 }
 
-/** Tambah satu atau banyak tamu. Yang sudah ada di daftar dilewati. */
+/**
+ * Tambah satu atau banyak tamu. Yang sudah ada di daftar dilewati. Nomor hanya
+ * bisa diisi kalau tamunya satu.
+ */
 export async function addGuests(
   invitationId: string,
   text: string,
   groupInput: string,
+  phoneInput = "",
 ): Promise<Result> {
   const group = readGroup(groupInput);
   const { names, tooLong } = parseGuestLines(String(text));
@@ -48,6 +53,11 @@ export async function addGuests(
     };
   }
   if (names.length === 0) return { error: "Isi minimal satu nama." };
+  const phone = parsePhone(String(phoneInput));
+  if (phone === null) return { error: PHONE_ERROR };
+  if (phone && names.length > 1) {
+    return { error: "Nomor WhatsApp hanya bisa diisi untuk satu nama." };
+  }
 
   const existing = await getMyGuests(invitationId);
   if (!existing) return { error: "Undangan tidak ditemukan." };
@@ -61,7 +71,11 @@ export async function addGuests(
   });
   const skipped = names.length - added.length;
   if (added.length === 0) {
-    return { error: "Semua nama itu sudah ada di daftar." };
+    return {
+      error: phone
+        ? "Tamu ini sudah ada di daftar. Tekan Ubah pada namanya untuk mengisi nomornya."
+        : "Semua nama itu sudah ada di daftar.",
+    };
   }
 
   const supabase = await createClient();
@@ -70,6 +84,7 @@ export async function addGuests(
       invitation_id: invitationId,
       name,
       group_name: group || null,
+      ...(phone && { whatsapp_number: phone }),
     })),
   );
   if (error) return { error: errorMessage(error) };
@@ -88,6 +103,7 @@ export async function updateGuest(
   id: string,
   nameInput: string,
   groupInput: string,
+  phoneInput: string,
 ): Promise<Result> {
   await requireUser();
   const name = cleanGuestName(String(nameInput));
@@ -96,11 +112,17 @@ export async function updateGuest(
   if (group.length > MAX_GROUP_LENGTH) {
     return { error: `Nama grup maksimal ${MAX_GROUP_LENGTH} huruf.` };
   }
+  const phone = parsePhone(String(phoneInput));
+  if (phone === null) return { error: PHONE_ERROR };
 
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("guests")
-    .update({ name, group_name: group || null })
+    .update({
+      name,
+      group_name: group || null,
+      whatsapp_number: phone || null,
+    })
     .eq("id", id)
     .select("id");
   if (error) return { error: errorMessage(error) };

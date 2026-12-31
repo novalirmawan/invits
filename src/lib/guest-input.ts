@@ -7,6 +7,8 @@ export type Guest = {
   group: string;
   /** Kode di link pribadi */
   code: string;
+  /** Angka dengan kode negara, atau kosong. Lihat `parsePhone()`. */
+  phone: string;
   isSent: boolean;
   /** Kosong kalau belum menjawab lewat link pribadinya */
   answer: { attendance: Attendance; guestCount: number } | null;

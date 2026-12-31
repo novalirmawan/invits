@@ -39,7 +39,7 @@ export function fillGuestMessage(
   return message.replaceAll(NAME_TOKEN, () => name).replaceAll(LINK_TOKEN, () => link);
 }
 
-/** Tanpa nomor tujuan, jadi WhatsApp meminta pengguna memilih kontaknya. */
-export function whatsAppUrl(text: string): string {
-  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+/** Tanpa nomor, WhatsApp meminta pengguna memilih kontaknya. */
+export function whatsAppUrl(text: string, phone: string): string {
+  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }

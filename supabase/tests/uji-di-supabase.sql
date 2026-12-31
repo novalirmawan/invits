@@ -98,7 +98,11 @@ begin
         (60, 'A', 'Akun A membuka editor demo tema', 'ditolak', 'select public.admin_open_demo(''minimalis-elegan'', ''{}'')'),
         (61, 'A', 'Akun A mengganti demo tema', 'ditolak', 'insert into public.theme_demos (theme_id, invitation_id) values (''modern-mewah'', $1)'),
         (62, 'A', 'Akun A membaca daftar demo tema', '0', 'select 1 from public.theme_demos'),
-        (63, '-', 'Tanpa akun: membuka editor demo tema', 'ditolak', 'select public.admin_open_demo(''minimalis-elegan'', ''{}'')')
+        (63, '-', 'Tanpa akun: membuka editor demo tema', 'ditolak', 'select public.admin_open_demo(''minimalis-elegan'', ''{}'')'),
+        (64, 'A', 'Akun A mengisi nomor tamunya', '1', 'update public.guests set whatsapp_number = ''6281234567890'' where invitation_id = $1'),
+        (65, 'B', 'Akun B membaca nomor tamu A', '0', 'select whatsapp_number from public.guests where invitation_id = $1'),
+        (66, 'B', 'Akun B mengganti nomor tamu A', '0', 'update public.guests set whatsapp_number = ''6281234567899'' where invitation_id = $1'),
+        (67, '-', 'Tanpa akun: membaca nomor tamu', 'ditolak', 'select whatsapp_number from public.guests')
       ) as daftar (nomor, pelaku, nama, harapan, perintah)
       order by nomor
     loop

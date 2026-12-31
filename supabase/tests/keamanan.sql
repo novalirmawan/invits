@@ -337,6 +337,8 @@ select uji.ditolak('tamu ke-1.001', $$insert into public.guests (invitation_id, 
 select uji.ditolak('tamu dipindah ke undangan lain', $$update public.guests set invitation_id =
   (select id from public.invitations where slug = 'batas-4')$$);
 select uji.baris('nama tamu bisa diubah', 1, $$update public.guests set name = 'Baru', group_name = 'Kantor' where name = 'Tamu 1'$$);
+select uji.baris('nomor tamu bisa diisi', 1, $$update public.guests set whatsapp_number = '6281234567890' where name = 'Baru'$$);
+select uji.ditolak('nomor tamu harus angka', $$update public.guests set whatsapp_number = '0812-3456' where name = 'Baru'$$, '23514');
 
 -- ===== Aktivasi oleh admin =====
 set role authenticated;
