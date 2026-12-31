@@ -7,7 +7,7 @@ Butuh Python dengan `opencv-python-headless`, serta ffmpeg. `$O` adalah folder s
     for b in tegak lebar; do
       python perjalanan.py $O $b
       python perjalanan.py $O $b akhir
-      ffmpeg -framerate 24 -i $O/$b-%03d.png -c:v libx264 -preset veryslow -crf 28 \
+      ffmpeg -framerate 24 -i $O/$b-%03d.png -c:v libx264 -preset veryslow -crf 29 \
         -pix_fmt yuv420p -movflags +faststart -an ../../public/tema/tradisional-sunda/jalan-$b.mp4
     done
     python hiasan.py ../../public/tema/tradisional-sunda $O

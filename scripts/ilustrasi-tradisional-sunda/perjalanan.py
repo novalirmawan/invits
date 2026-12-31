@@ -19,7 +19,7 @@ import tumbuhan
 SINI = Path(__file__).parent
 JUMLAH = 96  # 4 detik, 24 gambar per detik
 RAPAT = 1.5  # digambar lebih besar dulu supaya tepinya halus
-SUB = (-0.3, 0, 0.3)  # kabur gerak
+SUB = (-0.32, -0.16, 0, 0.16, 0.32)  # kabur gerak
 
 # Ukuran dalam piksel gambar selebar L. Tinggi mata kamera = 1 satuan.
 BENTUK = {
@@ -41,6 +41,9 @@ BENTUK = {
                        (426, 1235), (434, 1240), (434, 1262), (417, 1270), (404, 1268),
                        (404, 1245), (401, 1130), (407, 1092), (373, 1095), (373, 1074),
                        (366, 1070)])],
+        # Ruas pagar: awal ruas, awal bagian asli, motif bunga, dan tiang kecilnya.
+        ruas=(0.83, 1.675, (1.812, 2.23), (2.23, 2.355), 2),
+        pegangan=(0.4, 0.015), balok=(0.905, None),
         lereng=(262, 652), cermin=(183, 138, 800, 985, 1060),
         # Tumbuhan: jenis, sisi, jarak tepi dalam dari tengah, kedalaman, puncak, ukuran.
         tanaman=[("dahan", 1, 0.3, -3.9, -2.0, 0.95), ("dahan", -1, 0.42, -3.3, -2.2, 1.0),
@@ -68,6 +71,8 @@ BENTUK = {
                (5.54, [(738, 630), (768, 624), (797, 632), (797, 642), (792, 648), (792, 785),
                        (794, 790), (794, 808), (780, 821), (766, 820), (766, 800), (764, 690),
                        (772, 662), (745, 655), (745, 645), (738, 642)])],
+        ruas=(0.0, 1.64, (1.769, 2.24), (2.24, 2.346), 3),
+        pegangan=(0.283, -0.024), balok=(0.845, 2.3),
         cermin=(588, 425, 425, 612, 692),
         tanaman=[("dahan", 1, 0.75, -4.9, -1.75, 1.0), ("dahan", -1, 0.8, -4.1, -1.9, 1.1),
                  ("dahan", 1, 0.8, -3.2, -1.9, 1.1), ("dahan", -1, 0.75, -2.3, -1.8, 1.1),
@@ -231,6 +236,37 @@ class Adegan:
             for nama, (g, m) in tumbuhan.buat(baca("hiasan")).items()
         }
 
+    def susun_pagar(self, Z, Y):
+        """Titik asal pagar di dekat kamera, yang tidak ada di gambarnya.
+
+        Ruasnya disusun dari satu motif bunga yang utuh. Sambungannya jatuh di
+        tiang kecil, jadi pegangan dan ukirannya menyatu.
+        """
+        b = self.b
+        awal, asli, bunga, kecil, banyak = b["ruas"]
+        u = awal + (Z - awal) % b["periode"]
+        lb, lk = bunga[1] - bunga[0], kecil[1] - kecil[0]
+        v = np.maximum(u - awal, 0) * (banyak * lb + (banyak - 1) * lk) / (asli - awal)
+        v = v % (lb + lk)
+        motif = np.where(v < lb, bunga[0] + v, kecil[0] + v - lb)
+        Zs, Ys = np.where(u < asli, motif, u), Y
+        ulang = Z < asli
+        # Pegangan dan balok bawah lurus terus, tanpa lipatan di tiap motif.
+        lurus = 0.55 - np.abs((asli - u) % 1.1 - 0.55)
+        batas, miring = b["pegangan"]
+        c = (Y < batas) & (u < asli)
+        Zs, Ys = np.where(c, asli + lurus, Zs), np.where(c, Y + miring * lurus, Ys)
+        atas, sampai = b["balok"]
+        if sampai is None:
+            Zs = np.where((Y > atas) & (u < asli), asli + lurus, Zs)
+        else:
+            # Balok bawahnya terpotong tepi gambar, jadi diambil dari ruas berikutnya.
+            c = (Y > atas) & (u < sampai)
+            geser = (0.015 + (Y - atas) * 0.1) * (1 - 0.2 * u)
+            Zs, Ys = np.where(c, u + b["periode"], Zs), np.where(c, Y + geser, Ys)
+            ulang = ulang | (c & (Z < sampai))
+        return np.where(ulang, Zs, Z), np.where(ulang, Ys, Y)
+
     def gambar(self, d, buka, ukuran, potong):
         """Satu gambar saat kamera berjarak d dari titik akhirnya."""
         b = self.b
@@ -297,15 +333,16 @@ class Adegan:
         Y = np.where(di_pagar, dy * jarak / f, 1.0)
         ada = (Z < b["rumah"]) & (Y > 0)
 
-        def warnai(Zs):
+        def warnai(Zs, Ys=Y):
             Zs = np.maximum(Zs, 0.05)
-            sx, sy = cx + f * X / Zs, yh + f * Y / Zs
+            sx, sy = cx + f * X / Zs, yh + f * Ys / Zs
             isi = self.pagar.ambil(sx, sy, px * jarak / Zs)
             return isi, sx, sy
 
         ulang = np.maximum(np.ceil((b["dekat"] - Z) / P), 0)
         Zu = Z + ulang * P
-        isi, _, _ = warnai(Zu)
+        Zp, Yp = self.susun_pagar(Z, Y)
+        isi, _, _ = warnai(np.where(di_pagar, Zp, Zu), np.where(di_pagar, Yp, Y))
         # Cahaya di sambungan lantai dibaurkan supaya garisnya tidak terlihat.
         c = np.where(di_pagar, 0, 1 - halus(Zu, b["dekat"], b["dekat"] + 0.45 * P))[..., None]
         isi = isi * (1 - c) + warnai(Zu + P)[0] * c

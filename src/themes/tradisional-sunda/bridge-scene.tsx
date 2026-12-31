@@ -199,7 +199,7 @@ export function BridgeScene({ children }: { children: ReactNode }) {
           />
           <Butterfly
             route="hinggap"
-            className="bottom-[19%] left-[11%] w-11 md:bottom-[27%] md:left-[8%] md:w-14"
+            className="bottom-[18%] left-[5%] w-11 md:bottom-[27%] md:left-[8%] md:w-14"
           />
         </>
       )}

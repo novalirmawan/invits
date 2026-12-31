@@ -178,6 +178,7 @@ Berjalan di jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang d
 - [x] **S2: Bagian lainnya:** mempelai, kisah, hitung mundur, acara, galeri, RSVP, amplop, dan penutup dihias ukiran, kamboja, ranting, lentera, awan, dan kupu-kupu. Hiasan hanya bergerak saat terlihat di layar. HP yang dimiringkan ikut dirapikan.
 - [x] **S2b: Masukan pemilik:** foto sampul samar di balik "Kisah kami", hiasan dan isi masuk lagi saat digulir ke atas (dengan animasi keluar), dan tiga kupu-kupu yang mengikuti tamu dari sesudah pembuka sampai akhir.
 - [x] **S3: Dibuka untuk pelanggan:** halaman tamu, pratinjau, pilihan tema, admin, dan kartu halaman depan menggantikan "Traditional Nusantara". Tampil setelah SQL `20261231000000_tema_tradisional_sunda.sql` dijalankan dan admin menekan Tampilkan.
+- [x] **Revisi 31 Desember:** pagar jembatan di animasi pembuka menyatu (ruas dekat kamera disusun dari satu motif utuh, `susun_pagar` di `perjalanan.py`), dan tulisan di pembuka serta penutup diturunkan sedikit.
 
 ## Editor demo per tema
 - [x] **E1: Edit Demo di halaman admin** (Tema & musik). Setiap tema punya nama, foto, acara, amplop, dan musik demo sendiri. Pemilik perlu menjalankan `supabase/migrations/20270101000000_demo_tema.sql`. Sebelum itu, semua demo tetap memakai contoh bawaan.

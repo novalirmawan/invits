@@ -10,7 +10,7 @@
   --tinggi: max(100svh, 38rem);
   min-height: var(--tinggi);
   /* Tulisan mulai di lantai jembatan, di bawah tangga rumah. */
-  padding-top: calc(var(--tinggi) * 0.43);
+  padding-top: calc(var(--tinggi) * 0.465);
   padding-bottom: 5rem;
 }
 
@@ -40,7 +40,7 @@
 .sunda-penutup {
   --tinggi: max(100svh, 40rem);
   min-height: var(--tinggi);
-  padding-top: calc(var(--tinggi) * 0.46);
+  padding-top: calc(var(--tinggi) * 0.52);
   padding-bottom: max(13rem, 24vw);
 }
 
@@ -104,6 +104,12 @@ main:not([data-dibuka]) .sunda-adegan {
 }
 
 /* Di HP yang pendek, tulisan mulai lebih tinggi supaya tetap muat. */
+@media (width < 48rem) and (height < 41rem) and (orientation: portrait) {
+  .sunda-adegan {
+    padding-top: calc(var(--tinggi) * 0.42);
+  }
+}
+
 @media (width < 48rem) and (height < 38.75rem) and (orientation: portrait) {
   .sunda-adegan {
     padding-top: calc(var(--tinggi) * 0.33);
