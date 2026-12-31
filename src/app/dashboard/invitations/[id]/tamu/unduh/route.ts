@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { attendanceLabels } from "@/lib/attendance";
+import { GUEST_COLUMNS } from "@/lib/guest-import";
 import { guestLink } from "@/lib/guest-message";
 import { getLiveStatus } from "@/lib/invitation-status";
 import { getMyGuests, getMyInvitation } from "@/lib/invitations";
@@ -29,9 +30,9 @@ export async function GET(
     {
       name: "Daftar tamu",
       columns: [
-        { title: "Nama", width: 32 },
-        { title: "Grup", width: 18 },
-        { title: "Nomor WhatsApp", width: 20 },
+        { title: GUEST_COLUMNS.name, width: 32 },
+        { title: GUEST_COLUMNS.group, width: 18 },
+        { title: GUEST_COLUMNS.phone, width: 20, isText: true },
         { title: "Status kirim", width: 16 },
         { title: "Jawaban", width: 16 },
         { title: "Jumlah orang", width: 14 },

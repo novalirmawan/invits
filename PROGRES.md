@@ -205,4 +205,7 @@ Berjalan di jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang d
 - [x] **X2: Unduh daftar tamu dan RSVP ke Excel.** Tombolnya di menu Tamu dan RSVP. Hanya pemilik undangan yang bisa mengunduh.
   - Filenya dibuat di `src/lib/xlsx.ts` dengan paket kecil `fflate`. Semua isian ditulis sebagai teks, jadi nama yang diawali `=` tidak dijalankan sebagai rumus.
   - Tiga kolom pertama daftar tamu (Nama, Grup, Nomor WhatsApp) sama dengan format unggah di X3.
-- [ ] **X3: Unggah daftar tamu dari Excel**, dengan format yang bisa diunduh.
+- [x] **X3: Unggah daftar tamu dari Excel**, dengan format yang bisa diunduh di menu Tamu.
+  - File dibaca di HP pelanggan (`src/lib/read-xlsx.ts`), jadi hanya nama, grup, dan nomornya yang dikirim ke server.
+  - Aturan pemilahan baris ada di `checkGuestRows()` (`src/lib/guest-import.ts`), dipakai untuk ringkasan di layar dan dijalankan lagi di server.
+  - Tamu dengan nama dan grup yang sama tidak digandakan, dan nomor yang sudah ada tidak ditimpa.

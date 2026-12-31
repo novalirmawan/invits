@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuestForm } from "@/components/dashboard/guest-form";
+import { GuestImport } from "@/components/dashboard/guest-import";
 import { GuestList } from "@/components/dashboard/guest-list";
 import { GuestMessageForm } from "@/components/dashboard/guest-message-form";
 import { noticeClass, textLinkClass } from "@/components/form-styles";
@@ -54,6 +55,7 @@ export default async function GuestsPage({
         Daftar ini hanya bisa dilihat oleh Anda.
       </PageIntro>
       <GuestForm invitationId={id} groupSuggestions={suggestions} />
+      <GuestImport invitationId={id} guests={guests} />
       <GuestMessageForm
         invitationId={id}
         message={message}

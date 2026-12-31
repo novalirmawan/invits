@@ -4,6 +4,11 @@ import type { PostgrestError } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/current-user";
 import {
+  checkGuestRows,
+  type ImportRow,
+  MAX_IMPORT_ROWS,
+} from "@/lib/guest-import";
+import {
   cleanGuestName,
   guestKey,
   MAX_GROUP_LENGTH,
@@ -16,6 +21,9 @@ import { parsePhone, PHONE_ERROR } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/server";
 
 type Result = { error?: string; message?: string };
+
+/** Nomor yang dilengkapi bersamaan, supaya 1.000 tamu tetap cepat. */
+const PARALLEL_UPDATES = 25;
 
 const GONE = "Tamu ini sudah tidak ada. Muat ulang halaman.";
 
@@ -94,6 +102,75 @@ export async function addGuests(
     message: `${added.length} tamu ditambahkan.${
       skipped > 0 ? ` ${skipped} nama dilewati karena sudah ada.` : ""
     }`,
+  };
+}
+
+/**
+ * Simpan baris dari Excel. Dipilah ulang memakai daftar terbaru, jadi file yang
+ * sama aman diunggah dua kali.
+ */
+export async function importGuests(
+  invitationId: string,
+  input: ImportRow[],
+): Promise<Result> {
+  if (!Array.isArray(input) || input.length > MAX_IMPORT_ROWS) {
+    return { error: "Isi file tidak bisa dibaca. Pilih file-nya sekali lagi." };
+  }
+  const existing = await getMyGuests(invitationId);
+  if (!existing) return { error: "Undangan tidak ditemukan." };
+
+  const rows = input.map((row) => ({
+    row: Number(row?.row) || 0,
+    name: String(row?.name ?? ""),
+    group: String(row?.group ?? ""),
+    phone: String(row?.phone ?? ""),
+  }));
+  const { added, filled } = checkGuestRows(rows, existing);
+  if (added.length + filled.length === 0) {
+    return { error: "Tidak ada tamu baru di file ini." };
+  }
+
+  const supabase = await createClient();
+  if (added.length > 0) {
+    const { error } = await supabase.from("guests").insert(
+      added.map(({ name, group, phone }) => ({
+        invitation_id: invitationId,
+        name,
+        group_name: group || null,
+        whatsapp_number: phone || null,
+      })),
+    );
+    if (error) return { error: errorMessage(error) };
+  }
+
+  let failed = 0;
+  for (let start = 0; start < filled.length; start += PARALLEL_UPDATES) {
+    const results = await Promise.all(
+      filled.slice(start, start + PARALLEL_UPDATES).map(({ id, phone }) =>
+        supabase
+          .from("guests")
+          .update({ whatsapp_number: phone })
+          .eq("id", id)
+          // Nomor yang baru saja diisi di HP lain tidak ditimpa.
+          .is("whatsapp_number", null),
+      ),
+    );
+    failed += results.filter(({ error }) => error).length;
+  }
+
+  revalidatePath("/dashboard", "layout");
+  if (failed > 0) {
+    return {
+      error: `${added.length} tamu ditambahkan, tetapi ${failed} nomor gagal dilengkapi. Tekan tombolnya sekali lagi.`,
+    };
+  }
+  return {
+    message: [
+      added.length > 0 && `${added.length} tamu ditambahkan.`,
+      filled.length > 0 && `${filled.length} nomor dilengkapi.`,
+    ]
+      .filter(Boolean)
+      .join(" "),
   };
 }
 

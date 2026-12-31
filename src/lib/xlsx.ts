@@ -6,7 +6,8 @@ export type Cell = string | number | Date | null;
 export type Sheet = {
   /** Maksimal 31 huruf, tanpa tanda : \ / ? * [ ] */
   name: string;
-  columns: { title: string; width: number }[];
+  /** `isText`: isian berikutnya di Excel dibaca sebagai teks, bukan angka */
+  columns: { title: string; width: number; isText?: boolean }[];
   rows: Cell[][];
 };
 
@@ -19,7 +20,7 @@ const SHEET_TYPE =
   "application/vnd.openxmlformats-officedocument.spreadsheetml";
 
 // Nomor urut di <cellXfs> dalam styles.xml.
-const STYLE = { text: 0, title: 1, date: 2 };
+const STYLE = { text: 0, title: 1, date: 2, textOnly: 3 };
 
 const styles = `${HEADER}<styleSheet xmlns="${MAIN}">
 <numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy\\ hh:mm"/></numFmts>
@@ -27,7 +28,7 @@ const styles = `${HEADER}<styleSheet xmlns="${MAIN}">
 <fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF593B2D"/></patternFill></fill></fills>
 <borders count="1"><border/></borders>
 <cellStyleXfs count="1"><xf/></cellStyleXfs>
-<cellXfs count="3"><xf applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf numFmtId="164" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf></cellXfs>
+<cellXfs count="4"><xf applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf numFmtId="164" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf><xf numFmtId="49" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs>
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`;
 
@@ -72,8 +73,8 @@ function sheetXml({ columns, rows }: Sheet): string {
   const lastCell = `${letter(columns.length - 1)}${rows.length + 1}`;
   return `${HEADER}<worksheet xmlns="${MAIN}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${columns
     .map(
-      ({ width }, index) =>
-        `<col min="${index + 1}" max="${index + 1}" width="${width}" customWidth="1"/>`,
+      ({ width, isText }, index) =>
+        `<col min="${index + 1}" max="${index + 1}" width="${width}" customWidth="1"${isText ? ` style="${STYLE.textOnly}"` : ""}/>`,
     )
     .join("")}</cols><sheetData>${rowXml(
     columns.map(({ title }) => title),
