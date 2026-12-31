@@ -1,7 +1,10 @@
 import { CalendarDays, ExternalLink, UsersRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { primaryButtonClass, secondaryButtonClass } from "@/components/form-styles";
+import {
+  primaryButtonClass,
+  secondaryButtonClass,
+} from "@/components/form-styles";
 import { formatDate } from "@/lib/format-date";
 import { describeStatus, getLiveStatus } from "@/lib/invitation-status";
 import type { InvitationListItem } from "@/lib/invitations";
@@ -30,10 +33,7 @@ export function InvitationCard({ invitation, totals, now }: Props) {
   const links = [
     ...(isStopped ? [{ href: base, label: "Edit" }] : []),
     ...(status === "draft"
-      ? [
-          { href: `${base}/pratinjau`, label: "Pratinjau" },
-          { href: `${base}/terbitkan`, label: "Terbitkan" },
-        ]
+      ? [{ href: `${base}/terbitkan`, label: "Periksa & Terbitkan" }]
       : [
           { href: `${base}/tamu`, label: "Tamu" },
           { href: `${base}/rsvp`, label: "RSVP" },
@@ -115,7 +115,11 @@ export function InvitationCard({ invitation, totals, now }: Props) {
             <span className="sr-only"> {title}</span>
           </Link>
           {links.map(({ href, label }) => (
-            <Link key={label} href={href} className={secondaryButtonClass}>
+            <Link
+              key={label}
+              href={href}
+              className={`${secondaryButtonClass} ${links.length === 1 ? "col-span-2" : ""}`}
+            >
               {label}
               <span className="sr-only"> {title}</span>
             </Link>

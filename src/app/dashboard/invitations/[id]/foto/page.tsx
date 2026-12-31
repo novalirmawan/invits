@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GalleryForm } from "@/components/dashboard/gallery-form";
 import { PhotoField } from "@/components/dashboard/photo-field";
+import { getStepFlow } from "@/lib/edit-progress";
 import { getMyPhotos } from "@/lib/invitations";
 import { getDemoThemeId } from "@/lib/theme-demo";
 import { PageIntro } from "@/components/dashboard/page-intro";
@@ -12,9 +13,10 @@ export default async function PhotosPage({
   params,
 }: PageProps<"/dashboard/invitations/[id]/foto">) {
   const { id } = await params;
-  const [photos, demoThemeId] = await Promise.all([
+  const [photos, demoThemeId, flow] = await Promise.all([
     getMyPhotos(id),
     getDemoThemeId(id),
+    getStepFlow(id, "/foto"),
   ]);
   if (!photos) notFound();
   return (
@@ -47,10 +49,7 @@ export default async function PhotosPage({
         <GalleryForm
           invitationId={id}
           savedPhotos={photos.gallery}
-          next={{
-            href: `/dashboard/invitations/${id}/amplop`,
-            label: "Amplop",
-          }}
+          flow={flow}
         />
       </div>
     </div>

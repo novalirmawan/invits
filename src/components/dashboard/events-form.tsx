@@ -1,7 +1,7 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useState } from "react";
 import type { SaveState } from "@/app/dashboard/invitations/actions";
 import {
   cardClass,
@@ -17,14 +17,15 @@ import {
 import type { TimeZone } from "@/types/invitation";
 import { AddButton } from "./add-button";
 import { LocationField } from "./location-field";
+import type { StepFlow } from "@/lib/edit-steps";
+import { useSaveAction } from "./use-save-action";
 import { SaveBar } from "./save-bar";
 import { TextField } from "./text-field";
 
 type Props = {
   action: (state: SaveState, events: EventInput[]) => Promise<SaveState>;
   events: EventInput[];
-  /** Langkah berikutnya */
-  next: { href: string; label: string };
+  flow: StepFlow;
 };
 
 /** Acara tambahan biasanya di hari dan tempat yang sama, jadi disalin. */
@@ -44,8 +45,8 @@ function createEvent(previous?: EventInput): EventInput {
   };
 }
 
-export function EventsForm({ action, events: savedEvents, next }: Props) {
-  const [state, submit, isPending] = useActionState(action, {});
+export function EventsForm({ action, events: savedEvents, flow }: Props) {
+  const [state, submit, isPending] = useSaveAction(action, flow);
   const [isDirty, setIsDirty] = useState(false);
   const [events, setEvents] = useState(savedEvents);
 
@@ -205,7 +206,7 @@ export function EventsForm({ action, events: savedEvents, next }: Props) {
         isPending={isPending}
         isDirty={isDirty}
         label="Simpan Perubahan"
-        next={next}
+        flow={flow}
       />
     </form>
   );

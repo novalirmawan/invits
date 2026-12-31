@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContentForm } from "@/components/dashboard/content-form";
+import { getStepFlow } from "@/lib/edit-progress";
 import { getMyInvitationContent } from "@/lib/invitations";
 import { updateContent } from "../../actions";
 import { PageIntro } from "@/components/dashboard/page-intro";
@@ -11,7 +12,10 @@ export default async function ContentPage({
   params,
 }: PageProps<"/dashboard/invitations/[id]/mempelai">) {
   const { id } = await params;
-  const content = await getMyInvitationContent(id);
+  const [content, flow] = await Promise.all([
+    getMyInvitationContent(id),
+    getStepFlow(id, "/mempelai"),
+  ]);
   if (!content) notFound();
   return (
     <>
@@ -21,7 +25,7 @@ export default async function ContentPage({
       <ContentForm
         action={updateContent.bind(null, id)}
         content={content}
-        next={{ href: `/dashboard/invitations/${id}/acara`, label: "Acara" }}
+        flow={flow}
       />
     </>
   );

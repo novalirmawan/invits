@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { startTransition, useActionState, useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import type { SaveState } from "@/app/dashboard/invitations/actions";
 import {
   cardClass,
@@ -23,6 +23,8 @@ import type { Music } from "@/types/invitation";
 import { MusicPreview } from "./music-preview";
 import { MusicStart } from "./music-start";
 import { MusicUpload } from "./music-upload";
+import type { StepFlow } from "@/lib/edit-steps";
+import { useSaveAction } from "./use-save-action";
 import { SaveBar } from "./save-bar";
 
 type Props = {
@@ -41,6 +43,8 @@ type Props = {
   customMusic?: Music;
   /** Detik mulai lagu yang tersimpan */
   musicStart?: number;
+  /** Langkah sebelum dan sesudahnya. Kosong untuk undangan baru */
+  flow?: StepFlow;
   /** Isi demo tema: nama, alamat, dan temanya tetap */
   isDemo?: boolean;
 };
@@ -63,9 +67,10 @@ export function BasicsForm({
   createLabel = "Buat Undangan",
   customMusic,
   musicStart = 0,
+  flow,
   isDemo = false,
 }: Props) {
-  const [state, formAction, isPending] = useActionState(action, {});
+  const [state, formAction, isPending] = useSaveAction(action, flow);
   const [isDirty, setIsDirty] = useState(false);
   const [title, setTitle] = useState(invitation?.title ?? draft?.title ?? "");
   const [slug, setSlug] = useState(invitation?.slug ?? draft?.slug ?? "");
@@ -318,12 +323,7 @@ export function BasicsForm({
         isPending={isPending}
         isDirty={isDirty}
         label={invitation ? "Simpan Perubahan" : createLabel}
-        next={
-          invitation && {
-            href: `/dashboard/invitations/${invitation.id}/mempelai`,
-            label: "Mempelai",
-          }
-        }
+        flow={flow}
       />
     </form>
   );

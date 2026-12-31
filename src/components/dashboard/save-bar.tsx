@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { SaveState } from "@/app/dashboard/invitations/actions";
 import {
@@ -6,6 +7,7 @@ import {
   secondaryButtonClass,
   successClass,
 } from "@/components/form-styles";
+import type { StepFlow } from "@/lib/edit-steps";
 
 type Props = {
   state: SaveState;
@@ -13,17 +15,31 @@ type Props = {
   /** Ada perubahan sejak terakhir disimpan */
   isDirty: boolean;
   label: string;
-  /** Langkah berikutnya, ditawarkan setelah tersimpan */
-  next?: { href: string; label: string };
+  /** Kosong untuk undangan baru */
+  flow?: StepFlow;
 };
 
 /**
  * Menempel di bawah layar sejak ada perubahan, dan tetap di sana setelah
  * disimpan supaya hasilnya terlihat.
  */
-export function SaveBar({ state, isPending, isDirty, label, next }: Props) {
+export function SaveBar({ state, isPending, isDirty, label, flow }: Props) {
   const isSaved = state.isSaved && !isPending && !isDirty;
   const isFloating = isDirty || isPending || isSaved || state.error;
+  // Setelah tersimpan, langkah berikutnya langsung terbuka.
+  const isGuided = flow?.isGuided ?? false;
+  const needsSave = isDirty || isPending || Boolean(state.error);
+
+  const submitButton = (
+    <button
+      type="submit"
+      disabled={isPending}
+      className={`${primaryButtonClass} ${isGuided ? "grow max-sm:px-4 sm:grow-0" : "w-full sm:w-auto"}`}
+    >
+      {isPending ? "Menyimpan…" : isGuided ? "Simpan & Lanjut" : label}
+    </button>
+  );
+
   return (
     <div
       className={
@@ -38,30 +54,51 @@ export function SaveBar({ state, isPending, isDirty, label, next }: Props) {
       <p role="status" className={`${successClass} mb-3`}>
         {isSaved && "Perubahan tersimpan."}
       </p>
-      <div
-        className={`items-center gap-2.5 sm:flex sm:flex-wrap ${isSaved && next ? "grid grid-cols-2 max-sm:*:px-3 max-sm:*:text-sm" : "flex"}`}
-      >
-        <button
-          type="submit"
-          disabled={isPending}
-          className={`${primaryButtonClass} w-full sm:w-auto`}
-        >
-          {isPending ? "Menyimpan…" : label}
-        </button>
-        {isDirty && (
-          <span className="text-sm text-invits-redup max-sm:hidden">
-            Ada perubahan yang belum disimpan
-          </span>
-        )}
-        {isSaved && next && (
+      {flow && isGuided ? (
+        <div className="flex items-center gap-2.5">
           <Link
-            href={next.href}
-            className={`${secondaryButtonClass} w-full sm:w-auto`}
+            href={flow.previousHref}
+            className={`${secondaryButtonClass} shrink-0 max-sm:px-4`}
           >
-            Lanjut ke {next.label}
+            <ArrowLeft aria-hidden className="size-4" />
+            Kembali
           </Link>
-        )}
-      </div>
+          {needsSave ? submitButton : <ContinueLink flow={flow} />}
+        </div>
+      ) : (
+        <div
+          className={`items-center gap-2.5 sm:flex sm:flex-wrap ${isSaved && flow ? "grid grid-cols-2 max-sm:*:px-3 max-sm:*:text-sm" : "flex"}`}
+        >
+          {submitButton}
+          {isDirty && (
+            <span className="text-sm text-invits-redup max-sm:hidden">
+              Ada perubahan yang belum disimpan
+            </span>
+          )}
+          {isSaved && flow && (
+            <Link
+              href={flow.summaryHref}
+              className={`${secondaryButtonClass} w-full sm:w-auto`}
+            >
+              Ke Ringkasan
+            </Link>
+          )}
+        </div>
+      )}
     </div>
+  );
+}
+
+function ContinueLink({ flow }: { flow: StepFlow }) {
+  const isDone = flow.continueLabel === "Lanjut";
+  return (
+    <Link
+      href={flow.next.href}
+      className={`${isDone ? primaryButtonClass : secondaryButtonClass} grow gap-2 sm:grow-0`}
+    >
+      {flow.continueLabel}
+      <span className="sr-only">, ke {flow.next.label}</span>
+      <ArrowRight aria-hidden className="size-4" />
+    </Link>
   );
 }

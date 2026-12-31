@@ -1,17 +1,21 @@
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActivateLink } from "@/components/dashboard/activate-link";
+import { PreviewFrame } from "@/components/dashboard/preview-frame";
 import { PublishButton } from "@/components/dashboard/publish-button";
 import {
   cardClass,
   cardTitleClass,
   noticeClass,
+  primaryButtonClass,
   secondaryButtonClass,
   textLinkClass,
 } from "@/components/form-styles";
 import { CopyButton } from "@/components/invitation/copy-button";
-import { getMissingItems } from "@/lib/build-invitation";
+import { editorPath } from "@/lib/edit-steps";
+import { getMissingItems, type MissingItem } from "@/lib/build-invitation";
 import { formatDateTime } from "@/lib/format-date";
 import { formatTimeLeft, getLiveStatus } from "@/lib/invitation-status";
 import {
@@ -25,27 +29,61 @@ import { getDemoThemeId } from "@/lib/theme-demo";
 import { startTrial } from "../../actions";
 import { PageIntro } from "@/components/dashboard/page-intro";
 
-export const metadata: Metadata = { title: "Terbitkan | Invits" };
+export const metadata: Metadata = { title: "Periksa & terbitkan | Invits" };
 
 export default async function PublishPage({
   params,
 }: PageProps<"/dashboard/invitations/[id]/terbitkan">) {
   const { id } = await params;
-  const [invitation, demoThemeId] = await Promise.all([
+  const [invitation, source, demoThemeId] = await Promise.all([
     getMyInvitation(id),
+    getMyInvitationSource(id),
     getDemoThemeId(id),
   ]);
-  if (!invitation || demoThemeId) notFound();
+  if (!invitation || !source || demoThemeId) notFound();
 
   const now = new Date().getTime();
   const status = getLiveStatus(invitation, now);
   const url = `${await getSiteUrl()}/${invitation.slug}`;
 
+  const missing = getMissingItems(source);
+  const isReady = !missing.some(({ isRequired }) => isRequired);
+  const isDraft = status === "draft";
+  const preview = (
+    <section className="mt-6" aria-labelledby="judul-pratinjau">
+      <h2 id="judul-pratinjau" className={cardTitleClass}>
+        {isReady && isDraft ? "1. Periksa tampilannya" : "Pratinjau"}
+      </h2>
+      <p className="mt-1 text-invits-redup">
+        Tekan <strong>Buka Undangan</strong> dan gulir sampai bawah.
+        {!isReady && " Nama yang kosong diganti contoh untuk sementara."}
+        {isDraft && " Baru Anda yang bisa melihatnya."}
+      </p>
+      {isReady && isDraft && <OptionalItems id={id} items={missing} />}
+      <PreviewFrame url={`/dashboard/pratinjau/${id}/${invitation.themeId}`} />
+    </section>
+  );
+
   return (
     <div className="max-w-2xl">
-      <PageIntro title="Terbitkan" />
-      <div className={`${cardClass} mt-6 space-y-5`}>
-        {status === "draft" && <Draft invitation={invitation} url={url} />}
+      <PageIntro title={isDraft ? "Periksa & terbitkan" : "Link & masa aktif"}>
+        {isDraft && isReady && (
+          <>
+            Sudah pernah diperiksa?{" "}
+            <a href="#terbitkan" className="underline underline-offset-4">
+              Langsung ke tombol Terbitkan
+            </a>
+          </>
+        )}
+      </PageIntro>
+      {isDraft && isReady && preview}
+      <div
+        id="terbitkan"
+        className={`${cardClass} mt-6 scroll-mt-24 space-y-5`}
+      >
+        {isDraft && (
+          <Draft invitation={invitation} url={url} missing={missing} />
+        )}
         {(status === "trial" || status === "active") && (
           <>
             <h2 className={cardTitleClass}>Undangan Anda sudah terbit</h2>
@@ -54,6 +92,12 @@ export default async function PublishPage({
               <strong>{formatTimeLeft(invitation.expiresAt!, now)}</strong>,
               sampai {formatDateTime(invitation.expiresAt!, "Asia/Jakarta")}.
             </p>
+            <Link
+              href={editorPath(id, "/tamu")}
+              className={`${primaryButtonClass} w-full sm:w-auto`}
+            >
+              Kirim ke Tamu
+            </Link>
             <div className={noticeClass}>
               <p className="font-semibold break-words select-all">{url}</p>
               <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
@@ -112,6 +156,36 @@ export default async function PublishPage({
           </>
         )}
       </div>
+      {isDraft && isReady ? (
+        <Link
+          href={editorPath(id, "/amplop")}
+          className={`${secondaryButtonClass} mt-6`}
+        >
+          <ArrowLeft aria-hidden className="size-4" />
+          Kembali
+        </Link>
+      ) : (
+        preview
+      )}
+    </div>
+  );
+}
+
+/** Yang masih kosong tetapi tidak menahan undangan untuk terbit */
+function OptionalItems({ id, items }: { id: string; items: MissingItem[] }) {
+  if (items.length === 0) return null;
+  return (
+    <div className={`${noticeClass} mt-4`}>
+      <p className="font-semibold">Masih kosong, tetapi tidak wajib</p>
+      <ul>
+        {items.map(({ label, path }) => (
+          <li key={label}>
+            <Link href={editorPath(id, path)} className={textLinkClass}>
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -119,28 +193,24 @@ export default async function PublishPage({
 async function Draft({
   invitation,
   url,
+  missing,
 }: {
   invitation: InvitationSummary;
   url: string;
+  missing: MissingItem[];
 }) {
-  const [source, isTrialUsed] = await Promise.all([
-    getMyInvitationSource(invitation.id),
-    hasUsedTrial(),
-  ]);
-  if (!source) notFound();
-
-  const missing = getMissingItems(source).filter(
-    ({ isRequired }) => isRequired,
-  );
-  if (missing.length > 0) {
+  const isTrialUsed = await hasUsedTrial();
+  const required = missing.filter(({ isRequired }) => isRequired);
+  if (required.length > 0) {
     return (
       <>
         <h2 className={cardTitleClass}>Lengkapi dulu undangannya</h2>
+        <p>Setelah bagian ini terisi, tombol Terbitkan muncul di sini.</p>
         <ul>
-          {missing.map(({ label, path }) => (
+          {required.map(({ label, path }) => (
             <li key={label}>
               <Link
-                href={`/dashboard/invitations/${invitation.id}${path}`}
+                href={editorPath(invitation.id, path)}
                 className={textLinkClass}
               >
                 {label}
@@ -167,7 +237,7 @@ async function Draft({
 
   return (
     <>
-      <h2 className={cardTitleClass}>Terbitkan gratis selama 3 hari</h2>
+      <h2 className={cardTitleClass}>2. Terbitkan gratis selama 3 hari</h2>
       <p>
         Undangan bisa langsung dibuka tamu di{" "}
         <strong className="break-words">{url}</strong>

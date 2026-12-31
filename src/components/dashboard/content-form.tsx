@@ -1,7 +1,7 @@
 "use client";
 
 import { cardClass, cardTitleClass } from "@/components/form-styles";
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useState } from "react";
 import type { SaveState } from "@/app/dashboard/invitations/actions";
 import {
   contentLimits,
@@ -11,21 +11,22 @@ import {
 } from "@/lib/invitation-content";
 import { AddButton } from "./add-button";
 import { ItemButtons } from "./item-buttons";
+import type { StepFlow } from "@/lib/edit-steps";
+import { useSaveAction } from "./use-save-action";
 import { SaveBar } from "./save-bar";
 import { TextField } from "./text-field";
 
 type Props = {
   action: (state: SaveState, content: InvitationContent) => Promise<SaveState>;
   content: InvitationContent;
-  /** Langkah berikutnya */
-  next: { href: string; label: string };
+  flow: StepFlow;
 };
 
 /** Kunci hanya untuk React, supaya isian tidak tertukar saat urutan berubah. */
 type KeyedStory = StoryContent & { key: string };
 
-export function ContentForm({ action, content, next }: Props) {
-  const [state, submit, isPending] = useActionState(action, {});
+export function ContentForm({ action, content, flow }: Props) {
+  const [state, submit, isPending] = useSaveAction(action, flow);
   const [isDirty, setIsDirty] = useState(false);
   const [draft, setDraft] = useState(content);
   const [stories, setStories] = useState<KeyedStory[]>(() =>
@@ -164,7 +165,7 @@ export function ContentForm({ action, content, next }: Props) {
         isPending={isPending}
         isDirty={isDirty}
         label="Simpan Perubahan"
-        next={next}
+        flow={flow}
       />
     </form>
   );

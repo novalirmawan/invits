@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EventsForm } from "@/components/dashboard/events-form";
+import { getStepFlow } from "@/lib/edit-progress";
 import { getMyEvents } from "@/lib/invitations";
 import { updateEvents } from "../../actions";
 import { PageIntro } from "@/components/dashboard/page-intro";
@@ -11,7 +12,10 @@ export default async function EventsPage({
   params,
 }: PageProps<"/dashboard/invitations/[id]/acara">) {
   const { id } = await params;
-  const events = await getMyEvents(id);
+  const [events, flow] = await Promise.all([
+    getMyEvents(id),
+    getStepFlow(id, "/acara"),
+  ]);
   if (!events) notFound();
   return (
     <>
@@ -22,10 +26,7 @@ export default async function EventsPage({
       <EventsForm
         action={updateEvents.bind(null, id)}
         events={events}
-        next={{
-          href: `/dashboard/invitations/${id}/foto`,
-          label: "Foto",
-        }}
+        flow={flow}
       />
     </>
   );

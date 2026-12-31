@@ -6,12 +6,7 @@ import {
   errorClass,
 } from "@/components/form-styles";
 import Image from "next/image";
-import {
-  startTransition,
-  useActionState,
-  useState,
-  useTransition,
-} from "react";
+import { startTransition, useState, useTransition } from "react";
 import {
   addGalleryPhoto,
   removeGalleryPhoto,
@@ -25,6 +20,8 @@ import {
 } from "@/lib/photos";
 import { FilePicker } from "./file-picker";
 import { ItemButtons } from "./item-buttons";
+import type { StepFlow } from "@/lib/edit-steps";
+import { useSaveAction } from "./use-save-action";
 import { SaveBar } from "./save-bar";
 import { TextField } from "./text-field";
 import { photoAccept, uploadCompressed } from "./upload-photo";
@@ -32,19 +29,18 @@ import { photoAccept, uploadCompressed } from "./upload-photo";
 type Props = {
   invitationId: string;
   savedPhotos: GalleryPhoto[];
-  /** Langkah berikutnya */
-  next: { href: string; label: string };
+  flow: StepFlow;
 };
 
-export function GalleryForm({ invitationId, savedPhotos, next }: Props) {
+export function GalleryForm({ invitationId, savedPhotos, flow }: Props) {
   const [photos, setPhotos] = useState(savedPhotos);
   const [isDirty, setIsDirty] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [isBusy, startBusy] = useTransition();
-  const [state, submit, isSaving] = useActionState(
+  const [state, submit, isSaving] = useSaveAction(
     updateGallery.bind(null, invitationId),
-    {},
+    flow,
   );
   const space = MAX_GALLERY_PHOTOS - photos.length;
 
@@ -108,22 +104,24 @@ export function GalleryForm({ invitationId, savedPhotos, next }: Props) {
   }
 
   return (
-    <section className={cardClass}>
-      <h2 className={cardTitleClass}>Galeri</h2>
-      <p className="mt-1 text-sm text-invits-redup">
-        {photos.length} dari {MAX_GALLERY_PHOTOS} foto. Anda bisa memilih
-        beberapa foto sekaligus.
-      </p>
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          setIsDirty(false);
-          startTransition(() =>
-            submit(photos.map(({ id, caption }) => ({ id, caption }))),
-          );
-        }}
-        className="mt-5 space-y-6"
-      >
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        setIsDirty(false);
+        startTransition(() =>
+          submit(photos.map(({ id, caption }) => ({ id, caption }))),
+        );
+      }}
+      className="space-y-5"
+    >
+      <section className={`${cardClass} space-y-6`}>
+        <div>
+          <h2 className={cardTitleClass}>Galeri</h2>
+          <p className="mt-1 text-sm text-invits-redup">
+            {photos.length} dari {MAX_GALLERY_PHOTOS} foto. Anda bisa memilih
+            beberapa foto sekaligus.
+          </p>
+        </div>
         {photos.length > 0 && (
           <ol className="space-y-6">
             {photos.map((photo, index) => (
@@ -180,16 +178,16 @@ export function GalleryForm({ invitationId, savedPhotos, next }: Props) {
             {error}
           </p>
         </div>
-        {photos.length > 0 && (
-          <SaveBar
-            state={state}
-            isPending={isSaving}
-            isDirty={isDirty}
-            label="Simpan Urutan & Keterangan"
-            next={next}
-          />
-        )}
-      </form>
-    </section>
+      </section>
+      {(photos.length > 0 || flow.isGuided) && (
+        <SaveBar
+          state={state}
+          isPending={isSaving}
+          isDirty={isDirty}
+          label="Simpan Urutan & Keterangan"
+          flow={flow}
+        />
+      )}
+    </form>
   );
 }

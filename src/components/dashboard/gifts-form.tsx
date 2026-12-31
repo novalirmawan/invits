@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useState } from "react";
 import type { SaveState } from "@/app/dashboard/invitations/actions";
 import {
   cardClass,
@@ -10,6 +10,8 @@ import {
 import { type GiftInput, giftLimits, giftTypes } from "@/lib/gift-input";
 import { AddButton } from "./add-button";
 import { ItemButtons } from "./item-buttons";
+import type { StepFlow } from "@/lib/edit-steps";
+import { useSaveAction } from "./use-save-action";
 import { SaveBar } from "./save-bar";
 import { SuggestField } from "./suggest-field";
 import { TextField } from "./text-field";
@@ -17,8 +19,7 @@ import { TextField } from "./text-field";
 type Props = {
   action: (state: SaveState, gifts: GiftInput[]) => Promise<SaveState>;
   gifts: GiftInput[];
-  /** Langkah berikutnya */
-  next: { href: string; label: string };
+  flow: StepFlow;
 };
 
 function createGift(): GiftInput {
@@ -32,8 +33,8 @@ function createGift(): GiftInput {
   };
 }
 
-export function GiftsForm({ action, gifts: savedGifts, next }: Props) {
-  const [state, submit, isPending] = useActionState(action, {});
+export function GiftsForm({ action, gifts: savedGifts, flow }: Props) {
+  const [state, submit, isPending] = useSaveAction(action, flow);
   const [isDirty, setIsDirty] = useState(false);
   const [gifts, setGifts] = useState(savedGifts);
 
@@ -156,7 +157,7 @@ export function GiftsForm({ action, gifts: savedGifts, next }: Props) {
         isPending={isPending}
         isDirty={isDirty}
         label="Simpan Perubahan"
-        next={next}
+        flow={flow}
       />
     </form>
   );

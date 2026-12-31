@@ -1,9 +1,7 @@
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { Suspense } from "react";
+import { EditorBackLink } from "@/components/dashboard/editor-back-link";
 import { StatusBadge } from "@/components/dashboard/status-badge";
 import { StepNav } from "@/components/dashboard/step-nav";
-import { textLinkClass } from "@/components/form-styles";
 import { getEditProgress } from "@/lib/edit-progress";
 import { describeStatus, getLiveStatus } from "@/lib/invitation-status";
 import { getMyInvitation } from "@/lib/invitations";
@@ -14,7 +12,7 @@ type Props = LayoutProps<"/dashboard/invitations/[id]">;
 export default function InvitationLayout({ children, params }: Props) {
   return (
     <>
-      <Suspense fallback={<BackLink href="/dashboard" />}>
+      <Suspense fallback={<div className="h-11" />}>
         <InvitationBackLink params={params} />
       </Suspense>
       <Suspense>
@@ -30,18 +28,10 @@ export default function InvitationLayout({ children, params }: Props) {
   );
 }
 
-function BackLink({ href }: { href: "/dashboard" | "/admin/katalog" }) {
-  return (
-    <Link href={href} className={`${textLinkClass} gap-1.5`}>
-      <ArrowLeft aria-hidden className="size-4" />
-      Kembali
-    </Link>
-  );
-}
-
 async function InvitationBackLink({ params }: Pick<Props, "params">) {
-  const isDemo = await getDemoThemeId((await params).id);
-  return <BackLink href={isDemo ? "/admin/katalog" : "/dashboard"} />;
+  const { id } = await params;
+  const isDemo = (await getDemoThemeId(id)) !== null;
+  return <EditorBackLink invitationId={id} isDemo={isDemo} />;
 }
 
 // Halamannya sendiri yang menampilkan "tidak ditemukan".
@@ -75,7 +65,8 @@ async function InvitationHeader({ params }: Pick<Props, "params">) {
 
 async function InvitationMenu({ params }: Pick<Props, "params">) {
   const { id } = await params;
-  const [progress, demoThemeId] = await Promise.all([
+  const [invitation, progress, demoThemeId] = await Promise.all([
+    getMyInvitation(id),
     getEditProgress(id),
     getDemoThemeId(id),
   ]);
@@ -84,6 +75,7 @@ async function InvitationMenu({ params }: Pick<Props, "params">) {
       <StepNav
         invitationId={id}
         progress={progress}
+        isDraft={invitation?.status === "draft"}
         isDemo={demoThemeId !== null}
       />
     )

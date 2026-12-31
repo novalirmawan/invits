@@ -191,3 +191,9 @@ Berjalan di jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang d
 - [x] **"Mulai lagu dari" di Info dasar**, untuk musik bawaan dan lagu unggahan, di semua tema dan di editor demo. Tidak perlu SQL.
   - Disimpan sebagai detik di `content.musicStart` dan dibaca lewat `readMusicStart()`, terpisah dari isian Mempelai supaya tidak saling menimpa.
   - Lagu diulang dari titik itu, kembali ke 0:00 saat lagunya diganti, dan paling lambat 10 detik sebelum lagu habis.
+
+## Alur editor undangan yang menuntun
+- [x] **Ringkasan** di `/dashboard/invitations/[id]`, dan Info dasar pindah ke `/info-dasar`. Urutan langkah ada di satu tempat: `src/lib/edit-steps.ts`.
+- [x] **Penunjuk "Langkah 2 dari 6"** di setiap halaman, dan tombol **Simpan & Lanjut**, **Lewati**, atau **Isi Nanti** selama undangan masih draf. Setelah terbit dan di editor demo, tombolnya **Simpan Perubahan** dan pengguna tetap di halaman itu.
+- [x] **Pratinjau dan Terbitkan menjadi satu halaman** (`/terbitkan`). `/pratinjau` hanya dipakai editor demo.
+  - Pindah langkah dilakukan di browser (`use-save-action.ts`), bukan `redirect()` di server, supaya isian tidak tampak kosong saat tombol kembali ditekan.
