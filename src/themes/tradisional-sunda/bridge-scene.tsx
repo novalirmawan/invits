@@ -118,7 +118,7 @@ export function BridgeScene({ children }: { children: ReactNode }) {
     <section
       ref={sceneRef}
       data-adegan={phase}
-      data-hias=""
+      data-hias="adegan"
       className="sunda-adegan relative isolate flex flex-col items-center overflow-clip md:justify-end bg-sunda-gading"
     >
       {isLoading && (

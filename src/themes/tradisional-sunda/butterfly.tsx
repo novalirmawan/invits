@@ -9,7 +9,7 @@ const COLORS = {
 } as const;
 
 /** Rute terbangnya ada di theme.css. */
-type Route = "hinggap" | "atap" | "dahan" | "pagar" | "sampul";
+type Route = "hinggap" | "atap" | "dahan" | "pagar" | "sampul" | "bebas";
 
 /** Satu sisi sayap. Sisi lainnya memakai cerminannya. */
 function Wing({ color }: { color: keyof typeof COLORS }) {
@@ -105,6 +105,37 @@ export function Butterfly({
           </svg>
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * Kupu-kupu yang menemani tamu dari sesudah pembuka sampai akhir undangan.
+ * Mereka terbang di layar, bukan di satu bagian. Gerak mendatar dan tegaknya
+ * berbeda lama, jadi jalurnya tidak terasa berulang.
+ */
+export function Flock() {
+  return (
+    <div
+      aria-hidden="true"
+      className="sunda-kawanan pointer-events-none fixed inset-0 z-20 overflow-clip"
+    >
+      {(["jingga", "biru", "putih"] as const).map((color, index) => (
+        <div
+          key={color}
+          className="sunda-melintas absolute inset-0"
+          style={{ "--giliran": index } as CSSProperties}
+        >
+          <div className="sunda-naik-turun absolute inset-0">
+            <Butterfly
+              route="bebas"
+              color={color}
+              order={index}
+              className="top-0 left-0 w-10 md:w-13"
+            />
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

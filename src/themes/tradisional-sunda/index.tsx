@@ -17,7 +17,7 @@ import {
 } from "@/lib/invitation";
 import type { ThemeProps } from "../types";
 import { BridgeScene } from "./bridge-scene";
-import { Butterfly } from "./butterfly";
+import { Butterfly, Flock } from "./butterfly";
 import {
   ArchFrame,
   ART,
@@ -256,22 +256,13 @@ export function TradisionalSunda({
             </p>
             <PersonProfile person={groom} />
           </div>
-          <Butterfly
-            onScroll
-            route="pagar"
-            className="top-[30%] right-[7%] w-10 md:top-[80%] md:right-[48%] md:w-12"
-          />
-          <Butterfly
-            onScroll
-            route="dahan"
-            color="biru"
-            order={1}
-            className="right-[14%] bottom-[24%] w-9 md:right-[24%] md:bottom-[62%] md:w-11"
-          />
         </section>
 
         {invitation.loveStory.length > 0 && (
           <section className="relative overflow-clip bg-sunda-gading px-6 pt-24 pb-44 md:pt-32 lg:pb-32">
+            {invitation.coverPhotoUrl && (
+              <StoryBackdrop photoUrl={invitation.coverPhotoUrl} />
+            )}
             <Lantern
               onScroll
               className="top-14 left-[4%] w-9 md:top-20 md:left-[14%] md:w-16"
@@ -284,12 +275,6 @@ export function TradisionalSunda({
             <Branch
               onScroll
               className="-right-10 bottom-4 w-44 lg:right-0 lg:bottom-16 lg:w-72"
-            />
-            <Butterfly
-              onScroll
-              route="pagar"
-              color="putih"
-              className="right-[34%] bottom-10 w-9 md:bottom-[30%] md:right-[16%] md:w-12"
             />
             <div className="relative mx-auto max-w-xl">
               <Heading>Kisah kami</Heading>
@@ -318,18 +303,6 @@ export function TradisionalSunda({
               className="top-16 -right-8 w-28 -scale-x-100 lg:top-40 lg:right-[8%] lg:w-44"
             />
             <RiceFields />
-            <Butterfly
-              onScroll
-              route="atap"
-              className="bottom-[34vw] left-[22%] w-10 md:bottom-[24vw] md:w-12"
-            />
-            <Butterfly
-              onScroll
-              route="dahan"
-              color="biru"
-              order={1}
-              className="right-[30%] bottom-[40vw] w-9 md:bottom-[28vw] md:w-11"
-            />
             <div className="relative">
               <Heading>Menuju hari bahagia</Heading>
               <p
@@ -503,19 +476,6 @@ export function TradisionalSunda({
             className="pointer-events-none absolute inset-0 -z-10"
           >
             <SceneImage name="akhir" isLazy />
-            <Butterfly
-              onScroll
-              route="atap"
-              color="biru"
-              className="top-[28%] left-[22%] w-10 md:left-[30%]"
-            />
-            <Butterfly
-              onScroll
-              route="dahan"
-              color="putih"
-              order={1}
-              className="top-[22%] right-[16%] w-9 md:right-[20%]"
-            />
             <Lantern
               onScroll
               className="top-[13%] left-[15%] w-7 md:top-[14%] md:left-[13%] md:w-14"
@@ -563,6 +523,7 @@ export function TradisionalSunda({
             className="bottom-[16%] left-[12%] w-11 md:bottom-[24%] md:left-[8%] md:w-14"
           />
         </footer>
+        <Flock />
         <OrnamentWatcher />
         {beforeCredit}
         <Credit className="" logoClassName="text-sunda-emas" />
@@ -573,6 +534,25 @@ export function TradisionalSunda({
           itemClassName="relative transition duration-300 after:absolute after:inset-x-4 after:top-0 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-sunda-jati after:transition-transform after:duration-500 active:scale-90 aria-current:after:scale-x-100 hover:text-sunda-jati focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-sunda-jati aria-current:font-bold aria-current:text-sunda-jati"
         />
       </OpeningGate>
+    </div>
+  );
+}
+
+/** Foto sampul di balik lapisan krem. Fotonya diam selama kisah digulir. */
+function StoryBackdrop({ photoUrl }: { photoUrl: string }) {
+  return (
+    <div aria-hidden="true" className="absolute inset-0">
+      <div className="sticky top-0 h-svh max-h-full">
+        <Image
+          src={photoUrl}
+          alt=""
+          fill
+          // Tertutup lapisan krem, jadi ukuran kecil sudah cukup tajam.
+          sizes="50vw"
+          className="object-cover object-[50%_25%]"
+        />
+      </div>
+      <div className="absolute inset-0 bg-sunda-gading/78" />
     </div>
   );
 }

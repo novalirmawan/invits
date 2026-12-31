@@ -120,6 +120,13 @@ main:not([data-dibuka]) .sunda-adegan {
   }
 }
 
+/* Tanpa animasi, kupu-kupu yang diam di depan tulisan hanya mengganggu. */
+@media (prefers-reduced-motion: reduce) {
+  .sunda-kawanan {
+    display: none;
+  }
+}
+
 /* Di HP yang dimiringkan, ukiran bawah tidak menutupi nama tamu. */
 @media (orientation: landscape) and (height < 30rem) {
   .sunda-tepi {
@@ -242,10 +249,6 @@ main:not([data-dibuka]) .sunda-adegan {
       calc(var(--mulai) + var(--giliran) * 90ms) var(--jalan, running) backwards;
   }
 
-  [data-hias] .sunda-mekar {
-    --mulai: 150ms;
-  }
-
   .sunda-adegan .sunda-mekar {
     --mulai: calc(3900ms - var(--maju));
   }
@@ -299,10 +302,6 @@ main:not([data-dibuka]) .sunda-adegan {
     animation: sunda-turun 1500ms cubic-bezier(0.25, 1.15, 0.45, 1)
       calc(var(--mulai) + var(--giliran) * 120ms) var(--jalan, running)
       backwards;
-  }
-
-  [data-hias] .sunda-turun {
-    --mulai: 100ms;
   }
 
   .sunda-adegan .sunda-turun {
@@ -547,6 +546,178 @@ main:not([data-dibuka]) .sunda-adegan {
     70% {
       translate: -3vw -18svh;
       rotate: 35deg;
+    }
+  }
+
+  /* Kawanan yang mengikuti layar sampai akhir undangan. */
+  .sunda-kawanan {
+    --jalan: paused;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 900ms ease,
+      visibility 0s 900ms;
+  }
+
+  .sunda-kawanan[data-terbang] {
+    --jalan: running;
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  .sunda-melintas {
+    --lama: calc(var(--ketuk) * (8 + var(--giliran) * 2));
+    animation: sunda-melintas var(--lama) ease-in-out
+      calc(var(--lama) * (-0.1 - var(--giliran) * 0.37)) infinite var(--jalan);
+  }
+
+  .sunda-naik-turun {
+    animation: sunda-naik-turun calc(var(--ketuk) * (5 + var(--giliran) * 1.5))
+      ease-in-out calc(var(--ketuk) * (-1 - var(--giliran) * 3)) infinite
+      alternate var(--jalan);
+  }
+
+  @keyframes sunda-melintas {
+    0%,
+    100% {
+      transform: translateX(-4vw);
+    }
+    50% {
+      transform: translateX(calc(104vw - 2.5rem));
+    }
+  }
+
+  @keyframes sunda-naik-turun {
+    from {
+      transform: translateY(10svh);
+    }
+    30% {
+      transform: translateY(38svh);
+    }
+    50% {
+      transform: translateY(30svh);
+    }
+    80% {
+      transform: translateY(70svh);
+    }
+    to {
+      transform: translateY(80svh);
+    }
+  }
+
+  /* Badannya menghadap ke arah terbang. Lamanya sama dengan melintas. */
+  [data-rute="bebas"] {
+    --lama: calc(var(--ketuk) * (8 + var(--giliran) * 2));
+    animation: sunda-menghadap var(--lama) ease-in-out
+      calc(var(--lama) * (-0.1 - var(--giliran) * 0.37)) infinite var(--jalan);
+  }
+
+  @keyframes sunda-menghadap {
+    0%,
+    50%,
+    100% {
+      rotate: -18deg;
+    }
+    12%,
+    38% {
+      rotate: 50deg;
+    }
+    62%,
+    88% {
+      rotate: -86deg;
+    }
+  }
+
+  /* Hiasan di isi undangan memakai transisi, bukan animasi sekali jalan. Jadi
+     hiasan masuk dan keluar dengan halus dari arah gulir mana pun. */
+  [data-hias=""] .sunda-mekar,
+  [data-hias=""] .sunda-turun,
+  [data-hias=""] .sunda-putar {
+    animation: none;
+    transition:
+      transform 1300ms cubic-bezier(0.25, 1.2, 0.45, 1)
+        calc(var(--giliran, 0) * 90ms),
+      opacity 500ms ease calc(var(--giliran, 0) * 90ms);
+  }
+
+  [data-hias=""] .sunda-ukir {
+    animation: sunda-ukir-napas var(--ketuk) ease-in-out infinite alternate
+      var(--jalan, running);
+    transition:
+      translate 1300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 1300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 700ms ease;
+  }
+
+  .sunda-awan[data-hias=""] {
+    animation: sunda-awan calc(var(--ketuk) * 2) ease-in-out
+      calc(var(--giliran) * var(--ketuk) * -0.5) infinite alternate
+      var(--jalan, running);
+    transition:
+      transform 1500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 900ms ease;
+  }
+
+  [data-hias=""] .sunda-kupu {
+    transition: opacity 500ms ease;
+  }
+
+  /* Keluar lebih cepat daripada masuk, sebelum terlewat dari layar. */
+  [data-hias=""][data-jauh],
+  [data-hias=""][data-jauh] * {
+    transition-duration: 600ms;
+    transition-delay: 0s;
+  }
+
+  [data-hias=""][data-jauh] .sunda-mekar {
+    opacity: 0;
+    transform: scale(0.2) rotate(-38deg);
+  }
+
+  [data-hias=""][data-jauh] .sunda-turun {
+    opacity: 0;
+    transform: translateY(-14rem);
+  }
+
+  [data-hias=""][data-jauh] .sunda-putar {
+    opacity: 0;
+    transform: scale(0.1) rotate(-200deg);
+  }
+
+  [data-hias=""][data-jauh] .sunda-ukir {
+    opacity: 0;
+    translate: 0 -60%;
+    transform: perspective(900px) rotateX(-55deg);
+  }
+
+  [data-hias=""][data-jauh] .sunda-ukir-bawah {
+    translate: 0 60%;
+    transform: perspective(900px) rotateX(55deg);
+  }
+
+  /* Geserannya kecil supaya awan di tepi layar tetap terdeteksi. */
+  .sunda-awan[data-hias=""][data-jauh] {
+    opacity: 0;
+    transform: translateX(-25%);
+  }
+
+  /* Tanpa animasi, jadi penerbangannya diulang dari awal saat terlihat lagi. */
+  [data-hias=""][data-jauh] .sunda-kupu {
+    animation: none;
+    opacity: 0;
+  }
+
+  /* Saat digulir ke atas, isi undangan turun dari atas. */
+  [data-tema="tradisional-sunda"]
+    [data-muncul="naik"][data-terlihat][data-dari-atas] {
+    animation-name: sunda-isi-turun;
+  }
+
+  @keyframes sunda-isi-turun {
+    from {
+      opacity: 0;
+      translate: 0 -1.75rem;
     }
   }
 

@@ -176,4 +176,5 @@ Berjalan di jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang d
 - [x] **S1c: Perbaikan dari uji di HP.** Bingkai ukir atas dan bawah menjadi satu gambar utuh, gapura di tengah jembatan dihapus, dan gorden rumah tidak lagi berlapis.
 - [x] **S1d: Lebih rimbun dan hidup.** Tepi jembatan diisi semak dan dahan dari ranting milik pemilik (`tumbuhan.py`), ditambah kupu-kupu yang terbang dan hinggap di bunga. Tulisan pembuka dinaikkan.
 - [x] **S2: Bagian lainnya:** mempelai, kisah, hitung mundur, acara, galeri, RSVP, amplop, dan penutup dihias ukiran, kamboja, ranting, lentera, awan, dan kupu-kupu. Hiasan hanya bergerak saat terlihat di layar. HP yang dimiringkan ikut dirapikan.
+- [x] **S2b: Masukan pemilik:** foto sampul samar di balik "Kisah kami", hiasan dan isi masuk lagi saat digulir ke atas (dengan animasi keluar), dan tiga kupu-kupu yang mengikuti tamu dari sesudah pembuka sampai akhir.
 - [ ] **S3: Dibuka untuk pelanggan:** halaman tamu, pratinjau, pilihan tema, admin, dan kartu halaman depan menggantikan "Traditional Nusantara". Perlu satu SQL.
