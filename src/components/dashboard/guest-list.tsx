@@ -15,11 +15,12 @@ import {
   textLinkClass,
 } from "@/components/form-styles";
 import { CopyButton } from "@/components/invitation/copy-button";
+import { attendanceLabels } from "@/lib/attendance";
 import { type Guest, MAX_GROUP_LENGTH, MAX_GUESTS } from "@/lib/guest-input";
 import { fillGuestMessage, guestLink, whatsAppUrl } from "@/lib/guest-message";
 import { MAX_NAME_LENGTH } from "@/lib/guest-name";
 import { formatPhone } from "@/lib/phone";
-import type { Attendance } from "@/types/invitation";
+import { ExcelLink } from "./excel-link";
 import { SuggestField } from "./suggest-field";
 import { TextField } from "./text-field";
 
@@ -28,15 +29,10 @@ type Sending = { invitationUrl: string; message: string } | null;
 
 type Props = {
   guests: Guest[];
+  downloadHref: string;
   groups: string[];
   groupSuggestions: string[];
   sending: Sending;
-};
-
-const answerLabels: Record<Attendance, string> = {
-  hadir: "Hadir",
-  "tidak-hadir": "Tidak hadir",
-  ragu: "Ragu",
 };
 
 const statusFilters = {
@@ -52,6 +48,7 @@ const STEP = 50;
 
 export function GuestList({
   guests,
+  downloadHref,
   groups,
   groupSuggestions,
   sending,
@@ -101,7 +98,10 @@ export function GuestList({
           <strong>Ubah</strong>, atau pilih kontaknya saat mengirim.
         </p>
       )}
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+      <div className="mt-4">
+        <ExcelLink href={downloadHref} />
+      </div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="guest-search" className="font-medium">
             Cari nama
@@ -291,7 +291,7 @@ function GuestItem({
     guest.group,
     guest.isSent && "Sudah dikirimi",
     answer &&
-      `Jawaban: ${answerLabels[answer.attendance]}${
+      `Jawaban: ${attendanceLabels[answer.attendance]}${
         answer.guestCount > 0 ? `, ${answer.guestCount} orang` : ""
       }`,
   ].filter(Boolean);

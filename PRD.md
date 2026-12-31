@@ -47,6 +47,7 @@ Prinsip SaaS pemula: **rilis versi sederhana yang benar-benar berfungsi penuh du
 - **Ringkasan:** halaman pertama editor. Sebelum terbit berisi daftar langkah dan satu tombol ke langkah berikutnya, setelah terbit berisi Kirim ke Tamu, Lihat RSVP, dan Ubah Isi Undangan.
 - **Pratinjau Langsung (*Live Preview*):** pelanggan bisa melihat tampilan HP & desktop sebelum menerbitkan undangan.
 - **Manajemen Tamu & Kirim WhatsApp:** tambah nama tamu satu-satu atau tempel banyak nama sekaligus → otomatis jadi link personal `?to=...` + tombol kirim pesan template ke WhatsApp. Nomor WhatsApp tamu boleh diisi supaya chat-nya langsung terbuka, dan bisa diubah kapan saja.
+- **Unduh ke Excel:** daftar tamu dan RSVP, hanya untuk pemilik undangan.
 - **Rekap RSVP & Moderasi Ucapan:** lihat total tamu hadir/tidak hadir dan sembunyikan/hapus ucapan yang tidak pantas.
 
 ### D. Panel Admin Pemilik Platform

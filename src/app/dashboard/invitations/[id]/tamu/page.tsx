@@ -78,6 +78,7 @@ export default async function GuestsPage({
       )}
       <GuestList
         guests={guests}
+        downloadHref={`/dashboard/invitations/${id}/tamu/unduh`}
         groups={usedGroups}
         groupSuggestions={suggestions}
         sending={isLive ? { invitationUrl, message } : null}

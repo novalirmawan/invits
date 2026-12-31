@@ -202,5 +202,7 @@ Berjalan di jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang d
 - [x] **X1: Nomor WhatsApp tamu.** Boleh kosong. Kalau diisi, tombol Kirim langsung membuka chat-nya, dan nomornya bisa diubah lewat **Ubah**. Perlu SQL `20270102000000_nomor_whatsapp_tamu.sql`.
   - Keputusan lama "nomor tamu tidak disimpan" diganti atas permintaan pemilik. Kebijakan Privasi ikut diperbarui.
   - Disimpan sebagai angka dengan kode negara (`6281234567890`), dirapikan oleh `src/lib/phone.ts`.
-- [ ] **X2: Unduh daftar tamu dan RSVP ke Excel.**
+- [x] **X2: Unduh daftar tamu dan RSVP ke Excel.** Tombolnya di menu Tamu dan RSVP. Hanya pemilik undangan yang bisa mengunduh.
+  - Filenya dibuat di `src/lib/xlsx.ts` dengan paket kecil `fflate`. Semua isian ditulis sebagai teks, jadi nama yang diawali `=` tidak dijalankan sebagai rumus.
+  - Tiga kolom pertama daftar tamu (Nama, Grup, Nomor WhatsApp) sama dengan format unggah di X3.
 - [ ] **X3: Unggah daftar tamu dari Excel**, dengan format yang bisa diunduh.

@@ -1,5 +1,6 @@
 import "server-only";
 import type { Attendance } from "@/types/invitation";
+import { attendanceLabels } from "./attendance";
 import { withMyInvitation } from "./invitations";
 import { createClient } from "./supabase/server";
 
@@ -18,9 +19,7 @@ export type RsvpTotals = Record<Attendance, Total>;
 
 export const rsvpFilters = {
   semua: "Semua",
-  hadir: "Hadir",
-  "tidak-hadir": "Tidak hadir",
-  ragu: "Ragu",
+  ...attendanceLabels,
   disembunyikan: "Disembunyikan",
 };
 export type RsvpFilter = keyof typeof rsvpFilters;
@@ -75,6 +74,29 @@ export async function getRsvpTotals(
   }
 }
 
+const COLUMNS =
+  "id, name, attendance, guest_count, message, is_visible, created_at";
+
+/** Semua jawaban, terbaru dulu. `null` kalau bukan milik akun ini. */
+export function getAllMyRsvps(id: string): Promise<RsvpRow[] | null> {
+  return withMyInvitation(id, async (supabase) => {
+    const rows: RsvpRow[] = [];
+    for (;;) {
+      const { data, error } = await supabase
+        .from("rsvps")
+        .select(COLUMNS)
+        .eq("invitation_id", id)
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: false })
+        .range(rows.length, rows.length + MAX_ROWS - 1)
+        .overrideTypes<RsvpRow[], { merge: false }>();
+      if (error) throw new Error(`RSVP gagal dibaca: ${error.message}`);
+      rows.push(...data);
+      if (data.length < MAX_ROWS) return rows;
+    }
+  });
+}
+
 /** Satu halaman jawaban, terbaru dulu. `null` kalau bukan milik akun ini. */
 export function getMyRsvps(
   id: string,
@@ -84,10 +106,7 @@ export function getMyRsvps(
   return withMyInvitation(id, async (supabase) => {
     let query = supabase
       .from("rsvps")
-      .select(
-        "id, name, attendance, guest_count, message, is_visible, created_at",
-        { count: "exact" },
-      )
+      .select(COLUMNS, { count: "exact" })
       .eq("invitation_id", id);
     if (filter === "disembunyikan") query = query.eq("is_visible", false);
     else if (filter !== "semua") query = query.eq("attendance", filter);

@@ -15,6 +15,7 @@ import {
   type RsvpRow,
 } from "@/lib/rsvp-recap";
 import { getDemoThemeId } from "@/lib/theme-demo";
+import { ExcelLink } from "@/components/dashboard/excel-link";
 import { FilterLink } from "@/components/dashboard/filter-link";
 import { PageIntro } from "@/components/dashboard/page-intro";
 
@@ -75,6 +76,9 @@ export default async function RsvpPage({
           <TotalRow label="Ragu" {...total.ragu} />
           <TotalRow label="Tidak hadir" {...total["tidak-hadir"]} />
         </dl>
+        <div className="mt-2">
+          <ExcelLink href={`${base}/unduh`} />
+        </div>
       </section>
 
       <section className={cardClass}>
