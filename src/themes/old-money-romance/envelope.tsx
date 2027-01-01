@@ -46,11 +46,11 @@ export function Envelope({ initials, children }: Props) {
             <img
               src={`${ART}/saku.webp`}
               alt=""
-              className="absolute inset-x-0 bottom-0 h-3/5 w-full"
+              className="absolute inset-x-0 bottom-0 h-[59.35%] w-full"
             />
             <Roses
               startMs={500}
-              className="right-[-5%] bottom-[-2%] w-[36%] -scale-100 md:right-[-22%] md:w-[54%]"
+              className="right-[-5%] bottom-[-1%] w-[36%] -scale-100 md:right-[-22%] md:w-[54%]"
             />
           </div>
         </div>

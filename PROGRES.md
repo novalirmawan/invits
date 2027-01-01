@@ -228,4 +228,5 @@ Gambar dasarnya (amplop, tutup, rumah, pilar, tirai, hiasan) dari pemilik proyek
   potret berbingkai ukir di dinding marmer, album kisah yang digeser di depan tirai, jam saku berisi hitung mundur
   di depan rumah malam hari, tiket acara dengan latar langit, dinding galeri dengan lampu kristal, surat RSVP di meja kayu,
   amplop hadiah yang kartunya naik, dan panggung bertirai untuk penutup. Gayanya di `rooms.css`.
+  Animasinya berulang saat digulir ke dua arah (`replay-on-scroll.ts`, dipakai bersama Tradisional Sunda).
 - [ ] **O3: Buka untuk pelanggan** dan pasang di halaman depan (satu SQL pendek).

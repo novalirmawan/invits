@@ -16,6 +16,8 @@ type Props = {
   itemClassName: string;
   /** Lebar foto di kisi, supaya browser mengunduh ukuran yang pas */
   imageSizes: string;
+  /** Cara foto muncul saat digulir. Selain "tirai", gerakannya milik tema. */
+  reveal?: string;
 };
 
 const controlClass =
@@ -31,6 +33,7 @@ export function Gallery({
   className,
   itemClassName,
   imageSizes,
+  reveal = "tirai",
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -68,7 +71,7 @@ export function Gallery({
         {items.map((item, i) => (
           <li
             key={item.id}
-            data-muncul="tirai"
+            data-muncul={reveal}
             style={{ "--tunda": `${(i % 2) * 150}ms` } as CSSProperties}
           >
             <button

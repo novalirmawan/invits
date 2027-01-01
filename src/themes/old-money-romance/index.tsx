@@ -17,6 +17,7 @@ import type { ThemeProps } from "../types";
 import { Envelope } from "./envelope";
 import { HallScene } from "./hall-scene";
 import { ART, delay, Flourish, Roses } from "./ornaments";
+import { ScrollWatcher } from "./scroll-watcher";
 import {
   Backdrop,
   buttonClass,
@@ -85,7 +86,7 @@ export function OldMoneyRomance({
         coverOpenClassName="opacity-0 duration-150 delay-3300"
         buttonClassName="romansa-tombol sampul-masuk tombol-buka z-20 mt-[2cqh] mb-4 inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-5 text-[0.8rem] font-bold text-romansa-marun transition duration-300 [--tunda:900ms] hover:brightness-105 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-romansa-emas-muda"
         music={invitation.music}
-        musicButtonClassName="border border-romansa-emas bg-romansa-gading text-romansa-marun focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-romansa-marun"
+        musicButtonClassName="border border-romansa-emas bg-romansa-marun text-romansa-emas-muda focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-romansa-emas"
         cover={
           <Envelope
             initials={[initial(bride.nickname), initial(groom.nickname)]}
@@ -247,6 +248,7 @@ export function OldMoneyRomance({
               </div>
               <Gallery
                 items={invitation.gallery}
+                reveal="gantung"
                 className="dinding-foto relative mx-auto mt-12 max-w-5xl"
                 imageSizes="(min-width: 768px) 340px, 50vw"
                 itemClassName="h-full bg-romansa-malam focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-romansa-emas-muda"
@@ -349,10 +351,11 @@ export function OldMoneyRomance({
           logoClassName="text-romansa-emas-muda"
         />
 
+        <ScrollWatcher />
         <SectionNav
           sections={getSections(invitation)}
-          className="border-t border-romansa-emas/50 bg-romansa-gading/95 backdrop-blur-sm md:rounded-full md:border md:px-4"
-          itemClassName="relative transition duration-300 after:absolute after:inset-x-4 after:top-0 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-romansa-marun after:transition-transform after:duration-500 active:scale-90 aria-current:after:scale-x-100 hover:text-romansa-marun focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-romansa-marun aria-current:font-bold aria-current:text-romansa-marun"
+          className="romansa-menu text-romansa-emas-muda md:rounded-full md:px-4"
+          itemClassName="relative transition duration-300 after:absolute after:inset-x-4 after:top-0 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-romansa-emas-muda after:transition-transform after:duration-500 active:scale-90 aria-current:after:scale-x-100 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-romansa-emas-muda aria-current:font-bold aria-current:text-white"
         />
       </OpeningGate>
     </div>

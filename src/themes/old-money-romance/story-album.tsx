@@ -62,31 +62,33 @@ export function StoryAlbum({ items }: { items: StoryItem[] }) {
             data-muncul="halaman"
             className="album-halaman snap-center"
           >
-            <div className="album-kertas">
-              {item.photoUrl && (
-                <div className="album-foto">
-                  <Image
-                    src={item.photoUrl}
-                    alt=""
-                    width={480}
-                    height={600}
-                    sizes="(min-width: 768px) 336px, 72vw"
-                    unoptimized={item.photoUrl.endsWith(".svg")}
-                    className="aspect-4/5 w-full object-cover"
-                  />
-                </div>
-              )}
-              {item.date && (
-                <p className="album-pita text-sm text-romansa-gading wrap-anywhere">
-                  {item.date}
+            <div className="album-balik">
+              <div className="album-kertas">
+                {item.photoUrl && (
+                  <div className="album-foto">
+                    <Image
+                      src={item.photoUrl}
+                      alt=""
+                      width={480}
+                      height={600}
+                      sizes="(min-width: 768px) 336px, 72vw"
+                      unoptimized={item.photoUrl.endsWith(".svg")}
+                      className="aspect-4/5 w-full object-cover"
+                    />
+                  </div>
+                )}
+                {item.date && (
+                  <p className="album-pita text-sm text-romansa-gading wrap-anywhere">
+                    {item.date}
+                  </p>
+                )}
+                <h3 className="font-romansa-tangan text-4xl leading-tight text-romansa-marun wrap-anywhere">
+                  {item.title}
+                </h3>
+                <p className="mt-2 leading-relaxed whitespace-pre-line wrap-anywhere">
+                  {item.text}
                 </p>
-              )}
-              <h3 className="font-romansa-tangan text-4xl leading-tight text-romansa-marun wrap-anywhere">
-                {item.title}
-              </h3>
-              <p className="mt-2 leading-relaxed whitespace-pre-line wrap-anywhere">
-                {item.text}
-              </p>
+              </div>
             </div>
           </li>
         ))}

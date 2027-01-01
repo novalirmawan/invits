@@ -714,19 +714,6 @@ main:not([data-dibuka]) .sunda-adegan {
     opacity: 0;
   }
 
-  /* Saat digulir ke atas, isi undangan turun dari atas. */
-  [data-tema="tradisional-sunda"]
-    [data-muncul="naik"][data-terlihat][data-dari-atas] {
-    animation-name: sunda-isi-turun;
-  }
-
-  @keyframes sunda-isi-turun {
-    from {
-      opacity: 0;
-      translate: 0 -1.75rem;
-    }
-  }
-
   .sunda-jatuh {
     display: block;
     position: absolute;

@@ -88,6 +88,18 @@
     }
   }
 
+  /* Di tema yang mengulang animasinya, isi turun saat digulir ke atas. */
+  [data-animasi] [data-muncul="naik"][data-terlihat][data-dari-atas] {
+    animation-name: undangan-turun;
+  }
+
+  @keyframes undangan-turun {
+    from {
+      opacity: 0;
+      translate: 0 -1.75rem;
+    }
+  }
+
   /* Foto terbuka dari bawah ke atas, sambil gambarnya mengecil perlahan. */
   [data-animasi] [data-muncul="tirai"]:not([data-terlihat]) > * {
     clip-path: inset(100% 0 0);

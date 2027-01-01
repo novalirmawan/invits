@@ -52,17 +52,22 @@ export function Drapes({ className }: { className: string }) {
   return (
     <div
       aria-hidden="true"
-      data-muncul="gorden"
       className="pointer-events-none absolute inset-0 overflow-clip"
     >
       {["left-0", "right-0 -scale-x-100"].map((side) => (
-        <div key={side} className={`absolute top-0 ${side} ${className}`}>
-          <img
-            src={`${ART}/tirai.webp`}
-            alt=""
-            loading="lazy"
-            className="ruang-gorden w-[108%] max-w-none"
-          />
+        <div
+          key={side}
+          data-muncul="gorden"
+          className={`absolute top-0 ${side} ${className}`}
+        >
+          <div>
+            <img
+              src={`${ART}/tirai.webp`}
+              alt=""
+              loading="lazy"
+              className="ruang-gorden w-[108%] max-w-none"
+            />
+          </div>
         </div>
       ))}
     </div>

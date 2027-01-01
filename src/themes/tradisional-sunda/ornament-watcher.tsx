@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { replayOnScroll } from "@/components/invitation/replay-on-scroll";
 
 /**
  * Menghidupkan isi undangan ke dua arah gulir:
@@ -50,29 +51,11 @@ export function OrnamentWatcher() {
       ),
     ];
 
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      observers.push(
-        // Disembunyikan hanya saat seluruhnya di luar layar, dan tidak saat
-        // tamu sedang mengisi formulir di dalamnya.
-        watch("[data-muncul]", (target, { isIntersecting }) => {
-          if (isIntersecting || target.contains(document.activeElement)) return;
-          target.removeAttribute("data-terlihat");
-        }),
-        watch(
-          "[data-muncul]",
-          (target, { isIntersecting, boundingClientRect }) => {
-            if (!isIntersecting || target.hasAttribute("data-terlihat")) return;
-            target.toggleAttribute(
-              "data-dari-atas",
-              boundingClientRect.top < 0,
-            );
-            target.setAttribute("data-terlihat", "");
-          },
-          { rootMargin: "-5% 0px -10% 0px" },
-        ),
-      );
-    }
-    return () => observers.forEach((observer) => observer.disconnect());
+    const stopReplay = replayOnScroll(theme);
+    return () => {
+      observers.forEach((observer) => observer.disconnect());
+      stopReplay();
+    };
   }, []);
 
   return <span ref={ref} hidden />;
