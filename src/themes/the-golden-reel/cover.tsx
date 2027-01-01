@@ -129,10 +129,12 @@ export function Cover({
         </div>
         <div className="sampul-sambutan">{guest}</div>
       </div>
-      <div aria-hidden="true" className="adegan-cetak">
-        <div>{scene}</div>
+      <div aria-hidden="true" className="adegan-bidang">
+        <div className="adegan-cetak">
+          <div>{scene}</div>
+        </div>
+        <div className="adegan-selotip" />
       </div>
-      <div aria-hidden="true" className="adegan-selotip" />
       <div aria-hidden="true" className="sampul-butir" />
       <div aria-hidden="true" className="sampul-gelap" />
     </>

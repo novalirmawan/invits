@@ -29,15 +29,6 @@ const script = Allura({
   subsets: ["latin"],
   variable: "--huruf-rol-tangan",
 });
-// Nama tamu di sampul. Tidak diunduh lebih dulu, supaya sampulnya cepat.
-const serifItalic = Crimson_Pro({
-  subsets: ["latin"],
-  weight: "700",
-  style: "italic",
-  preload: false,
-  variable: "--huruf-rol-miring",
-});
-
 const serif = Crimson_Pro({
   subsets: ["latin"],
   variable: "--huruf-rol-serif",
@@ -121,7 +112,7 @@ export function TheGoldenReel({
   return (
     <div
       data-tema="the-golden-reel"
-      className={`${script.variable} ${serif.variable} ${serifItalic.variable} bg-rol-gading font-rol-serif text-base leading-relaxed text-rol-tinta`}
+      className={`${script.variable} ${serif.variable} bg-rol-gading font-rol-serif text-base leading-relaxed text-rol-tinta`}
     >
       <OpeningGate
         coverClassName="rol-sampul bg-rol-malam"

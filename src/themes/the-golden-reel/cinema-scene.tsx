@@ -2,7 +2,14 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FilmRibbon } from "./film-ribbon";
-import { Blossoms, Dust, Machine, OldFilm, ScrollArrow } from "./ornaments";
+import {
+  Blossoms,
+  Dust,
+  Machine,
+  OldFilm,
+  Reel,
+  ScrollArrow,
+} from "./ornaments";
 
 /** Kalau jaringan lambat, tulisannya tetap masuk setelah selama ini. */
 const MAX_WAIT_MS = 4000;
@@ -13,7 +20,7 @@ type Props = {
   photos: string[];
   /** Kata pembuka dan nama */
   children: ReactNode;
-  /** Tanggal di samping proyektor */
+  /** Tanggal di bawah pita foto */
   date: ReactNode;
   /** Gambar diam tanpa tulisan, untuk foto kecil di sampul */
   isPrint?: boolean;
@@ -101,6 +108,16 @@ export function CinemaScene({
               speed={0.3}
               {...film}
             />
+            <FilmRibbon
+              className="bioskop-film-dasar"
+              wave={0.3}
+              cycles={0.6}
+              speed={-0.25}
+              {...film}
+            />
+            <div className="bioskop-rol">
+              <Reel className="size-full" />
+            </div>
             {!isPrint && <div className="bioskop-sorot" />}
             <div className="bioskop-proyektor">
               <Machine art="proyektor" className="relative h-full" />
@@ -110,7 +127,7 @@ export function CinemaScene({
                 <Dust count={10} />
               </div>
             )}
-            <Blossoms className="bioskop-bunga -right-4 bottom-6 z-2 w-36 -scale-100 md:-right-6 md:-bottom-4 md:w-72" />
+            <Blossoms className="bioskop-bunga -right-4 bottom-3 z-2 w-36 -scale-100 md:-right-6 md:-bottom-4 md:w-72" />
           </div>
         )}
         <div className={`bioskop-tanggal ${isPrint ? "invisible" : ""}`}>

@@ -177,18 +177,25 @@
   rotate: -9deg;
 }
 
+/* Memotong foto yang keluar dari tepi, supaya sampulnya tidak bisa digeser. */
+.adegan-bidang {
+  position: absolute;
+  inset: calc(-1 * var(--bar-demo, 0px)) 0 0;
+  z-index: 5;
+  overflow: clip;
+  pointer-events: none;
+}
+
 /* Bagian pembuka seukuran layar, diperkecil menjadi foto di sisi kanan. */
 .adegan-cetak {
   --kecil: 0.235;
   --x: 80vw;
   --y: 33cqh;
   position: absolute;
-  top: calc(-1 * var(--bar-demo, 0px));
+  top: 0;
   left: 0;
-  z-index: 5;
   width: 100cqw;
   height: 100svh;
-  pointer-events: none;
   transform-origin: 0 0;
   transform: translate(var(--x), var(--y)) rotate(-8deg) scale(var(--kecil));
 }
@@ -210,9 +217,8 @@
 /* Selotip yang menahan foto itu. */
 .adegan-selotip {
   position: absolute;
-  top: calc(33cqh - var(--bar-demo, 0px) - 1.1rem);
+  top: calc(33cqh - 1.1rem);
   left: 86vw;
-  z-index: 6;
   width: 2.2rem;
   height: 0.85rem;
   rotate: -14deg;
@@ -258,11 +264,9 @@
 }
 
 .sampul-tamu {
-  font-family: var(--huruf-rol-miring), serif;
-  font-size: min(1.7rem, 7.4vw);
-  font-style: italic;
-  font-weight: 700;
-  line-height: 1.05;
+  font-size: min(1.3rem, 5.8vw);
+  font-weight: 500;
+  line-height: 1.15;
 }
 
 .sampul-kertas {
@@ -377,7 +381,7 @@
   }
 
   .adegan-selotip {
-    top: calc(42cqh - var(--bar-demo, 0px) - 1.5rem);
+    top: calc(42cqh - 1.5rem);
     left: 86vw;
   }
 
@@ -554,7 +558,6 @@ main:not([data-dibuka]) > .bioskop {
 
 .bioskop-film-foto {
   position: relative;
-  z-index: 1;
   flex: none;
   height: clamp(8.5rem, 23svh, 15rem);
 }
@@ -563,15 +566,14 @@ main:not([data-dibuka]) > .bioskop {
 .bioskop-bawah {
   --mesin: clamp(13.5rem, 35svh, 19rem);
   --mesin-kiri: max(-4vw, -1rem);
-  --mesin-bawah: 3.5rem;
+  --mesin-bawah: -0.4rem;
   position: relative;
   flex: none;
   display: flex;
-  align-items: center;
   justify-content: center;
   height: clamp(12rem, 31svh, 17rem);
-  /* Tulisan di antara lensa dan tombol musik. */
-  padding: 0 4.25rem 6.25rem 6.75rem;
+  /* Tanggal di tengah, di atas lensa proyektor. */
+  padding-top: 0.25rem;
   text-align: center;
 }
 
@@ -588,6 +590,24 @@ main:not([data-dibuka]) > .bioskop {
   height: 4rem;
 }
 
+/* Di HP bagian ini di balik menu, dan baru terlihat saat digulir. */
+.bioskop-film-dasar {
+  position: absolute;
+  bottom: -1.25rem;
+  left: -2%;
+  width: 104%;
+  height: 4rem;
+}
+
+.bioskop-rol {
+  position: absolute;
+  bottom: -2.25rem;
+  left: 41%;
+  width: 6.25rem;
+  height: 6.25rem;
+  filter: brightness(0.85) drop-shadow(0 0.2rem 0.4rem rgb(30 12 2 / 0.6));
+}
+
 .bioskop-proyektor {
   position: absolute;
   z-index: 2;
@@ -597,28 +617,36 @@ main:not([data-dibuka]) > .bioskop {
   filter: drop-shadow(0.2rem 0.3rem 0.5rem rgb(30 12 2 / 0.5));
 }
 
-/* Cahaya dari lensa, melebar ke kanan atas. */
+/* Cahaya tipis dari lensa, melebar ke kanan atas melewati pita foto. */
 .bioskop-sorot {
   position: absolute;
-  bottom: calc(var(--mesin-bawah) + var(--mesin) * 0.4);
-  left: calc(var(--mesin-kiri) + var(--mesin) * 0.44);
-  width: max(75vw, 24rem);
-  height: calc(var(--mesin) * 1.5);
-  filter: blur(0.9rem);
-  mix-blend-mode: soft-light;
+  bottom: calc(var(--mesin-bawah) + var(--mesin) * 0.44);
+  left: calc(var(--mesin-kiri) + var(--mesin) * 0.48);
+  width: max(85vw, 24rem);
+  height: calc(var(--mesin) * 1.7);
+  filter: blur(0.28rem);
 }
 
-.bioskop-sorot::before {
+.bioskop-sorot::before,
+.bioskop-sorot::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    70deg,
-    rgb(255 246 222),
-    rgb(255 240 208 / 0.6) 40%,
-    transparent 75%
+  transform-origin: 0 96%;
+  background: radial-gradient(
+    circle at 0 96%,
+    rgb(255 243 210 / 0.9),
+    rgb(255 234 190 / 0.52) 30%,
+    rgb(255 228 178 / 0.28) 65%,
+    transparent 95%
   );
-  clip-path: polygon(0 92%, 0 99%, 100% 90%, 100% 0, 62% 0);
+  clip-path: polygon(0 94%, 0 98%, 100% 78%, 100% 12%);
+}
+
+/* Berkas yang lebih terang di tengahnya. */
+.bioskop-sorot::after {
+  opacity: 0.6;
+  clip-path: polygon(0 95%, 0 97%, 100% 56%, 100% 36%);
 }
 
 /* Di layar yang sangat pendek, tempatnya dipakai tanggal. */
@@ -730,7 +758,17 @@ main:not([data-dibuka]) > .bioskop {
   .bioskop-bawah {
     --mesin-kiri: 5vw;
     --mesin-bawah: 0rem;
-    padding: 0 0 5rem;
+    padding-top: 1rem;
+  }
+
+  .bioskop-film-dasar {
+    display: none;
+  }
+
+  .bioskop-rol {
+    left: 21vw;
+    width: 9rem;
+    height: 9rem;
   }
 }
 
@@ -875,14 +913,16 @@ main:not([data-dibuka]) > .bioskop {
     }
 
     /* Foto dicopot, mendekat ke kamera, lalu memenuhi layar. */
-    & .adegan-cetak {
+    & .adegan-bidang {
       z-index: 30;
+    }
+
+    & .adegan-cetak {
       will-change: transform;
       animation: adegan-mendekat 1750ms 100ms both;
     }
 
     & .adegan-selotip {
-      z-index: 31;
       animation: adegan-lepas 450ms ease-in 100ms both;
     }
   }
@@ -945,6 +985,24 @@ main:not([data-dibuka]) > .bioskop {
       bioskop-kedip 2.6s linear 3400ms infinite var(--jalan);
   }
 
+  /* Berkasnya menyapu pelan, seperti gambar yang berganti-ganti. */
+  .bioskop-sorot::before {
+    animation: bioskop-sapu 5s ease-in-out infinite alternate;
+  }
+
+  .bioskop-sorot::after {
+    animation: bioskop-sapu 3.1s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes bioskop-sapu {
+    from {
+      transform: rotate(-2.5deg);
+    }
+    to {
+      transform: rotate(3deg);
+    }
+  }
+
   @keyframes bioskop-menyala {
     0%,
     8% {
@@ -996,6 +1054,10 @@ main:not([data-dibuka]) > .bioskop {
       alternate var(--jalan) backwards;
   }
 
+  .bioskop-rol .rol-putar {
+    animation: rol-putar 9s linear 1900ms infinite var(--jalan);
+  }
+
   .bioskop-proyektor .rol-pantulan {
     animation: rol-putar 4s linear 1900ms infinite var(--jalan);
   }
@@ -1025,7 +1087,7 @@ main:not([data-dibuka]) > .bioskop {
   }
 
   /* Foto di sampul: semuanya diam, dalam pose awal bagian pembuka. */
-  .adegan-cetak :is(.rol-mekar, .rol-pantulan, .bioskop) {
+  .adegan-cetak :is(.rol-mekar, .rol-pantulan, .rol-putar, .bioskop) {
     animation: none;
   }
 
@@ -1116,27 +1178,27 @@ main:not([data-dibuka]) > .bioskop {
       opacity: 0;
     }
     4% {
-      opacity: 0.55;
+      opacity: 0.36;
       transform: translateX(0);
     }
     8% {
-      opacity: 0.3;
+      opacity: 0.2;
       transform: translateX(3px);
     }
     13% {
-      opacity: 0.6;
+      opacity: 0.4;
       transform: translateX(1px);
     }
     22% {
-      opacity: 0.35;
+      opacity: 0.24;
       transform: translateX(-4px);
     }
     46% {
-      opacity: 0.5;
+      opacity: 0.34;
       transform: translateX(22vw);
     }
     52% {
-      opacity: 0.25;
+      opacity: 0.16;
       transform: translateX(calc(22vw + 3px));
     }
   }
