@@ -502,16 +502,100 @@
   opacity: 0.5;
 }
 
+/* Menunya lebih tinggi daripada tema lain, jadi tombol musik ikut naik. */
+@media (width < 48rem) {
+  [data-tema="the-golden-reel"] .animasi-menu {
+    bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Potongan pita film. Tiap menu satu bingkai, dan yang aktif tersorot. */
 .rol-menu {
-  background: linear-gradient(#3a2010, #1d1009);
-  border-top: 1px solid #b98442;
-  box-shadow: 0 -0.5rem 1.25rem rgb(29 16 9 / 0.35);
+  --lubang: 0.85rem;
+  padding-top: var(--lubang);
+  padding-bottom: calc(var(--lubang) + env(safe-area-inset-bottom));
+  overflow: clip;
+  background: linear-gradient(#1f1009, #120804);
+  box-shadow: 0 -0.5rem 1.25rem rgb(18 8 4 / 0.45);
+  color: #efcf97;
+}
+
+/* Lubang pita di atas dan bawah, bergeser saat bagiannya berganti. */
+.rol-menu::before,
+.rol-menu::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -12rem;
+  left: -12rem;
+  height: var(--lubang);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Crect x='6' y='3.5' width='12' height='7' rx='1.8' fill='%23dcae88'/%3E%3C/svg%3E")
+    50% 0 / 1.5rem 100%;
+  transform: translateX(var(--geser, 0));
+  transition: transform 700ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.rol-menu::after {
+  top: calc(var(--lubang) + 3.25rem);
+}
+
+.rol-menu:has(li:nth-child(1) [aria-current]) {
+  --geser: 2.25rem;
+}
+
+.rol-menu:has(li:nth-child(2) [aria-current]) {
+  --geser: -0.75rem;
+}
+
+.rol-menu:has(li:nth-child(3) [aria-current]) {
+  --geser: -3.75rem;
+}
+
+.rol-menu:has(li:nth-child(4) [aria-current]) {
+  --geser: -6.75rem;
+}
+
+.rol-menu:has(li:nth-child(5) [aria-current]) {
+  --geser: -9.75rem;
+}
+
+.rol-menu ul {
+  gap: 0.25rem;
+  padding: 0 0.25rem;
+}
+
+.rol-menu a {
+  height: 3.25rem;
+  gap: 0.15rem;
+  border-radius: 0.2rem;
+  background: #46270f;
+  box-shadow: inset 0 0 0.6rem rgb(14 6 2 / 0.7);
+}
+
+@media (hover: hover) {
+  .rol-menu a:not([aria-current]):hover {
+    background: #5c3518;
+  }
+}
+
+.rol-menu a[aria-current] {
+  background: radial-gradient(circle at 50% 40%, #fff0d2, #e9bd85);
+  box-shadow: 0 0 1rem rgb(255 200 120 / 0.6);
+  color: #25130a;
+  font-weight: 700;
 }
 
 @media (width >= 48rem) {
   .rol-menu {
-    border: 1px solid #b98442;
-    box-shadow: 0 0.75rem 1.5rem rgb(29 16 9 / 0.5);
+    border-radius: 0.35rem;
+    box-shadow: 0 0.75rem 1.5rem rgb(18 8 4 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rol-menu::before,
+  .rol-menu::after {
+    transition: none;
   }
 }
 
@@ -730,7 +814,7 @@ main:not([data-dibuka]) > .bioskop {
 
 .bioskop-panah {
   position: absolute;
-  top: calc(100svh - 5.25rem);
+  top: calc(100svh - 6.15rem);
   left: calc(50% - 0.625rem);
   width: 1.25rem;
   fill: none;
@@ -742,7 +826,7 @@ main:not([data-dibuka]) > .bioskop {
 
 @media (width >= 48rem) {
   .bioskop-panah {
-    top: calc(100svh - 6.4rem);
+    top: calc(100svh - 7.3rem);
   }
 
   .bioskop-film-atas {

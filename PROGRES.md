@@ -258,5 +258,6 @@ Gambar dasarnya (pasangan di padang, proyektor, kamera, bunga, rol film, kertas 
   - Gayanya ada di `rooms.css`. Animasinya berlaku dua arah lewat `ScrollWatcher`, yang sekarang dipakai bersama dengan The Burgundy Heirloom.
   - Semua foto diberi nuansa cokelat, dan foto galeri berwarna asli saat diperbesar.
   - Selama tertutup sampul, bagian ini belum digambar (`content-visibility`), supaya sampulnya cepat tampil.
+  - Menu bawahnya potongan pita film dengan ikon sendiri (`icons` di `SectionNav`), dan judul posternya "Kedua mempelai".
   - Foto mempelai dan kisah untuk demo diambil dari gambar pasangan di padang (`public/demo/film`).
 - [ ] **C3: Buka untuk pelanggan** dan pasang di halaman depan (satu SQL pendek).

@@ -24,6 +24,8 @@ export const themeSamples: Record<
       { id: "berdua", url: "/demo/film/berdua.webp", caption: "Berdua" },
       { id: "padang", url: "/demo/film/padang.webp", caption: "Padang rumput" },
       { id: "buket", url: "/demo/film/buket.webp", caption: "Buket bunga" },
+      // Satu foto berwarna, supaya terlihat bedanya saat diperbesar.
+      { id: "cincin", url: "/landing/cincin.jpg", caption: "Cincin" },
     ],
   },
 };

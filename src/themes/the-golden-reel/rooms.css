@@ -705,7 +705,7 @@ main:not([data-dibuka]) .ruang-rol {
 }
 
 .tali-foto .cetakan img {
-  filter: sepia(0.5) contrast(1.05);
+  filter: sepia(0.8) contrast(1.05);
 }
 
 /* Jepitan kayu. */

@@ -33,10 +33,17 @@ type Props = {
   className: string;
   /** Gaya tiap menu. Menu yang aktif punya atribut aria-current. */
   itemClassName: string;
+  /** Gambar garis pengganti (kotak 24x24), kalau tema punya ikon sendiri */
+  icons?: Partial<Record<SectionId, string>>;
 };
 
 /** Menu bawah yang meloncat ke bagian undangan. */
-export function SectionNav({ sections, className, itemClassName }: Props) {
+export function SectionNav({
+  sections,
+  className,
+  itemClassName,
+  icons = {},
+}: Props) {
   const [active, setActive] = useState<string | null>(null);
   const key = sections.join(" ");
 
@@ -94,7 +101,7 @@ export function SectionNav({ sections, className, itemClassName }: Props) {
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                <path pathLength={1} d={SECTIONS[id].icon} />
+                <path pathLength={1} d={icons[id] ?? SECTIONS[id].icon} />
               </svg>
               {SECTIONS[id].label}
             </a>

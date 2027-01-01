@@ -56,6 +56,17 @@ const typed = Courier_Prime({
   variable: "--huruf-rol-ketik",
 });
 
+// Papan klaket, foto cetak, mesin ketik, dan kartu pos.
+const menuIcons = {
+  acara:
+    "M3.5 10.5H20.5V20H3.5ZM3.5 10.5L2.8 7.2L19.3 3.7L20 7L3.5 10.5M8.2 6.1L10.6 9M13.6 4.9L16 7.8",
+  galeri:
+    "M3 8L15 5L18 17L6 20ZM5.6 9.6L14 7.5L15.6 14L7.3 16.1ZM18.3 7.5L21 8.3L18.6 17",
+  rsvp: "M7.5 10.5V3.5H16.5V10.5M10 6.5H14M4 10.5H20V13H4ZM5 13L3 20.5H21L19 13M8 16.8H8.1M12 16.8H12.1M16 16.8H16.1",
+  hadiah:
+    "M3 5.5H21V18.5H3ZM12.5 8.5V15.5M5.5 11.5H10M5.5 14.5H10M15.5 8.5H18.5V11.5H15.5ZM15.5 15H18.5",
+};
+
 const rsvpClassNames = {
   heading: "font-rol-tangan text-4xl text-rol-cokelat",
   field:
@@ -198,7 +209,7 @@ export function TheGoldenReel({
           <Dust />
           <div data-muncul="naik" className="papan-bioskop">
             <div aria-hidden="true" className="lampu-keliling" />
-            <h2>Dibintangi oleh</h2>
+            <h2>Kedua mempelai</h2>
           </div>
           <div className="relative mx-auto mt-12 grid max-w-4xl gap-12 md:mt-16 md:grid-cols-2 md:gap-14">
             <Poster person={bride} index={0} />
@@ -401,8 +412,9 @@ export function TheGoldenReel({
 
         <SectionNav
           sections={getSections(invitation)}
-          className="rol-menu text-rol-emas-muda md:rounded-full md:px-4"
-          itemClassName="relative transition duration-300 after:absolute after:inset-x-4 after:top-0 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-rol-emas-muda after:transition-transform after:duration-500 active:scale-90 aria-current:after:scale-x-100 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-rol-emas-muda aria-current:font-bold aria-current:text-white"
+          className="rol-menu"
+          itemClassName="transition duration-300 active:scale-95 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current"
+          icons={menuIcons}
         />
       </OpeningGate>
     </div>
