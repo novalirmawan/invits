@@ -304,6 +304,24 @@ main:not([data-dibuka]) .aula {
   text-align: center;
 }
 
+/* Dua panah emas di atas menu bawah. */
+.aula-panah {
+  position: absolute;
+  /* Diukur dari tinggi layar, karena aulanya bisa lebih tinggi. */
+  top: calc(100svh - 7.75rem);
+  left: calc(50% - 1.25rem);
+  width: 2.5rem;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (width >= 48rem) {
+  .aula-panah {
+    top: calc(100svh - 9.25rem);
+  }
+}
+
 .romansa-kelopak {
   display: none;
 }
@@ -354,12 +372,10 @@ main:not([data-dibuka]) .aula {
   /* Mekar sekali, lalu mengangguk dan bergoyang tanpa henti. */
   .romansa-mekar {
     animation:
-      romansa-mekar 1200ms cubic-bezier(0.25, 1.2, 0.5, 1)
-        calc(var(--tunda, 0ms) - var(--lewati, 0ms)) var(--jalan, running)
-        backwards,
-      romansa-goyang var(--goyang, 4s) ease-in-out
-        calc(var(--tunda, 0ms) - var(--lewati, 0ms)) infinite alternate
-        var(--jalan, running);
+      romansa-mekar 1200ms cubic-bezier(0.25, 1.2, 0.5, 1) var(--tunda, 0ms)
+        var(--jalan, running) backwards,
+      romansa-goyang var(--goyang, 4s) ease-in-out var(--tunda, 0ms) infinite
+        alternate var(--jalan, running);
   }
 
   @keyframes romansa-goyang {
@@ -552,17 +568,6 @@ main:not([data-dibuka]) .aula {
     --jalan: running;
   }
 
-  /* Saat tamu kembali, hiasannya masuk lagi tanpa menunggu amplop. */
-  .aula[data-kembali] {
-    --lewati: 3500ms;
-  }
-
-  .aula[data-jauh]
-    :is(.aula-tirai, .aula-lampu, .aula-pendar, .aula-masuk, .romansa-mekar) {
-    animation: none;
-    opacity: 0;
-  }
-
   /* Pilar datang dari belakang tamu, lalu berdiri diam. */
   .aula-pilar,
   .aula-sisi {
@@ -590,8 +595,8 @@ main:not([data-dibuka]) .aula {
 
   /* Tirai turun dari atas, lalu kainnya berkibar pelan. */
   .aula-tirai {
-    animation: aula-turun 1700ms cubic-bezier(0.25, 0.9, 0.3, 1)
-      calc(3500ms - var(--lewati, 0ms)) var(--jalan) backwards;
+    animation: aula-turun 1700ms cubic-bezier(0.25, 0.9, 0.3, 1) 3500ms
+      var(--jalan) backwards;
   }
 
   @keyframes aula-turun {
@@ -625,10 +630,9 @@ main:not([data-dibuka]) .aula {
 
   .aula-lampu {
     animation:
-      aula-lampu-turun 1500ms cubic-bezier(0.25, 0.8, 0.3, 1)
-        calc(3700ms - var(--lewati, 0ms)) var(--jalan) backwards,
-      aula-ayun 3.4s ease-in-out calc(5200ms - var(--lewati, 0ms)) infinite
-        alternate var(--jalan);
+      aula-lampu-turun 1500ms cubic-bezier(0.25, 0.8, 0.3, 1) 3700ms
+        var(--jalan) backwards,
+      aula-ayun 3.4s ease-in-out 5200ms infinite alternate var(--jalan);
   }
 
   @keyframes aula-lampu-turun {
@@ -661,10 +665,8 @@ main:not([data-dibuka]) .aula {
 
   .aula-pendar {
     animation:
-      aula-menyala 700ms ease-out calc(4700ms - var(--lewati, 0ms)) var(--jalan)
-        backwards,
-      aula-berdenyut 3s ease-in-out calc(5400ms - var(--lewati, 0ms)) infinite
-        alternate var(--jalan);
+      aula-menyala 700ms ease-out 4700ms var(--jalan) backwards,
+      aula-berdenyut 3s ease-in-out 5400ms infinite alternate var(--jalan);
   }
 
   @keyframes aula-menyala {
@@ -682,11 +684,31 @@ main:not([data-dibuka]) .aula {
   /* Tulisan naik satu per satu, lalu mengambang seperti bernapas. */
   .aula-masuk {
     animation:
-      undangan-naik 1100ms cubic-bezier(0.2, 0.7, 0.2, 1)
-        calc(var(--tunda, 0ms) - var(--lewati, 0ms)) var(--jalan) backwards,
-      aula-mengambang 3.6s ease-in-out
-        calc(var(--tunda, 0ms) + 1100ms - var(--lewati, 0ms)) infinite alternate
-        var(--jalan);
+      undangan-naik 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--tunda, 0ms)
+        var(--jalan) backwards,
+      aula-mengambang 3.6s ease-in-out calc(var(--tunda, 0ms) + 1100ms) infinite
+        alternate var(--jalan);
+  }
+
+  /* Panahnya menyala bergantian ke bawah. */
+  .aula-panah g {
+    animation: aula-panah 1.8s ease-in-out infinite;
+  }
+
+  .aula-panah g:last-child {
+    animation-delay: 250ms;
+  }
+
+  @keyframes aula-panah {
+    from,
+    to {
+      opacity: 0.5;
+      transform: translateY(-2px);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(3px);
+    }
   }
 
   @keyframes aula-mengambang {
@@ -708,11 +730,10 @@ main:not([data-dibuka]) .aula {
     -webkit-text-fill-color: transparent;
     padding: 0.1em 0.2em;
     animation:
-      undangan-naik 1100ms cubic-bezier(0.2, 0.7, 0.2, 1)
-        calc(var(--tunda, 0ms) - var(--lewati, 0ms)) var(--jalan) backwards,
-      aula-mengambang 3.6s ease-in-out
-        calc(var(--tunda, 0ms) + 1100ms - var(--lewati, 0ms)) infinite alternate
-        var(--jalan),
+      undangan-naik 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--tunda, 0ms)
+        var(--jalan) backwards,
+      aula-mengambang 3.6s ease-in-out calc(var(--tunda, 0ms) + 1100ms) infinite
+        alternate var(--jalan),
       aula-kilau 6s ease-in-out 6500ms infinite var(--jalan);
   }
 

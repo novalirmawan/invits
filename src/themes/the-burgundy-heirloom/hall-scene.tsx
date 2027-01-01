@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { HouseView, useAfterLoad } from "./house-view";
-import { ART, Roses } from "./ornaments";
+import { ART, Roses, ScrollArrows } from "./ornaments";
 
 /** Kalau jaringan lambat, hiasannya tetap masuk setelah selama ini. */
 const MAX_WAIT_MS = 5000;
@@ -82,6 +82,7 @@ export function HallScene({ children }: { children: ReactNode }) {
         )}
       </div>
       <div className="aula-teks">{children}</div>
+      <ScrollArrows startMs={5300} />
     </section>
   );
 }
