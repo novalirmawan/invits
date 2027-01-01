@@ -18,7 +18,7 @@ type Props = {
   speed?: number;
 };
 
-const FILM = "#2c180c";
+const FILM = "#22130b";
 
 /** Satu gulungan film datar. Gelombangnya dibuat saat digambar ke layar. */
 function drawFilm(height: number, photos: HTMLImageElement[]) {
@@ -60,14 +60,14 @@ function drawFilm(height: number, photos: HTMLImageElement[]) {
       );
       // Warna foto lama: cokelat, dan bagian putihnya ikut menguning.
       pen.globalCompositeOperation = "color";
-      pen.fillStyle = "rgb(168 112 56 / 0.65)";
+      pen.fillStyle = "rgb(168 108 60 / 0.5)";
       pen.fillRect(left, edge, width, frameHeight);
       pen.globalCompositeOperation = "multiply";
-      pen.fillStyle = "#f2d6aa";
+      pen.fillStyle = "#e2b88c";
       pen.fillRect(left, edge, width, frameHeight);
     } else {
       pen.clearRect(left, edge, width, frameHeight);
-      pen.fillStyle = "rgb(150 92 42 / 0.5)";
+      pen.fillStyle = "rgb(74 44 27 / 0.94)";
       pen.fillRect(left, edge, width, frameHeight);
     }
     pen.restore();
@@ -174,7 +174,7 @@ export function FilmRibbon({
         shade.addColorStop(
           stop / 16,
           slope > 0
-            ? `rgb(255 222 160 / ${(slope * 0.24).toFixed(3)})`
+            ? `rgb(255 196 138 / ${(slope * 0.18).toFixed(3)})`
             : `rgb(24 10 2 / ${(-slope * 0.4).toFixed(3)})`,
         );
       }

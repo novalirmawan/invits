@@ -1,8 +1,20 @@
-import type { Invitation, Wish } from "@/types/invitation";
+import type { GalleryItem, Invitation, Wish } from "@/types/invitation";
 
-/** Foto sampul contoh untuk tema yang punya gambar sendiri. */
-export const sampleCovers: Record<string, string | undefined> = {
-  "the-golden-reel": "/tema/the-golden-reel/padang-lebar.webp",
+/** Foto contoh untuk tema yang punya gambar sendiri. */
+export const themeSamples: Record<
+  string,
+  { coverPhotoUrl: string; gallery: GalleryItem[] } | undefined
+> = {
+  "the-golden-reel": {
+    coverPhotoUrl: "/tema/the-golden-reel/padang-lebar.webp",
+    gallery: [
+      { id: "senja", url: "/demo/film/senja.webp", caption: "Senja di padang" },
+      { id: "tangan", url: "/demo/film/tangan.webp", caption: "Bergandengan" },
+      { id: "berdua", url: "/demo/film/berdua.webp", caption: "Berdua" },
+      { id: "padang", url: "/demo/film/padang.webp", caption: "Padang rumput" },
+      { id: "buket", url: "/demo/film/buket.webp", caption: "Buket bunga" },
+    ],
+  },
 };
 
 // Data karangan untuk halaman demo. Bukan data pelanggan atau tamu asli.

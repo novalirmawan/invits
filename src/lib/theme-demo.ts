@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { cache } from "react";
-import { sampleCovers, sampleInvitation } from "@/data/sample-invitation";
+import { sampleInvitation, themeSamples } from "@/data/sample-invitation";
 import type { Invitation, Music } from "@/types/invitation";
 import { getCurrentUser } from "./current-user";
 import { DEMO_MUSIC_TAG, getDemoMusic } from "./demo-music";
@@ -46,7 +46,9 @@ export async function completeDemo(
 ): Promise<Invitation> {
   const { bride, groom, events, gallery } = invitation;
   const sample = sampleInvitation;
-  const coverPhotoUrl = invitation.coverPhotoUrl ?? getSampleCover(themeId);
+  const own = themeSamples[themeId];
+  const coverPhotoUrl =
+    invitation.coverPhotoUrl ?? own?.coverPhotoUrl ?? sample.coverPhotoUrl;
   return {
     ...invitation,
     coverPhotoUrl,
@@ -59,7 +61,8 @@ export async function completeDemo(
     gallery:
       gallery.length > 0
         ? gallery
-        : sample.gallery.map((photo, index) =>
+        : (own?.gallery ??
+          sample.gallery.map((photo, index) =>
             // Foto pertama mengikuti pasangan di demo ini.
             index === 0
               ? {
@@ -68,13 +71,9 @@ export async function completeDemo(
                   caption: `${bride.nickname} dan ${groom.nickname}`,
                 }
               : photo,
-          ),
+          )),
     music: invitation.music ?? (await getSharedMusic()),
   };
-}
-
-function getSampleCover(themeId: string) {
-  return sampleCovers[themeId] ?? sampleInvitation.coverPhotoUrl;
 }
 
 async function getSharedMusic(): Promise<Music | undefined> {

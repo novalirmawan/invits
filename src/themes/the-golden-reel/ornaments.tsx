@@ -73,7 +73,7 @@ export function Reel({ className }: { className: string }) {
   );
 }
 
-/** Kamera atau proyektor. Piringannya berputar mengikuti sudut pandangnya. */
+/** Kamera atau proyektor. Pantulan cahaya berputar di piringannya. */
 export function Machine({
   art,
   className,
@@ -86,7 +86,7 @@ export function Machine({
       <img src={`${ART}/${art}.webp`} alt="" className="size-full" />
       <div className="rol-mesin-piringan">
         <div>
-          <Reel className="size-full" />
+          <span className="rol-pantulan" />
         </div>
       </div>
     </div>
@@ -139,6 +139,23 @@ export function Flourish({ className = "" }: { className?: string }) {
       {half}
       <g transform="matrix(-1 0 0 1 200 0)">{half}</g>
     </svg>
+  );
+}
+
+/** Lembar kalender di antara dua garis. */
+export function CalendarMark({ className = "" }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`flex items-center justify-center gap-2.5 before:h-px before:w-12 before:bg-current after:h-px after:w-12 after:bg-current ${className}`}
+    >
+      <svg viewBox="0 0 24 24" className="size-5" fill="currentColor">
+        <path
+          d="M6 1.5H8V4H16V1.5H18V4H20A2 2 0 0 1 22 6V20A2 2 0 0 1 20 22H4A2 2 0 0 1 2 20V6A2 2 0 0 1 4 4H6ZM4 7.5V9H20V7.5ZM12 19L8.3 15.4A2.2 2.2 0 0 1 12 12.8A2.2 2.2 0 0 1 15.7 15.4Z"
+          fillRule="evenodd"
+        />
+      </svg>
+    </div>
   );
 }
 

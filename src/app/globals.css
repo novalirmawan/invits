@@ -140,12 +140,12 @@ html:has(dialog[open]) {
 
 /* Warna dan huruf tema The Golden Reel */
 @theme inline {
-  --color-rol-gading: #fdf4e3;
-  --color-rol-krem: #f3dfbf;
-  --color-rol-pasir: #e2be8c;
-  --color-rol-tinta: #2f1a0d;
-  --color-rol-cokelat: #4a2712;
-  --color-rol-malam: #1d1009;
+  --color-rol-gading: #fbead6;
+  --color-rol-krem: #efd2b3;
+  --color-rol-pasir: #dcae88;
+  --color-rol-tinta: #25130a;
+  --color-rol-cokelat: #43230f;
+  --color-rol-malam: #180c06;
   --color-rol-emas: #a8722c;
   --color-rol-emas-muda: #efcf97;
   --font-rol-tangan: var(--huruf-rol-tangan), cursive;

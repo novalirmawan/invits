@@ -73,7 +73,7 @@ export function CinemaScene({ photos, children, date }: Props) {
           />
           <Blossoms
             startMs={3100}
-            className="-top-3 -left-4 w-36 md:-top-5 md:-left-6 md:w-72"
+            className="bioskop-bunga -top-3 -left-4 w-36 md:-top-5 md:-left-6 md:w-72"
           />
         </div>
       )}
@@ -108,7 +108,7 @@ export function CinemaScene({ photos, children, date }: Props) {
             </div>
             <Blossoms
               startMs={3300}
-              className="-right-4 bottom-6 z-2 w-36 -scale-100 md:-right-6 md:-bottom-4 md:w-72"
+              className="bioskop-bunga -right-4 bottom-6 z-2 w-36 -scale-100 md:-right-6 md:-bottom-4 md:w-72"
             />
           </div>
         )}

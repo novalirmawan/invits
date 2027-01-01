@@ -1,4 +1,4 @@
-import { Alex_Brush, Crimson_Pro } from "next/font/google";
+import { Allura, Crimson_Pro } from "next/font/google";
 import Image from "next/image";
 import { Countdown } from "@/components/invitation/countdown";
 import { Credit } from "@/components/invitation/credit";
@@ -12,7 +12,7 @@ import { getMainEvent, getSections, longestWordLength } from "@/lib/invitation";
 import type { ThemeProps } from "../types";
 import { CinemaScene } from "./cinema-scene";
 import { Cover } from "./cover";
-import { Clapper, delay, Flourish } from "./ornaments";
+import { CalendarMark, Clapper, delay, Flourish } from "./ornaments";
 import { getFilmPhotos } from "./photos";
 import {
   buttonClass,
@@ -24,7 +24,7 @@ import {
   StoryEntry,
 } from "./sections";
 
-const script = Alex_Brush({
+const script = Allura({
   weight: "400",
   subsets: ["latin"],
   variable: "--huruf-rol-tangan",
@@ -59,9 +59,9 @@ export function TheGoldenReel({
   const names = `${bride.nickname} ${groom.nickname}`;
   // Nama mengecil bila ada kata panjang atau layarnya pendek.
   const longestWord = longestWordLength(names);
-  const nameWidth = `${Math.max(8.5, Math.min(14, 170 / (names.length + 2))).toFixed(1)}vw, ${(125 / longestWord).toFixed(1)}vw`;
-  const coverSize = `min(calc(min(${nameWidth}) * 0.92), 8cqh, 4.25rem)`;
-  const nameSize = `min(${nameWidth}, 9svh, 4.5rem)`;
+  const nameWidth = `${Math.max(8.5, Math.min(14, 184 / (names.length + 2))).toFixed(1)}vw, ${(125 / longestWord).toFixed(1)}vw`;
+  const coverSize = `min(calc(min(${nameWidth}) * 0.98), 8.4cqh, 5rem)`;
+  const nameSize = `min(${nameWidth}, 9svh, 5rem)`;
   const photos = getFilmPhotos(invitation);
   const date =
     mainEvent && formatDateParts(mainEvent.startsAt, mainEvent.timeZone);
@@ -72,10 +72,10 @@ export function TheGoldenReel({
       className={`${script.variable} ${serif.variable} bg-rol-gading font-rol-serif text-base leading-relaxed text-rol-tinta`}
     >
       <OpeningGate
-        coverClassName="rol-sampul bg-rol-pasir"
+        coverClassName="rol-sampul bg-rol-malam"
         // Sampul memudar setelah kertasnya terbelah dan lampunya padam.
         coverOpenClassName="opacity-0 duration-300 delay-1750"
-        buttonClassName="rol-tombol efek-tekan sampul-masuk tombol-buka z-20 mt-3 mb-5 inline-flex min-h-11 shrink-0 items-center justify-center gap-2.5 rounded-lg px-5 text-[0.95rem] font-semibold text-rol-gading transition duration-300 [--tunda:900ms] hover:brightness-125 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rol-cokelat"
+        buttonClassName="rol-tombol efek-tekan sampul-masuk tombol-buka z-20 mt-2 mb-4 inline-flex min-h-11 shrink-0 items-center justify-center gap-2.5 rounded-lg px-5 text-[0.95rem] font-semibold text-rol-gading transition duration-300 [--tunda:900ms] hover:brightness-125 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rol-cokelat"
         music={invitation.music}
         musicButtonClassName="border border-rol-emas bg-rol-malam text-rol-emas-muda focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rol-emas"
         cover={
@@ -85,8 +85,8 @@ export function TheGoldenReel({
             prints={photos.slice(0, 3)}
             guest={
               <div className="sampul-masuk" style={delay(700)}>
-                <Flourish className="mx-auto w-28 text-rol-cokelat" />
-                <p className="mt-1.5 text-sm">
+                <Flourish className="mx-auto w-24 text-rol-cokelat" />
+                <p className="mt-0.5 text-sm">
                   Kepada Yth. Bapak/Ibu/Saudara/i
                 </p>
                 <p className="mx-auto max-w-72 text-lg leading-snug font-semibold wrap-anywhere">
@@ -108,12 +108,12 @@ export function TheGoldenReel({
               {bride.nickname} &amp; {groom.nickname}
             </h1>
             {mainEvent && (
-              <p
-                className="sampul-masuk mt-[1cqh] font-semibold md:text-lg"
-                style={delay(500)}
-              >
-                {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
-              </p>
+              <div className="sampul-masuk mt-[1cqh]" style={delay(500)}>
+                <p className="font-medium md:text-lg">
+                  {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
+                </p>
+                <CalendarMark className="mt-[0.6cqh]" />
+              </div>
             )}
           </Cover>
         }
