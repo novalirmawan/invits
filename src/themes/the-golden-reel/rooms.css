@@ -1,0 +1,1305 @@
+/* The Golden Reel, bagian setelah pembuka: poster film, gulungan adegan,
+   hitungan awal film, papan klaket, kamar gelap, mesin ketik, kartu pos, dan
+   layar bioskop. Ruang gelap dan kertas tua bergantian. */
+.ruang-rol {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* Selama tertutup sampul, bagian ini belum perlu digambar. */
+main:not([data-dibuka]) .ruang-rol {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60rem;
+}
+
+.ketikan {
+  font-family: var(--huruf-rol-ketik), monospace;
+  font-weight: 700;
+}
+
+/* ---- Batas antar bagian ---- */
+.batas-film {
+  position: relative;
+  z-index: 3;
+  height: 3rem;
+  overflow: clip;
+  box-shadow: 0 0.3rem 0.9rem rgb(10 4 1 / 0.6);
+}
+
+.batas-film::before {
+  content: "";
+  position: absolute;
+  inset: 0 -4rem 0 0;
+  background: #150a05
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath fill='%23dcae88' d='M4 4H12V10H4ZM20 4H28V10H20ZM36 4H44V10H36ZM52 4H60V10H52ZM4 38H12V44H4ZM20 38H28V44H20ZM36 38H44V44H36ZM52 38H60V44H52Z'/%3E%3Cpath fill='%23512f1b' d='M2 14H62V34H2Z'/%3E%3C/svg%3E")
+    0 0 / 4rem 3rem;
+}
+
+.batas-sobek {
+  position: relative;
+  z-index: 1;
+  height: 7rem;
+  margin: -4.5rem 0 -2.5rem;
+  overflow: clip;
+  pointer-events: none;
+  mask: linear-gradient(#000 65%, transparent);
+}
+
+.batas-sobek img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(120%, 48rem);
+  max-width: none;
+  translate: -50% 0;
+  filter: drop-shadow(0 -0.3rem 0.5rem rgb(16 7 2 / 0.7));
+}
+
+/* ---- Latar ---- */
+.ruang-kertas {
+  background:
+    radial-gradient(
+      60rem 40rem at 50% 20%,
+      rgb(255 226 186 / 0.5),
+      transparent
+    ),
+    linear-gradient(
+      90deg,
+      rgb(92 48 20 / 0.42),
+      transparent 22% 78%,
+      rgb(92 48 20 / 0.42)
+    ),
+    url("/tema/the-golden-reel/butir.webp") 0 0 / 80px,
+    #dcb28c;
+}
+
+[data-dibuka] .ruang-kertas {
+  background:
+    radial-gradient(
+      60rem 40rem at 50% 20%,
+      rgb(255 226 186 / 0.5),
+      transparent
+    ),
+    linear-gradient(
+      90deg,
+      rgb(92 48 20 / 0.42),
+      transparent 22% 78%,
+      rgb(92 48 20 / 0.42)
+    ),
+    url("/tema/the-golden-reel/butir.webp") 0 0 / 80px,
+    url("/tema/the-golden-reel/kertas.webp") 0 0 / 28rem auto;
+}
+
+/* Dinding lobi bioskop bermotif kipas, diterangi dari atas. */
+.ruang-dinding {
+  background:
+    radial-gradient(
+      40rem 26rem at 50% 2rem,
+      rgb(232 160 84 / 0.5),
+      transparent
+    ),
+    linear-gradient(transparent 60%, rgb(10 4 1 / 0.75)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32' fill='none' stroke='%23d79a55' stroke-opacity='.26'%3E%3Cpath d='M0 32A32 32 0 0 1 64 32M8 32A24 24 0 0 1 56 32M16 32A16 16 0 0 1 48 32M24 32A8 8 0 0 1 40 32M-32 16A32 32 0 0 1 9 2M-32 32A32 32 0 0 1 0 0A32 32 0 0 1 32 32'/%3E%3C/svg%3E")
+      50% 0 / 6rem 3rem,
+    #371a0c;
+}
+
+.ruang-senja {
+  background: #2a160b;
+}
+
+[data-dibuka] .ruang-senja {
+  background:
+    radial-gradient(
+      70% 60% at 50% 50%,
+      rgb(24 12 6 / 0.35),
+      rgb(18 8 3 / 0.88)
+    ),
+    url("/tema/the-golden-reel/padang-lebar.webp") 50% 50% / cover;
+}
+
+.ruang-meja-kayu {
+  background: #3a1e0e;
+}
+
+[data-dibuka] .ruang-meja-kayu {
+  background:
+    radial-gradient(
+      50rem 46rem at 50% 24rem,
+      rgb(255 196 120 / 0.28),
+      transparent
+    ),
+    linear-gradient(
+      90deg,
+      rgb(12 5 1 / 0.6),
+      transparent 30% 70%,
+      rgb(12 5 1 / 0.6)
+    ),
+    url("/tema/the-golden-reel/meja.webp") 50% 0 / 34rem;
+}
+
+.foto-lama {
+  position: relative;
+  overflow: clip;
+  background: #e9b98a;
+}
+
+.foto-lama img {
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  filter: grayscale(1) contrast(1.12) brightness(1.02);
+  mix-blend-mode: multiply;
+}
+
+/* ---- Mempelai: poster berlampu ---- */
+.lampu-keliling {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.lampu-keliling::before,
+.lampu-keliling::after {
+  --bola:
+    #fff3cf 0 0.13rem, #ffcf7d 0.17rem, rgb(255 168 66 / 0.4) 0.24rem,
+    transparent 0.45rem;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 25%, var(--bola)) 0 0 / 2rem 2rem round,
+    radial-gradient(circle at 75% 75%, var(--bola)) 0 0 / 2rem 2rem round;
+}
+
+.lampu-keliling::after {
+  background:
+    radial-gradient(circle at 75% 25%, var(--bola)) 0 0 / 2rem 2rem round,
+    radial-gradient(circle at 25% 75%, var(--bola)) 0 0 / 2rem 2rem round;
+}
+
+.papan-bioskop {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: #1c0c05;
+  box-shadow:
+    0 0 0 2px #a8722c,
+    0 0 3rem rgb(255 180 92 / 0.45);
+}
+
+.papan-bioskop h2 {
+  position: relative;
+  padding: 0.35rem 1.25rem 0.1rem;
+  background: linear-gradient(#fff0d2, #f3cf9b);
+  color: #25130a;
+  font-family: var(--huruf-rol-tangan), cursive;
+  font-size: min(2.75rem, 11vw);
+  line-height: 1.2;
+}
+
+.poster {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 24rem;
+  margin: 0 auto;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: #1c0c05;
+  box-shadow:
+    0 0 0 2px #a8722c,
+    0 1.5rem 3rem rgb(8 3 0 / 0.7);
+}
+
+.poster-kertas {
+  position: relative;
+  flex: 1;
+  background: #dcb28c url("/tema/the-golden-reel/kertas.webp") 0 0 / 28rem auto;
+  color: #25130a;
+  text-align: center;
+  overflow: clip;
+}
+
+.poster-kertas .foto-lama {
+  aspect-ratio: 4 / 5;
+  mask: linear-gradient(#000 68%, transparent 99%);
+}
+
+.poster-kertas .foto-lama img {
+  height: 100%;
+}
+
+.poster-kertas .poster-inisial {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #f6d6ac, transparent 70%);
+  color: #43230f;
+  font-family: var(--huruf-rol-tangan), cursive;
+  font-size: 11rem;
+  line-height: 1;
+}
+
+.poster-teks {
+  container-type: inline-size;
+  position: relative;
+  margin-top: -3.25rem;
+  padding: 0 1rem 1.25rem;
+}
+
+.poster-nama {
+  display: block;
+  color: #43230f;
+  font-family: var(--huruf-rol-tangan), cursive;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  text-shadow:
+    0 0 0.6rem #f0cfa6,
+    0 0 1.2rem #f0cfa6;
+}
+
+/* Tepi poster menggelap dan berbintik seperti cetakan lama. */
+.poster-kertas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/tema/the-golden-reel/butir.webp") 0 0 / 80px;
+  box-shadow: inset 0 0 2.5rem rgb(74 36 12 / 0.55);
+  pointer-events: none;
+}
+
+/* ---- Kisah kami: film keluar dari rolnya ---- */
+.gulungan {
+  position: relative;
+  max-width: 25rem;
+  margin: 2rem auto 0;
+}
+
+.gulungan-rol {
+  position: relative;
+  z-index: 1;
+  width: 9.5rem;
+  height: 9.5rem;
+  margin: 0 auto -3.5rem;
+  filter: drop-shadow(0 0.5rem 0.7rem rgb(30 12 2 / 0.6));
+}
+
+.gulungan ol {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  padding: 4.25rem 2rem 1rem;
+  overflow: clip;
+  background: #150a05;
+  color: #fbead6;
+  box-shadow: 0 1rem 2rem rgb(30 12 2 / 0.55);
+}
+
+.gulungan ol::before,
+.gulungan ol::after {
+  content: "";
+  position: absolute;
+  inset: -1.5rem auto -1.5rem 0.55rem;
+  width: 0.9rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 24'%3E%3Crect x='1' y='5' width='12' height='14' rx='2' fill='%23dcae88'/%3E%3C/svg%3E")
+    0 0 / 0.9rem 1.5rem;
+}
+
+.gulungan ol::after {
+  right: 0.55rem;
+  left: auto;
+}
+
+.bingkai {
+  position: relative;
+  background: #2b170c;
+}
+
+.bingkai .foto-lama img {
+  height: auto;
+  max-height: 24rem;
+}
+
+.bingkai-teks {
+  padding: 1rem 1rem 1.5rem;
+}
+
+@media (width >= 48rem) {
+  .gulungan {
+    max-width: 50rem;
+  }
+
+  .gulungan ol {
+    padding-inline: 2.5rem;
+  }
+
+  .bingkai:not(.bingkai-judul) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .bingkai:nth-child(even) > .foto-lama {
+    order: 1;
+  }
+
+  .bingkai-teks {
+    padding: 1.5rem 2.25rem;
+  }
+}
+
+/* Kartu judul film bisu. */
+.bingkai-judul {
+  padding: 0.6rem;
+}
+
+.bingkai-judul .bingkai-teks {
+  padding: 1.75rem 1rem 2rem;
+  border: 3px double #a8722c;
+  text-align: center;
+}
+
+/* ---- Hitung mundur: angka di awal rol film ---- */
+.pembuka-film {
+  position: relative;
+  max-width: 24rem;
+  margin: 2rem auto 0;
+  padding: 1.6rem 0;
+  overflow: clip;
+  border-radius: 0.3rem;
+  background: #120804;
+  box-shadow: 0 1.5rem 3rem rgb(8 3 0 / 0.7);
+}
+
+.pembuka-film::before,
+.pembuka-film::after {
+  content: "";
+  position: absolute;
+  inset: 0.45rem -1.5rem auto 0;
+  height: 0.75rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Crect x='5' width='14' height='12' rx='2' fill='%23dcae88'/%3E%3C/svg%3E")
+    0 0 / 1.5rem 0.75rem;
+}
+
+.pembuka-film::after {
+  inset: auto -1.5rem 0.45rem 0;
+}
+
+.pembuka-film-isi {
+  --layar: 17rem;
+  position: relative;
+  overflow: clip;
+  border-radius: 0.6rem;
+  background:
+    url("/tema/the-golden-reel/butir.webp") 0 0 / 80px,
+    radial-gradient(circle at 50% 8.5rem, #f6dcb6, #cf9f70);
+  color: #25130a;
+}
+
+.pembuka-film-isi > p {
+  position: relative;
+  display: grid;
+  place-content: center;
+  min-height: var(--layar);
+  margin: 0;
+  padding: 2rem 5rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.pembuka-film-hias {
+  position: absolute;
+  inset: 0 0 auto;
+  isolation: isolate;
+  height: var(--layar);
+  overflow: clip;
+  background:
+    linear-gradient(#25130a, #25130a) 50% 0 / 1.5px 100% no-repeat,
+    linear-gradient(#25130a, #25130a) 0 50% / 100% 1.5px no-repeat;
+}
+
+/* Jarum yang menyapu satu putaran penuh. */
+.pembuka-film-hias i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40rem;
+  height: 40rem;
+  margin: -20rem;
+  border-radius: 50%;
+  background: conic-gradient(
+    rgb(67 35 15 / 0.05),
+    rgb(67 35 15 / 0.3) 99.6%,
+    #25130a 99.7%
+  );
+}
+
+.pembuka-film-hias::before,
+.pembuka-film-hias::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 14.5rem;
+  height: 14.5rem;
+  translate: -50% -50%;
+  border: 3px solid #25130a;
+  border-radius: 50%;
+}
+
+.pembuka-film-hias::after {
+  width: 12.5rem;
+  height: 12.5rem;
+  background: rgb(248 224 190 / 0.72);
+}
+
+.pembuka-film-angka {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.pembuka-film-angka > div {
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 0;
+  border-top: 2px solid #25130a;
+}
+
+.pembuka-film-angka > div + div + div {
+  border-left: 2px solid #25130a;
+}
+
+.pembuka-film-angka > :first-child {
+  grid-column: 1 / -1;
+  height: var(--layar);
+  border: 0;
+}
+
+.pembuka-film-angka dd {
+  padding-top: 0.15em;
+  font-size: 2.25rem;
+}
+
+.pembuka-film-angka > :first-child dd {
+  font-size: 5.5rem;
+}
+
+.pembuka-film-angka > :first-child dd[data-panjang] {
+  font-size: 4rem;
+}
+
+.pembuka-film-angka dt {
+  font-weight: 600;
+}
+
+/* ---- Acara: papan klaket ---- */
+.klaket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 1rem 1.2rem rgb(40 16 3 / 0.5));
+}
+
+.klaket-atas,
+.klaket-tengah {
+  position: relative;
+  flex: none;
+  height: 2.1rem;
+  border: 2px solid #0d0603;
+  border-radius: 0.3rem 0.3rem 0 0;
+  background: repeating-linear-gradient(
+    -60deg,
+    #f3dcb6 0 1.5rem,
+    #17100b 1.5rem 3rem
+  );
+}
+
+.klaket-atas {
+  z-index: 1;
+  border-radius: 0.3rem;
+  transform: rotate(-9deg);
+  transform-origin: 0.9rem 80%;
+}
+
+/* Engselnya. */
+.klaket-atas::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.35rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f7dca5, #8a5a20 70%);
+}
+
+.klaket-tengah {
+  border-radius: 0;
+  background: repeating-linear-gradient(
+    60deg,
+    #17100b 0 1.5rem,
+    #f3dcb6 1.5rem 3rem
+  );
+}
+
+.klaket-papan {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1rem;
+  border-radius: 0 0 0.4rem 0.4rem;
+  /* Bekas hapusan kapur. */
+  background:
+    radial-gradient(70% 30% at 70% 40%, rgb(255 236 206 / 0.09), transparent),
+    radial-gradient(60% 20% at 25% 65%, rgb(255 236 206 / 0.07), transparent),
+    url("/tema/the-golden-reel/butir.webp") 0 0 / 80px,
+    linear-gradient(#21140c, #140b06);
+  box-shadow: inset 0 0 0 2px #0d0603;
+  color: #fbead6;
+  text-align: center;
+}
+
+.klaket-kisi {
+  margin-top: 0.75rem;
+  border: 1px solid rgb(239 207 151 / 0.5);
+}
+
+.klaket-kisi > :not(.sr-only) {
+  padding: 0.75rem;
+}
+
+.klaket-kisi > :not(.sr-only) + * {
+  border-top: 1px solid rgb(239 207 151 / 0.5);
+}
+
+.klaket-tanggal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: left;
+  line-height: 1.35;
+}
+
+.klaket-tanggal .ketikan {
+  padding-top: 0.12em;
+  color: #efcf97;
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.klaket-label {
+  display: block;
+  color: #efcf97;
+  font-size: 0.875rem;
+}
+
+/* ---- Galeri: foto dijemur di kamar gelap ---- */
+.kamar-gelap {
+  background:
+    radial-gradient(46rem 50rem at 50% 4rem, rgb(206 84 26 / 0.6), transparent),
+    linear-gradient(transparent 70%, rgb(8 3 1 / 0.8)),
+    url("/tema/the-golden-reel/butir.webp") 0 0 / 80px,
+    #230c05;
+}
+
+.lampu-gantung {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 7rem;
+  height: 9rem;
+  margin-left: -3.5rem;
+  background:
+    radial-gradient(
+      circle at 50% 7.1rem,
+      #ffe7b6 0.5rem,
+      #ff9a44 1rem,
+      transparent 1.1rem
+    ),
+    linear-gradient(#0d0502, #0d0502) 50% 0 / 2px 4.5rem no-repeat,
+    radial-gradient(100% 100% at 50% 100%, #5a2c13, #1a0a04 99%, transparent)
+      50% 4.4rem / 6rem 2.6rem no-repeat;
+  transform-origin: 50% 0;
+}
+
+.lampu-gantung::after {
+  content: "";
+  position: absolute;
+  top: 6.5rem;
+  left: 50%;
+  width: 34rem;
+  height: 30rem;
+  margin-left: -17rem;
+  background: radial-gradient(
+    50% 100% at 50% 0,
+    rgb(255 150 70 / 0.3),
+    transparent
+  );
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+}
+
+.tali-foto {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  row-gap: 1.5rem;
+  max-width: 68rem;
+  margin: 1.5rem auto 0;
+}
+
+/* Setiap dua foto digantung di satu tali yang melengkung. */
+.tali-foto > li {
+  position: relative;
+  padding: 2.4rem 0 0.5rem;
+}
+
+.tali-foto > li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2.75rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 44' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q50 40 100 40' fill='none' stroke='%23d9a878' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    0 0 / 100% 100%;
+}
+
+.tali-foto > li:nth-child(even)::before {
+  scale: -1 1;
+}
+
+.tali-foto > li:last-child:nth-child(odd) {
+  grid-column: span 2;
+}
+
+.tali-foto > li:last-child:nth-child(odd)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 44' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q100 72 200 4' fill='none' stroke='%23d9a878' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+/* Kertas foto dengan tepi putih tebal di bawahnya. */
+.tali-foto .cetakan {
+  width: min(41vw, 15rem);
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
+  border: solid #f1dcbb;
+  border-width: 0.5rem 0.5rem 1.9rem;
+  background: #d3935a;
+  box-shadow: 0 0.9rem 1.5rem rgb(8 2 0 / 0.65);
+  transform-origin: 50% 0;
+}
+
+.tali-foto > li:nth-child(4n + 2) .cetakan,
+.tali-foto > li:nth-child(4n + 3) .cetakan {
+  aspect-ratio: 1;
+}
+
+.tali-foto > li:last-child:nth-child(odd) .cetakan {
+  width: min(62vw, 20rem);
+  aspect-ratio: 5 / 4;
+}
+
+.tali-foto .cetakan img {
+  filter: sepia(0.5) contrast(1.05);
+}
+
+/* Jepitan kayu. */
+.tali-foto > li::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 1.5rem;
+  left: 50%;
+  width: 0.7rem;
+  height: 2rem;
+  margin-left: -0.35rem;
+  border-radius: 0.15rem;
+  background:
+    linear-gradient(#5d3a1b, #5d3a1b) 0 45% / 100% 2px no-repeat,
+    linear-gradient(90deg, #b9834c, #ecc48d 40%, #8d5c2c 48% 52%, #e0b47a);
+  box-shadow: 0 2px 4px rgb(8 2 0 / 0.6);
+}
+
+@media (width >= 48rem) {
+  .tali-foto {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Baris terakhir yang tidak penuh tetap diregangkan. */
+  .tali-foto > li:last-child:nth-child(4n + 1) {
+    grid-column: 1 / -1;
+  }
+
+  .tali-foto > li:nth-last-child(2):nth-child(4n + 1),
+  .tali-foto > li:last-child:nth-child(4n + 2) {
+    grid-column: span 2;
+  }
+
+  .tali-foto .cetakan {
+    width: min(86%, 15rem);
+  }
+}
+
+/* ---- RSVP: kertas di mesin ketik ---- */
+.kertas-ketik {
+  position: relative;
+  margin: 0 0.75rem;
+  padding: 2.25rem 1.1rem 3.5rem;
+  background:
+    linear-gradient(transparent 75%, rgb(74 36 12 / 0.35)),
+    url("/tema/the-golden-reel/butir.webp") 0 0 / 80px,
+    #f0d5b0;
+  box-shadow: 0 0.75rem 2rem rgb(12 4 0 / 0.65);
+}
+
+.mesin-ketik {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: -1.9rem;
+  filter: drop-shadow(0 1rem 1rem rgb(8 3 0 / 0.7));
+}
+
+@media (width >= 48rem) {
+  .kertas-ketik {
+    margin: 0 3rem;
+    padding-inline: 2.5rem;
+  }
+}
+
+/* ---- Amplop: kartu pos ---- */
+.kartu-pos {
+  rotate: var(--miring);
+  padding: 0.5rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    #7d2f1c 0 0.9rem,
+    #f6e3c6 0.9rem 1.8rem,
+    #43230f 1.8rem 2.7rem,
+    #f6e3c6 2.7rem 3.6rem
+  );
+  box-shadow: 0 0.8rem 1.6rem rgb(50 20 4 / 0.45);
+}
+
+.kartu-pos > div {
+  position: relative;
+  min-height: 100%;
+  padding: 1.25rem;
+  background:
+    url("/tema/the-golden-reel/butir.webp") 0 0 / 80px,
+    #f6e3c6;
+}
+
+.kartu-pos h3 {
+  min-height: 4.25rem;
+}
+
+.kartu-pos-garis {
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #43230f;
+}
+
+.perangko {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: rgb(67 35 15 / 0.75);
+}
+
+.perangko span {
+  display: block;
+  padding: 0.35rem;
+  /* Tepi bergerigi. */
+  background:
+    linear-gradient(#a8552f, #7d3a1e) content-box,
+    radial-gradient(circle at 50% 50%, transparent 0.13rem, #fff6e4 0.15rem) 0
+      0 / 0.5rem 0.5rem round;
+}
+
+.perangko img {
+  width: 3.1rem;
+  height: 3.6rem;
+  object-fit: contain;
+}
+
+.perangko svg {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.9rem;
+  width: 5rem;
+  rotate: -8deg;
+}
+
+/* ---- Penutup: layar bioskop ---- */
+.ruang-bioskop {
+  background:
+    radial-gradient(40rem 34rem at 50% 15rem, #6d3a1a, transparent), #180c06;
+}
+
+.panggung-layar {
+  position: relative;
+  padding: 2.5rem 1.5rem 2.5rem;
+  overflow: clip;
+}
+
+.layar {
+  position: relative;
+  max-width: 52rem;
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
+  border: 0.5rem solid #0d0502;
+  box-shadow: 0 0 4rem 0.5rem rgb(255 190 110 / 0.4);
+}
+
+.layar .foto-lama {
+  position: absolute;
+  inset: 0;
+}
+
+.layar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    url("/tema/the-golden-reel/butir.webp") 0 0 / 80px,
+    radial-gradient(transparent 50%, rgb(30 12 2 / 0.55)),
+    linear-gradient(transparent 55%, rgb(20 8 2 / 0.85));
+}
+
+.layar-nama {
+  position: absolute;
+  z-index: 1;
+  inset: auto 1.5rem 1.25rem;
+  font-family: var(--huruf-rol-tangan), cursive;
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+@media (width >= 48rem) {
+  .layar {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Tepi panggung di bawah layar. */
+.panggung-layar::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  height: 1rem;
+  background: linear-gradient(#c68f4c, #7a4a20 18%, #3d1e0d 24%, #1f0e06);
+}
+
+.tirai-rol {
+  position: absolute;
+  z-index: 2;
+  inset: 0 auto 0 -1rem;
+  width: 3.5rem;
+  background:
+    linear-gradient(rgb(0 0 0 / 0.35), transparent 30% 70%, rgb(0 0 0 / 0.45)),
+    repeating-linear-gradient(
+      90deg,
+      #2b0d07 0,
+      #7c2a18 0.7rem,
+      #a2432a 0.95rem,
+      #5d1c10 1.3rem,
+      #2b0d07 1.8rem
+    );
+  box-shadow: 0 0 1.2rem rgb(6 2 0 / 0.8);
+  transform-origin: 0 0;
+}
+
+.tirai-rol-kanan {
+  inset: 0 -1rem 0 auto;
+  transform-origin: 100% 0;
+}
+
+@media (width >= 48rem) {
+  .tirai-rol {
+    width: 16vw;
+  }
+}
+
+/* Cahaya proyektor dari belakang penonton menuju layar. */
+.sorot-penonton {
+  position: absolute;
+  inset: 14rem 0 0;
+  background: linear-gradient(
+    transparent,
+    rgb(255 214 150 / 0.08) 30%,
+    rgb(255 214 150 / 0.24)
+  );
+  clip-path: polygon(6% 0, 94% 0, 54% 100%, 46% 100%);
+  pointer-events: none;
+}
+
+.kursi {
+  position: relative;
+  height: 7.5rem;
+  margin-top: 2.5rem;
+}
+
+/* Deretan sandaran kursi. */
+.kursi::before,
+.kursi::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4.5rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 72'%3E%3Cpath d='M4 72V18Q4 4 18 4H42Q56 4 56 18V72Z' fill='%23451a0e'/%3E%3Cpath d='M9 24Q9 9 22 9H38Q51 9 51 24' fill='none' stroke='%237c3a22' stroke-width='2'/%3E%3C/svg%3E")
+    50% 0 / 3.75rem 4.5rem;
+}
+
+.kursi::after {
+  height: 2.5rem;
+  background-size: 5rem 6rem;
+  filter: brightness(0.5);
+}
+
+.kursi svg {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  width: 9.5rem;
+  translate: -50% 0;
+  fill: #0e0502;
+}
+
+.penonton {
+  transform-origin: 50% 100%;
+  transform-box: fill-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .batas-film::before {
+    animation: batas-jalan 4s linear infinite;
+  }
+
+  @keyframes batas-jalan {
+    to {
+      transform: translateX(-4rem);
+    }
+  }
+
+  [data-animasi]
+    :is(
+      [data-muncul="poster"],
+      [data-muncul="bingkai"],
+      [data-muncul="klaket"],
+      [data-muncul="jepit"],
+      [data-muncul="ketik"],
+      [data-muncul="kartu-pos"],
+      [data-muncul="kredit"]
+    ):not([data-terlihat]) {
+    opacity: 0;
+  }
+
+  /* Bunga mekar saat terlihat. */
+  [data-animasi] [data-muncul="bunga"]:not([data-terlihat]) .rol-mekar {
+    opacity: 0;
+    animation: none;
+  }
+
+  /* Lampu menyala bergantian, seperti berlari mengelilingi bingkai. */
+  .lampu-keliling::before {
+    animation: lampu-gilir 1.4s ease-in-out infinite;
+  }
+
+  .lampu-keliling::after {
+    animation: lampu-gilir 1.4s ease-in-out -0.7s infinite;
+  }
+
+  @keyframes lampu-gilir {
+    0%,
+    40%,
+    to {
+      opacity: 1;
+    }
+    55%,
+    85% {
+      opacity: 0.3;
+    }
+  }
+
+  /* Poster berputar seperti baru dipasang di bingkainya. */
+  [data-animasi] [data-muncul="poster"][data-terlihat] {
+    animation: poster-masuk 1200ms cubic-bezier(0.2, 0.8, 0.2, 1)
+      var(--tunda, 0ms) backwards;
+  }
+
+  @keyframes poster-masuk {
+    from {
+      opacity: 0;
+      transform: perspective(60rem) translateY(3rem) rotateY(-38deg);
+    }
+  }
+
+  [data-animasi] [data-muncul="poster"][data-terlihat][data-dari-atas] {
+    animation-name: poster-turun;
+  }
+
+  @keyframes poster-turun {
+    from {
+      opacity: 0;
+      transform: perspective(60rem) translateY(-3rem) rotateY(38deg);
+    }
+  }
+
+  .poster .foto-lama img,
+  .layar .foto-lama img {
+    animation: sampul-dekat 12s ease-in-out infinite alternate;
+  }
+
+  .gulungan ol::before,
+  .gulungan ol::after {
+    animation: gulungan-jalan 1.6s linear infinite;
+  }
+
+  @keyframes gulungan-jalan {
+    to {
+      transform: translateY(1.5rem);
+    }
+  }
+
+  /* Bingkai meloncat ke tempatnya lalu tersorot lampu. */
+  [data-animasi] [data-muncul="bingkai"][data-terlihat] {
+    animation: bingkai-nyala 1000ms ease-out backwards;
+  }
+
+  @keyframes bingkai-nyala {
+    0% {
+      opacity: 0;
+      transform: translateY(-2.5rem);
+      filter: brightness(2.4);
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(0.5rem);
+    }
+    45% {
+      transform: translateY(-0.25rem);
+    }
+    60% {
+      transform: none;
+    }
+  }
+
+  .pembuka-film-hias i {
+    animation: rol-putar 4s linear infinite;
+  }
+
+  .pembuka-film::before,
+  .pembuka-film::after {
+    animation: pembuka-jalan 1.2s linear infinite;
+  }
+
+  @keyframes pembuka-jalan {
+    to {
+      transform: translateX(-1.5rem);
+    }
+  }
+
+  [data-animasi] [data-muncul="klaket"][data-terlihat] {
+    animation: undangan-naik 700ms cubic-bezier(0.2, 0.7, 0.2, 1)
+      var(--tunda, 0ms) backwards;
+  }
+
+  /* Dihentakkan saat terlihat, lalu sesekali terulang. */
+  [data-animasi] [data-terlihat] .klaket-atas {
+    animation: klaket-hentak 6s calc(var(--tunda, 0ms) + 400ms) infinite
+      backwards;
+  }
+
+  @keyframes klaket-hentak {
+    0% {
+      transform: rotate(-26deg);
+      animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6);
+    }
+    7% {
+      transform: rotate(0deg);
+    }
+    10% {
+      transform: rotate(-5deg);
+    }
+    13%,
+    30% {
+      transform: rotate(0deg);
+      animation-timing-function: ease-in-out;
+    }
+    50%,
+    80% {
+      transform: rotate(-9deg);
+      animation-timing-function: ease-in-out;
+    }
+    to {
+      transform: rotate(-26deg);
+    }
+  }
+
+  .lampu-gantung {
+    animation: sampul-ayun 4s ease-in-out infinite alternate;
+  }
+
+  /* Foto dijepit, berayun kencang, lalu terus berayun pelan. */
+  [data-animasi] [data-muncul="jepit"][data-terlihat] {
+    animation: jepit-muncul 400ms ease-out var(--tunda, 0ms) backwards;
+  }
+
+  @keyframes jepit-muncul {
+    from {
+      opacity: 0;
+    }
+  }
+
+  [data-animasi] [data-terlihat] .cetakan {
+    animation:
+      jepit-ayun 2400ms ease-in-out var(--tunda, 0ms) backwards,
+      jepit-goyang 3.6s ease-in-out calc(var(--tunda, 0ms) + 2400ms) infinite;
+  }
+
+  .tali-foto > li:nth-child(3n + 2) .cetakan {
+    --arah: -1;
+  }
+
+  @keyframes jepit-ayun {
+    from {
+      transform: translateY(-2.5rem) rotate(calc(var(--arah, 1) * 14deg));
+    }
+    30% {
+      transform: rotate(calc(var(--arah, 1) * -8deg));
+    }
+    55% {
+      transform: rotate(calc(var(--arah, 1) * 5deg));
+    }
+    80% {
+      transform: rotate(calc(var(--arah, 1) * -2deg));
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes jepit-goyang {
+    25% {
+      transform: rotate(calc(var(--arah, 1) * 1.8deg));
+    }
+    75% {
+      transform: rotate(calc(var(--arah, 1) * -1.8deg));
+    }
+  }
+
+  /* Kertas naik sebaris demi sebaris, seperti sedang diketik. */
+  [data-animasi] [data-muncul="ketik"][data-terlihat] {
+    animation: kertas-naik 1400ms steps(7) backwards;
+  }
+
+  @keyframes kertas-naik {
+    from {
+      opacity: 0.4;
+      transform: translateY(5rem);
+    }
+  }
+
+  .tuts {
+    animation: tuts-tekan 2.73s ease-out var(--tunda) infinite;
+  }
+
+  @keyframes tuts-tekan {
+    3% {
+      transform: translateY(3px);
+    }
+    9% {
+      transform: none;
+    }
+  }
+
+  /* Kartu dibalik dari sisi gambarnya. */
+  [data-animasi] [data-muncul="kartu-pos"][data-terlihat] {
+    animation: kartu-balik 1100ms cubic-bezier(0.2, 0.8, 0.3, 1)
+      var(--tunda, 0ms) backwards;
+  }
+
+  @keyframes kartu-balik {
+    from {
+      opacity: 0;
+      transform: perspective(50rem) translateY(2rem) rotateY(100deg);
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+
+  /* Tirai terbuka sendiri saat penutup terlihat. */
+  [data-animasi] [data-muncul="layar"]:not([data-terlihat]) .tirai-rol {
+    transform: scaleX(4.2);
+  }
+
+  .tirai-rol {
+    animation: tirai-rol-gerak 4s ease-in-out infinite alternate;
+    transition: transform 1900ms cubic-bezier(0.5, 0, 0.2, 1) 200ms;
+  }
+
+  @keyframes tirai-rol-gerak {
+    to {
+      scale: 1.07 1;
+    }
+  }
+
+  .layar,
+  .sorot-penonton {
+    animation: layar-kedip 2.4s linear infinite;
+  }
+
+  @keyframes layar-kedip {
+    0%,
+    22%,
+    48%,
+    75%,
+    to {
+      filter: none;
+    }
+    12%,
+    60% {
+      filter: brightness(0.9);
+    }
+    35%,
+    88% {
+      filter: brightness(0.82);
+    }
+  }
+
+  /* Kata penutup naik seperti kredit di akhir film. */
+  [data-animasi] [data-muncul="kredit"][data-terlihat] {
+    animation: kredit-naik 2600ms cubic-bezier(0.2, 0.6, 0.3, 1) backwards;
+  }
+
+  @keyframes kredit-naik {
+    from {
+      opacity: 0;
+      transform: translateY(5rem);
+    }
+  }
+
+  /* Keduanya saling mendekat. */
+  .penonton {
+    animation: penonton-dekat 5s ease-in-out infinite alternate;
+  }
+
+  .penonton-kanan {
+    animation-direction: alternate-reverse;
+    --arah: -1;
+  }
+
+  @keyframes penonton-dekat {
+    to {
+      transform: rotate(calc(var(--arah, 1) * 4deg));
+    }
+  }
+}

@@ -52,8 +52,14 @@ export async function completeDemo(
   return {
     ...invitation,
     coverPhotoUrl,
-    bride: { ...bride, photoUrl: bride.photoUrl ?? sample.bride.photoUrl },
-    groom: { ...groom, photoUrl: groom.photoUrl ?? sample.groom.photoUrl },
+    bride: {
+      ...bride,
+      photoUrl: bride.photoUrl ?? own?.bridePhotoUrl ?? sample.bride.photoUrl,
+    },
+    groom: {
+      ...groom,
+      photoUrl: groom.photoUrl ?? own?.groomPhotoUrl ?? sample.groom.photoUrl,
+    },
     ...(events.length === 0 && {
       events: sample.events,
       mainEventId: sample.mainEventId,
@@ -99,8 +105,20 @@ export async function getThemeDemo(themeId: string): Promise<Invitation> {
     console.error("Demo tema gagal dibaca:", error);
     cacheLife("minutes");
   }
+  const { bride, groom, loveStory } = sampleInvitation;
+  const storyPhotoUrls = themeSamples[themeId]?.storyPhotoUrls;
   return completeDemo(
-    { ...sampleInvitation, coverPhotoUrl: undefined, gallery: [] },
+    {
+      ...sampleInvitation,
+      coverPhotoUrl: undefined,
+      gallery: [],
+      bride: { ...bride, photoUrl: undefined },
+      groom: { ...groom, photoUrl: undefined },
+      loveStory: loveStory.map((item, index) => ({
+        ...item,
+        photoUrl: storyPhotoUrls?.[index],
+      })),
+    },
     themeId,
   );
 }

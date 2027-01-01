@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { replayOnScroll } from "@/components/invitation/replay-on-scroll";
+import { replayOnScroll } from "./replay-on-scroll";
 
 /**
- * Animasi setelah bagian pembuka berlaku juga saat digulir ke atas. Hiasan
- * di aula masuk sekali saja, lalu terus bergerak di tempatnya.
+ * Dipasang di tema yang animasinya berlaku juga saat digulir ke atas. Hanya
+ * elemen [data-muncul] yang mengulang; bagian pembuka tidak memakainya.
  */
 export function ScrollWatcher() {
   const ref = useRef<HTMLSpanElement>(null);

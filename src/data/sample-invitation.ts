@@ -3,10 +3,21 @@ import type { GalleryItem, Invitation, Wish } from "@/types/invitation";
 /** Foto contoh untuk tema yang punya gambar sendiri. */
 export const themeSamples: Record<
   string,
-  { coverPhotoUrl: string; gallery: GalleryItem[] } | undefined
+  | {
+      coverPhotoUrl: string;
+      gallery: GalleryItem[];
+      bridePhotoUrl: string;
+      groomPhotoUrl: string;
+      /** Urutannya sama dengan kisah contoh */
+      storyPhotoUrls: string[];
+    }
+  | undefined
 > = {
   "the-golden-reel": {
     coverPhotoUrl: "/tema/the-golden-reel/padang-lebar.webp",
+    bridePhotoUrl: "/demo/film/wanita.webp",
+    groomPhotoUrl: "/demo/film/pria.webp",
+    storyPhotoUrls: [1, 2, 3].map((n) => `/demo/film/kisah-${n}.webp`),
     gallery: [
       { id: "senja", url: "/demo/film/senja.webp", caption: "Senja di padang" },
       { id: "tangan", url: "/demo/film/tangan.webp", caption: "Bergandengan" },

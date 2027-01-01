@@ -1,27 +1,41 @@
-import { Allura, Crimson_Pro } from "next/font/google";
+import { Allura, Courier_Prime, Crimson_Pro } from "next/font/google";
 import Image from "next/image";
-import { Countdown } from "@/components/invitation/countdown";
 import { Credit } from "@/components/invitation/credit";
 import { Gallery } from "@/components/invitation/gallery";
 import { GuestName } from "@/components/invitation/guest-name";
 import { OpeningGate } from "@/components/invitation/opening-gate";
 import { Rsvp } from "@/components/invitation/rsvp";
+import { ScrollWatcher } from "@/components/invitation/scroll-watcher";
 import { SectionNav } from "@/components/invitation/section-nav";
 import { formatDate, formatDateParts } from "@/lib/format-date";
 import { getMainEvent, getSections, longestWordLength } from "@/lib/invitation";
 import type { ThemeProps } from "../types";
 import { CinemaScene } from "./cinema-scene";
 import { Cover } from "./cover";
-import { CalendarMark, Clapper, delay, Flourish } from "./ornaments";
+import {
+  ART,
+  Blossoms,
+  CalendarMark,
+  Clapper,
+  delay,
+  Dust,
+  FilmEdge,
+  Flourish,
+  Reel,
+  Seats,
+  TornEdge,
+  Typewriter,
+} from "./ornaments";
 import { getFilmPhotos } from "./photos";
 import {
   buttonClass,
-  EventCard,
-  GiftCard,
+  Clapperboard,
+  FilmLeader,
   Heading,
   outlineButtonClass,
-  PersonProfile,
-  StoryEntry,
+  Postcard,
+  Poster,
+  StoryFrame,
 } from "./sections";
 
 const script = Allura({
@@ -34,13 +48,21 @@ const serif = Crimson_Pro({
   variable: "--huruf-rol-serif",
 });
 
+// Huruf mesin ketik untuk angka dan keterangan kecil setelah pembuka.
+const typed = Courier_Prime({
+  weight: "700",
+  subsets: ["latin"],
+  preload: false,
+  variable: "--huruf-rol-ketik",
+});
+
 const rsvpClassNames = {
   heading: "font-rol-tangan text-4xl text-rol-cokelat",
   field:
-    "rounded-xl border border-rol-cokelat/60 bg-white focus-visible:outline-2 focus-visible:outline-rol-cokelat",
+    "rounded-sm border border-rol-cokelat/70 bg-[#fff8ec] focus-visible:outline-2 focus-visible:outline-rol-cokelat",
   option:
-    "rounded-xl border border-rol-cokelat/60 bg-white has-checked:border-rol-cokelat has-checked:bg-rol-cokelat has-checked:text-rol-gading has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-rol-cokelat",
-  note: "rounded-xl bg-rol-krem",
+    "rounded-sm border border-rol-cokelat/70 bg-[#fff8ec] has-checked:border-rol-cokelat has-checked:bg-rol-cokelat has-checked:text-rol-gading has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-rol-cokelat",
+  note: "border border-dashed border-rol-cokelat/60",
   button: buttonClass,
   secondaryButton: outlineButtonClass,
   wish: "border-t border-rol-emas/50",
@@ -112,7 +134,7 @@ export function TheGoldenReel({
   return (
     <div
       data-tema="the-golden-reel"
-      className={`${script.variable} ${serif.variable} bg-rol-gading font-rol-serif text-base leading-relaxed text-rol-tinta`}
+      className={`${script.variable} ${serif.variable} ${typed.variable} bg-rol-gading font-rol-serif text-base leading-relaxed text-rol-tinta`}
     >
       <OpeningGate
         coverClassName="rol-sampul bg-rol-malam"
@@ -167,162 +189,215 @@ export function TheGoldenReel({
       >
         <CinemaScene {...scene} />
 
+        <FilmEdge />
         <section
           id="mempelai"
           tabIndex={-1}
-          aria-label="Profil mempelai"
-          className="mx-auto grid max-w-5xl gap-10 px-6 pt-24 pb-24 outline-none md:grid-cols-[1fr_auto_1fr] md:gap-8 md:pb-36"
+          className="ruang-rol ruang-dinding px-5 pt-16 pb-28 outline-none md:px-10 md:pt-20 md:pb-36"
         >
-          <PersonProfile person={bride} />
-          <p
-            aria-hidden="true"
-            data-muncul="naik"
-            className="text-center font-rol-tangan text-7xl leading-none text-rol-emas md:self-center md:text-8xl"
-          >
-            &amp;
-          </p>
-          <PersonProfile person={groom} />
+          <Dust />
+          <div data-muncul="naik" className="papan-bioskop">
+            <div aria-hidden="true" className="lampu-keliling" />
+            <h2>Dibintangi oleh</h2>
+          </div>
+          <div className="relative mx-auto mt-12 grid max-w-4xl gap-12 md:mt-16 md:grid-cols-2 md:gap-14">
+            <Poster person={bride} index={0} />
+            <Poster person={groom} index={1} />
+          </div>
         </section>
 
         {invitation.loveStory.length > 0 && (
-          <section className="relative overflow-clip bg-rol-krem px-6 py-24 md:py-32">
-            <div className="relative mx-auto max-w-xl">
+          <>
+            <TornEdge />
+            <section className="ruang-rol ruang-kertas px-4 pt-16 pb-28 md:px-10 md:pt-20 md:pb-36">
+              <Blossoms
+                onScroll
+                className="top-36 -left-7 w-32 md:top-32 md:-left-4 md:w-48 lg:w-64"
+              />
+              <Blossoms
+                onScroll
+                className="-right-5 -bottom-4 z-2 w-44 -scale-100 md:w-72"
+              />
               <Heading>Kisah kami</Heading>
-              <ol className="mt-12 grid gap-14">
-                {invitation.loveStory.map((item) => (
-                  <StoryEntry key={item.id} item={item} />
-                ))}
-              </ol>
-            </div>
-          </section>
+              <div className="gulungan">
+                <div aria-hidden="true" className="gulungan-rol">
+                  <Reel className="size-full" />
+                </div>
+                <ol>
+                  {invitation.loveStory.map((item, index) => (
+                    <StoryFrame key={item.id} item={item} number={index + 1} />
+                  ))}
+                </ol>
+              </div>
+            </section>
+          </>
         )}
 
         {mainEvent && (
-          <section className="relative overflow-clip px-6 pt-24 pb-8 text-center md:pt-32">
-            <div className="relative">
-              <Heading>Menuju hari bahagia</Heading>
+          <>
+            <FilmEdge />
+            <section className="ruang-rol ruang-senja px-5 pt-16 pb-28 text-center text-rol-gading md:pt-20 md:pb-36">
+              <Dust />
+              <Heading className="text-rol-gading">Menuju hari bahagia</Heading>
               <p
                 data-muncul="naik"
                 style={delay(100)}
-                className="mt-3 mb-8 font-bold"
+                className="relative mt-3 text-lg font-semibold"
               >
                 {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
               </p>
-              <Countdown
-                target={mainEvent.startsAt}
-                className="mx-auto grid max-w-md grid-cols-4 gap-2 *:py-4 *:items-center *:justify-center *:border *:border-rol-emas *:bg-white/95 md:gap-4"
-                numberClassName="text-3xl leading-tight font-bold tabular-nums text-rol-cokelat data-panjang:text-xl md:text-4xl md:data-panjang:text-3xl"
-                labelClassName="text-sm"
-              />
-            </div>
-          </section>
+              <FilmLeader target={mainEvent.startsAt} />
+            </section>
+          </>
         )}
 
         {events.length > 0 && (
-          <section
-            id="acara"
-            tabIndex={-1}
-            className="mx-auto max-w-5xl px-6 py-24 outline-none md:py-36"
-          >
-            <Heading>Waktu &amp; tempat</Heading>
-            <ul className="mt-12 flex flex-wrap justify-center gap-8 *:w-full *:max-w-sm md:gap-10">
-              {events.map((event, index) => (
-                <EventCard
-                  key={event.id}
-                  index={index}
-                  event={event}
-                  invitation={invitation}
-                  calendarPath={calendarPath}
-                />
-              ))}
-            </ul>
-          </section>
+          <>
+            <TornEdge />
+            <section
+              id="acara"
+              tabIndex={-1}
+              className="ruang-rol ruang-kertas px-5 pt-16 pb-32 outline-none md:px-10 md:pt-20 md:pb-40"
+            >
+              <Blossoms
+                onScroll
+                className="top-50 -right-7 w-36 -scale-x-100 md:top-20 md:w-48 lg:w-64"
+              />
+              <Blossoms
+                onScroll
+                className="-bottom-4 -left-5 w-40 -scale-y-100 md:w-72"
+              />
+              <Heading>Waktu &amp; tempat</Heading>
+              <ul className="relative mx-auto mt-16 flex max-w-4xl flex-wrap justify-center gap-x-12 gap-y-24 *:w-full *:max-w-sm md:*:w-[calc(50%-1.5rem)]">
+                {events.map((event, index) => (
+                  <Clapperboard
+                    key={event.id}
+                    index={index}
+                    event={event}
+                    invitation={invitation}
+                    calendarPath={calendarPath}
+                  />
+                ))}
+              </ul>
+            </section>
+          </>
         )}
 
         {invitation.gallery.length > 0 && (
-          <section
-            id="galeri"
-            tabIndex={-1}
-            className="relative overflow-clip bg-rol-krem px-4 py-24 outline-none md:px-6 md:py-32"
-          >
-            <div className="relative mx-auto max-w-5xl">
-              <Heading>Galeri</Heading>
+          <>
+            <FilmEdge />
+            <section
+              id="galeri"
+              tabIndex={-1}
+              className="ruang-rol kamar-gelap pt-16 pb-28 outline-none md:pt-20 md:pb-36"
+            >
+              <div aria-hidden="true" className="lampu-gantung" />
+              <Heading className="pt-24 text-rol-emas-muda">Galeri</Heading>
               <Gallery
                 items={invitation.gallery}
-                className="galeri-kisi mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5"
-                imageSizes="(min-width: 768px) 640px, 100vw"
-                itemClassName="h-full border border-rol-emas p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rol-cokelat"
+                reveal="jepit"
+                className="tali-foto"
+                imageSizes="(min-width: 768px) 300px, 45vw"
+                itemClassName="cetakan focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rol-emas-muda"
               />
-            </div>
-          </section>
+            </section>
+          </>
         )}
 
+        <FilmEdge />
         <section
           id="rsvp"
           tabIndex={-1}
-          className="mx-auto max-w-xl px-6 py-24 outline-none md:py-32"
+          className="ruang-rol ruang-meja-kayu px-4 pt-16 pb-28 outline-none md:px-10 md:pt-24 md:pb-36"
         >
-          <Heading>Konfirmasi kehadiran</Heading>
-          <div data-muncul="naik" style={delay(150)}>
-            <Rsvp
-              guestName={guestName}
-              source={rsvp}
-              classNames={rsvpClassNames}
-            />
+          <div className="relative mx-auto max-w-xl">
+            <div data-muncul="ketik" className="kertas-ketik">
+              <Heading>Konfirmasi kehadiran</Heading>
+              <Rsvp
+                guestName={guestName}
+                source={rsvp}
+                classNames={rsvpClassNames}
+              />
+            </div>
+            <Typewriter />
           </div>
         </section>
 
         {invitation.gifts.length > 0 && (
-          <section
-            id="hadiah"
-            tabIndex={-1}
-            className="bg-rol-krem px-6 py-24 outline-none md:py-32"
-          >
-            <Heading>Amplop digital</Heading>
-            <p
-              data-muncul="naik"
-              style={delay(100)}
-              className="mx-auto mt-4 max-w-md text-center text-balance"
+          <>
+            <TornEdge />
+            <section
+              id="hadiah"
+              tabIndex={-1}
+              className="ruang-rol ruang-kertas px-5 pt-16 pb-32 outline-none md:px-10 md:pt-20 md:pb-40"
             >
-              Doa Anda sudah lebih dari cukup. Jika ingin mengirim tanda kasih,
-              silakan melalui pilihan berikut.
-            </p>
-            <ul className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-5 *:w-full *:max-w-sm md:*:w-80">
-              {invitation.gifts.map((gift, index) => (
-                <GiftCard key={gift.id} gift={gift} index={index} />
-              ))}
-            </ul>
-          </section>
+              <Blossoms
+                onScroll
+                className="top-68 -left-6 w-36 md:top-20 md:w-48 lg:w-64"
+              />
+              <Blossoms
+                onScroll
+                className="-right-5 -bottom-4 w-40 -scale-100 md:w-72"
+              />
+              <Heading>Amplop digital</Heading>
+              <p
+                data-muncul="naik"
+                style={delay(100)}
+                className="relative mx-auto mt-4 max-w-sm text-center text-balance"
+              >
+                Doa Anda sudah lebih dari cukup. Jika ingin mengirim tanda
+                kasih, silakan melalui pilihan berikut.
+              </p>
+              <ul className="relative mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-8 *:w-full *:max-w-sm md:*:w-80">
+                {invitation.gifts.map((gift, index) => (
+                  <Postcard key={gift.id} gift={gift} index={index} />
+                ))}
+              </ul>
+            </section>
+          </>
         )}
 
-        <footer className="bg-rol-cokelat px-6 py-24 text-center text-rol-gading md:py-32">
-          <div data-muncul="naik">
-            {invitation.coverPhotoUrl && (
-              <div className="mx-auto mb-10 w-56 border border-rol-emas-muda p-2 md:w-72">
+        <FilmEdge />
+        <footer className="ruang-rol ruang-bioskop text-center text-rol-gading">
+          <div data-muncul="layar" className="panggung-layar">
+            <div className="layar">
+              <div className="foto-lama">
                 <Image
-                  src={invitation.coverPhotoUrl}
-                  alt={`Foto ${bride.nickname} dan ${groom.nickname}`}
-                  width={600}
-                  height={800}
-                  sizes="288px"
-                  className="aspect-3/4 w-full object-cover"
+                  src={invitation.coverPhotoUrl ?? `${ART}/padang-lebar.webp`}
+                  alt={
+                    invitation.coverPhotoUrl
+                      ? `Foto ${bride.nickname} dan ${groom.nickname}`
+                      : ""
+                  }
+                  fill
+                  sizes="(min-width: 768px) 48rem, 90vw"
                 />
               </div>
-            )}
-            <p className="mx-auto max-w-md text-balance whitespace-pre-line wrap-anywhere">
-              {invitation.closingText}
-            </p>
-            <Flourish className="mx-auto mt-6 w-48" />
-            <p
-              style={{ fontSize: nameSize }}
-              className="mt-4 font-rol-tangan leading-[1.15] text-balance wrap-anywhere"
-            >
-              {bride.nickname} &amp; {groom.nickname}
-            </p>
+              <p
+                style={{ fontSize: `calc(${nameSize} * 0.78)` }}
+                className="layar-nama"
+              >
+                {bride.nickname} &amp; {groom.nickname}
+              </p>
+            </div>
+            <div aria-hidden="true" className="tirai-rol" />
+            <div aria-hidden="true" className="tirai-rol tirai-rol-kanan" />
           </div>
+          <div aria-hidden="true" className="sorot-penonton" />
+          <p
+            data-muncul="kredit"
+            className="relative z-1 mx-auto max-w-md px-8 pt-10 text-lg text-balance whitespace-pre-line wrap-anywhere"
+          >
+            {invitation.closingText}
+          </p>
+          <Seats />
         </footer>
         {beforeCredit}
-        <Credit className="" logoClassName="text-rol-emas" />
+        <Credit
+          className="bg-rol-malam text-rol-gading"
+          logoClassName="text-rol-emas-muda"
+        />
+        <ScrollWatcher />
 
         <SectionNav
           sections={getSections(invitation)}

@@ -1,7 +1,7 @@
-/* The Golden Reel: kertas sobek yang terbelah, lalu ruang bioskop lama.
-   Urutan waktu (detik): kertas terbelah 0.1, lampu padam 0.9, proyektor
-   berkedip 2.0 dan menyala 2.4, pita film 2.7, bunga 3.1, tulisan 3.5.
-   Setelah itu semuanya terus bergerak pelan. */
+/* The Golden Reel: sampul kertas sobek dan bagian pembuka. Urutan waktu
+   (detik): foto dicopot 0.1, memenuhi layar 1.75, proyektor menyala 1.9,
+   tulisan 2.7, menu 4.6. Setelah itu semuanya terus bergerak pelan.
+   Bagian lain ada di rooms.css. */
 .rol-sampul {
   /* Ukuran hiasan mengikuti tinggi sampul (cqh), juga saat ada bar demo. */
   container-type: size;

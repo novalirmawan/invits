@@ -254,5 +254,9 @@ Gambar dasarnya (pasangan di padang, proyektor, kamera, bunga, rol film, kertas 
   - Hiasan sampul yang keluar dari tepi dipotong di `OpeningGate`, jadi sampul semua tema tidak bisa digeser ke samping, juga saat nama tamunya panjang.
   - Pita film bergelombang digambar di kanvas (`film-ribbon.tsx`) dan berhenti bekerja saat tidak terlihat.
   - Kalau galeri kurang dari tiga foto, sisanya diisi adegan bawaan tema (`photos.ts`). Foto contoh per tema ada di `themeSamples`.
-- [ ] **C2: Bagian setelah pembuka**, dari mempelai sampai penutup. Sekarang masih sederhana, tetapi fungsinya lengkap.
+- [x] **C2: Bagian setelah pembuka.** Poster film berlampu (mempelai), adegan di gulungan film (kisah), angka pembuka film (hitung mundur), papan klaket (acara), foto dijemur di kamar gelap (galeri), mesin ketik (RSVP), kartu pos (amplop), dan layar bioskop (penutup).
+  - Gayanya ada di `rooms.css`. Animasinya berlaku dua arah lewat `ScrollWatcher`, yang sekarang dipakai bersama dengan The Burgundy Heirloom.
+  - Semua foto diberi nuansa cokelat, dan foto galeri berwarna asli saat diperbesar.
+  - Selama tertutup sampul, bagian ini belum digambar (`content-visibility`), supaya sampulnya cepat tampil.
+  - Foto mempelai dan kisah untuk demo diambil dari gambar pasangan di padang (`public/demo/film`).
 - [ ] **C3: Buka untuk pelanggan** dan pasang di halaman depan (satu SQL pendek).

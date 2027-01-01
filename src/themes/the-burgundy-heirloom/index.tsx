@@ -5,6 +5,7 @@ import { Gallery } from "@/components/invitation/gallery";
 import { GuestName } from "@/components/invitation/guest-name";
 import { OpeningGate } from "@/components/invitation/opening-gate";
 import { Rsvp } from "@/components/invitation/rsvp";
+import { ScrollWatcher } from "@/components/invitation/scroll-watcher";
 import { SectionNav } from "@/components/invitation/section-nav";
 import { formatDate, formatNumericDate } from "@/lib/format-date";
 import {
@@ -24,7 +25,6 @@ import {
   Roses,
   TopRoses,
 } from "./ornaments";
-import { ScrollWatcher } from "./scroll-watcher";
 import {
   Backdrop,
   buttonClass,

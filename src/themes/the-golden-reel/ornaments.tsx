@@ -28,14 +28,18 @@ const FLOWERS = [
 export function Blossoms({
   className,
   startMs = 0,
+  onScroll = false,
 }: {
   className: string;
   /** Jeda sebelum bunga pertama mekar */
   startMs?: number;
+  /** Mekar saat digulir sampai terlihat */
+  onScroll?: boolean;
 }) {
   return (
     <div
       aria-hidden="true"
+      data-muncul={onScroll ? "bunga" : undefined}
       className={`pointer-events-none absolute aspect-square ${className}`}
     >
       {FLOWERS.map(({ art, left, top, width, turn }, index) => (
@@ -212,5 +216,154 @@ export function ScrollArrow({ startMs }: { startMs: number }) {
     >
       <path d="M3 3L12 11L21 3" />
     </svg>
+  );
+}
+
+/** Pita film lurus yang berjalan, sebagai batas menuju ruang gelap. */
+export function FilmEdge() {
+  return <div aria-hidden="true" className="batas-film" />;
+}
+
+/** Sobekan kertas, sebagai batas dari ruang gelap menuju kertas. */
+export function TornEdge() {
+  return (
+    <div aria-hidden="true" className="batas-sobek">
+      <img src={`${ART}/sobek-bawah.webp`} alt="" loading="lazy" />
+    </div>
+  );
+}
+
+const KEY_ROWS = [10, 9, 8];
+
+/** Mesin ketik di bawah kertas RSVP. Tutsnya bergerak bergantian. */
+export function Typewriter() {
+  return (
+    <svg
+      viewBox="0 0 400 214"
+      aria-hidden="true"
+      className="mesin-ketik"
+      fill="none"
+    >
+      <defs>
+        <linearGradient id="ketik-rol" x2="0" y2="1">
+          <stop stopColor="#0d0704" />
+          <stop offset=".35" stopColor="#5b4231" />
+          <stop offset="1" stopColor="#0d0704" />
+        </linearGradient>
+        <linearGradient id="ketik-badan" x2="0" y2="1">
+          <stop stopColor="#57351e" />
+          <stop offset=".3" stopColor="#331c0f" />
+          <stop offset="1" stopColor="#170b05" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M40 12L8 2"
+        stroke="#b98a4a"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <rect x="2" y="12" width="20" height="26" rx="4" fill="#20120a" />
+      <rect x="378" y="12" width="20" height="26" rx="4" fill="#20120a" />
+      <rect
+        x="18"
+        y="8"
+        width="364"
+        height="34"
+        rx="6"
+        fill="url(#ketik-rol)"
+      />
+      <path
+        d="M30 42H370L382 84L398 200Q399 214 384 214H16Q1 214 2 200L18 84Z"
+        fill="url(#ketik-badan)"
+      />
+      <path d="M62 46H338L346 76H54Z" fill="#120804" />
+      <path
+        d="M100 76Q200 30 300 76"
+        stroke="#b98a4a"
+        strokeWidth="1.5"
+        strokeDasharray="2 7"
+      />
+      <path d="M24 88H376" stroke="#b98a4a" strokeWidth="1.5" />
+      {KEY_ROWS.flatMap((count, row) =>
+        Array.from({ length: count }, (_, index) => {
+          const x = 200 + (index - (count - 1) / 2) * 33;
+          const y = 108 + row * 29;
+          return (
+            <g
+              key={`${row}-${index}`}
+              className="tuts"
+              style={delay(((row * 7 + index * 5) % 13) * 210)}
+            >
+              <circle cx={x} cy={y + 2.5} r="11.5" fill="#0b0502" />
+              <circle
+                cx={x}
+                cy={y}
+                r="11"
+                fill="#efdcbd"
+                stroke="#b98a4a"
+                strokeWidth="2.5"
+              />
+              <path
+                d={`M${x - 3.5} ${y + 3.5}L${x} ${y - 4}L${x + 3.5} ${y + 3.5}`}
+                stroke="#43230f"
+                strokeWidth="1.5"
+              />
+            </g>
+          );
+        }),
+      )}
+      <rect
+        x="110"
+        y="190"
+        width="180"
+        height="13"
+        rx="6.5"
+        fill="#efdcbd"
+        stroke="#b98a4a"
+        strokeWidth="2"
+      />
+    </svg>
+  );
+}
+
+/** Perangko dan cap pos di sudut kartu. */
+export function Stamp() {
+  return (
+    <div aria-hidden="true" className="perangko">
+      <span>
+        <img src={`${ART}/kembang.webp`} alt="" loading="lazy" />
+      </span>
+      <svg
+        viewBox="0 0 120 60"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      >
+        <circle cx="30" cy="30" r="27" />
+        <circle cx="30" cy="30" r="19" />
+        <path d="M30 40C20 33 19 29 20 26A5 5 0 0 1 30 25A5 5 0 0 1 40 26C41 29 40 33 30 40Z" />
+        {[14, 24, 34, 44].map((y) => (
+          <path key={y} d={`M58 ${y}q8 -7 15 0t15 0t15 0t15 0`} />
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+/** Deretan kursi bioskop, dengan sepasang penonton di tengah. */
+export function Seats() {
+  return (
+    <div aria-hidden="true" className="kursi">
+      <svg viewBox="0 0 200 110">
+        <g className="penonton">
+          <circle cx="82" cy="30" r="17" />
+          <path d="M52 110V78Q52 52 82 52T112 78V110Z" />
+        </g>
+        <g className="penonton penonton-kanan">
+          <path d="M101 36A17 18 0 1 1 135 36Q138 52 132 62H104Q98 52 101 36Z" />
+          <path d="M92 110V82Q92 58 118 58T146 82V110Z" />
+        </g>
+      </svg>
+    </div>
   );
 }
