@@ -29,6 +29,7 @@ const themeLoaderClass: Record<string, string> = {
   "floral-garden": "bg-taman-kertas text-invits-emas",
   "tradisional-sunda": "bg-sunda-kertas text-invits-emas",
   "the-burgundy-heirloom": "bg-romansa-malam text-invits-champagne",
+  "the-golden-reel": "bg-rol-malam text-invits-champagne",
 };
 
 /** Selayar penuh, dengan latar tema supaya warnanya tidak berkedip. */

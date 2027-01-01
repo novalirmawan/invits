@@ -11,4 +11,5 @@ export const themes = [
   { slug: "floral-garden", name: "Floral Garden" },
   { slug: "tradisional-sunda", name: "Tradisional Sunda" },
   { slug: "the-burgundy-heirloom", name: "The Burgundy Heirloom" },
+  { slug: "the-golden-reel", name: "The Golden Reel" },
 ];

@@ -67,6 +67,12 @@ export const showcaseThemes: ShowcaseTheme[] = [
     slug: "the-burgundy-heirloom",
   },
   {
+    name: "The Golden Reel",
+    categories: ["Elegant"],
+    status: "ready",
+    slug: "the-golden-reel",
+  },
+  {
     name: "Modern Green",
     categories: ["Modern"],
     status: "soon",

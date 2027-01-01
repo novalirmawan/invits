@@ -260,4 +260,6 @@ Gambar dasarnya (pasangan di padang, proyektor, kamera, bunga, rol film, kertas 
   - Selama tertutup sampul, bagian ini belum digambar (`content-visibility`), supaya sampulnya cepat tampil.
   - Menu bawahnya potongan pita film dengan ikon sendiri (`icons` di `SectionNav`), dan judul posternya "Kedua mempelai".
   - Foto mempelai dan kisah untuk demo diambil dari gambar pasangan di padang (`public/demo/film`).
-- [ ] **C3: Buka untuk pelanggan** dan pasang di halaman depan (satu SQL pendek).
+- [x] **C3: Buka untuk pelanggan.** Halaman tamu, pratinjau, pilihan tema, dan kartu di halaman depan sudah terpasang. Temanya tetap tersembunyi sampai
+  `20270104000000_tema_the_golden_reel.sql` dijalankan dan admin menekan Tampilkan.
+  - Animasi bagian pembuka dijeda selama tertutup sampul, supaya HP tidak bekerja untuk yang belum terlihat.

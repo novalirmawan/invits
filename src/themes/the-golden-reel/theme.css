@@ -616,6 +616,13 @@ main:not([data-dibuka]) > .bioskop {
   opacity: 0;
 }
 
+/* Animasi yang belum terlihat juga belum berjalan. */
+main:not([data-dibuka]) > .bioskop *,
+main:not([data-dibuka]) > .bioskop *::before,
+main:not([data-dibuka]) > .bioskop *::after {
+  animation-play-state: paused !important;
+}
+
 [data-tema="the-golden-reel"] main:not([data-dibuka]) > :not(.bioskop) {
   content-visibility: hidden;
 }

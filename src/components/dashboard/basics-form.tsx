@@ -56,6 +56,7 @@ const themeCovers = new Set([
   "floral-garden",
   "tradisional-sunda",
   "the-burgundy-heirloom",
+  "the-golden-reel",
 ]);
 
 export function BasicsForm({
