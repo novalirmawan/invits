@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { HouseView, useAfterLoad } from "./house-view";
-import { ART, Roses, ScrollArrow } from "./ornaments";
+import { ART, Roses, ScrollArrow, TopRoses } from "./ornaments";
 
 /** Kalau jaringan lambat, hiasannya tetap masuk setelah selama ini. */
 const MAX_WAIT_MS = 5000;
@@ -66,10 +66,7 @@ export function HallScene({ children }: { children: ReactNode }) {
             <div className="aula-tirai right-0 -scale-x-100">
               <img src={`${ART}/tirai.webp`} alt="" fetchPriority="low" />
             </div>
-            <Roses
-              startMs={4100}
-              className="-top-1 -left-2 w-36 md:-top-4 md:-left-4 md:w-64"
-            />
+            <TopRoses startMs={4100} />
             <Roses
               startMs={4300}
               className="bottom-9 -left-2 w-44 -scale-y-100 md:bottom-2 md:-left-4 md:w-80"

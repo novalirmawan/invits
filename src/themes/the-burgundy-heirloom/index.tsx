@@ -16,7 +16,14 @@ import {
 import type { ThemeProps } from "../types";
 import { Envelope } from "./envelope";
 import { HallScene } from "./hall-scene";
-import { ART, delay, FallingPetals, Flourish, Roses } from "./ornaments";
+import {
+  ART,
+  delay,
+  FallingPetals,
+  Flourish,
+  Roses,
+  TopRoses,
+} from "./ornaments";
 import { ScrollWatcher } from "./scroll-watcher";
 import {
   Backdrop,
@@ -332,6 +339,7 @@ export function TheBurgundyHeirloom({
             <Backdrop art="malam" />
           )}
           <Drapes className="w-[48%] max-w-xl md:w-[36%]" />
+          <TopRoses onScroll startMs={400} />
           <div data-muncul="naik" className="panggung-teks">
             <p className="mx-auto max-w-md text-balance whitespace-pre-line wrap-anywhere">
               {invitation.closingText}

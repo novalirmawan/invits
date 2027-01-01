@@ -63,6 +63,27 @@ export function Roses({ className, startMs = 0, onScroll }: RosesProps) {
   );
 }
 
+/** Sepasang mawar kecil di kedua sudut atas, di depan tirai. */
+export function TopRoses({
+  startMs = 0,
+  onScroll,
+}: Omit<RosesProps, "className">) {
+  return (
+    <>
+      <Roses
+        startMs={startMs}
+        onScroll={onScroll}
+        className="-top-1 -left-2 w-24 md:-top-3 md:-left-3 md:w-44"
+      />
+      <Roses
+        startMs={startMs + 150}
+        onScroll={onScroll}
+        className="-top-1 -right-2 w-24 -scale-x-100 md:-top-3 md:-right-3 md:w-44"
+      />
+    </>
+  );
+}
+
 /** Titik jatuh, jeda, dan lama jatuhnya kelopak. */
 const PETALS = [
   { left: 12, wait: 0, fall: 8200 },
