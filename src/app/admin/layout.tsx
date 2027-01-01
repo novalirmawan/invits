@@ -14,7 +14,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
     <div className={`${brandClass} min-h-svh`}>
       <AppHeader
         homeHref="/admin"
-        link={{ href: "/dashboard", label: "Dashboard" }}
+        link={{ href: "/dashboard", label: "Undangan Saya" }}
       />
       <main className="mx-auto max-w-3xl px-5 py-8 sm:py-10">
         <Suspense fallback={<div className="mb-7 h-16.5 sm:h-14.5" />}>

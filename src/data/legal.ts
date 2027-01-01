@@ -121,7 +121,7 @@ export const privacyPolicy: LegalDocument = {
       id: "perubahan",
       title: "Perubahan kebijakan",
       paragraphs: [
-        "Kalau kebijakan ini berubah, versi baru dan tanggalnya kami tulis di halaman ini. Perubahan penting kami beri tahukan lewat email atau dashboard.",
+        "Kalau kebijakan ini berubah, versi baru dan tanggalnya kami tulis di halaman ini. Perubahan penting kami beri tahukan lewat email atau halaman Undangan Saya.",
       ],
     },
   ],
@@ -200,7 +200,7 @@ export const termsOfService: LegalDocument = {
       id: "perubahan",
       title: "Perubahan syarat",
       paragraphs: [
-        "Kalau syarat ini berubah, versi baru dan tanggalnya kami tulis di halaman ini. Perubahan penting kami beri tahukan lewat email atau dashboard sebelum berlaku. Perubahan tidak mengurangi masa aktif yang sudah Anda bayar.",
+        "Kalau syarat ini berubah, versi baru dan tanggalnya kami tulis di halaman ini. Perubahan penting kami beri tahukan lewat email atau halaman Undangan Saya sebelum berlaku. Perubahan tidak mengurangi masa aktif yang sudah Anda bayar.",
       ],
     },
     {

@@ -5,8 +5,12 @@ import { brandClass } from "@/components/brand/fonts";
 import { Logo } from "@/components/brand/logo";
 import { LogoLoader } from "@/components/brand/logo-loader";
 import { BasicsForm } from "@/components/dashboard/basics-form";
-import { noticeClass, textLinkClass } from "@/components/form-styles";
-import { getCatalog } from "@/lib/invitations";
+import {
+  noticeClass,
+  primaryButtonClass,
+  textLinkClass,
+} from "@/components/form-styles";
+import { getCatalog, getMyInvitations } from "@/lib/invitations";
 import { getPendingDraft } from "@/lib/pending-draft";
 import { createClient } from "@/lib/supabase/server";
 import { startInvitation } from "./actions";
@@ -57,7 +61,7 @@ async function getIsSignedIn() {
 async function AccountLink() {
   return (await getIsSignedIn()) ? (
     <Link href="/dashboard" className={textLinkClass}>
-      Dashboard
+      Undangan Saya
     </Link>
   ) : (
     <Link href="/login" className={textLinkClass}>
@@ -77,6 +81,41 @@ const notices = new Map([
   ],
 ]);
 
+/** Jalan kembali untuk yang sebenarnya ingin melanjutkan undangannya. */
+async function UnfinishedInvitation() {
+  const invitations = await getMyInvitations();
+  // Yang paling baru dibuat ada di urutan pertama.
+  const draft = invitations.find(({ status }) => status === "draft");
+  if (!draft) return null;
+  return (
+    <>
+      <section className="mt-6 rounded-3xl border border-invits-emas/50 bg-white p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+        <div className="min-w-0">
+          <h2 className="text-lg font-semibold break-words">
+            Undangan {draft.title} belum selesai
+          </h2>
+          <p className="mt-1 text-invits-redup">
+            Isian Anda masih tersimpan dan bisa dilanjutkan kapan saja.
+          </p>
+          {invitations.length > 1 && (
+            <Link href="/dashboard" className={textLinkClass}>
+              Lihat semua undangan saya
+            </Link>
+          )}
+        </div>
+        <Link
+          href={`/dashboard/invitations/${draft.id}`}
+          className={`${primaryButtonClass} shrink-0 max-sm:mt-4 max-sm:w-full`}
+        >
+          Lanjutkan
+          <span className="sr-only"> undangan {draft.title}</span>
+        </Link>
+      </section>
+      <p className="mt-8 font-medium">Atau buat undangan lain:</p>
+    </>
+  );
+}
+
 async function NewInvitation({ searchParams }: Pick<Props, "searchParams">) {
   const [{ pesan, tema }, draft, catalog, isSignedIn] = await Promise.all([
     searchParams,
@@ -90,6 +129,16 @@ async function NewInvitation({ searchParams }: Pick<Props, "searchParams">) {
       {notice && (
         <p role="status" className={`${noticeClass} mt-6 max-w-2xl`}>
           {notice}
+        </p>
+      )}
+      {isSignedIn ? (
+        <UnfinishedInvitation />
+      ) : (
+        <p className="mt-3 flex flex-wrap items-center gap-x-1.5 text-invits-redup">
+          Sudah pernah membuat undangan?
+          <Link href="/login" className={textLinkClass}>
+            Masuk untuk melanjutkan
+          </Link>
         </p>
       )}
       <BasicsForm

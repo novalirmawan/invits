@@ -233,3 +233,9 @@ Gambar dasarnya (amplop, tutup, rumah, pilar, tirai, hiasan) dari pemilik proyek
   `20270103000000_tema_the_burgundy_heirloom.sql` dijalankan dan admin menekan Tampilkan. Kelopak mawar juga berguguran terus sampai akhir halaman.
   Hiasan di bagian pembuka masuk sekali saja, tidak diulang saat digulir balik, dan ada tanda gulir berupa satu panah marun kecil tanpa tulisan.
   Mawar kecil di kedua sudut atas, sama besar di pembuka dan penutup.
+
+## Jalan kembali ke undangan yang belum selesai
+- [x] **Halaman depan mengenali pengguna yang sudah masuk:** tombolnya menjadi **Undangan Saya** dan **Lanjutkan Undangan Saya**. Halamannya tetap statis, status akun ditanyakan ke `/auth/status` setelah tampil.
+- [x] **Pengunjung yang belum masuk** melihat "Sudah pernah membuat undangan? Masuk untuk melanjutkan" di halaman depan dan halaman Undangan baru.
+- [x] **Kartu "Undangan ... belum selesai"** di atas formulir Undangan baru, langsung ke Ringkasan undangan itu.
+- [x] **Sebutan "Dashboard" menjadi "Undangan Saya"** di tempat yang dilihat pelanggan. Tidak perlu SQL.

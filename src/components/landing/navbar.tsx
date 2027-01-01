@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/logo";
+import { useAccountStatus } from "./account-status";
 import {
   container,
   outlineButton,
@@ -17,6 +18,10 @@ export function Navbar({ items }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const activeId = useActiveSection(items);
+  const { isSignedIn, hasInvitations } = useAccountStatus();
+  const account = isSignedIn
+    ? { href: "/dashboard", label: "Undangan Saya" }
+    : { href: "/login", label: "Masuk" };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -60,14 +65,19 @@ export function Navbar({ items }: Props) {
           </ul>
         </nav>
         <div className="flex items-center gap-1 sm:gap-3">
+          {!hasInvitations && (
+            <Link
+              href={account.href}
+              className={`${smallOutlineButton} max-lg:hidden lg:px-5`}
+            >
+              {account.label}
+            </Link>
+          )}
           <Link
-            href="/login"
-            className={`${smallOutlineButton} max-lg:hidden lg:px-5`}
+            href={hasInvitations ? account.href : "/undangan/baru"}
+            className={`${smallSolidButton} lg:px-5`}
           >
-            Masuk
-          </Link>
-          <Link href="/undangan/baru" className={`${smallSolidButton} lg:px-5`}>
-            Buat Undangan
+            {hasInvitations ? account.label : "Buat Undangan"}
           </Link>
           <button
             ref={toggleRef}
@@ -102,8 +112,8 @@ export function Navbar({ items }: Props) {
             </li>
           ))}
           <li className="py-4">
-            <Link href="/login" className={`${outlineButton} w-full`}>
-              Masuk
+            <Link href={account.href} className={`${outlineButton} w-full`}>
+              {account.label}
             </Link>
           </li>
         </ul>

@@ -1,9 +1,8 @@
-import { ArrowRight, Gem, Heart, Play, Zap } from "lucide-react";
-import Link from "next/link";
-import { demoUrl } from "@/data/landing";
+import { Gem, Heart, Zap } from "lucide-react";
 import { FlowerBranch } from "./flower-branch";
+import { HeroActions } from "./hero-actions";
 import { PhoneMockup } from "./phone-mockup";
-import { container, outlineButton, solidButton } from "./styles";
+import { container } from "./styles";
 import { ReadyCover } from "./theme-cover";
 
 const benefits = [
@@ -32,17 +31,8 @@ export function Hero() {
             Buat undangan pernikahan dengan desain modern, mewah, dan mudah
             dibagikan. Coba gratis 3 hari.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/undangan/baru" className={solidButton}>
-              Buat Undangan Sekarang
-              <ArrowRight aria-hidden className="size-5" />
-            </Link>
-            <Link href={demoUrl("minimalis-elegan")} className={outlineButton}>
-              <Play aria-hidden className="size-4.5" />
-              Lihat Demo
-            </Link>
-          </div>
-          <ul className="mt-9 grid grid-cols-3 gap-3 sm:flex sm:gap-8">
+          <HeroActions />
+          <ul className="mt-5 grid grid-cols-3 gap-3 sm:flex sm:gap-8">
             {benefits.map(({ icon: Icon, label }) => (
               <li
                 key={label}

@@ -15,7 +15,7 @@ import { getCurrentUser } from "@/lib/current-user";
 import { getMyInvitations } from "@/lib/invitations";
 import { getRsvpTotals } from "@/lib/rsvp-recap";
 
-export const metadata: Metadata = { title: "Dashboard | Invits" };
+export const metadata: Metadata = { title: "Undangan Saya | Invits" };
 
 type Props = PageProps<"/dashboard">;
 

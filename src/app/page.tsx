@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { brandClass } from "@/components/brand/fonts";
+import { AccountStatusProvider } from "@/components/landing/account-status";
 import { Faq } from "@/components/landing/faq";
 import { Features } from "@/components/landing/features";
 import { FinalCta } from "@/components/landing/final-cta";
@@ -47,18 +48,20 @@ export default async function Home() {
   const activeThemes = await getActiveThemes();
   return (
     <div data-halaman="depan" className={brandClass}>
-      <Navbar items={sections} />
-      <main>
-        <Hero />
-        <TemplateGallery activeThemes={activeThemes} />
-        <Features />
-        <HowItWorks />
-        <Pricing />
-        <Testimonials />
-        <Faq />
-        <FinalCta />
-      </main>
-      <Footer />
+      <AccountStatusProvider>
+        <Navbar items={sections} />
+        <main>
+          <Hero />
+          <TemplateGallery activeThemes={activeThemes} />
+          <Features />
+          <HowItWorks />
+          <Pricing />
+          <Testimonials />
+          <Faq />
+          <FinalCta />
+        </main>
+        <Footer />
+      </AccountStatusProvider>
     </div>
   );
 }
