@@ -16,7 +16,7 @@ import {
 import type { ThemeProps } from "../types";
 import { Envelope } from "./envelope";
 import { HallScene } from "./hall-scene";
-import { ART, delay, Flourish, Roses } from "./ornaments";
+import { ART, delay, FallingPetals, Flourish, Roses } from "./ornaments";
 import { ScrollWatcher } from "./scroll-watcher";
 import {
   Backdrop,
@@ -351,6 +351,7 @@ export function OldMoneyRomance({
           logoClassName="text-romansa-emas-muda"
         />
 
+        <FallingPetals />
         <ScrollWatcher />
         <SectionNav
           sections={getSections(invitation)}

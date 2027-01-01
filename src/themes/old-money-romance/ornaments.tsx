@@ -70,11 +70,20 @@ const PETALS = [
   { left: 47, wait: 1000, fall: 8600 },
   { left: 66, wait: 3600, fall: 9400 },
   { left: 84, wait: 500, fall: 8000 },
+  { left: 22, wait: 5200, fall: 8800 },
+  { left: 57, wait: 6300, fall: 8300 },
+  { left: 92, wait: 4600, fall: 9200 },
 ];
 
 /** Kelopak mawar yang terus berjatuhan. */
-export function Petals({ startMs = 0 }: { startMs?: number }) {
-  return PETALS.map(({ left, wait, fall }) => (
+export function Petals({
+  startMs = 0,
+  count = 5,
+}: {
+  startMs?: number;
+  count?: number;
+}) {
+  return PETALS.slice(0, count).map(({ left, wait, fall }) => (
     <span
       key={left}
       className="romansa-kelopak"
@@ -87,6 +96,18 @@ export function Petals({ startMs = 0 }: { startMs?: number }) {
       }
     />
   ));
+}
+
+/** Kelopak yang menemani tamu dari aula sampai penutup, tanpa terputus. */
+export function FallingPetals() {
+  return (
+    <div
+      aria-hidden="true"
+      className="romansa-gugur pointer-events-none fixed inset-0 z-20 overflow-clip"
+    >
+      <Petals startMs={4600} count={PETALS.length} />
+    </div>
+  );
 }
 
 /** Garis hias emas. */

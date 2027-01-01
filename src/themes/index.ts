@@ -10,4 +10,5 @@ export const themes = [
   { slug: "modern-mewah", name: "Modern Mewah" },
   { slug: "floral-garden", name: "Floral Garden" },
   { slug: "tradisional-sunda", name: "Tradisional Sunda" },
+  { slug: "old-money-romance", name: "Old Money Romance" },
 ];

@@ -61,6 +61,12 @@ export const showcaseThemes: ShowcaseTheme[] = [
     slug: "tradisional-sunda",
   },
   {
+    name: "Old Money Romance",
+    categories: ["Elegant", "Floral"],
+    status: "ready",
+    slug: "old-money-romance",
+  },
+  {
     name: "Modern Green",
     categories: ["Modern"],
     status: "soon",

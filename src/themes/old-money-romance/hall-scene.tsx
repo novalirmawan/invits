@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { HouseView, useAfterLoad } from "./house-view";
-import { ART, Petals, Roses } from "./ornaments";
+import { ART, Roses } from "./ornaments";
 
 /** Kalau jaringan lambat, hiasannya tetap masuk setelah selama ini. */
 const MAX_WAIT_MS = 5000;
@@ -78,7 +78,6 @@ export function HallScene({ children }: { children: ReactNode }) {
               startMs={4500}
               className="-right-2 bottom-9 w-44 -scale-100 md:-right-4 md:bottom-2 md:w-80"
             />
-            <Petals startMs={4600} />
           </>
         )}
       </div>
