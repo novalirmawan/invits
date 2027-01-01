@@ -247,6 +247,7 @@ Gambar dasarnya (pasangan di padang, proyektor, kamera, bunga, rol film, kertas 
 - [x] **C1: Sampul dan animasi pembuka.** Demo di `/demo/the-golden-reel`.
   - Sampul (`cover.tsx`): foto sampul di balik kertas sobek dan tiga foto kecil dari galeri. Saat dibuka, kertasnya terbelah lalu lampunya padam.
   - Susunan dan warnanya mengikuti gambar contoh: meja gelap di atas, kertas terang yang sobek, kamera gelap di kiri, pasangan di padang, dan rol film di kanan bawah.
+  - Nama tamu ada di bagian bawah foto, di dalam cahaya lembut. Nama yang panjang otomatis mengecil (`longClassName` di `GuestName`).
   - Foto sampul pelanggan mulai di bawah tulisan dan diberi warna cokelat lama. Warna gambar bawaan sudah dicokelatkan langsung di berkasnya.
   - Pembuka (`cinema-scene.tsx`): proyektor berkedip lalu menyala, pita film berisi foto galeri meluncur masuk, kemudian tulisannya muncul. Selesai sekitar 6 detik, urutan waktunya di `theme.css`.
   - Pita film bergelombang digambar di kanvas (`film-ribbon.tsx`) dan berhenti bekerja saat tidak terlihat.

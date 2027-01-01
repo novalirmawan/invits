@@ -3,7 +3,7 @@ import { preload } from "react-dom";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { FilmRibbon } from "./film-ribbon";
-import { ART, Blossoms, Dust, Machine, Reel } from "./ornaments";
+import { ART, Blossoms, Dust, Flourish, Machine, Reel } from "./ornaments";
 
 type Props = {
   /** Kosong berarti pasangan di padang bawaan tema */
@@ -13,7 +13,7 @@ type Props = {
   prints: string[];
   /** Nama dan tanggal di langit */
   children: ReactNode;
-  /** Nama tamu di kertas bawah */
+  /** Nama tamu di bagian bawah foto */
   guest: ReactNode;
 };
 
@@ -24,10 +24,10 @@ const PRINTS = ["cetak-kiri", "cetak-kanan", "cetak-bawah"];
  * ke atas dan ke bawah, lalu lampunya padam. Lanjutannya di CinemaScene.
  */
 export function Cover({ photoUrl, photoAlt, prints, children, guest }: Props) {
-  // Di gambar bawaan langitnya luas, jadi bisa memenuhi sampul. Foto
-  // pelanggan mulai di bawah tulisan, supaya wajahnya tidak tertutup.
   // Latar terbesar di layar, jadi diunduh sejak awal.
   preload(`${ART}/kertas.webp`, { as: "image" });
+  // Di gambar bawaan langitnya luas, jadi bisa memenuhi sampul. Foto
+  // pelanggan mulai di bawah tulisan, supaya wajahnya tidak tertutup.
   const isOwnPhoto = photoUrl && !photoUrl.startsWith(ART);
   return (
     <>
@@ -79,7 +79,7 @@ export function Cover({ photoUrl, photoAlt, prints, children, guest }: Props) {
           ))}
           <Blossoms
             startMs={300}
-            className="sampul-bunga top-[-2.5cqh] left-[max(-5vw,-2rem)] w-[min(35vw,27cqh)]"
+            className="sampul-bunga top-[-2.5cqh] left-[max(-7vw,-2.5rem)] w-[min(31vw,24cqh)]"
           />
           <div className="sampul-kamera">
             <Machine art="kamera" className="h-full" />
@@ -94,23 +94,23 @@ export function Cover({ photoUrl, photoAlt, prints, children, guest }: Props) {
       <div className="sampul-bawah relative z-10 mt-auto w-full px-6 text-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-[18rem] -bottom-19 overflow-clip"
+          className="pointer-events-none absolute inset-x-0 -bottom-19 h-[24rem] overflow-clip"
         >
           <img
             src={`${ART}/sobek-bawah.webp`}
             alt=""
             className="sampul-kertas sampul-kertas-belakang"
           />
-          <FilmRibbon
-            className="sampul-film"
-            wave={0.28}
-            cycles={0.75}
-            speed={0.25}
-          />
           <img
             src={`${ART}/sobek-bawah.webp`}
             alt=""
             className="sampul-kertas"
+          />
+          <FilmRibbon
+            className="sampul-film"
+            wave={0.22}
+            cycles={0.75}
+            speed={0.25}
           />
           <div className="sampul-rol">
             <Reel className="absolute -top-[72%] left-[22%] w-[92%] brightness-75" />
@@ -118,7 +118,8 @@ export function Cover({ photoUrl, photoAlt, prints, children, guest }: Props) {
           </div>
           <div className="sampul-teduh" />
         </div>
-        <div className="relative">{guest}</div>
+        <div className="sampul-sambutan">{guest}</div>
+        <Flourish className="sampul-masuk relative mx-auto w-24 text-rol-cokelat" />
       </div>
       <div aria-hidden="true" className="sampul-butir" />
       <div aria-hidden="true" className="sampul-gelap" />

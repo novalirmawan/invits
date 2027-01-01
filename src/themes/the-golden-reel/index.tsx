@@ -29,6 +29,15 @@ const script = Allura({
   subsets: ["latin"],
   variable: "--huruf-rol-tangan",
 });
+// Nama tamu di sampul. Tidak diunduh lebih dulu, supaya sampulnya cepat.
+const serifItalic = Crimson_Pro({
+  subsets: ["latin"],
+  weight: "700",
+  style: "italic",
+  preload: false,
+  variable: "--huruf-rol-miring",
+});
+
 const serif = Crimson_Pro({
   subsets: ["latin"],
   variable: "--huruf-rol-serif",
@@ -60,7 +69,7 @@ export function TheGoldenReel({
   // Nama mengecil bila ada kata panjang atau layarnya pendek.
   const longestWord = longestWordLength(names);
   const nameWidth = `${Math.max(8.5, Math.min(14, 184 / (names.length + 2))).toFixed(1)}vw, ${(125 / longestWord).toFixed(1)}vw`;
-  const coverSize = `min(calc(min(${nameWidth}) * 0.98), 8.4cqh, 5rem)`;
+  const coverSize = `min(calc(min(${nameWidth}) * 0.92), 8cqh, 5rem)`;
   const nameSize = `min(${nameWidth}, 9svh, 5rem)`;
   const photos = getFilmPhotos(invitation);
   const date =
@@ -69,7 +78,7 @@ export function TheGoldenReel({
   return (
     <div
       data-tema="the-golden-reel"
-      className={`${script.variable} ${serif.variable} bg-rol-gading font-rol-serif text-base leading-relaxed text-rol-tinta`}
+      className={`${script.variable} ${serif.variable} ${serifItalic.variable} bg-rol-gading font-rol-serif text-base leading-relaxed text-rol-tinta`}
     >
       <OpeningGate
         coverClassName="rol-sampul bg-rol-malam"
@@ -85,13 +94,16 @@ export function TheGoldenReel({
             prints={photos.slice(0, 3)}
             guest={
               <div className="sampul-masuk" style={delay(700)}>
-                <Flourish className="mx-auto w-24 text-rol-cokelat" />
-                <p className="mt-0.5 text-sm">
-                  Kepada Yth. Bapak/Ibu/Saudara/i
+                <p className="flex items-center justify-center gap-2.5 before:h-px before:w-12 before:bg-current after:h-px after:w-12 after:bg-current">
+                  Kepada Yth.
                 </p>
-                <p className="mx-auto max-w-72 text-lg leading-snug font-semibold wrap-anywhere">
-                  <GuestName guestName={guestName} />
+                <p className="sampul-tamu mx-auto max-w-[min(18rem,74vw)] text-balance wrap-anywhere">
+                  <GuestName
+                    guestName={guestName}
+                    longClassName="block text-[0.68em] leading-tight"
+                  />
                 </p>
+                <Flourish className="mx-auto mt-1 w-20" />
               </div>
             }
           >
@@ -103,7 +115,7 @@ export function TheGoldenReel({
             </div>
             <h1
               style={{ fontSize: coverSize, ...delay(350) }}
-              className="sampul-masuk sampul-nama mt-[1cqh] max-w-[92vw] font-rol-tangan leading-[1.1] text-balance wrap-anywhere"
+              className="sampul-masuk sampul-nama mt-[1cqh] font-rol-tangan leading-[1.1] text-balance wrap-anywhere"
             >
               {bride.nickname} &amp; {groom.nickname}
             </h1>

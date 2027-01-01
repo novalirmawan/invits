@@ -19,7 +19,7 @@
 /* Kertas terang yang sobek di sisi atasnya. */
 .sampul-lembar {
   position: absolute;
-  inset: 3.5cqh 0 0;
+  inset: -0.5cqh 0 0;
   filter: drop-shadow(0 -0.25rem 0.6rem rgb(16 7 2 / 0.7));
 }
 
@@ -91,6 +91,7 @@
 }
 
 .sampul-nama {
+  max-width: 80vw;
   -webkit-text-stroke: 0.35px currentColor;
   /* Terang di sekeliling huruf, supaya terbaca di depan pita film. */
   text-shadow:
@@ -122,13 +123,13 @@
 }
 
 .sampul-pita-kiri {
-  left: 0;
+  left: -6vw;
   height: 62cqh;
   rotate: 11deg;
 }
 
 .sampul-pita-kanan {
-  right: 0.5vw;
+  right: -5vw;
   height: 69cqh;
   rotate: -13deg;
 }
@@ -160,7 +161,7 @@
 
 .cetak-kiri {
   top: 9cqh;
-  left: 4vw;
+  left: -3vw;
   width: min(21.5vw, 16cqh);
   rotate: 12deg;
 }
@@ -171,14 +172,14 @@
 
 .cetak-kanan {
   top: 9cqh;
-  right: max(-5vw, -4cqh);
+  right: max(-10vw, -8cqh);
   width: min(26vw, 20cqh);
   rotate: -9deg;
 }
 
 .cetak-bawah {
   top: 31cqh;
-  right: max(-5vw, -4cqh);
+  right: max(-11vw, -8.5cqh);
   width: min(29vw, 22cqh);
   rotate: -11deg;
 }
@@ -191,19 +192,45 @@
 .sampul-kamera {
   position: absolute;
   top: 36cqh;
-  left: max(-13.5vw, -8cqh);
+  left: max(-17vw, -10cqh);
   height: 58cqh;
   filter: brightness(0.5) drop-shadow(0.4rem 0.3rem 0.6rem rgb(10 4 0 / 0.55));
 }
 
-/* Kertas bawah mengikuti tinggi nama tamu. */
-.sampul-bawah {
-  padding-top: 0.5rem;
+/* Nama tamu di bagian bawah foto, di dalam cahaya lembut. */
+.sampul-sambutan {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto 2.1rem;
+}
+
+.sampul-sambutan::before {
+  content: "";
+  position: absolute;
+  inset: -2.25rem -4rem -1rem;
+  background: radial-gradient(
+    closest-side,
+    rgb(240 203 165 / 0.97) 45%,
+    rgb(240 203 165 / 0.75) 68%,
+    transparent
+  );
+}
+
+.sampul-sambutan > * {
+  position: relative;
+}
+
+.sampul-tamu {
+  font-family: var(--huruf-rol-miring), serif;
+  font-size: min(1.7rem, 7.4vw);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.05;
 }
 
 .sampul-kertas {
   position: absolute;
-  top: 15.75rem;
+  top: calc(100% - 8.5rem);
   left: 50%;
   width: max(150%, 54rem);
   max-width: none;
@@ -212,25 +239,25 @@
 }
 
 .sampul-kertas-belakang {
-  top: 13.75rem;
+  top: calc(100% - 9.25rem);
   translate: -56% 0;
   scale: -1 1;
 }
 
 .sampul-film {
   position: absolute;
-  top: 13rem;
+  bottom: 5.9rem;
   left: -2%;
   width: 104%;
-  height: 4.5rem;
+  height: 2.9rem;
   filter: drop-shadow(0 0.2rem 0.3rem rgb(16 7 2 / 0.6));
 }
 
 .sampul-rol {
   --rol: min(28vw, 8rem);
   position: absolute;
-  top: calc(17.25rem - var(--rol) * 0.72);
-  right: max(-4.5vw, -1.5rem);
+  bottom: 6rem;
+  right: max(-11vw, -2.75rem);
   width: var(--rol);
   height: var(--rol);
   filter: brightness(0.82) drop-shadow(0 0.4rem 0.6rem rgb(16 6 1 / 0.7));
@@ -239,7 +266,8 @@
 /* Sudut bawah menggelap. */
 .sampul-teduh {
   position: absolute;
-  inset: 17.25rem 0 0;
+  inset: auto 0 0;
+  height: 7.5rem;
   background: radial-gradient(
     75% 95% at 50% 40%,
     transparent 45%,
@@ -317,10 +345,6 @@
     height: 66cqh;
   }
 
-  .sampul-bawah {
-    padding-top: 1.75rem;
-  }
-
   .sampul-kertas {
     width: max(104%, 54rem);
     translate: -50% 0;
@@ -391,7 +415,7 @@
 /* HP yang dimiringkan: kertasnya turun supaya nama tidak tertutup. */
 @media (orientation: landscape) and (height < 30rem) {
   .sampul-bawah {
-    margin-top: 5.5rem;
+    margin-top: 2rem;
   }
 
   .sampul-film,
