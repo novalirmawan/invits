@@ -8,6 +8,7 @@
 @import "../themes/floral-garden/theme.css";
 @import "../themes/tradisional-sunda/theme.css";
 @import "../themes/old-money-romance/theme.css";
+@import "../themes/old-money-romance/rooms.css";
 
 /* HP yang dimiringkan: lebar, tetapi sangat pendek. */
 @custom-variant pendek (@media (orientation: landscape) and (height < 30rem));

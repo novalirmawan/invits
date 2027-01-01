@@ -1,0 +1,1067 @@
+/* Old Money Romance: ruangan setelah aula. Setiap bagian punya latar dan
+   susunan sendiri, seperti berjalan di dalam rumah besar. Gambar latar baru
+   diunduh setelah undangan dibuka, supaya sampulnya cepat. */
+.ruang {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.ruang-lis {
+  position: relative;
+  z-index: 1;
+  height: 0.85rem;
+  background: linear-gradient(
+    #7a4d14,
+    #f6dc9c 18%,
+    #c28a35 34%,
+    #6e4210 46%,
+    #e9bf6c 58%,
+    #fbe9b8 72%,
+    #a8722a 90%,
+    #5c360c
+  );
+  box-shadow: 0 0.4rem 0.9rem rgb(30 4 8 / 0.45);
+}
+
+.ruang-marmer {
+  background: #f4eada;
+}
+
+.ruang-beludru {
+  background: #2d040c;
+}
+
+.ruang-damask {
+  background: #430a19;
+}
+
+.ruang-meja {
+  background: #431510;
+}
+
+.ruang-damask-krem {
+  background: #f4e8d3;
+}
+
+[data-dibuka] {
+  & .ruang-marmer {
+    background:
+      radial-gradient(120% 30rem at 50% 0, rgb(255 250 238 / 0.9), transparent),
+      #f4eada url("/tema/old-money-romance/marmer.webp") 50% 0 / 42rem;
+  }
+
+  & .ruang-beludru {
+    background:
+      radial-gradient(70% 60% at 50% 45%, transparent, rgb(22 2 7 / 0.78)),
+      url("/tema/old-money-romance/tirai-tutup.webp") 50% 0 /
+        clamp(20rem, 46vw, 40rem) 100%;
+  }
+
+  & .ruang-damask {
+    background:
+      radial-gradient(
+        40rem 34rem at 50% 4rem,
+        rgb(255 196 120 / 0.34),
+        transparent 75%
+      ),
+      linear-gradient(transparent 55%, rgb(22 2 7 / 0.6)),
+      url("/tema/old-money-romance/damask.webp") 50% 0 / 11rem;
+  }
+
+  & .ruang-meja {
+    background:
+      radial-gradient(
+        60rem 46rem at 50% 30%,
+        rgb(255 186 110 / 0.2),
+        rgb(12 2 2 / 0.5)
+      ),
+      url("/tema/old-money-romance/meja.webp") 50% 0 / 46rem;
+  }
+
+  & .ruang-damask-krem {
+    background: url("/tema/old-money-romance/damask-krem.webp") 50% 0 / 11rem;
+  }
+
+  & .ruang-bingkai,
+  & .dinding-foto button {
+    border-image-source: url("/tema/old-money-romance/bingkai.webp");
+  }
+}
+
+/* ---- Potret mempelai ---- */
+/* Gambar bingkainya 640px: lisnya 104px, tetapi ukiran sudutnya 180px. */
+.ruang-bingkai,
+.dinding-foto button {
+  border: var(--lis) solid #b98634;
+  border-image: none 180 / calc(var(--lis) * 180 / 104) / 0 round;
+}
+
+.ruang-bingkai {
+  --lis: 1.7rem;
+  position: relative;
+  filter: drop-shadow(0.4rem 1rem 0.9rem rgb(60 25 10 / 0.45));
+}
+
+/* Bayangan bingkai yang jatuh ke fotonya. */
+.ruang-bingkai::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0.5rem 0.9rem rgb(30 8 4 / 0.55);
+  pointer-events: none;
+}
+
+.potret-lukisan {
+  width: 76%;
+  transform-origin: 50% 0;
+}
+
+.potret-paku {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0.85rem;
+  height: 0.85rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff2c6, #c28a35 55%, #6e4210);
+}
+
+.potret-inisial {
+  position: absolute;
+  top: 5rem;
+  right: -0.5rem;
+  z-index: -1;
+  font-size: 13rem;
+  line-height: 1;
+  opacity: 0.35;
+}
+
+.potret-papan {
+  width: 86%;
+  margin: -3.5rem 0 0 auto;
+  padding: 1.5rem 1.5rem 1.25rem;
+  background:
+    radial-gradient(90% 80% at 30% 20%, rgb(140 24 46 / 0.55), transparent),
+    #47091a;
+  border: 1px solid #d9ab5c;
+  outline: 1px solid #d9ab5c;
+  outline-offset: -0.5rem;
+  box-shadow: 0 1rem 2rem -0.5rem rgb(45 4 12 / 0.6);
+}
+
+.potret-sudut {
+  position: absolute;
+  right: 0.2rem;
+  bottom: 0.2rem;
+  width: 4.5rem;
+  rotate: 180deg;
+}
+
+.potret[data-kanan] {
+  & .potret-lukisan {
+    margin-left: auto;
+  }
+
+  & .potret-inisial {
+    right: auto;
+    left: -0.5rem;
+  }
+
+  & .potret-papan {
+    margin-left: 0;
+    text-align: right;
+  }
+
+  & .potret-sudut {
+    right: auto;
+    left: 0.2rem;
+    rotate: none;
+    scale: 1 -1;
+  }
+}
+
+@media (width >= 48rem) {
+  .ruang-bingkai {
+    --lis: 2.4rem;
+  }
+
+  .potret-lukisan {
+    flex: none;
+    width: 24rem;
+  }
+
+  .potret-inisial {
+    top: -1rem;
+    right: 3rem;
+    font-size: 24rem;
+  }
+
+  .potret[data-kanan] .potret-inisial {
+    left: 3rem;
+  }
+
+  .potret-papan {
+    flex: 1;
+    width: auto;
+    margin: 0 0 4rem -4rem;
+    padding: 2.5rem 3rem 2.25rem;
+  }
+
+  .potret[data-kanan] .potret-papan {
+    margin: 0 -4rem 4rem 0;
+  }
+
+  .potret[data-kanan] .potret-lukisan {
+    margin-left: 0;
+  }
+
+  .potret-sudut {
+    width: 7rem;
+  }
+}
+
+/* ---- Album kisah ---- */
+.album {
+  --lebar: min(82vw, 24rem);
+  gap: 1.25rem;
+  padding: 2.5rem calc(50% - var(--lebar) / 2) 2.5rem;
+  scrollbar-width: none;
+}
+
+.album-halaman {
+  flex: none;
+  width: var(--lebar);
+}
+
+.album-kertas {
+  position: relative;
+  height: 100%;
+  padding: 1.25rem 1.25rem 2rem 1.9rem;
+  color: var(--color-romansa-tinta);
+  /* Lipatan jilid di sisi kiri halaman. */
+  background:
+    linear-gradient(90deg, rgb(110 66 16 / 0.42), transparent 1.6rem),
+    repeating-linear-gradient(
+      transparent 0 2.4rem,
+      rgb(185 134 52 / 0.13) 2.4rem calc(2.4rem + 1px)
+    ),
+    #fbf1dd;
+  border-radius: 0.2rem 0.6rem 0.6rem 0.2rem;
+  /* Tepi lembar-lembar di bawahnya. */
+  box-shadow:
+    0.2rem 0.2rem 0 #e6d3ae,
+    0.25rem 0.25rem 0 #a98a56,
+    0.45rem 0.45rem 0 #eedcb9,
+    0.5rem 0.5rem 0 #a98a56,
+    0.7rem 1.4rem 2rem rgb(0 0 0 / 0.6);
+  transform-origin: 0 50%;
+}
+
+.album-foto {
+  position: relative;
+  margin: 0.5rem 0 1.75rem;
+  padding: 0.5rem;
+  rotate: -1.6deg;
+  background: #fff;
+  box-shadow: 0 0.4rem 0.9rem rgb(60 25 10 / 0.35);
+}
+
+.album-halaman:nth-child(even) .album-foto {
+  rotate: 1.6deg;
+}
+
+/* Siku emas yang menahan keempat sudut foto. */
+.album-foto::after {
+  --siku: 1.9rem;
+  --emas: #c28a35 0 50%, transparent 50.5%;
+  content: "";
+  position: absolute;
+  inset: -0.3rem;
+  background:
+    linear-gradient(135deg, var(--emas)) 0 0,
+    linear-gradient(225deg, var(--emas)) 100% 0,
+    linear-gradient(45deg, var(--emas)) 0 100%,
+    linear-gradient(315deg, var(--emas)) 100% 100%;
+  background-size: var(--siku) var(--siku);
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Pita tanggal yang keluar dari tepi kanan halaman. */
+.album-pita {
+  width: fit-content;
+  max-width: 90%;
+  margin: 0 -1.9rem 0.5rem auto;
+  padding: 0.3rem 1rem 0.3rem 1.6rem;
+  background: var(--color-romansa-marun);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0.7rem 50%);
+}
+
+/* ---- Hitung mundur ---- */
+.ruang-malam {
+  background: #1a0612;
+  padding-bottom: min(28rem, 98vw);
+}
+
+.ruang-malam .ruang-latar {
+  object-position: 50% 100%;
+}
+
+.bintang {
+  position: absolute;
+  inset: 0 0 45%;
+  background:
+    radial-gradient(circle at 18% 22%, #fff5d8 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 12%, #fff5d8 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 88% 58%, #ffe7b0 0 1px, transparent 2px),
+    radial-gradient(circle at 42% 78%, #fff5d8 0 1px, transparent 2px),
+    radial-gradient(circle at 8% 84%, #ffe7b0 0 1.4px, transparent 2.4px);
+  background-size: 14rem 13rem;
+}
+
+.jam {
+  width: min(19.5rem, 84vw);
+  margin-inline: auto;
+  transform-origin: 50% 0;
+}
+
+.jam-rantai {
+  width: 0.7rem;
+  height: 7rem;
+  margin-inline: auto;
+  background: radial-gradient(
+      closest-side,
+      transparent 42%,
+      #e9bf6c 48% 88%,
+      transparent 96%
+    )
+    50% 100% / 0.7rem 0.95rem;
+}
+
+.jam-kenop {
+  width: 2rem;
+  height: 1.6rem;
+  margin: -0.2rem auto -0.5rem;
+  border: 0.28rem solid #e0b060;
+  border-radius: 50% 50% 40% 40%;
+  background: linear-gradient(90deg, #7a4d14, #fbe3a4, #7a4d14);
+}
+
+.jam-badan {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 0.95rem solid transparent;
+  background:
+    radial-gradient(circle at 38% 28%, #fffaf0, #f8ead0 55%, #e3c797)
+      padding-box,
+    conic-gradient(
+        from 210deg,
+        #7a4d14,
+        #fbe9b8,
+        #b47c2c,
+        #fff3cf,
+        #8a5a1b,
+        #f3d18a,
+        #7a4d14
+      )
+      border-box;
+  box-shadow:
+    inset 0 0 1.2rem rgb(80 40 10 / 0.5),
+    0 1.2rem 2.5rem rgb(0 0 0 / 0.6),
+    0 0 4rem rgb(255 190 100 / 0.22);
+}
+
+.jam-badan > svg {
+  position: absolute;
+  inset: 0;
+}
+
+.jam-angka {
+  position: absolute;
+  inset: 20%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.jam-angka > p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* Hari di atas, lalu jam, menit, dan detik berjajar. */
+.jam-hitungan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.jam-hitungan > div {
+  font-size: 1.15rem;
+}
+
+.jam-hitungan > div:first-child {
+  grid-column: 1 / -1;
+  margin-bottom: 0.4rem;
+  font-size: 2.9rem;
+  line-height: 1;
+}
+
+.jam-hitungan > div:nth-child(n + 3) {
+  border-left: 1px solid #c99a4a;
+}
+
+/* ---- Tiket acara ---- */
+.ruang-langit {
+  background: #ead9d3;
+}
+
+.ruang-langit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-shadow: inset 0 0 6rem rgb(120 60 50 / 0.35);
+  pointer-events: none;
+}
+
+.ruang-langit > * {
+  z-index: 1;
+}
+
+.tiket {
+  --sobek: 5.75rem;
+  filter: drop-shadow(0 1rem 1.2rem rgb(70 20 20 / 0.4));
+}
+
+/* Lubang setengah lingkaran di atas dan bawah garis sobekan. */
+.tiket-lembar {
+  display: grid;
+  grid-template-columns: var(--sobek) 1fr;
+  background: #fdf5e6;
+  mask:
+    radial-gradient(circle 0.8rem at var(--sobek) 0, transparent 97%, #000),
+    radial-gradient(circle 0.8rem at var(--sobek) 100%, transparent 97%, #000);
+  mask-composite: intersect;
+}
+
+.tiket-tanggal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2rem 0.5rem 1.75rem;
+  text-align: center;
+  background:
+    radial-gradient(100% 60% at 50% 20%, rgb(150 28 50 / 0.6), transparent),
+    #4d0a1a;
+  border-right: 3px dotted #f0d394;
+}
+
+.tiket-tanggal img {
+  width: 3.75rem;
+}
+
+.tiket-isi {
+  min-width: 0;
+  margin: 0.4rem;
+  padding: 1.25rem 0.7rem 0.75rem;
+  border: 1px solid #d9ab5c;
+}
+
+@media (width >= 48rem) {
+  .tiket {
+    --sobek: 12rem;
+  }
+
+  .tiket:nth-child(odd) {
+    margin-right: 4rem;
+  }
+
+  .tiket:nth-child(even) {
+    margin-left: 4rem;
+  }
+
+  .tiket-isi {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin: 0.75rem;
+    padding: 1.75rem 2rem;
+  }
+
+  .tiket-tanggal img {
+    width: 4.5rem;
+  }
+}
+
+/* ---- Dinding foto ---- */
+.papan-nama {
+  display: inline-block;
+  padding: 0.15rem 2.5rem 0.35rem;
+  color: #43191f;
+  background: linear-gradient(
+    115deg,
+    #b47c2c,
+    #fbe9b8 28%,
+    #d9a850 52%,
+    #fff1c9 70%,
+    #b98634
+  );
+  border: 1px solid #6e4210;
+  box-shadow:
+    inset 0 0 0 0.25rem rgb(110 66 16 / 0.3),
+    0 0.6rem 1.2rem rgb(0 0 0 / 0.5);
+}
+
+/* Dua lajur yang tingginya berselang-seling, seperti lukisan di dinding. */
+.dinding-foto {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  grid-auto-flow: dense;
+  grid-auto-rows: 0.5rem;
+  column-gap: 0.9rem;
+}
+
+.dinding-foto > li {
+  --tinggi: 30;
+  grid-row: span var(--tinggi);
+  margin-bottom: 1.1rem;
+}
+
+.dinding-foto button {
+  --lis: 0.95rem;
+  box-shadow: 0.3rem 0.8rem 1.1rem rgb(10 0 3 / 0.6);
+}
+
+.dinding-foto > li:first-child {
+  grid-column: 1 / -1;
+  --tinggi: 52;
+}
+
+.dinding-foto > li:first-child button {
+  --lis: 1.5rem;
+}
+
+.dinding-foto > li:nth-child(4n + 2) {
+  --tinggi: 36;
+}
+
+.dinding-foto > li:nth-child(4n + 3) {
+  --tinggi: 27;
+}
+
+.dinding-foto > li:nth-child(4n) {
+  --tinggi: 25;
+}
+
+.dinding-foto > li:nth-child(4n + 5) {
+  --tinggi: 34;
+}
+
+/* Foto terakhir yang sendirian mengisi kedua lajur. */
+@media (width < 48rem) {
+  .dinding-foto > li:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+    --tinggi: 30;
+  }
+}
+
+@media (width >= 48rem) {
+  .dinding-foto {
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: auto;
+    gap: 2rem 1.75rem;
+    align-items: center;
+  }
+
+  .dinding-foto > li {
+    grid-row: auto;
+    grid-column: span 4;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .dinding-foto > li:first-child {
+    grid-column: span 6;
+    grid-row: span 2;
+    aspect-ratio: 3 / 4;
+  }
+
+  .dinding-foto > li:nth-child(2),
+  .dinding-foto > li:nth-child(3) {
+    grid-column: span 5;
+    aspect-ratio: 4 / 3;
+  }
+
+  .dinding-foto > li:nth-child(2) {
+    grid-column: 7 / span 6;
+  }
+
+  .dinding-foto > li:nth-child(3) {
+    grid-column: 8 / span 5;
+  }
+
+  .dinding-foto > li:only-child {
+    grid-column: 4 / span 6;
+  }
+
+  .dinding-foto > li:last-child:nth-child(3n + 4) {
+    grid-column: 3 / span 8;
+    aspect-ratio: 16 / 9;
+  }
+
+  .dinding-foto > li:nth-last-child(2):nth-child(3n + 4),
+  .dinding-foto > li:last-child:nth-child(3n + 5) {
+    grid-column: span 6;
+    aspect-ratio: 4 / 3;
+  }
+
+  .dinding-foto button,
+  .dinding-foto > li:first-child button {
+    --lis: 1.75rem;
+  }
+}
+
+/* ---- Surat balasan ---- */
+.surat-alas,
+.surat-kertas {
+  background:
+    radial-gradient(120% 60% at 20% 0, rgb(255 255 255 / 0.8), transparent),
+    #f8ecd6;
+  box-shadow: 0 1rem 2.2rem rgb(0 0 0 / 0.55);
+}
+
+.surat-alas {
+  position: absolute;
+  inset: 0.5rem 0;
+  rotate: 2.4deg;
+  background: #e5cfa6;
+}
+
+.surat-kertas {
+  position: relative;
+  padding: 2.5rem 1.4rem 3rem;
+  rotate: -0.6deg;
+  outline: 1px solid #c99a4a;
+  outline-offset: -0.6rem;
+}
+
+/* Setiap ucapan seperti kutipan, menjorok bergantian. */
+.surat-ucapan {
+  position: relative;
+  margin-top: 1rem;
+  padding-inline: 2.5rem 1rem;
+  background: rgb(255 255 255 / 0.55);
+  border-radius: 0 1.5rem 0 1.5rem;
+}
+
+.surat-ucapan::before {
+  content: "“";
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  font-size: 3rem;
+  line-height: 1;
+  color: #b98634;
+}
+
+.surat-ucapan:nth-child(even) {
+  margin-left: 1rem;
+}
+
+.surat-ucapan:nth-child(odd) {
+  margin-right: 1rem;
+}
+
+@media (width >= 48rem) {
+  .surat-kertas {
+    padding: 3.5rem 4rem 4rem;
+  }
+
+  .surat-isi:has(ul) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    column-gap: 4rem;
+
+    & > p {
+      grid-column: 1 / -1;
+    }
+
+    & > :has(> ul) {
+      margin-top: 2.5rem;
+    }
+  }
+}
+
+/* ---- Amplop hadiah ---- */
+.papan-krem {
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: 2rem 1.75rem;
+  text-align: center;
+  background: #fdf7ec;
+  outline: 1px solid #c99a4a;
+  outline-offset: -0.6rem;
+  box-shadow: 0 0.75rem 1.75rem -0.5rem rgb(90 50 20 / 0.35);
+}
+
+.surat-hadiah {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 2.5rem;
+  /* Kartu yang belum naik tidak terlihat dari bawah amplop. */
+  clip-path: inset(-3rem -3rem 0);
+}
+
+.surat-tutup {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7rem;
+  background: linear-gradient(#8a1a30, #47091a);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 100%;
+}
+
+.surat-dalam {
+  position: absolute;
+  inset: 7rem 0 0;
+  background: #2d040c;
+}
+
+.surat-kartu {
+  position: relative;
+  flex: 1;
+  margin-inline: 1rem;
+  padding: 1.5rem 1rem 6.5rem;
+  background: #fdf5e6;
+  outline: 1px solid #d9ab5c;
+  outline-offset: -0.4rem;
+  box-shadow: 0 0 1rem rgb(0 0 0 / 0.35);
+}
+
+.surat-saku {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 11rem;
+  margin-top: -5.5rem;
+  padding-bottom: 1.25rem;
+  filter: drop-shadow(0 -0.3rem 0.5rem rgb(0 0 0 / 0.35));
+}
+
+.surat-segel {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 4rem;
+  translate: -50% -50%;
+}
+
+/* ---- Penutup ---- */
+.panggung {
+  display: flex;
+  min-height: max(100svh, 40rem);
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #2d040c;
+}
+
+/* Gelapnya mengikuti panjang tulisan, supaya selalu terbaca. */
+.panggung-teks {
+  position: relative;
+  padding: 9rem 1.5rem 4rem;
+  background: linear-gradient(
+    transparent,
+    rgb(45 4 12 / 0.8) 9rem,
+    #2d040c 85%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- Gerak yang terus berjalan ---- */
+  .ruang-gorden {
+    transform-origin: 0 0;
+    animation: aula-berkibar 4.6s ease-in-out infinite alternate;
+  }
+
+  .ruang-lampu {
+    transform-origin: 50% 0;
+    translate: -50% 0;
+    animation: aula-ayun 3.6s ease-in-out infinite alternate;
+  }
+
+  .ruang-langit .ruang-latar {
+    animation: langit-lewat 26s ease-in-out infinite alternate;
+  }
+
+  @keyframes langit-lewat {
+    from {
+      transform: scale(1.35) translateX(-11%);
+    }
+    to {
+      transform: scale(1.35) translateX(11%);
+    }
+  }
+
+  .bintang {
+    animation: bintang-berkelip 2.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes bintang-berkelip {
+    to {
+      opacity: 0.25;
+    }
+  }
+
+  .jam-jarum {
+    animation: jam-detik 60s steps(60) infinite;
+  }
+
+  @keyframes jam-detik {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .papan-nama {
+    background-size: 220% 100%;
+    animation: papan-kilau 5s ease-in-out infinite alternate;
+  }
+
+  @keyframes papan-kilau {
+    to {
+      background-position: 100% 0;
+    }
+  }
+
+  /* ---- Muncul saat digulir ---- */
+  [data-animasi]
+    :is(
+      [data-muncul="gantung"],
+      [data-muncul="jam"],
+      [data-muncul="halaman"],
+      [data-muncul="tiket"],
+      [data-muncul="letak"]
+    ):not([data-terlihat]) {
+    opacity: 0;
+  }
+
+  /* Lukisan diturunkan, lalu berayun sampai diam. */
+  [data-animasi] [data-muncul="gantung"][data-terlihat] {
+    animation: gantung-turun 2600ms cubic-bezier(0.3, 0.6, 0.4, 1) backwards;
+  }
+
+  @keyframes gantung-turun {
+    from {
+      opacity: 0;
+      transform: translateY(-6rem) rotate(5deg);
+    }
+    30% {
+      opacity: 1;
+      transform: rotate(-3.5deg);
+    }
+    52% {
+      transform: rotate(2.2deg);
+    }
+    72% {
+      transform: rotate(-1.2deg);
+    }
+    88% {
+      transform: rotate(0.5deg);
+    }
+  }
+
+  [data-animasi] [data-muncul="jam"] {
+    animation: jam-ayun 3.4s ease-in-out infinite alternate;
+  }
+
+  [data-animasi] [data-muncul="jam"][data-terlihat] {
+    animation:
+      jam-turun 1500ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards,
+      jam-ayun 3.4s ease-in-out infinite alternate;
+  }
+
+  @keyframes jam-turun {
+    from {
+      opacity: 0;
+      translate: 0 -70%;
+    }
+  }
+
+  @keyframes jam-ayun {
+    from {
+      transform: rotate(-2.6deg);
+    }
+    to {
+      transform: rotate(2.6deg);
+    }
+  }
+
+  /* Halaman album dibalik dari jilidnya. */
+  [data-animasi] [data-muncul="halaman"][data-terlihat] {
+    transform-origin: 0 50%;
+    animation: halaman-dibalik 1200ms cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+  }
+
+  @keyframes halaman-dibalik {
+    from {
+      opacity: 0;
+      transform: perspective(60rem) rotateY(-75deg);
+    }
+  }
+
+  @supports (animation-timeline: view(inline)) {
+    .album-kertas {
+      transform-origin: 50% 50%;
+      animation: halaman-miring linear both;
+      animation-timeline: view(inline);
+    }
+
+    @keyframes halaman-miring {
+      from {
+        transform: perspective(60rem) rotateY(32deg) scale(0.88);
+      }
+      45%,
+      55% {
+        transform: none;
+      }
+      to {
+        transform: perspective(60rem) rotateY(-32deg) scale(0.88);
+      }
+    }
+  }
+
+  /* Lembar tanggal datang dari kiri, kartunya dari kanan, lalu menyatu. */
+  [data-animasi] [data-muncul="tiket"][data-terlihat] {
+    animation: tiket-masuk 900ms ease-out backwards;
+
+    & .tiket-tanggal {
+      animation: tiket-kiri 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+
+    & .tiket-isi {
+      animation: tiket-kanan 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+
+    & .tiket-tanggal img {
+      animation: cap-segel 600ms cubic-bezier(0.3, 1.4, 0.5, 1) 900ms backwards;
+    }
+  }
+
+  @keyframes tiket-masuk {
+    from {
+      opacity: 0;
+      transform: perspective(60rem) rotateX(-28deg) translateY(3rem);
+    }
+  }
+
+  @keyframes tiket-kiri {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes tiket-kanan {
+    from {
+      opacity: 0;
+      transform: translateX(4rem);
+    }
+  }
+
+  @keyframes cap-segel {
+    from {
+      opacity: 0;
+      transform: scale(2.4) rotate(-30deg);
+    }
+  }
+
+  /* Surat diletakkan di atas meja. */
+  [data-animasi] [data-muncul="letak"][data-terlihat] {
+    animation: surat-diletakkan 1200ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  @keyframes surat-diletakkan {
+    from {
+      opacity: 0;
+      transform: translateY(5rem) rotate(-7deg) scale(1.08);
+    }
+  }
+
+  [data-animasi] [data-muncul="gorden"]:not([data-terlihat]) > * {
+    translate: 0 -100%;
+  }
+
+  [data-animasi] [data-muncul="gorden"][data-terlihat] > * {
+    animation: gorden-turun 1800ms cubic-bezier(0.25, 0.9, 0.3, 1) backwards;
+  }
+
+  @keyframes gorden-turun {
+    from {
+      translate: 0 -100%;
+    }
+  }
+
+  /* Tutup amplop terangkat, lalu kartunya naik dari saku. */
+  [data-animasi] [data-muncul="surat"]:not([data-terlihat]) {
+    & .surat-tutup {
+      transform: perspective(40rem) rotateX(178deg);
+    }
+
+    & .surat-kartu {
+      transform: translateY(70%);
+    }
+  }
+
+  [data-animasi] [data-muncul="surat"][data-terlihat] {
+    & .surat-tutup {
+      animation: surat-terbuka 800ms cubic-bezier(0.5, 0, 0.3, 1)
+        var(--tunda, 0ms) backwards;
+    }
+
+    & .surat-kartu {
+      animation: surat-naik 1300ms cubic-bezier(0.2, 0.8, 0.2, 1)
+        calc(var(--tunda, 0ms) + 600ms) backwards;
+    }
+
+    & .surat-segel {
+      animation: cap-segel 600ms cubic-bezier(0.3, 1.4, 0.5, 1)
+        calc(var(--tunda, 0ms) + 1500ms) backwards;
+    }
+  }
+
+  @keyframes surat-terbuka {
+    from {
+      transform: perspective(40rem) rotateX(178deg);
+    }
+  }
+
+  @keyframes surat-naik {
+    from {
+      transform: translateY(70%);
+    }
+  }
+
+  /* Latar bergeser lebih pelan daripada isinya saat digulir. */
+  @supports (animation-timeline: view()) {
+    :is(.ruang-malam, .panggung) .ruang-latar {
+      animation: latar-geser linear both;
+      animation-timeline: view();
+    }
+
+    @keyframes latar-geser {
+      from {
+        transform: translateY(-7%) scale(1.15);
+      }
+      to {
+        transform: translateY(7%) scale(1.02);
+      }
+    }
+  }
+}

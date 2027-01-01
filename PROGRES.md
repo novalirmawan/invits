@@ -224,5 +224,8 @@ Gambar dasarnya (amplop, tutup, rumah, pilar, tirai, hiasan) dari pemilik proyek
   - Langit, pohon, dan air mancur digerakkan WebGL (`live-view.ts`) memakai `peta-*`, `topeng-*`, dan `langit-*` di `public/tema/old-money-romance`. Kalau HP tidak mendukung atau memilih "kurangi gerakan", gambar biasa yang tampil.
   - Setelah masuk, pilar berdiri diam. Awan dibuat langsung di `live-view.ts` (`passing`), jadi kecepatan dan ketebalannya mudah diubah.
   - Foto sampul pelanggan tampil di penutup, bukan di amplop.
-- [ ] **O2: Hiasan di bagian lain**, dari mempelai sampai penutup. Sekarang masih sederhana, tetapi fungsinya lengkap.
+- [x] **O2: Ruangan setelah pembuka.** Setiap bagian punya latar dan tata letak sendiri, tidak mengikuti tema lain:
+  potret berbingkai ukir di dinding marmer, album kisah yang digeser di depan tirai, jam saku berisi hitung mundur
+  di depan rumah malam hari, tiket acara dengan latar langit, dinding galeri dengan lampu kristal, surat RSVP di meja kayu,
+  amplop hadiah yang kartunya naik, dan panggung bertirai untuk penutup. Gayanya di `rooms.css`.
 - [ ] **O3: Buka untuk pelanggan** dan pasang di halaman depan (satu SQL pendek).

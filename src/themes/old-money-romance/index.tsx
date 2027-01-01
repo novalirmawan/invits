@@ -1,6 +1,5 @@
 import { Great_Vibes, Libre_Caslon_Text } from "next/font/google";
 import Image from "next/image";
-import { Countdown } from "@/components/invitation/countdown";
 import { Credit } from "@/components/invitation/credit";
 import { Gallery } from "@/components/invitation/gallery";
 import { GuestName } from "@/components/invitation/guest-name";
@@ -17,16 +16,21 @@ import {
 import type { ThemeProps } from "../types";
 import { Envelope } from "./envelope";
 import { HallScene } from "./hall-scene";
-import { ART, delay, Flourish } from "./ornaments";
+import { ART, delay, Flourish, Roses } from "./ornaments";
 import {
+  Backdrop,
   buttonClass,
-  EventCard,
-  GiftCard,
-  Heading,
+  Chandelier,
+  Cornice,
+  Drapes,
+  EventTicket,
+  GiftEnvelope,
   outlineButtonClass,
-  PersonProfile,
-  StoryEntry,
+  PocketWatch,
+  Portrait,
+  Title,
 } from "./sections";
+import { StoryAlbum } from "./story-album";
 
 const script = Great_Vibes({
   weight: "400",
@@ -39,16 +43,17 @@ const serif = Libre_Caslon_Text({
   variable: "--huruf-romansa-serif",
 });
 
+// Isian bergaya surat: garis di bawah tulisan, bukan kotak.
 const rsvpClassNames = {
   heading: "font-romansa-tangan text-4xl text-romansa-marun",
   field:
-    "rounded-xl border border-romansa-marun/60 bg-white focus-visible:outline-2 focus-visible:outline-romansa-marun",
+    "border-b border-romansa-marun/70 bg-white/45 focus-visible:outline-2 focus-visible:outline-romansa-marun",
   option:
-    "rounded-xl border border-romansa-marun/60 bg-white has-checked:border-romansa-marun has-checked:bg-romansa-marun has-checked:text-romansa-gading has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-romansa-marun",
-  note: "rounded-xl bg-romansa-krem",
+    "rounded-full border border-romansa-marun/70 bg-white/45 text-sm has-checked:border-romansa-marun has-checked:bg-romansa-marun has-checked:text-romansa-gading has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-romansa-marun",
+  note: "border-b border-romansa-emas/60",
   button: buttonClass,
   secondaryButton: outlineButtonClass,
-  wish: "border-t border-romansa-emas/50",
+  wish: "surat-ucapan",
   check: "bg-romansa-krem text-romansa-marun",
 };
 
@@ -149,158 +154,200 @@ export function OldMoneyRomance({
           id="mempelai"
           tabIndex={-1}
           aria-label="Profil mempelai"
-          className="mx-auto grid max-w-5xl gap-10 px-6 pt-24 pb-24 outline-none md:grid-cols-[1fr_auto_1fr] md:gap-8 md:pb-36"
+          className="ruang ruang-marmer grid gap-16 px-5 pt-16 pb-24 outline-none md:gap-24 md:px-10 md:pt-24 md:pb-32"
         >
-          <PersonProfile person={bride} />
+          <Portrait person={bride} />
           <p
             aria-hidden="true"
             data-muncul="naik"
-            className="text-center font-romansa-tangan text-7xl leading-none text-romansa-emas md:self-center md:text-8xl"
+            className="mx-auto flex w-full max-w-2xl items-center gap-5 font-romansa-tangan text-7xl leading-none text-romansa-marun before:h-px before:flex-1 before:bg-romansa-emas after:h-px after:flex-1 after:bg-romansa-emas"
           >
             &amp;
           </p>
-          <PersonProfile person={groom} />
+          <Portrait person={groom} isRight />
         </section>
 
         {invitation.loveStory.length > 0 && (
-          <section className="relative overflow-clip bg-romansa-krem px-6 py-24 md:py-32">
-            <div className="relative mx-auto max-w-xl">
-              <Heading>Kisah kami</Heading>
-              <ol className="mt-12 grid gap-14">
-                {invitation.loveStory.map((item) => (
-                  <StoryEntry key={item.id} item={item} />
-                ))}
-              </ol>
-            </div>
-          </section>
+          <>
+            <Cornice />
+            <section className="ruang ruang-beludru py-20 md:py-28">
+              <StoryAlbum items={invitation.loveStory} />
+            </section>
+          </>
         )}
 
         {mainEvent && (
-          <section className="relative overflow-clip px-6 pt-24 pb-8 text-center md:pt-32">
-            <div className="relative">
-              <Heading>Menuju hari bahagia</Heading>
-              <p
-                data-muncul="naik"
-                style={delay(100)}
-                className="mt-3 mb-8 font-bold"
-              >
-                {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
-              </p>
-              <Countdown
-                target={mainEvent.startsAt}
-                className="mx-auto grid max-w-md grid-cols-4 gap-2 *:py-4 *:items-center *:justify-center *:border *:border-romansa-emas *:bg-white/95 md:gap-4"
-                numberClassName="text-3xl leading-tight font-bold tabular-nums text-romansa-marun data-panjang:text-xl md:text-4xl md:data-panjang:text-3xl"
-                labelClassName="text-sm"
-              />
-            </div>
-          </section>
+          <>
+            <Cornice />
+            <section className="ruang ruang-malam px-6 text-center text-romansa-gading">
+              <Backdrop art="malam" />
+              <div aria-hidden="true" className="bintang" />
+              <div className="relative">
+                <PocketWatch target={mainEvent.startsAt} />
+                <div data-muncul="naik" style={delay(300)}>
+                  <Title className="mt-8 text-romansa-emas-muda">
+                    Menuju hari bahagia
+                  </Title>
+                  <p className="mt-1 font-bold">
+                    {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
+                  </p>
+                </div>
+              </div>
+            </section>
+          </>
         )}
 
         {events.length > 0 && (
-          <section
-            id="acara"
-            tabIndex={-1}
-            className="mx-auto max-w-5xl px-6 py-24 outline-none md:py-36"
-          >
-            <Heading>Waktu &amp; tempat</Heading>
-            <ul className="mt-12 flex flex-wrap justify-center gap-8 *:w-full *:max-w-sm md:gap-10">
-              {events.map((event, index) => (
-                <EventCard
-                  key={event.id}
-                  index={index}
-                  event={event}
-                  invitation={invitation}
-                  calendarPath={calendarPath}
-                />
-              ))}
-            </ul>
-          </section>
+          <>
+            <Cornice />
+            <section
+              id="acara"
+              tabIndex={-1}
+              className="ruang ruang-langit px-4 pt-44 pb-40 outline-none md:px-10 md:pt-48 md:pb-52"
+            >
+              <Backdrop art="langit-lebar" />
+              <Drapes className="w-[46%] max-w-md md:w-[30%]" />
+              <div data-muncul="naik" className="relative text-center">
+                <Title className="text-romansa-marun">Waktu &amp; tempat</Title>
+              </div>
+              <ul className="relative mx-auto mt-10 grid max-w-4xl gap-8 md:gap-12">
+                {events.map((event) => (
+                  <EventTicket
+                    key={event.id}
+                    event={event}
+                    invitation={invitation}
+                    calendarPath={calendarPath}
+                  />
+                ))}
+              </ul>
+              <Roses
+                onScroll
+                className="-bottom-2 -left-3 w-40 -scale-y-100 md:w-64"
+              />
+              <Roses
+                onScroll
+                startMs={200}
+                className="-right-3 -bottom-2 w-40 -scale-100 md:w-64"
+              />
+            </section>
+          </>
         )}
 
         {invitation.gallery.length > 0 && (
-          <section
-            id="galeri"
-            tabIndex={-1}
-            className="relative overflow-clip bg-romansa-krem px-4 py-24 outline-none md:px-6 md:py-32"
-          >
-            <div className="relative mx-auto max-w-5xl">
-              <Heading>Galeri</Heading>
+          <>
+            <Cornice />
+            <section
+              id="galeri"
+              tabIndex={-1}
+              className="ruang ruang-damask px-4 pt-48 pb-24 outline-none md:px-10 md:pt-64 md:pb-32"
+            >
+              <Chandelier className="w-44 md:w-60" />
+              <div data-muncul="naik" className="relative text-center">
+                <Title className="papan-nama">Galeri</Title>
+              </div>
               <Gallery
                 items={invitation.gallery}
-                className="galeri-kisi mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5"
-                imageSizes="(min-width: 768px) 640px, 100vw"
-                itemClassName="h-full border border-romansa-emas p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-romansa-marun"
+                className="dinding-foto relative mx-auto mt-12 max-w-5xl"
+                imageSizes="(min-width: 768px) 340px, 50vw"
+                itemClassName="h-full bg-romansa-malam focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-romansa-emas-muda"
               />
-            </div>
-          </section>
+            </section>
+          </>
         )}
 
+        <Cornice />
         <section
           id="rsvp"
           tabIndex={-1}
-          className="mx-auto max-w-xl px-6 py-24 outline-none md:py-32"
+          className="ruang ruang-meja px-4 pt-24 pb-28 outline-none md:px-10 md:pt-32 md:pb-36"
         >
-          <Heading>Konfirmasi kehadiran</Heading>
-          <div data-muncul="naik" style={delay(150)}>
-            <Rsvp
-              guestName={guestName}
-              source={rsvp}
-              classNames={rsvpClassNames}
+          <div className="surat-rsvp relative mx-auto max-w-xl has-[ul]:md:max-w-5xl">
+            <div aria-hidden="true" className="surat-alas" />
+            <div data-muncul="letak" className="surat-kertas">
+              <div className="border-b border-romansa-emas pb-4">
+                <p
+                  aria-hidden="true"
+                  className="font-romansa-tangan text-3xl leading-tight text-[#8a5f17]"
+                >
+                  {initial(bride.nickname)} &amp; {initial(groom.nickname)}
+                </p>
+                <Title className="mt-2 max-w-64 text-romansa-marun md:max-w-none">
+                  Konfirmasi kehadiran
+                </Title>
+              </div>
+              <div className="surat-isi">
+                <Rsvp
+                  guestName={guestName}
+                  source={rsvp}
+                  classNames={rsvpClassNames}
+                />
+              </div>
+            </div>
+            <Roses
+              onScroll
+              className="-top-14 -right-5 w-40 -scale-x-100 md:-top-20 md:-right-14 md:w-60"
             />
           </div>
         </section>
 
         {invitation.gifts.length > 0 && (
-          <section
-            id="hadiah"
-            tabIndex={-1}
-            className="bg-romansa-krem px-6 py-24 outline-none md:py-32"
-          >
-            <Heading>Amplop digital</Heading>
-            <p
-              data-muncul="naik"
-              style={delay(100)}
-              className="mx-auto mt-4 max-w-md text-center text-balance"
+          <>
+            <Cornice />
+            <section
+              id="hadiah"
+              tabIndex={-1}
+              className="ruang ruang-damask-krem px-6 py-24 outline-none md:px-10 md:py-32"
             >
-              Doa Anda sudah lebih dari cukup. Jika ingin mengirim tanda kasih,
-              silakan melalui pilihan berikut.
-            </p>
-            <ul className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-5 *:w-full *:max-w-sm md:*:w-80">
-              {invitation.gifts.map((gift, index) => (
-                <GiftCard key={gift.id} gift={gift} index={index} />
-              ))}
-            </ul>
-          </section>
+              <div data-muncul="naik" className="papan-krem">
+                <Title className="text-romansa-marun">Amplop digital</Title>
+                <p className="mt-3 text-balance">
+                  Doa Anda sudah lebih dari cukup. Jika ingin mengirim tanda
+                  kasih, silakan melalui pilihan berikut.
+                </p>
+              </div>
+              <ul className="mx-auto mt-14 flex max-w-5xl flex-wrap justify-center gap-x-10 gap-y-14 *:w-full *:max-w-80 md:*:w-72">
+                {invitation.gifts.map((gift, index) => (
+                  <GiftEnvelope key={gift.id} gift={gift} index={index} />
+                ))}
+              </ul>
+            </section>
+          </>
         )}
 
-        <footer className="bg-romansa-marun px-6 py-24 text-center text-romansa-gading md:py-32">
-          <div data-muncul="naik">
-            {invitation.coverPhotoUrl && (
-              <div className="mx-auto mb-10 w-56 border border-romansa-emas-muda p-2 md:w-72">
-                <Image
-                  src={invitation.coverPhotoUrl}
-                  alt={`Foto ${bride.nickname} dan ${groom.nickname}`}
-                  width={600}
-                  height={800}
-                  sizes="288px"
-                  className="aspect-3/4 w-full object-cover"
-                />
-              </div>
-            )}
+        <Cornice />
+        <footer className="ruang panggung text-center text-romansa-gading">
+          {invitation.coverPhotoUrl ? (
+            <div className="absolute inset-0 overflow-clip">
+              <Image
+                src={invitation.coverPhotoUrl}
+                alt={`Foto ${bride.nickname} dan ${groom.nickname}`}
+                fill
+                sizes="100vw"
+                className="ruang-latar object-cover object-[50%_25%]"
+              />
+            </div>
+          ) : (
+            <Backdrop art="malam" />
+          )}
+          <Drapes className="w-[48%] max-w-xl md:w-[36%]" />
+          <div data-muncul="naik" className="panggung-teks">
             <p className="mx-auto max-w-md text-balance whitespace-pre-line wrap-anywhere">
               {invitation.closingText}
             </p>
-            <Flourish className="mx-auto mt-6 w-48" />
+            <Flourish className="mx-auto mt-5 w-44" />
             <p
               style={{ fontSize: nameSize }}
-              className="romansa-emas mt-4 font-romansa-tangan leading-[1.15] text-balance wrap-anywhere"
+              className="romansa-emas mt-2 font-romansa-tangan leading-[1.15] text-balance wrap-anywhere"
             >
               {bride.nickname} &amp; {groom.nickname}
             </p>
           </div>
         </footer>
         {beforeCredit}
-        <Credit className="" logoClassName="text-romansa-emas" />
+        <Credit
+          className="bg-romansa-malam text-romansa-gading"
+          logoClassName="text-romansa-emas-muda"
+        />
 
         <SectionNav
           sections={getSections(invitation)}
