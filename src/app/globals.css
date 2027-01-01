@@ -7,8 +7,8 @@
 @import "../themes/modern-mewah/theme.css";
 @import "../themes/floral-garden/theme.css";
 @import "../themes/tradisional-sunda/theme.css";
-@import "../themes/old-money-romance/theme.css";
-@import "../themes/old-money-romance/rooms.css";
+@import "../themes/the-burgundy-heirloom/theme.css";
+@import "../themes/the-burgundy-heirloom/rooms.css";
 
 /* HP yang dimiringkan: lebar, tetapi sangat pendek. */
 @custom-variant pendek (@media (orientation: landscape) and (height < 30rem));
@@ -124,7 +124,7 @@ html:has(dialog[open]) {
   --font-sunda-serif: var(--huruf-sunda-serif), serif;
 }
 
-/* Warna dan huruf tema Old Money Romance */
+/* Warna dan huruf tema The Burgundy Heirloom */
 @theme inline {
   --color-romansa-gading: #fdf7ec;
   --color-romansa-krem: #f4e6cf;

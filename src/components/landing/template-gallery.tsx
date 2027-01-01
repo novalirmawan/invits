@@ -100,7 +100,7 @@ function TemplateCard({ theme }: { theme: ShowcaseTheme }) {
         <p className="mt-1.5 rounded-full bg-invits-garis px-3 py-0.5 text-sm">
           {theme.categories[0]}
         </p>
-        <div className="mt-4 flex grow flex-col items-center justify-center gap-1">
+        <div className="mt-4 flex grow flex-col items-center justify-end gap-1">
           {theme.status === "ready" ? (
             <>
               <UseThemeLink
@@ -118,7 +118,7 @@ function TemplateCard({ theme }: { theme: ShowcaseTheme }) {
               </Link>
             </>
           ) : (
-            <p className="text-sm text-invits-redup">Segera hadir</p>
+            <p className="my-auto text-sm text-invits-redup">Segera hadir</p>
           )}
         </div>
       </div>

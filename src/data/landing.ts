@@ -61,10 +61,10 @@ export const showcaseThemes: ShowcaseTheme[] = [
     slug: "tradisional-sunda",
   },
   {
-    name: "Old Money Romance",
+    name: "The Burgundy Heirloom",
     categories: ["Elegant", "Floral"],
     status: "ready",
-    slug: "old-money-romance",
+    slug: "the-burgundy-heirloom",
   },
   {
     name: "Modern Green",

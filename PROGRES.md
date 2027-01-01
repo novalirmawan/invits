@@ -214,14 +214,14 @@ Berjalan di jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang d
   - Foto baru diunggah saat formulir disimpan, 5 foto per tahap, karena database membatasi 30 file per undangan.
   - File lama dihapus oleh `updateContent()` saat fotonya diganti atau ceritanya dihapus.
 
-## Tema baru: Old Money Romance
+## Tema baru: The Burgundy Heirloom
 
-Gambar dasarnya (amplop, tutup, rumah, pilar, tirai, hiasan) dari pemilik proyek. Potongannya ada di `public/tema/old-money-romance/`.
+Gambar dasarnya (amplop, tutup, rumah, pilar, tirai, hiasan) dari pemilik proyek. Potongannya ada di `public/tema/the-burgundy-heirloom/`.
 
-- [x] **O1: Sampul amplop dan animasi pembuka.** Demo di `/demo/old-money-romance`.
+- [x] **O1: Sampul amplop dan animasi pembuka.** Demo di `/demo/the-burgundy-heirloom`.
   - Sampul (`envelope.tsx`): segel lepas, tutup terangkat, lalu kartu bergambar rumah keluar dan membesar menutup layar. Setelah itu pilar, tirai, lampu, mawar, dan tulisan masuk (`hall-scene.tsx`), lalu terus bergerak. Selesai sekitar 6 detik, urutan waktunya di `theme.css`.
   - Rumah di kartu dan di aula memakai `HouseView` yang sama letak dan ukurannya, jadi peralihannya tidak terlihat.
-  - Langit, pohon, dan air mancur digerakkan WebGL (`live-view.ts`) memakai `peta-*`, `topeng-*`, dan `langit-*` di `public/tema/old-money-romance`. Kalau HP tidak mendukung atau memilih "kurangi gerakan", gambar biasa yang tampil.
+  - Langit, pohon, dan air mancur digerakkan WebGL (`live-view.ts`) memakai `peta-*`, `topeng-*`, dan `langit-*` di `public/tema/the-burgundy-heirloom`. Kalau HP tidak mendukung atau memilih "kurangi gerakan", gambar biasa yang tampil.
   - Setelah masuk, pilar berdiri diam. Awan dibuat langsung di `live-view.ts` (`passing`), jadi kecepatan dan ketebalannya mudah diubah.
   - Foto sampul pelanggan tampil di penutup, bukan di amplop.
 - [x] **O2: Ruangan setelah pembuka.** Setiap bagian punya latar dan tata letak sendiri, tidak mengikuti tema lain:
@@ -230,4 +230,4 @@ Gambar dasarnya (amplop, tutup, rumah, pilar, tirai, hiasan) dari pemilik proyek
   amplop hadiah yang kartunya naik, dan panggung bertirai untuk penutup. Gayanya di `rooms.css`.
   Animasinya berulang saat digulir ke dua arah (`replay-on-scroll.ts`, dipakai bersama Tradisional Sunda).
 - [x] **O3: Dibuka untuk pelanggan:** halaman tamu, pratinjau, pilihan tema, admin, dan kartu halaman depan. Tampil setelah SQL
-  `20270103000000_tema_old_money_romance.sql` dijalankan dan admin menekan Tampilkan. Kelopak mawar juga berguguran terus sampai akhir halaman.
+  `20270103000000_tema_the_burgundy_heirloom.sql` dijalankan dan admin menekan Tampilkan. Kelopak mawar juga berguguran terus sampai akhir halaman.

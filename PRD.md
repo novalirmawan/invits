@@ -158,7 +158,7 @@ Kedua tema menerima **struktur data yang sama persis** agar pelanggan bisa berga
 | **Modern Mewah** | `modern-mewah` | Kontras tinggi, editorial, berkelas, cocok untuk resepsi ballroom / malam hari | Latar hitam obsidian (`#121210`) atau charcoal pekat (`#1B1B18`), teks krem hangat (`#F4EFE6`), aksen emas lembut (`#C6A769`); font judul editorial serif + teks isi sans-serif bersih. |
 | **Floral Garden** (tambahan) | `floral-garden` | Romantis, penuh bunga, pembuka berlapis menembus gerbang taman | Latar krem (`#FBF4EA`), cokelat bata (`#7D412D`), hijau daun (`#5D6B45`), aksen emas (`#C39A56`); nama bertulisan tangan + teks isi serif. |
 | **Tradisional Sunda** (tambahan) | `tradisional-sunda` | Hangat dan meriah, pembuka 3D menyusuri jembatan menuju rumah adat Sunda | Latar krem (`#FEF5E4`), kayu jati (`#6B3312`), emas (`#C07F2C`), hijau daun; nama bertulisan tangan + teks isi serif. |
-| **Old Money Romance** (tambahan) | `old-money-romance` | Mewah dan romantis, sampul berupa amplop beludru yang dibuka menuju aula bertirai dan rumah besar | Gading (`#FDF7EC`), marun (`#5C0C1C`), emas (`#B98634`); nama bertulisan tangan + teks isi serif. |
+| **The Burgundy Heirloom** (tambahan) | `the-burgundy-heirloom` | Mewah dan romantis, sampul berupa amplop beludru yang dibuka menuju aula bertirai dan rumah besar | Gading (`#FDF7EC`), marun (`#5C0C1C`), emas (`#B98634`); nama bertulisan tangan + teks isi serif. |
 
 ---
 

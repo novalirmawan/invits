@@ -28,7 +28,7 @@ const themeLoaderClass: Record<string, string> = {
   "modern-mewah": "bg-mewah-obsidian text-invits-champagne",
   "floral-garden": "bg-taman-kertas text-invits-emas",
   "tradisional-sunda": "bg-sunda-kertas text-invits-emas",
-  "old-money-romance": "bg-romansa-malam text-invits-champagne",
+  "the-burgundy-heirloom": "bg-romansa-malam text-invits-champagne",
 };
 
 /** Selayar penuh, dengan latar tema supaya warnanya tidak berkedip. */

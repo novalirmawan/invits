@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- hiasan kecil yang sudah diperkecil */
 import type { CSSProperties } from "react";
 
-export const ART = "/tema/old-money-romance";
+export const ART = "/tema/the-burgundy-heirloom";
 
 /** Jeda sebelum animasi mulai, supaya elemen muncul berurutan */
 export const delay = (ms: number) =>

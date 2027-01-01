@@ -55,7 +55,7 @@ const themeCovers = new Set([
   "modern-mewah",
   "floral-garden",
   "tradisional-sunda",
-  "old-money-romance",
+  "the-burgundy-heirloom",
 ]);
 
 export function BasicsForm({

@@ -58,7 +58,7 @@ const rsvpClassNames = {
   check: "bg-romansa-krem text-romansa-marun",
 };
 
-export function OldMoneyRomance({
+export function TheBurgundyHeirloom({
   invitation,
   calendarPath,
   rsvp,
@@ -77,7 +77,7 @@ export function OldMoneyRomance({
 
   return (
     <div
-      data-tema="old-money-romance"
+      data-tema="the-burgundy-heirloom"
       className={`${script.variable} ${serif.variable} bg-romansa-gading font-romansa-serif text-base leading-relaxed text-romansa-tinta`}
     >
       <OpeningGate

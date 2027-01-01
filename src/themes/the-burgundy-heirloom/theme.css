@@ -1,4 +1,4 @@
-/* Old Money Romance: amplop beludru yang dibuka, lalu aula bertirai.
+/* The Burgundy Heirloom: amplop beludru yang dibuka, lalu aula bertirai.
    Urutan waktu (detik): segel lepas 0.1, tutup terangkat 0.7, kartu keluar
    1.3, kartu membesar 2.3, pilar dan tirai masuk 3.4, lampu 3.7, mawar 4.1,
    tulisan 4.3. Setelah itu semuanya terus bergerak pelan. */
@@ -15,7 +15,7 @@
   padding-top: var(--bar-demo, 0px);
   background:
     linear-gradient(rgb(22 2 7 / 0.72) 0 0),
-    url("/tema/old-money-romance/tirai-tutup.webp") 50% 0 /
+    url("/tema/the-burgundy-heirloom/tirai-tutup.webp") 50% 0 /
       clamp(18rem, 40vw, 44rem) 100%;
 }
 
@@ -176,7 +176,7 @@
       transparent 60%
     )
     no-repeat 220% 0 / 220% 100%;
-  mask: url("/tema/old-money-romance/segel.webp") 0 0 / 100% 100%;
+  mask: url("/tema/the-burgundy-heirloom/segel.webp") 0 0 / 100% 100%;
 }
 
 .romansa-emas {
@@ -223,7 +223,7 @@ main:not([data-dibuka]) .aula {
   opacity: 0;
 }
 
-[data-tema="old-money-romance"] main:not([data-dibuka]) > :not(.aula) {
+[data-tema="the-burgundy-heirloom"] main:not([data-dibuka]) > :not(.aula) {
   content-visibility: hidden;
 }
 
@@ -254,7 +254,7 @@ main:not([data-dibuka]) .aula {
   position: absolute;
   inset: auto 0 0;
   height: 4.75rem;
-  background: url("/tema/old-money-romance/lantai.webp") 0 0 / 100% 100%;
+  background: url("/tema/the-burgundy-heirloom/lantai.webp") 0 0 / 100% 100%;
   box-shadow: 0 -0.5rem 1rem rgb(0 0 0 / 0.25);
 }
 
@@ -326,8 +326,8 @@ main:not([data-dibuka]) .aula {
     inset: -1.5rem calc((100vw - var(--lebar)) / 2) 0;
     border: 0 solid transparent;
     border-width: calc(var(--lebar) * 0.604) 0 calc(var(--lebar) * 0.515);
-    border-image: url("/tema/old-money-romance/pilar.webp") 34.03% 0 29.05% 0
-      fill stretch;
+    border-image: url("/tema/the-burgundy-heirloom/pilar.webp") 34.03% 0 29.05%
+      0 fill stretch;
     transform-origin: 50% 60%;
   }
 
@@ -347,7 +347,7 @@ main:not([data-dibuka]) .aula {
 
 @media (prefers-reduced-motion: no-preference) {
   /* ---- Sampul dibuka ---- */
-  [data-tema="old-money-romance"] [data-terbuka] {
+  [data-tema="the-burgundy-heirloom"] [data-terbuka] {
     overflow: hidden;
   }
 
@@ -766,7 +766,7 @@ main:not([data-dibuka]) .aula {
   }
 
   /* Menu dan tombol musik menunggu pembuka hampir selesai. */
-  [data-tema="old-money-romance"]
+  [data-tema="the-burgundy-heirloom"]
     :is(.animasi-menu, [data-dibuka] .menu-undangan) {
     animation-delay: 6000ms;
   }

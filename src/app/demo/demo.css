@@ -17,7 +17,7 @@
   .demo:has([data-tema="tradisional-sunda"]) {
     --bar-tunda: 6000ms;
   }
-  .demo:has([data-tema="old-money-romance"]) {
+  .demo:has([data-tema="the-burgundy-heirloom"]) {
     --bar-tunda: 6000ms;
   }
 

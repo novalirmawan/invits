@@ -1,4 +1,4 @@
-/* Old Money Romance: ruangan setelah aula. Setiap bagian punya latar dan
+/* The Burgundy Heirloom: ruangan setelah aula. Setiap bagian punya latar dan
    susunan sendiri, seperti berjalan di dalam rumah besar. Gambar latar baru
    diunduh setelah undangan dibuka, supaya sampulnya cepat. */
 .ruang {
@@ -48,13 +48,13 @@
   & .ruang-marmer {
     background:
       radial-gradient(120% 30rem at 50% 0, rgb(255 250 238 / 0.9), transparent),
-      #f4eada url("/tema/old-money-romance/marmer.webp") 50% 0 / 42rem;
+      #f4eada url("/tema/the-burgundy-heirloom/marmer.webp") 50% 0 / 42rem;
   }
 
   & .ruang-beludru {
     background:
       radial-gradient(70% 60% at 50% 45%, transparent, rgb(22 2 7 / 0.78)),
-      url("/tema/old-money-romance/tirai-tutup.webp") 50% 0 /
+      url("/tema/the-burgundy-heirloom/tirai-tutup.webp") 50% 0 /
         clamp(20rem, 46vw, 40rem) 100%;
   }
 
@@ -66,7 +66,7 @@
         transparent 75%
       ),
       linear-gradient(transparent 55%, rgb(22 2 7 / 0.6)),
-      url("/tema/old-money-romance/damask.webp") 50% 0 / 11rem;
+      url("/tema/the-burgundy-heirloom/damask.webp") 50% 0 / 11rem;
   }
 
   & .ruang-meja {
@@ -76,16 +76,17 @@
         rgb(255 186 110 / 0.2),
         rgb(12 2 2 / 0.5)
       ),
-      url("/tema/old-money-romance/meja.webp") 50% 0 / 46rem;
+      url("/tema/the-burgundy-heirloom/meja.webp") 50% 0 / 46rem;
   }
 
   & .ruang-damask-krem {
-    background: url("/tema/old-money-romance/damask-krem.webp") 50% 0 / 11rem;
+    background: url("/tema/the-burgundy-heirloom/damask-krem.webp") 50% 0 /
+      11rem;
   }
 
   & .ruang-bingkai,
   & .dinding-foto button {
-    border-image-source: url("/tema/old-money-romance/bingkai.webp");
+    border-image-source: url("/tema/the-burgundy-heirloom/bingkai.webp");
   }
 }
 
