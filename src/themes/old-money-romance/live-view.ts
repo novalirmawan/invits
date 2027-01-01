@@ -19,6 +19,7 @@ type Fountain = {
 export const VIEWS = {
   tegak: {
     size: [1000, 1599],
+    horizon: 0.72,
     fountain: {
       x: 501,
       jet: [1202, 1250],
@@ -30,6 +31,7 @@ export const VIEWS = {
   },
   lebar: {
     size: [1900, 1444],
+    horizon: 0.66,
     fountain: {
       x: 951,
       jet: [1083, 1137],
@@ -39,7 +41,15 @@ export const VIEWS = {
       ],
     },
   },
-} satisfies Record<string, { size: [number, number]; fountain: Fountain }>;
+} satisfies Record<
+  string,
+  {
+    size: [number, number];
+    /** Tinggi cakrawala, 0 di atas dan 1 di bawah */
+    horizon: number;
+    fountain: Fountain;
+  }
+>;
 
 const DROPS = 340;
 const FRAME_MS = 1000 / 31;
@@ -66,6 +76,8 @@ precision highp float;
 varying vec2 v;
 uniform sampler2D view, map, mask, sky;
 uniform vec4 water;
+// Lebar dibanding tinggi gambar, dan tinggi cakrawala.
+uniform vec2 shape;
 ${CAMERA}
 float hash(vec2 q) { return fract(sin(dot(q, vec2(41.3, 289.1))) * 43758.5); }
 float noise(vec2 q) {
@@ -73,6 +85,28 @@ float noise(vec2 q) {
   f = f * f * (3. - 2. * f);
   return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x),
              mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
+}
+float puffs(vec2 q) {
+  float sum = 0., size = .5;
+  for (int i = 0; i < 4; i++) {
+    sum += noise(q) * size;
+    q = q * 2.03 + vec2(17.3, 9.1);
+    size *= .5;
+  }
+  return sum;
+}
+// Awan yang lewat di atas kepala: makin dekat cakrawala makin kecil dan pelan.
+vec4 passing(vec2 s) {
+  float depth = 1. / (max(shape.y - s.y, 0.) + .16);
+  vec2 q = vec2((s.x - .5) * shape.x * depth * 2., depth * 3.4);
+  q.x -= t * .24;
+  float warp = noise(q * .8 + vec2(t * .05, 4.));
+  float body = puffs(q + warp * .7);
+  float shade = puffs(q + warp * .7 + vec2(.16, -.14));
+  float cover = smoothstep(.36, .6, body) * smoothstep(shape.y, shape.y - .22, s.y);
+  // Sisi yang terkena senja lebih terang.
+  float lit = clamp(.55 + (body - shade) * 3.6, 0., 1.);
+  return vec4(mix(vec3(.8, .62, .72), vec3(1., .96, .9), lit), cover * .92);
 }
 void main() {
   vec2 u = P + (v - P) / zoom(), c = cam();
@@ -109,14 +143,16 @@ void main() {
   float glow = smoothstep(.55, 1., col.r - col.b) * smoothstep(.8, 1., col.r);
   col += glow * amp * .14 * sin(t * 1.9 + floor(q.x * 24.) * 2.4);
 
-  // Langit sendiri di belakang, mengalir tanpa henti.
+  // Langit sendiri di belakang, mengalir tanpa henti, dengan awan yang lewat.
   float open = texture2D(mask, q).r;
   if (open > .01) {
     vec2 s = u + c * .35;
-    float a = fract(t * .035), b = fract(a + .5);
+    float a = fract(t * .06), b = fract(a + .5);
     vec2 drift = vec2(.24, -.02) * amp;
     vec3 clouds = mix(texture2D(sky, s - drift * (a - .5)).rgb,
                       texture2D(sky, s - drift * (b - .5)).rgb, abs(a * 2. - 1.));
+    vec4 cloud = passing(s);
+    clouds = mix(clouds, cloud.rgb, cloud.a * amp);
     col = mix(col, clouds, smoothstep(.12, .88, open));
   }
   gl_FragColor = vec4(col, 1.);
@@ -201,6 +237,7 @@ export function createLiveView(
 
   const {
     size: [width, height],
+    horizon,
     fountain: { x, jet, bowls },
   } = VIEWS[kind];
 
@@ -222,6 +259,7 @@ export function createLiveView(
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.uniform1i(scene.at(name), unit);
   });
+  gl.uniform2f(scene.at("shape"), width / height, horizon);
   const waterTop = jet[0] - 8;
   const waterBottom = bowls[1][2] + 4;
   gl.uniform4f(

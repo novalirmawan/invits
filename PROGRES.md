@@ -222,6 +222,7 @@ Gambar dasarnya (amplop, tutup, rumah, pilar, tirai, hiasan) dari pemilik proyek
   - Sampul (`envelope.tsx`): segel lepas, tutup terangkat, lalu kartu bergambar rumah keluar dan membesar menutup layar. Setelah itu pilar, tirai, lampu, mawar, dan tulisan masuk (`hall-scene.tsx`), lalu terus bergerak. Selesai sekitar 6 detik, urutan waktunya di `theme.css`.
   - Rumah di kartu dan di aula memakai `HouseView` yang sama letak dan ukurannya, jadi peralihannya tidak terlihat.
   - Langit, pohon, dan air mancur digerakkan WebGL (`live-view.ts`) memakai `peta-*`, `topeng-*`, dan `langit-*` di `public/tema/old-money-romance`. Kalau HP tidak mendukung atau memilih "kurangi gerakan", gambar biasa yang tampil.
+  - Setelah masuk, pilar berdiri diam. Awan dibuat langsung di `live-view.ts` (`passing`), jadi kecepatan dan ketebalannya mudah diubah.
   - Foto sampul pelanggan tampil di penutup, bukan di amplop.
 - [ ] **O2: Hiasan di bagian lain**, dari mempelai sampai penutup. Sekarang masih sederhana, tetapi fungsinya lengkap.
 - [ ] **O3: Buka untuk pelanggan** dan pasang di halaman depan (satu SQL pendek).

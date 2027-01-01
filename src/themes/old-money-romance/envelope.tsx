@@ -131,9 +131,12 @@ function Monogram({
           className="absolute inset-0 size-full object-contain"
         />
       )}
-      <span>{first}</span>
-      <span className="text-[0.55em]">&amp;</span>
-      <span>{second}</span>
+      {/* Lebih kecil dari daunnya, supaya huruf lebar seperti M tetap lega. */}
+      <span className="flex items-center text-[0.58em]">
+        <span>{first}</span>
+        <span className="mx-[0.06em] text-[0.55em]">&amp;</span>
+        <span>{second}</span>
+      </span>
     </div>
   );
 }

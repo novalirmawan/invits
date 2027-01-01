@@ -84,17 +84,24 @@
   transform-origin: 50% 50cqh;
 }
 
+/* Sisa ruang mengangkat tombol dari tepi bawah, dan hilang bila sempit. */
+.romansa-sampul > div::after {
+  content: "";
+  flex: 1 1 0;
+  max-height: 6cqh;
+}
+
 /* Rumah kecil mengisi sisa ruang, dan hilang kalau ruangnya sempit. */
 .romansa-rumah-kecil {
   display: none;
 }
 
-@container (height >= 48rem) {
+@container (height >= 50rem) {
   .romansa-rumah-kecil {
     display: block;
     flex: 1 1 0;
     width: 100%;
-    min-height: 4rem;
+    min-height: 3.5rem;
     max-height: 9.5rem;
     margin-top: 1rem;
     contain: size;
@@ -542,31 +549,17 @@ main:not([data-dibuka]) .aula {
     --jalan: running;
   }
 
-  /* Pilar datang dari belakang tamu, lalu bergeser tipis seperti kamera. */
+  /* Pilar datang dari belakang tamu, lalu berdiri diam. */
   .aula-pilar,
   .aula-sisi {
-    animation:
-      aula-datang 1300ms cubic-bezier(0.2, 0.7, 0.2, 1) 3400ms var(--jalan)
-        backwards,
-      aula-geser 7.5s ease-in-out 4700ms infinite alternate var(--jalan);
+    animation: aula-datang 1300ms cubic-bezier(0.2, 0.7, 0.2, 1) 3400ms
+      var(--jalan) backwards;
   }
 
   @keyframes aula-datang {
     from {
       opacity: 0;
       transform: scale(1.5);
-    }
-  }
-
-  @keyframes aula-geser {
-    from {
-      transform: none;
-    }
-    35% {
-      transform: translateX(0.35rem) scale(1.012);
-    }
-    to {
-      transform: translateX(-0.35rem) scale(1.02);
     }
   }
 

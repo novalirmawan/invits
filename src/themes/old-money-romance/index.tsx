@@ -65,7 +65,7 @@ export function OldMoneyRomance({
   // Nama mengecil bila ada kata panjang atau layarnya pendek.
   const longestWord = longestWordLength(names);
   // Di amplop namanya satu baris dan tidak menyentuh garis lipatan saku.
-  const coverSize = `min(${Math.max(6.5, Math.min(10.5, 145 / (names.length + 2))).toFixed(1)}vw, ${(110 / longestWord).toFixed(1)}vw, max(${(68 / longestWord).toFixed(1)}cqh, ${(24 / longestWord).toFixed(1)}rem), 7cqh, 2.9rem)`;
+  const coverSize = `min(${Math.max(6, Math.min(8.4, 118 / (names.length + 2))).toFixed(1)}vw, ${(110 / longestWord).toFixed(1)}vw, max(${(56 / longestWord).toFixed(1)}cqh, ${(20 / longestWord).toFixed(1)}rem), 5.8cqh, 2.4rem)`;
   // Di aula ruangnya dibatasi pilar, jadi ukurannya dihitung dari satu baris.
   const nameSize = `min(${Math.max(8.5, Math.min(13, 150 / (names.length + 2))).toFixed(1)}vw, ${(110 / longestWord).toFixed(1)}vw, 9svh, 3.25rem)`;
 
@@ -78,7 +78,7 @@ export function OldMoneyRomance({
         coverClassName="romansa-sampul bg-romansa-malam"
         // Sampul tetap ada selama amplopnya dibuka, lalu hilang sekejap.
         coverOpenClassName="opacity-0 duration-150 delay-3300"
-        buttonClassName="romansa-tombol sampul-masuk tombol-buka z-20 mt-[2cqh] mb-[max(1rem,5cqh)] inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-5 text-sm font-bold text-romansa-marun transition duration-300 [--tunda:900ms] hover:brightness-105 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-romansa-emas-muda"
+        buttonClassName="romansa-tombol sampul-masuk tombol-buka z-20 mt-[2cqh] mb-4 inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-5 text-[0.8rem] font-bold text-romansa-marun transition duration-300 [--tunda:900ms] hover:brightness-105 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-romansa-emas-muda"
         music={invitation.music}
         musicButtonClassName="border border-romansa-emas bg-romansa-gading text-romansa-marun focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-romansa-marun"
         cover={
@@ -87,7 +87,7 @@ export function OldMoneyRomance({
           >
             <h1
               style={{ fontSize: coverSize, ...delay(300) }}
-              className="romansa-emas sampul-masuk max-w-full font-romansa-tangan leading-[1.15] text-balance wrap-anywhere"
+              className="romansa-emas sampul-masuk max-w-[min(100%,44cqh)] font-romansa-tangan leading-[1.15] text-balance wrap-anywhere"
             >
               {bride.nickname} &amp; {groom.nickname}
             </h1>
