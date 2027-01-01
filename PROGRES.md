@@ -244,7 +244,7 @@ Gambar dasarnya (amplop, tutup, rumah, pilar, tirai, hiasan) dari pemilik proyek
 
 Gambar dasarnya (pasangan di padang, proyektor, kamera, bunga, rol film, kertas sobek) dari pemilik proyek. Potongannya ada di `public/tema/the-golden-reel/`.
 
-- [x] **C1: Sampul dan animasi pembuka.** Demo di `/demo/the-golden-reel`. Masih di cabang kerja, belum masuk `main`.
+- [x] **C1: Sampul dan animasi pembuka.** Demo di `/demo/the-golden-reel`.
   - Sampul (`cover.tsx`): foto sampul di balik kertas sobek dan tiga foto kecil dari galeri. Saat dibuka, kertasnya terbelah lalu lampunya padam.
   - Pembuka (`cinema-scene.tsx`): proyektor berkedip lalu menyala, pita film berisi foto galeri meluncur masuk, kemudian tulisannya muncul. Selesai sekitar 6 detik, urutan waktunya di `theme.css`.
   - Pita film bergelombang digambar di kanvas (`film-ribbon.tsx`) dan berhenti bekerja saat tidak terlihat.
