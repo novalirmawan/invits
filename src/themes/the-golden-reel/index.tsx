@@ -75,7 +75,7 @@ export function TheGoldenReel({
         coverClassName="rol-sampul bg-rol-pasir"
         // Sampul memudar setelah kertasnya terbelah dan lampunya padam.
         coverOpenClassName="opacity-0 duration-300 delay-1750"
-        buttonClassName="rol-tombol sampul-masuk tombol-buka z-20 mt-3 mb-5 inline-flex min-h-11 shrink-0 items-center justify-center gap-2.5 rounded-lg px-5 text-[0.95rem] font-semibold text-rol-gading transition duration-300 [--tunda:900ms] hover:brightness-125 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rol-cokelat"
+        buttonClassName="rol-tombol efek-tekan sampul-masuk tombol-buka z-20 mt-3 mb-5 inline-flex min-h-11 shrink-0 items-center justify-center gap-2.5 rounded-lg px-5 text-[0.95rem] font-semibold text-rol-gading transition duration-300 [--tunda:900ms] hover:brightness-125 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rol-cokelat"
         music={invitation.music}
         musicButtonClassName="border border-rol-emas bg-rol-malam text-rol-emas-muda focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rol-emas"
         cover={
