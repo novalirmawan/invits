@@ -2,26 +2,35 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FilmRibbon } from "./film-ribbon";
-import { Blossoms, Dust, Machine, ScrollArrow } from "./ornaments";
+import { Blossoms, Dust, Machine, OldFilm, ScrollArrow } from "./ornaments";
 
-/** Kalau jaringan lambat, hiasannya tetap masuk setelah selama ini. */
+/** Kalau jaringan lambat, tulisannya tetap masuk setelah selama ini. */
 const MAX_WAIT_MS = 4000;
+/** Saat foto di sampul sudah memenuhi layar dan filmnya mulai diputar. */
+const START_MS = 1900;
 
 type Props = {
   photos: string[];
   /** Kata pembuka dan nama */
   children: ReactNode;
-  /** Tanggal di dalam cahaya proyektor */
+  /** Tanggal di samping proyektor */
   date: ReactNode;
+  /** Gambar diam tanpa tulisan, untuk foto kecil di sampul */
+  isPrint?: boolean;
 };
 
 /**
- * Ruang gelap yang diterangi proyektor. Lampunya berkedip lalu menyala, pita
- * film berisi foto meluncur masuk, kemudian tulisannya muncul.
- * Urutan waktunya ada di theme.css.
+ * Bagian pembuka: kertas tua dengan proyektor dan pita film berisi foto.
+ * Di sampul, adegan yang sama tampil sebagai foto kecil yang dicopot lalu
+ * membesar sampai memenuhi layar. Setelah itu filmnya mulai diputar.
  */
-export function CinemaScene({ photos, children, date }: Props) {
-  const sceneRef = useRef<HTMLElement>(null);
+export function CinemaScene({
+  photos,
+  children,
+  date,
+  isPrint = false,
+}: Props) {
+  const sceneRef = useRef<HTMLDivElement>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isReady, setIsReady] = useState(false);
 
@@ -49,18 +58,15 @@ export function CinemaScene({ photos, children, date }: Props) {
     return () => clearTimeout(timer);
   }, [isLoading]);
 
+  const film = { startMs: START_MS, isStill: isPrint };
   return (
-    <section
+    <div
       ref={sceneRef}
       data-siap={isReady || undefined}
+      data-muat={isLoading || undefined}
+      aria-hidden={isPrint || undefined}
       className="bioskop relative isolate flex flex-col overflow-clip"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <div className="bioskop-gelap" />
-      </div>
       {isLoading && (
         <div aria-hidden="true" className="pointer-events-none">
           <FilmRibbon
@@ -68,23 +74,20 @@ export function CinemaScene({ photos, children, date }: Props) {
             wave={0.3}
             cycles={0.7}
             speed={-0.3}
-            startMs={2900}
-            enterMs={1300}
+            {...film}
           />
-          <Blossoms
-            startMs={3100}
-            className="bioskop-bunga -top-3 -left-4 w-36 md:-top-5 md:-left-6 md:w-72"
-          />
+          <Blossoms className="bioskop-bunga -top-3 -left-4 w-36 md:-top-5 md:-left-6 md:w-72" />
         </div>
       )}
-      <div className="bioskop-teks">{children}</div>
+      <div className={`bioskop-teks ${isPrint ? "invisible" : ""}`}>
+        {children}
+      </div>
       <div className="bioskop-film-foto">
         {isLoading && (
           <FilmRibbon
             className="absolute inset-0 size-full"
             photos={photos}
-            startMs={2700}
-            enterMs={1700}
+            {...film}
           />
         )}
       </div>
@@ -96,25 +99,30 @@ export function CinemaScene({ photos, children, date }: Props) {
               wave={0.3}
               cycles={0.7}
               speed={0.3}
-              startMs={3000}
-              enterMs={1300}
+              {...film}
             />
-            <div className="bioskop-sorot" />
+            {!isPrint && <div className="bioskop-sorot" />}
             <div className="bioskop-proyektor">
               <Machine art="proyektor" className="relative h-full" />
             </div>
-            <div className="bioskop-debu">
-              <Dust count={10} />
-            </div>
-            <Blossoms
-              startMs={3300}
-              className="bioskop-bunga -right-4 bottom-6 z-2 w-36 -scale-100 md:-right-6 md:-bottom-4 md:w-72"
-            />
+            {!isPrint && (
+              <div className="bioskop-debu">
+                <Dust count={10} />
+              </div>
+            )}
+            <Blossoms className="bioskop-bunga -right-4 bottom-6 z-2 w-36 -scale-100 md:-right-6 md:-bottom-4 md:w-72" />
           </div>
         )}
-        <div className="bioskop-tanggal">{date}</div>
+        <div className={`bioskop-tanggal ${isPrint ? "invisible" : ""}`}>
+          {date}
+        </div>
       </div>
-      <ScrollArrow startMs={5300} />
-    </section>
+      {!isPrint && (
+        <>
+          <OldFilm />
+          <ScrollArrow startMs={4400} />
+        </>
+      )}
+    </div>
   );
 }

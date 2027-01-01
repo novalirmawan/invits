@@ -21,7 +21,7 @@
     --bar-tunda: 6000ms;
   }
   .demo:has([data-tema="the-golden-reel"]) {
-    --bar-tunda: 6000ms;
+    --bar-tunda: 5200ms;
   }
 
   @keyframes bar-keluar {

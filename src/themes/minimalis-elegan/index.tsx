@@ -157,7 +157,7 @@ export function MinimalisElegan({
                 className="sampul-masuk mt-[min(2rem,2.5svh)]"
                 style={delay(500)}
               >
-                <p className="text-sm">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                <p className="text-sm">Kepada Yth.</p>
                 <p className="mt-1 font-minimalis-serif text-2xl leading-snug wrap-anywhere">
                   <GuestName guestName={guestName} />
                 </p>

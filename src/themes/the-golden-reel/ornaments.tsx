@@ -112,6 +112,26 @@ export function Dust({ count = 12 }: { count?: number }) {
   ));
 }
 
+/** Cacat khas pemutaran film lama: goresan, kotoran, kedipan, dan butiran. */
+export function OldFilm() {
+  return (
+    <div aria-hidden="true" className="film-tua">
+      <div className="film-butir" />
+      <i className="film-goresan" />
+      <i className="film-goresan" />
+      <i className="film-goresan" />
+      <svg viewBox="0 0 40 40" className="film-kotoran">
+        <path d="M6 9Q9 5 12 8T10 13Q6 14 6 9M29 24L31 23L32 26L30 27ZM20 33Q27 27 33 35" />
+      </svg>
+      <svg viewBox="0 0 40 40" className="film-kotoran">
+        <path d="M8 30Q5 20 14 22T22 12M30 7L33 8L31 11ZM34 31A1.4 1.4 0 1 1 34 30.9" />
+      </svg>
+      <div className="film-tanda" />
+      <div className="film-kedip" />
+    </div>
+  );
+}
+
 /** Garis hias bergaya judul film lama. */
 export function Flourish({ className = "" }: { className?: string }) {
   const half = (

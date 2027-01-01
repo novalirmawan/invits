@@ -116,7 +116,7 @@ export function TheBurgundyHeirloom({
               className="sampul-masuk mt-[2cqh] text-romansa-gading"
               style={delay(600)}
             >
-              <p className="text-xs">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+              <p className="text-xs">Kepada Yth.</p>
               <p className="mx-auto mt-0.5 max-w-60 text-base leading-snug font-bold wrap-anywhere">
                 <GuestName guestName={guestName} />
               </p>

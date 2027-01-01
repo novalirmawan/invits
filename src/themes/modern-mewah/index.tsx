@@ -151,7 +151,7 @@ export function ModernMewah({
                 <CoupleNames invitation={invitation} fontSize={fontSize} />
               </h1>
               <div className="sampul-menyusul text-center" style={delay(750)}>
-                <p className="text-sm">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                <p className="text-sm">Kepada Yth.</p>
                 <p className="mt-1 font-mewah-serif text-2xl leading-snug text-mewah-emas wrap-anywhere">
                   <GuestName guestName={guestName} />
                 </p>

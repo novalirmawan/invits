@@ -6,10 +6,10 @@ type Props = {
   className: string;
   /** Alamat foto di dalam bingkai. Kosong berarti film polos. */
   photos?: string[];
-  /** Jeda sebelum pita meluncur masuk, dihitung sejak undangan dibuka */
+  /** Jeda sebelum pita berjalan, dihitung sejak undangan dibuka */
   startMs?: number;
-  /** Lama meluncur masuk. Nol berarti sudah ada sejak awal. */
-  enterMs?: number;
+  /** Hanya gambar diam, seperti keadaan sebelum pita berjalan */
+  isStill?: boolean;
   /** Tinggi gelombang, sebagai bagian dari tinggi kotak */
   wave?: number;
   /** Banyaknya gelombang di lebar layar HP */
@@ -99,7 +99,7 @@ export function FilmRibbon({
   className,
   photos,
   startMs = 0,
-  enterMs = 0,
+  isStill = false,
   wave = 0.14,
   cycles = 0.9,
   speed = 0.12,
@@ -111,7 +111,8 @@ export function FilmRibbon({
     const canvas = canvasRef.current;
     const pen = canvas?.getContext("2d");
     if (!canvas || !pen) return;
-    const isReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isFixed =
+      isStill || matchMedia("(prefers-reduced-motion: reduce)").matches;
     const main = canvas.closest("main");
     const scene = canvas.closest<HTMLElement>(".bioskop");
     const isOpened = () =>
@@ -133,10 +134,10 @@ export function FilmRibbon({
       canvas.width = Math.round(canvas.clientWidth * ratio);
       canvas.height = Math.round(canvas.clientHeight * ratio);
       film = undefined;
-      if (isReduced) draw(0, 1);
+      if (isFixed) draw(0);
     }
 
-    function draw(seconds: number, entered: number) {
+    function draw(seconds: number) {
       if (!canvas || !pen || isLoading) return;
       const { width, height } = canvas;
       if (width === 0 || height === 0) return;
@@ -144,13 +145,12 @@ export function FilmRibbon({
       const filmHeight = Math.round(height - 2 * swing);
       film ??= drawFilm(filmHeight, loaded);
       pen.clearRect(0, 0, width, height);
-      const lead = Math.round(width * (1 - entered));
       const travel = seconds * speed * filmHeight;
       const turn = (Math.PI * 2 * cycles) / (390 * ratio);
       const phase = seconds * 0.35;
       const column = 2;
-      for (let x = lead; x < width; x += column) {
-        const source = x - lead + travel;
+      for (let x = 0; x < width; x += column) {
+        const source = x + travel;
         const from = ((source % film.width) + film.width) % film.width;
         // Di sambungan, kolomnya digeser sedikit supaya tidak bolong.
         const left = Math.min(from, film.width - column);
@@ -180,26 +180,25 @@ export function FilmRibbon({
       }
       pen.globalCompositeOperation = "source-atop";
       pen.fillStyle = shade;
-      pen.fillRect(lead, 0, width, height);
+      pen.fillRect(0, 0, width, height);
       pen.globalCompositeOperation = "source-over";
     }
 
     function frame(now: number) {
       request = isVisible ? requestAnimationFrame(frame) : 0;
       if (openedAt === undefined) {
-        if (!isOpened() || isLoading) return;
+        if (isLoading) return;
+        if (!film) draw(0);
+        if (!isOpened()) return;
         openedAt = now;
       }
-      const passed = now - openedAt - startMs;
-      if (passed < 0) return;
-      const progress = enterMs > 0 ? Math.min(1, passed / enterMs) : 1;
-      draw(passed / 1000, 1 - (1 - progress) ** 3);
+      draw(Math.max(0, now - openedAt - startMs) / 1000);
     }
 
     const sizes = new ResizeObserver(resize);
     sizes.observe(canvas);
     const visibility = new IntersectionObserver(([entry]) => {
-      isVisible = entry.isIntersecting && !isReduced;
+      isVisible = entry.isIntersecting && !isFixed;
       if (isVisible && !request) request = requestAnimationFrame(frame);
     });
     visibility.observe(canvas);
@@ -213,7 +212,7 @@ export function FilmRibbon({
         );
         isLoading = false;
         film = undefined;
-        if (isReduced) draw(0, 1);
+        if (isFixed) draw(0);
       });
     }
     return () => {
@@ -222,7 +221,7 @@ export function FilmRibbon({
       sizes.disconnect();
       visibility.disconnect();
     };
-  }, [key, startMs, enterMs, wave, cycles, speed]);
+  }, [key, startMs, isStill, wave, cycles, speed]);
 
   return <canvas ref={canvasRef} aria-hidden="true" className={className} />;
 }

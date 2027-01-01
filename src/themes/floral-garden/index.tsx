@@ -149,7 +149,7 @@ export function FloralGarden({
                 {bride.nickname} &amp; {groom.nickname}
               </h1>
               <div className="sampul-masuk mt-4" style={delay(600)}>
-                <p className="text-sm">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                <p className="text-sm">Kepada Yth.</p>
                 <p className="mt-1 text-xl leading-snug font-semibold wrap-anywhere">
                   <GuestName guestName={guestName} />
                 </p>

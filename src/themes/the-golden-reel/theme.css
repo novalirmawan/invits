@@ -177,11 +177,48 @@
   rotate: -9deg;
 }
 
-.cetak-bawah {
-  top: 31cqh;
-  right: max(-11vw, -8.5cqh);
-  width: min(29vw, 22cqh);
-  rotate: -11deg;
+/* Bagian pembuka seukuran layar, diperkecil menjadi foto di sisi kanan. */
+.adegan-cetak {
+  --kecil: 0.235;
+  --x: 80vw;
+  --y: 33cqh;
+  position: absolute;
+  top: calc(-1 * var(--bar-demo, 0px));
+  left: 0;
+  z-index: 5;
+  width: 100cqw;
+  height: 100svh;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform: translate(var(--x), var(--y)) rotate(-8deg) scale(var(--kecil));
+}
+
+.adegan-cetak::before {
+  content: "";
+  position: absolute;
+  inset: -1.1rem -1.1rem -1.6rem;
+  background: #dcc2a4;
+  box-shadow: 0 1.2rem 3rem rgb(18 7 1 / 0.7);
+}
+
+.adegan-cetak > div {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* Selotip yang menahan foto itu. */
+.adegan-selotip {
+  position: absolute;
+  top: calc(33cqh - var(--bar-demo, 0px) - 1.1rem);
+  left: 86vw;
+  z-index: 6;
+  width: 2.2rem;
+  height: 0.85rem;
+  rotate: -14deg;
+  background: linear-gradient(90deg, #ead2ad, #dcbd92 50%, #e8cda6);
+  opacity: 0.88;
+  box-shadow: 0 1px 3px rgb(30 12 2 / 0.4);
 }
 
 .sampul-bunga {
@@ -201,7 +238,7 @@
 .sampul-sambutan {
   position: relative;
   width: fit-content;
-  margin: 0 auto 2.1rem;
+  margin: 0 auto 1.35rem;
 }
 
 .sampul-sambutan::before {
@@ -230,7 +267,7 @@
 
 .sampul-kertas {
   position: absolute;
-  top: calc(100% - 8.5rem);
+  top: calc(100% - 5.1rem);
   left: 50%;
   width: max(150%, 54rem);
   max-width: none;
@@ -239,14 +276,14 @@
 }
 
 .sampul-kertas-belakang {
-  top: calc(100% - 9.25rem);
+  top: calc(100% - 5.9rem);
   translate: -56% 0;
   scale: -1 1;
 }
 
 .sampul-film {
   position: absolute;
-  bottom: 5.9rem;
+  bottom: 2.6rem;
   left: -2%;
   width: 104%;
   height: 2.9rem;
@@ -256,7 +293,7 @@
 .sampul-rol {
   --rol: min(28vw, 8rem);
   position: absolute;
-  bottom: 6rem;
+  bottom: 2.4rem;
   right: max(-11vw, -2.75rem);
   width: var(--rol);
   height: var(--rol);
@@ -267,7 +304,7 @@
 .sampul-teduh {
   position: absolute;
   inset: auto 0 0;
-  height: 7.5rem;
+  height: 4.25rem;
   background: radial-gradient(
     75% 95% at 50% 40%,
     transparent 45%,
@@ -333,10 +370,15 @@
     width: 27cqh;
   }
 
-  .cetak-bawah {
-    top: 38cqh;
-    right: 2vw;
-    width: 29cqh;
+  .adegan-cetak {
+    --kecil: 0.19;
+    --x: 78vw;
+    --y: 42cqh;
+  }
+
+  .adegan-selotip {
+    top: calc(42cqh - var(--bar-demo, 0px) - 1.5rem);
+    left: 86vw;
   }
 
   .sampul-kamera {
@@ -472,20 +514,17 @@
 /* ---- Bioskop ---- */
 .bioskop {
   min-height: max(100svh, 38rem);
+  background: #c48f5f;
+}
+
+.bioskop[data-muat] {
   background:
-    url("/tema/the-golden-reel/butir.webp") 0 0 / 64px,
-    radial-gradient(64% 52% at 52% 42%, rgb(255 216 168 / 0.85), transparent),
-    radial-gradient(
-      88% 74% at 52% 46%,
-      rgb(226 150 88 / 0.3) 30%,
-      rgb(132 76 38 / 0.62) 76%,
-      rgb(56 28 12 / 0.9)
-    ),
-    url("/tema/the-golden-reel/kertas.webp") 0 0 / 28rem auto;
+    radial-gradient(60% 42% at 54% 38%, rgb(255 222 176 / 0.34), transparent),
+    url("/tema/the-golden-reel/kertas-tua.webp") 50% 50% / cover;
 }
 
 /* Selama sampul menutup, isinya tidak digambar supaya sampul cepat tampil. */
-main:not([data-dibuka]) .bioskop {
+main:not([data-dibuka]) > .bioskop {
   opacity: 0;
 }
 
@@ -493,39 +532,12 @@ main:not([data-dibuka]) .bioskop {
   content-visibility: hidden;
 }
 
-.bioskop-gelap {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    80% 60% at 50% 50%,
-    #2c190d,
-    var(--color-rol-malam)
-  );
-  opacity: 0;
-}
-
-/* Pinggir layarnya lebih gelap, seperti kertas tua. */
-.bioskop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -5;
-  background: linear-gradient(
-    90deg,
-    rgb(92 48 20 / 0.5),
-    transparent 16% 84%,
-    rgb(92 48 20 / 0.5)
-  );
-  pointer-events: none;
-}
-
 .bioskop-film-atas {
   position: absolute;
-  top: -0.9rem;
-  right: -6%;
-  width: 74%;
-  height: 4.75rem;
-  rotate: 9deg;
+  top: -1.5rem;
+  left: -2%;
+  width: 104%;
+  height: 4rem;
 }
 
 .bioskop-teks {
@@ -625,6 +637,69 @@ main:not([data-dibuka]) .bioskop {
   inset: -60% 0 30% 25%;
 }
 
+/* Lapisan cacat film lama. Hanya tampil kalau animasi diizinkan. */
+.film-tua {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.film-tua > * {
+  position: absolute;
+}
+
+.film-butir {
+  inset: -3rem;
+  background: url("/tema/the-golden-reel/butir.webp") 0 0 / 80px;
+}
+
+.film-goresan {
+  top: 0;
+  bottom: 0;
+  left: 24%;
+  width: 1px;
+  background: linear-gradient(#3a1c0a, #3a1c0a 55%, #3a1c0a66 80%, #3a1c0a);
+  opacity: 0;
+}
+
+.film-goresan:nth-of-type(2) {
+  left: 62%;
+  width: 1.5px;
+  background: linear-gradient(#fff0d8aa, #fff0d8 40%, #fff0d877);
+}
+
+.film-goresan:nth-of-type(3) {
+  left: 47%;
+}
+
+.film-kotoran {
+  top: 0;
+  left: 0;
+  width: 4rem;
+  fill: #2c1407;
+  stroke: #2c1407;
+  stroke-width: 0.5;
+  opacity: 0;
+}
+
+.film-tanda {
+  top: 4.5rem;
+  right: 1.25rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: #2c1407;
+  opacity: 0;
+}
+
+.film-kedip {
+  inset: 0;
+  background: rgb(38 16 4 / 0.13);
+}
+
 .bioskop-panah {
   position: absolute;
   top: calc(100svh - 5.25rem);
@@ -643,9 +718,8 @@ main:not([data-dibuka]) .bioskop {
   }
 
   .bioskop-film-atas {
-    top: -1.5rem;
-    width: 46%;
-    height: 7rem;
+    top: -1rem;
+    height: 5rem;
   }
 
   .bioskop-film-bawah {
@@ -767,10 +841,6 @@ main:not([data-dibuka]) .bioskop {
     animation-direction: alternate-reverse;
   }
 
-  .cetak-bawah > div {
-    animation-duration: 4.8s;
-  }
-
   @keyframes sampul-ayun {
     from {
       transform: rotate(-2.2deg);
@@ -796,74 +866,66 @@ main:not([data-dibuka]) .bioskop {
       animation: rol-pudar 250ms both;
     }
 
-    & .sampul-teks {
-      animation: rol-pudar 600ms 100ms both;
-    }
-
-    & .sampul-foto {
-      animation: sampul-masuk-foto 1900ms cubic-bezier(0.5, 0, 0.7, 0.6) both;
-    }
-
-    & :is(.sampul-lembar, .sampul-bunga) {
-      animation: sampul-ke-atas 1300ms cubic-bezier(0.6, 0, 0.5, 1) 100ms both;
-    }
-
-    & .sampul-bawah {
-      animation: sampul-ke-bawah 1300ms cubic-bezier(0.6, 0, 0.5, 1) 100ms both;
-    }
-
-    & :is(.cetak-kiri, .sampul-pita-kiri, .sampul-kamera) {
-      animation: sampul-ke-kiri 1200ms cubic-bezier(0.6, 0, 0.6, 1) 150ms both;
-    }
-
-    & :is(.cetak-kanan, .cetak-bawah, .sampul-pita-kanan) {
-      animation: sampul-ke-kanan 1200ms cubic-bezier(0.6, 0, 0.6, 1) 150ms both;
+    & :is(.sampul-teks, .sampul-sambutan) {
+      animation: rol-pudar 700ms 250ms both;
     }
 
     & .sampul-gelap {
-      animation: sampul-padam 850ms ease-in 900ms both;
+      animation: sampul-redup 1100ms ease-in 250ms both;
+    }
+
+    /* Foto dicopot, mendekat ke kamera, lalu memenuhi layar. */
+    & .adegan-cetak {
+      z-index: 30;
+      will-change: transform;
+      animation: adegan-mendekat 1750ms 100ms both;
+    }
+
+    & .adegan-selotip {
+      z-index: 31;
+      animation: adegan-lepas 450ms ease-in 100ms both;
+    }
+  }
+
+  @keyframes adegan-mendekat {
+    0% {
+      animation-timing-function: ease-in-out;
+    }
+    14% {
+      transform: translate(var(--x), calc(var(--y) + 0.5rem)) rotate(-13deg)
+        scale(var(--kecil));
+      animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1);
+    }
+    42% {
+      transform: translate(calc(var(--x) - 22vw), calc(var(--y) - 4cqh))
+        rotate(4deg) scale(calc(var(--kecil) * 1.45));
+      animation-timing-function: cubic-bezier(0.55, 0, 0.2, 1);
+    }
+    to {
+      transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes adegan-lepas {
+    40% {
+      opacity: 0.88;
+      transform: rotate(18deg) translateY(-0.2rem);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(1.5rem) rotate(70deg);
+    }
+  }
+
+  @keyframes sampul-redup {
+    to {
+      opacity: 0.72;
     }
   }
 
   @keyframes rol-pudar {
     to {
       opacity: 0;
-    }
-  }
-
-  @keyframes sampul-masuk-foto {
-    to {
-      transform: scale(1.35);
-    }
-  }
-
-  @keyframes sampul-ke-atas {
-    to {
-      transform: translateY(-45cqh) rotate(-3deg);
-    }
-  }
-
-  @keyframes sampul-ke-bawah {
-    to {
-      transform: translateY(75cqh) rotate(2deg);
-    }
-  }
-
-  @keyframes sampul-ke-kiri {
-    to {
-      transform: translateX(-70cqw) rotate(-14deg);
-    }
-  }
-
-  @keyframes sampul-ke-kanan {
-    to {
-      transform: translateX(70cqw) rotate(14deg);
-    }
-  }
-
-  @keyframes sampul-padam {
-    to {
-      opacity: 1;
     }
   }
 
@@ -877,36 +939,10 @@ main:not([data-dibuka]) .bioskop {
   }
 
   /* Lampu proyektor berkedip dua kali sebelum menyala. */
-  .bioskop-gelap {
-    animation: bioskop-terang 1500ms linear 1950ms var(--jalan) backwards;
-  }
-
-  @keyframes bioskop-terang {
-    0%,
-    8% {
-      opacity: 1;
-    }
-    11% {
-      opacity: 0.62;
-    }
-    17% {
-      opacity: 1;
-    }
-    24% {
-      opacity: 0.5;
-    }
-    31% {
-      opacity: 0.94;
-    }
-    to {
-      opacity: 0;
-    }
-  }
-
   .bioskop-sorot {
     animation:
-      bioskop-menyala 1500ms linear 1950ms var(--jalan) backwards,
-      bioskop-kedip 2.6s linear 3450ms infinite var(--jalan);
+      bioskop-menyala 1500ms linear 1900ms var(--jalan) backwards,
+      bioskop-kedip 2.6s linear 3400ms infinite var(--jalan);
   }
 
   @keyframes bioskop-menyala {
@@ -954,20 +990,14 @@ main:not([data-dibuka]) .bioskop {
     }
   }
 
-  .bioskop-proyektor {
-    animation: bioskop-mesin 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 1750ms
-      var(--jalan) backwards;
-  }
-
-  @keyframes bioskop-mesin {
-    from {
-      opacity: 0;
-      transform: translateX(-60%);
-    }
+  /* Bunganya sudah ada di foto, jadi tinggal mulai bergoyang. */
+  .bioskop-bunga .rol-mekar {
+    animation: rol-goyang var(--goyang, 4s) ease-in-out 1900ms infinite
+      alternate var(--jalan) backwards;
   }
 
   .bioskop-proyektor .rol-pantulan {
-    animation: rol-putar 4s linear 1950ms infinite var(--jalan);
+    animation: rol-putar 4s linear 1900ms infinite var(--jalan);
   }
 
   .bioskop-masuk {
@@ -994,9 +1024,213 @@ main:not([data-dibuka]) .bioskop {
     }
   }
 
+  /* Foto di sampul: semuanya diam, dalam pose awal bagian pembuka. */
+  .adegan-cetak :is(.rol-mekar, .rol-pantulan, .bioskop) {
+    animation: none;
+  }
+
+  .adegan-cetak .rol-mekar {
+    transform: perspective(30rem) rotate(-3deg) rotateX(-9deg) rotateY(-11deg);
+  }
+
+  /* ---- Pemutaran film lama ---- */
+  .film-tua {
+    display: block;
+    animation: film-nyala 500ms linear 1900ms var(--jalan) backwards;
+  }
+
+  @keyframes film-nyala {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Tulisan dan pitanya bergetar sangat halus, seperti film di dalam proyektor. */
+  [data-dibuka] .bioskop[data-siap] > :is(.bioskop-teks, .bioskop-film-foto) {
+    animation: film-getar 0.9s steps(1) 2000ms infinite;
+  }
+
+  @keyframes film-getar {
+    0%,
+    to {
+      transform: none;
+    }
+    15% {
+      transform: translate(0.4px, -0.8px);
+    }
+    35% {
+      transform: translate(-0.5px, 0.4px);
+    }
+    55% {
+      transform: translate(0.2px, 0.9px);
+    }
+    75% {
+      transform: translate(-0.3px, -0.5px);
+    }
+  }
+
+  .film-butir {
+    animation: film-butir 0.8s steps(1) infinite;
+  }
+
+  @keyframes film-butir {
+    0% {
+      transform: none;
+    }
+    17% {
+      transform: translate(-2.3rem, 1.1rem);
+    }
+    34% {
+      transform: translate(1.4rem, -2.6rem);
+    }
+    50% {
+      transform: translate(-1rem, -1.7rem);
+    }
+    67% {
+      transform: translate(2.5rem, 2.1rem);
+    }
+    84% {
+      transform: translate(-2.8rem, -0.6rem);
+    }
+  }
+
+  .film-goresan {
+    animation: film-goresan 5.3s steps(1) infinite;
+  }
+
+  .film-goresan:nth-of-type(2) {
+    animation-duration: 7.9s;
+    animation-delay: -3s;
+  }
+
+  .film-goresan:nth-of-type(3) {
+    animation-duration: 3.7s;
+    animation-delay: -1.2s;
+  }
+
+  @keyframes film-goresan {
+    0%,
+    34%,
+    58%,
+    to {
+      opacity: 0;
+    }
+    4% {
+      opacity: 0.55;
+      transform: translateX(0);
+    }
+    8% {
+      opacity: 0.3;
+      transform: translateX(3px);
+    }
+    13% {
+      opacity: 0.6;
+      transform: translateX(1px);
+    }
+    22% {
+      opacity: 0.35;
+      transform: translateX(-4px);
+    }
+    46% {
+      opacity: 0.5;
+      transform: translateX(22vw);
+    }
+    52% {
+      opacity: 0.25;
+      transform: translateX(calc(22vw + 3px));
+    }
+  }
+
+  .film-kotoran {
+    animation: film-kotoran 2.9s steps(1) infinite;
+  }
+
+  .film-kotoran:nth-of-type(2) {
+    animation-duration: 4.3s;
+    animation-delay: -1.7s;
+  }
+
+  @keyframes film-kotoran {
+    0%,
+    9%,
+    24%,
+    47%,
+    66%,
+    to {
+      opacity: 0;
+    }
+    5% {
+      opacity: 0.6;
+      transform: translate(10vw, 12svh);
+    }
+    20% {
+      opacity: 0.5;
+      transform: translate(58vw, 55svh) rotate(120deg);
+    }
+    43% {
+      opacity: 0.6;
+      transform: translate(30vw, 74svh) rotate(210deg);
+    }
+    62% {
+      opacity: 0.45;
+      transform: translate(70vw, 20svh) rotate(300deg);
+    }
+  }
+
+  /* Tanda pergantian rol di sudut kanan atas. */
+  .film-tanda {
+    animation: film-tanda 9s steps(1) 4s infinite backwards;
+  }
+
+  @keyframes film-tanda {
+    0%,
+    6%,
+    to {
+      opacity: 0;
+    }
+    2%,
+    8% {
+      opacity: 0.75;
+    }
+    4%,
+    10% {
+      opacity: 0;
+    }
+  }
+
+  /* Terangnya naik turun tipis, tidak sampai menyilaukan. */
+  .film-kedip {
+    animation: film-kedip 1.7s linear infinite;
+  }
+
+  @keyframes film-kedip {
+    0%,
+    to {
+      opacity: 0.1;
+    }
+    12% {
+      opacity: 0.55;
+    }
+    20% {
+      opacity: 0.2;
+    }
+    38% {
+      opacity: 0.75;
+    }
+    47% {
+      opacity: 0.15;
+    }
+    63% {
+      opacity: 0.5;
+    }
+    80% {
+      opacity: 0;
+    }
+  }
+
   /* Menu dan tombol musik menunggu pembuka hampir selesai. */
   [data-tema="the-golden-reel"]
     :is(.animasi-menu, [data-dibuka] .menu-undangan) {
-    animation-delay: 5500ms;
+    animation-delay: 4600ms;
   }
 }

@@ -161,7 +161,7 @@ export function TradisionalSunda({
                   className="sampul-masuk mt-[min(0.75rem,1.4svh)] lg:mt-8"
                   style={delay(600)}
                 >
-                  <p className="text-sm">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                  <p className="text-sm">Kepada Yth.</p>
                   <p className="text-lg leading-snug font-semibold wrap-anywhere lg:text-xl">
                     <GuestName guestName={guestName} />
                   </p>

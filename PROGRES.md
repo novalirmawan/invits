@@ -245,11 +245,12 @@ Gambar dasarnya (amplop, tutup, rumah, pilar, tirai, hiasan) dari pemilik proyek
 Gambar dasarnya (pasangan di padang, proyektor, kamera, bunga, rol film, kertas sobek) dari pemilik proyek. Potongannya ada di `public/tema/the-golden-reel/`.
 
 - [x] **C1: Sampul dan animasi pembuka.** Demo di `/demo/the-golden-reel`.
-  - Sampul (`cover.tsx`): foto sampul di balik kertas sobek dan tiga foto kecil dari galeri. Saat dibuka, kertasnya terbelah lalu lampunya padam.
+  - Sampul (`cover.tsx`): foto sampul di balik kertas sobek, dua foto kecil dari galeri, dan satu foto berisi bagian pembuka.
+  - Saat dibuka, foto berisi bagian pembuka dicopot dari selotipnya lalu membesar sampai memenuhi layar. Foto itu adalah `CinemaScene` yang sama dengan `isPrint`, jadi sambungannya mulus.
   - Susunan dan warnanya mengikuti gambar contoh: meja gelap di atas, kertas terang yang sobek, kamera gelap di kiri, pasangan di padang, dan rol film di kanan bawah.
   - Nama tamu ada di bagian bawah foto, di dalam cahaya lembut. Nama yang panjang otomatis mengecil (`longClassName` di `GuestName`).
   - Foto sampul pelanggan mulai di bawah tulisan dan diberi warna cokelat lama. Warna gambar bawaan sudah dicokelatkan langsung di berkasnya.
-  - Pembuka (`cinema-scene.tsx`): proyektor berkedip lalu menyala, pita film berisi foto galeri meluncur masuk, kemudian tulisannya muncul. Selesai sekitar 6 detik, urutan waktunya di `theme.css`.
+  - Pembuka (`cinema-scene.tsx`): kertas tua dengan proyektor dan pita film berisi foto galeri. Setelah fotonya membesar, film diputar dan tulisannya muncul. Selesai sekitar 5 detik. Selama di bagian ini ada goresan, kotoran, butiran, dan kedipan halus seperti film lama (`OldFilm`).
   - Pita film bergelombang digambar di kanvas (`film-ribbon.tsx`) dan berhenti bekerja saat tidak terlihat.
   - Kalau galeri kurang dari tiga foto, sisanya diisi adegan bawaan tema (`photos.ts`). Foto contoh per tema ada di `themeSamples`.
 - [ ] **C2: Bagian setelah pembuka**, dari mempelai sampai penutup. Sekarang masih sederhana, tetapi fungsinya lengkap.

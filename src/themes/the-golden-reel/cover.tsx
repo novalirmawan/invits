@@ -3,27 +3,36 @@ import { preload } from "react-dom";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { FilmRibbon } from "./film-ribbon";
-import { ART, Blossoms, Dust, Flourish, Machine, Reel } from "./ornaments";
+import { ART, Blossoms, Dust, Machine, Reel } from "./ornaments";
 
 type Props = {
   /** Kosong berarti pasangan di padang bawaan tema */
   photoUrl?: string;
   photoAlt: string;
-  /** Tiga foto kecil di pinggir */
+  /** Dua foto kecil di pinggir */
   prints: string[];
+  /** Bagian pembuka sebagai foto kecil ketiga, yang membesar saat dibuka */
+  scene: ReactNode;
   /** Nama dan tanggal di langit */
   children: ReactNode;
   /** Nama tamu di bagian bawah foto */
   guest: ReactNode;
 };
 
-const PRINTS = ["cetak-kiri", "cetak-kanan", "cetak-bawah"];
+const PRINTS = ["cetak-kiri", "cetak-kanan"];
 
 /**
- * Sampul kertas sobek dengan foto di baliknya. Saat dibuka, kertasnya terbelah
- * ke atas dan ke bawah, lalu lampunya padam. Lanjutannya di CinemaScene.
+ * Sampul kertas sobek dengan foto di baliknya. Saat dibuka, foto
+ * di kanan dicopot dari selotipnya lalu membesar menjadi bagian pembuka.
  */
-export function Cover({ photoUrl, photoAlt, prints, children, guest }: Props) {
+export function Cover({
+  photoUrl,
+  photoAlt,
+  prints,
+  scene,
+  children,
+  guest,
+}: Props) {
   // Latar terbesar di layar, jadi diunduh sejak awal.
   preload(`${ART}/kertas.webp`, { as: "image" });
   // Di gambar bawaan langitnya luas, jadi bisa memenuhi sampul. Foto
@@ -94,7 +103,7 @@ export function Cover({ photoUrl, photoAlt, prints, children, guest }: Props) {
       <div className="sampul-bawah relative z-10 mt-auto w-full px-6 text-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -bottom-19 h-[24rem] overflow-clip"
+          className="pointer-events-none absolute inset-x-0 -bottom-16 h-[24rem] overflow-clip"
         >
           <img
             src={`${ART}/sobek-bawah.webp`}
@@ -119,8 +128,11 @@ export function Cover({ photoUrl, photoAlt, prints, children, guest }: Props) {
           <div className="sampul-teduh" />
         </div>
         <div className="sampul-sambutan">{guest}</div>
-        <Flourish className="sampul-masuk relative mx-auto w-24 text-rol-cokelat" />
       </div>
+      <div aria-hidden="true" className="adegan-cetak">
+        <div>{scene}</div>
+      </div>
+      <div aria-hidden="true" className="adegan-selotip" />
       <div aria-hidden="true" className="sampul-butir" />
       <div aria-hidden="true" className="sampul-gelap" />
     </>

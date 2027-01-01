@@ -69,11 +69,54 @@ export function TheGoldenReel({
   // Nama mengecil bila ada kata panjang atau layarnya pendek.
   const longestWord = longestWordLength(names);
   const nameWidth = `${Math.max(8.5, Math.min(14, 184 / (names.length + 2))).toFixed(1)}vw, ${(125 / longestWord).toFixed(1)}vw`;
-  const coverSize = `min(calc(min(${nameWidth}) * 0.92), 8cqh, 5rem)`;
-  const nameSize = `min(${nameWidth}, 9svh, 5rem)`;
+  const coverSize = `min(calc(min(${nameWidth}) * 0.76), 7cqh, 4.25rem)`;
+  const nameSize = `min(calc(min(${nameWidth}) * 0.88), 8svh, 4.5rem)`;
   const photos = getFilmPhotos(invitation);
   const date =
     mainEvent && formatDateParts(mainEvent.startsAt, mainEvent.timeZone);
+
+  const scene = {
+    photos,
+    date: date && (
+      <div className="bioskop-masuk" style={delay(3500)}>
+        <p className="text-[min(1.25rem,5.2vw)] leading-tight font-semibold md:text-3xl">
+          {date.weekday},
+          <br />
+          {date.day} {date.monthYear}
+        </p>
+        <Flourish className="mx-auto mt-3 w-32 md:w-44" />
+      </div>
+    ),
+    children: (
+      <>
+        {invitation.openingText && (
+          <>
+            <div className="bioskop-masuk" style={delay(2700)}>
+              <Flourish className="mx-auto w-32 md:w-44" />
+            </div>
+            <p
+              className="bioskop-masuk mt-2 max-w-lg text-lg leading-snug text-balance whitespace-pre-line wrap-anywhere md:text-xl"
+              style={delay(2850)}
+            >
+              {invitation.openingText}
+            </p>
+          </>
+        )}
+        <h1
+          style={{ fontSize: nameSize, ...delay(3050) }}
+          className="bioskop-masuk mt-3 max-w-full font-rol-tangan leading-[1.1] text-balance text-rol-cokelat wrap-anywhere"
+        >
+          {bride.nickname} &amp; {groom.nickname}
+        </h1>
+        <div
+          className="bioskop-masuk mt-1 text-rol-cokelat"
+          style={delay(3250)}
+        >
+          <Clapper />
+        </div>
+      </>
+    ),
+  };
 
   return (
     <div
@@ -82,16 +125,17 @@ export function TheGoldenReel({
     >
       <OpeningGate
         coverClassName="rol-sampul bg-rol-malam"
-        // Sampul memudar setelah kertasnya terbelah dan lampunya padam.
+        // Sampul memudar setelah fotonya memenuhi layar.
         coverOpenClassName="opacity-0 duration-300 delay-1750"
-        buttonClassName="rol-tombol efek-tekan sampul-masuk tombol-buka z-20 mt-2 mb-4 inline-flex min-h-11 shrink-0 items-center justify-center gap-2.5 rounded-lg px-5 text-[0.95rem] font-semibold text-rol-gading transition duration-300 [--tunda:900ms] hover:brightness-125 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rol-cokelat"
+        buttonClassName="rol-tombol efek-tekan sampul-masuk tombol-buka z-20 relative mt-2 mb-5 inline-flex min-h-9 after:absolute after:-inset-1.5 after:content-[''] shrink-0 items-center justify-center gap-2.5 rounded-lg px-5 text-[0.9rem] font-semibold text-rol-gading transition duration-300 [--tunda:900ms] hover:brightness-125 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rol-cokelat"
         music={invitation.music}
         musicButtonClassName="border border-rol-emas bg-rol-malam text-rol-emas-muda focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rol-emas"
         cover={
           <Cover
             photoUrl={invitation.coverPhotoUrl}
             photoAlt={`Foto ${bride.nickname} dan ${groom.nickname}`}
-            prints={photos.slice(0, 3)}
+            prints={photos.slice(0, 2)}
+            scene={<CinemaScene {...scene} isPrint />}
             guest={
               <div className="sampul-masuk" style={delay(700)}>
                 <p className="flex items-center justify-center gap-2.5 before:h-px before:w-12 before:bg-current after:h-px after:w-12 after:bg-current">
@@ -130,47 +174,7 @@ export function TheGoldenReel({
           </Cover>
         }
       >
-        <CinemaScene
-          photos={photos}
-          date={
-            date && (
-              <div className="bioskop-masuk" style={delay(4500)}>
-                <p className="text-[min(1.25rem,5.2vw)] leading-tight font-semibold md:text-3xl">
-                  {date.weekday},
-                  <br />
-                  {date.day} {date.monthYear}
-                </p>
-                <Flourish className="mx-auto mt-3 w-32 md:w-44" />
-              </div>
-            )
-          }
-        >
-          {invitation.openingText && (
-            <>
-              <div className="bioskop-masuk" style={delay(3500)}>
-                <Flourish className="mx-auto w-32 md:w-44" />
-              </div>
-              <p
-                className="bioskop-masuk mt-2 max-w-lg text-lg leading-snug text-balance whitespace-pre-line wrap-anywhere md:text-xl"
-                style={delay(3650)}
-              >
-                {invitation.openingText}
-              </p>
-            </>
-          )}
-          <h1
-            style={{ fontSize: nameSize, ...delay(3900) }}
-            className="bioskop-masuk mt-3 max-w-full font-rol-tangan leading-[1.1] text-balance text-rol-cokelat wrap-anywhere"
-          >
-            {bride.nickname} &amp; {groom.nickname}
-          </h1>
-          <div
-            className="bioskop-masuk mt-1 text-rol-cokelat"
-            style={delay(4150)}
-          >
-            <Clapper />
-          </div>
-        </CinemaScene>
+        <CinemaScene {...scene} />
 
         <section
           id="mempelai"
