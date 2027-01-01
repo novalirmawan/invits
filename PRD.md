@@ -159,6 +159,7 @@ Kedua tema menerima **struktur data yang sama persis** agar pelanggan bisa berga
 | **Floral Garden** (tambahan) | `floral-garden` | Romantis, penuh bunga, pembuka berlapis menembus gerbang taman | Latar krem (`#FBF4EA`), cokelat bata (`#7D412D`), hijau daun (`#5D6B45`), aksen emas (`#C39A56`); nama bertulisan tangan + teks isi serif. |
 | **Tradisional Sunda** (tambahan) | `tradisional-sunda` | Hangat dan meriah, pembuka 3D menyusuri jembatan menuju rumah adat Sunda | Latar krem (`#FEF5E4`), kayu jati (`#6B3312`), emas (`#C07F2C`), hijau daun; nama bertulisan tangan + teks isi serif. |
 | **The Burgundy Heirloom** (tambahan) | `the-burgundy-heirloom` | Mewah dan romantis, sampul berupa amplop beludru yang dibuka menuju aula bertirai dan rumah besar | Gading (`#FDF7EC`), marun (`#5C0C1C`), emas (`#B98634`); nama bertulisan tangan + teks isi serif. |
+| **The Golden Reel** (tambahan) | `the-golden-reel` | Kisah cinta sebagai film lama: sampul kertas sobek yang terbelah, lalu proyektor menyala dan pita film berisi foto pasangan | Kertas sepia (`#E2BE8C`), cokelat tua (`#4A2712`), emas (`#A8722C`); nama bertulisan tangan + teks isi serif. |
 
 ---
 

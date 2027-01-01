@@ -20,6 +20,9 @@
   .demo:has([data-tema="the-burgundy-heirloom"]) {
     --bar-tunda: 6000ms;
   }
+  .demo:has([data-tema="the-golden-reel"]) {
+    --bar-tunda: 6000ms;
+  }
 
   @keyframes bar-keluar {
     to {

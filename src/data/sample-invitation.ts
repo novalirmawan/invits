@@ -1,5 +1,10 @@
 import type { Invitation, Wish } from "@/types/invitation";
 
+/** Foto sampul contoh untuk tema yang punya gambar sendiri. */
+export const sampleCovers: Record<string, string | undefined> = {
+  "the-golden-reel": "/tema/the-golden-reel/padang-lebar.webp",
+};
+
 // Data karangan untuk halaman demo. Bukan data pelanggan atau tamu asli.
 export const sampleInvitation: Invitation = {
   eventType: "wedding",
