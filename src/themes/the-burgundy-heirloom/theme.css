@@ -304,21 +304,23 @@ main:not([data-dibuka]) .aula {
   text-align: center;
 }
 
-/* Dua panah emas di atas menu bawah. */
+/* Panah kecil di atas menu bawah. */
 .aula-panah {
   position: absolute;
   /* Diukur dari tinggi layar, karena aulanya bisa lebih tinggi. */
-  top: calc(100svh - 7.75rem);
-  left: calc(50% - 1.25rem);
-  width: 2.5rem;
+  top: calc(100svh - 5.25rem);
+  left: calc(50% - 0.625rem);
+  width: 1.25rem;
   fill: none;
+  stroke: #6b0f20;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 @media (width >= 48rem) {
   .aula-panah {
-    top: calc(100svh - 9.25rem);
+    top: calc(100svh - 6.4rem);
   }
 }
 
@@ -690,24 +692,13 @@ main:not([data-dibuka]) .aula {
         alternate var(--jalan);
   }
 
-  /* Panahnya menyala bergantian ke bawah. */
-  .aula-panah g {
+  .aula-panah path {
     animation: aula-panah 1.8s ease-in-out infinite;
   }
 
-  .aula-panah g:last-child {
-    animation-delay: 250ms;
-  }
-
   @keyframes aula-panah {
-    from,
-    to {
-      opacity: 0.5;
-      transform: translateY(-2px);
-    }
     50% {
-      opacity: 1;
-      transform: translateY(3px);
+      transform: translateY(2px);
     }
   }
 

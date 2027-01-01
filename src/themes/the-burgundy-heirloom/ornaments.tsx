@@ -124,20 +124,15 @@ export function Flourish({ className = "" }: { className?: string }) {
 }
 
 /** Tanda bahwa halaman bisa digulir, berupa simbol saja. */
-export function ScrollArrows({ startMs }: { startMs: number }) {
+export function ScrollArrow({ startMs }: { startMs: number }) {
   return (
     <svg
-      viewBox="0 0 36 40"
+      viewBox="0 0 24 14"
       aria-hidden="true"
       className="aula-panah aula-masuk pointer-events-none"
       style={delay(startMs)}
     >
-      {["M7 6L18 16L29 6", "M7 21L18 31L29 21"].map((path) => (
-        <g key={path}>
-          <path d={path} stroke="#5c0c1c" strokeWidth="7" />
-          <path d={path} stroke="#f6dc9c" strokeWidth="3" />
-        </g>
-      ))}
+      <path d="M3 3L12 11L21 3" />
     </svg>
   );
 }

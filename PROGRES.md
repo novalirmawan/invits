@@ -231,4 +231,4 @@ Gambar dasarnya (amplop, tutup, rumah, pilar, tirai, hiasan) dari pemilik proyek
   Animasinya berulang saat digulir ke dua arah (`replay-on-scroll.ts`, dipakai bersama Tradisional Sunda).
 - [x] **O3: Dibuka untuk pelanggan:** halaman tamu, pratinjau, pilihan tema, admin, dan kartu halaman depan. Tampil setelah SQL
   `20270103000000_tema_the_burgundy_heirloom.sql` dijalankan dan admin menekan Tampilkan. Kelopak mawar juga berguguran terus sampai akhir halaman.
-  Hiasan di bagian pembuka masuk sekali saja, tidak diulang saat digulir balik, dan ada tanda gulir berupa dua panah emas tanpa tulisan.
+  Hiasan di bagian pembuka masuk sekali saja, tidak diulang saat digulir balik, dan ada tanda gulir berupa satu panah marun kecil tanpa tulisan.
