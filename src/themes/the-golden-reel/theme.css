@@ -982,7 +982,7 @@ main:not([data-dibuka]) > .bioskop {
   .bioskop-sorot {
     animation:
       bioskop-menyala 1500ms linear 1900ms var(--jalan) backwards,
-      bioskop-kedip 2.6s linear 3400ms infinite var(--jalan);
+      bioskop-kedip 2.2s linear 3400ms infinite var(--jalan);
   }
 
   /* Berkasnya menyapu pelan, seperti gambar yang berganti-ganti. */
@@ -1026,25 +1026,41 @@ main:not([data-dibuka]) > .bioskop {
     }
   }
 
+  /* Tidak lebih dari tiga kedipan per detik, supaya aman di mata. */
   @keyframes bioskop-kedip {
     0%,
+    7%,
+    18%,
+    23%,
+    36%,
+    41%,
+    56%,
+    62%,
+    73%,
+    78%,
+    90%,
     to {
       opacity: 1;
     }
-    18% {
-      opacity: 0.84;
+    10%,
+    14% {
+      opacity: 0.3;
     }
-    30% {
-      opacity: 0.96;
+    26%,
+    31% {
+      opacity: 0.5;
     }
-    52% {
-      opacity: 0.8;
+    45%,
+    51% {
+      opacity: 0.2;
     }
-    74% {
-      opacity: 0.94;
+    65%,
+    69% {
+      opacity: 0.45;
     }
-    88% {
-      opacity: 0.86;
+    81%,
+    86% {
+      opacity: 0.3;
     }
   }
 

@@ -50,7 +50,8 @@ export function OpeningGate({
           isOpen ? `invisible ${coverOpenClassName}` : ""
         } ${coverClassName}`}
       >
-        <div className="relative flex min-h-full flex-col items-center justify-center">
+        {/* Hiasan yang keluar dari tepi dipotong, supaya sampul tidak bergeser. */}
+        <div className="relative flex min-h-full w-full flex-col items-center justify-center overflow-x-clip">
           {cover}
           <button type="button" onClick={open} className={buttonClassName}>
             Buka Undangan

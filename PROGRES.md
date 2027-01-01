@@ -251,7 +251,7 @@ Gambar dasarnya (pasangan di padang, proyektor, kamera, bunga, rol film, kertas 
   - Nama tamu ada di bagian bawah foto, di dalam cahaya lembut. Nama yang panjang otomatis mengecil (`longClassName` di `GuestName`).
   - Foto sampul pelanggan mulai di bawah tulisan dan diberi warna cokelat lama. Warna gambar bawaan sudah dicokelatkan langsung di berkasnya.
   - Pembuka (`cinema-scene.tsx`): kertas tua dengan proyektor dan pita film berisi foto galeri. Setelah fotonya membesar, film diputar dan tulisannya muncul. Selesai sekitar 5 detik. Selama di bagian ini ada goresan, kotoran, butiran, dan kedipan halus seperti film lama (`OldFilm`). Cahaya tipis memancar dari lensa proyektor melewati pita foto. Proyektor, rol, dan pita kedua mengisi bagian bawahnya.
-  - Foto yang membesar dipotong `.adegan-bidang`, supaya sampulnya tidak bisa digeser ke samping di HP.
+  - Hiasan sampul yang keluar dari tepi dipotong di `OpeningGate`, jadi sampul semua tema tidak bisa digeser ke samping, juga saat nama tamunya panjang.
   - Pita film bergelombang digambar di kanvas (`film-ribbon.tsx`) dan berhenti bekerja saat tidak terlihat.
   - Kalau galeri kurang dari tiga foto, sisanya diisi adegan bawaan tema (`photos.ts`). Foto contoh per tema ada di `themeSamples`.
 - [ ] **C2: Bagian setelah pembuka**, dari mempelai sampai penutup. Sekarang masih sederhana, tetapi fungsinya lengkap.
