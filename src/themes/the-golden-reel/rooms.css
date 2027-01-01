@@ -107,16 +107,25 @@ main:not([data-dibuka]) .ruang-rol {
 
 .ruang-senja {
   background: #2a160b;
+  text-shadow: 0 0 0.6rem rgb(18 8 3 / 0.8);
 }
 
-[data-dibuka] .ruang-senja {
-  background:
-    radial-gradient(
-      70% 60% at 50% 50%,
-      rgb(24 12 6 / 0.35),
-      rgb(18 8 3 / 0.88)
-    ),
-    url("/tema/the-golden-reel/padang-lebar.webp") 50% 50% / cover;
+/* Foto sampul yang digelapkan, supaya tulisan di atasnya tetap terbaca. */
+.ruang-senja > .senja-foto {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.senja-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    70% 60% at 50% 50%,
+    rgb(24 12 6 / 0.44),
+    rgb(18 8 3 / 0.82)
+  );
 }
 
 .ruang-meja-kayu {
@@ -389,6 +398,7 @@ main:not([data-dibuka]) .ruang-rol {
 }
 
 .pembuka-film-isi {
+  text-shadow: none;
   --layar: 17rem;
   position: relative;
   overflow: clip;
@@ -682,29 +692,27 @@ main:not([data-dibuka]) .ruang-rol {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 44' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q100 72 200 4' fill='none' stroke='%23d9a878' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
 
-/* Kertas foto dengan tepi putih tebal di bawahnya. */
+/* Kertas foto dengan tepi putih tebal di bawahnya. Tingginya mengikuti foto
+   asli, jadi tidak ada yang terpotong. */
 .tali-foto .cetakan {
   width: min(41vw, 15rem);
-  aspect-ratio: 4 / 5;
   margin: 0 auto;
   border: solid #f1dcbb;
-  border-width: 0.5rem 0.5rem 1.9rem;
+  border-width: 1rem 0.5rem 1.9rem;
   background: #d3935a;
   box-shadow: 0 0.9rem 1.5rem rgb(8 2 0 / 0.65);
   transform-origin: 50% 0;
 }
 
-.tali-foto > li:nth-child(4n + 2) .cetakan,
-.tali-foto > li:nth-child(4n + 3) .cetakan {
-  aspect-ratio: 1;
-}
-
 .tali-foto > li:last-child:nth-child(odd) .cetakan {
-  width: min(62vw, 20rem);
-  aspect-ratio: 5 / 4;
+  width: min(56vw, 18rem);
 }
 
 .tali-foto .cetakan img {
+  /* Selama belum termuat, tempatnya disiapkan berbentuk 4:5. */
+  position: static !important;
+  height: auto !important;
+  aspect-ratio: auto 4 / 5;
   filter: sepia(0.8) contrast(1.05);
 }
 

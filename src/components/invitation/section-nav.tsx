@@ -74,7 +74,24 @@ export function SectionNav({
     event.preventDefault();
     const isReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     section.focus({ preventScroll: true });
-    section.scrollIntoView({ behavior: isReduced ? "auto" : "smooth" });
+    const behavior = isReduced ? "auto" : "smooth";
+    section.scrollIntoView({ behavior });
+
+    // Foto yang baru termuat di perjalanan bisa menggeser tujuannya, jadi
+    // posisinya dipaskan sekali lagi, kecuali tamu sudah menggulir sendiri.
+    const moved = new AbortController();
+    const { signal } = moved;
+    for (const type of ["pointerdown", "wheel", "touchstart", "keydown"]) {
+      addEventListener(type, () => moved.abort(), { signal, passive: true });
+    }
+    addEventListener(
+      "scrollend",
+      () => {
+        moved.abort();
+        section.scrollIntoView({ behavior });
+      },
+      { signal },
+    );
   }
 
   return (

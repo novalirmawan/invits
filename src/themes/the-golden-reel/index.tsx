@@ -248,6 +248,14 @@ export function TheGoldenReel({
           <>
             <FilmEdge />
             <section className="ruang-rol ruang-senja px-5 pt-16 pb-28 text-center text-rol-gading md:pt-20 md:pb-36">
+              <div aria-hidden="true" className="foto-lama senja-foto">
+                <Image
+                  src={invitation.coverPhotoUrl ?? `${ART}/padang-lebar.webp`}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 100vw, 120vw"
+                />
+              </div>
               <Dust />
               <Heading className="text-rol-gading">Menuju hari bahagia</Heading>
               <p

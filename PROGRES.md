@@ -262,4 +262,6 @@ Gambar dasarnya (pasangan di padang, proyektor, kamera, bunga, rol film, kertas 
   - Foto mempelai dan kisah untuk demo diambil dari gambar pasangan di padang (`public/demo/film`).
 - [x] **C3: Buka untuk pelanggan.** Halaman tamu, pratinjau, pilihan tema, dan kartu di halaman depan sudah terpasang. Temanya tetap tersembunyi sampai
   `20270104000000_tema_the_golden_reel.sql` dijalankan dan admin menekan Tampilkan.
+  - Latar "Menuju hari bahagia" memakai foto sampul pelanggan, dan foto galeri mengikuti bentuk aslinya (tidak dipotong).
+  - Menu bawah di semua tema memaskan posisinya sekali lagi setelah bergulir, karena foto yang baru termuat bisa menggeser tujuannya.
   - Animasi bagian pembuka dijeda selama tertutup sampul, supaya HP tidak bekerja untuk yang belum terlihat.
