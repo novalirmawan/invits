@@ -49,3 +49,15 @@ export function formatDateParts(iso: string, timeZone: TimeZone) {
     monthYear: format({ month: "long", year: "numeric" }),
   };
 }
+
+/** Tanggal berupa angka untuk hiasan, contoh "20.02.2027". */
+export function formatNumericDate(iso: string, timeZone: TimeZone): string {
+  return new Date(iso)
+    .toLocaleDateString("id-ID", {
+      timeZone,
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    })
+    .replaceAll("/", ".");
+}

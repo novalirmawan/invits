@@ -17,6 +17,9 @@
   .demo:has([data-tema="tradisional-sunda"]) {
     --bar-tunda: 6000ms;
   }
+  .demo:has([data-tema="old-money-romance"]) {
+    --bar-tunda: 6000ms;
+  }
 
   @keyframes bar-keluar {
     to {

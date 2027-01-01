@@ -213,3 +213,14 @@ Berjalan di jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang d
   - Alamat fotonya ada di `content.loveStory[].photo`, jadi tidak perlu SQL.
   - Foto baru diunggah saat formulir disimpan, 5 foto per tahap, karena database membatasi 30 file per undangan.
   - File lama dihapus oleh `updateContent()` saat fotonya diganti atau ceritanya dihapus.
+
+## Tema baru: Old Money Romance
+
+Gambar dasarnya (amplop, tutup, rumah, pilar, tirai, hiasan) dari pemilik proyek. Potongannya ada di `public/tema/old-money-romance/`.
+
+- [x] **O1: Sampul amplop dan animasi pembuka.** Demo di `/demo/old-money-romance`.
+  - Sampul (`envelope.tsx`): segel lepas, tutup terangkat, kartu keluar dan membesar menjadi tirai. Pembuka (`hall-scene.tsx`): tirai terbuka ke aula dan rumah besar. Selesai sekitar 6 detik, urutan waktunya di `theme.css`.
+  - Kartu di sampul dan aula memakai tirai tertutup yang sama (`ClosedCurtains`), jadi peralihannya tidak terlihat.
+  - Foto sampul pelanggan tampil di penutup, bukan di amplop.
+- [ ] **O2: Hiasan di bagian lain**, dari mempelai sampai penutup. Sekarang masih sederhana, tetapi fungsinya lengkap.
+- [ ] **O3: Buka untuk pelanggan** dan pasang di halaman depan (satu SQL pendek).

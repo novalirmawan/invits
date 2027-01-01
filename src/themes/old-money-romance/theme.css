@@ -1,0 +1,704 @@
+/* Old Money Romance: amplop beludru yang dibuka, lalu aula bertirai.
+   Urutan waktu (detik): segel lepas 0.1, tutup terangkat 0.7, kartu keluar
+   1.3, kartu membesar 2.3, tirai terbuka 3.3, lampu turun 3.8, tulisan 4.7. */
+.romansa-sampul {
+  /* Ukuran amplop mengikuti tinggi sampul (cqh), juga saat ada bar demo. */
+  container-type: size;
+  /* Menutup celah di bawah bar demo. */
+  box-shadow: 0 -4rem 0 var(--color-romansa-malam);
+}
+
+.romansa-beludru {
+  background:
+    linear-gradient(rgb(22 2 7 / 0.72) 0 0),
+    url("/tema/old-money-romance/tirai-tutup.webp") 50% 0 /
+      clamp(18rem, 40vw, 44rem) 100%;
+}
+
+.romansa-lapis {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50cqh;
+}
+
+/* Di HP amplopnya memenuhi layar. Di layar lebar tetap berbentuk amplop. */
+.romansa-amplop {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: min(100%, max(22rem, 62cqh));
+  translate: -50% 0;
+}
+
+.romansa-amplop-badan {
+  box-shadow: 0 0 4rem 1rem rgb(0 0 0 / 0.6);
+}
+
+.romansa-cahaya {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    60% 34% at 50% 44%,
+    rgb(255 232 178 / 0.95),
+    rgb(255 196 104 / 0.55) 45%,
+    transparent
+  );
+}
+
+.romansa-kartu {
+  visibility: hidden;
+  overflow: clip;
+  transform-origin: 50% 50cqh;
+}
+
+.romansa-kertas {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: max(0.7rem, 1.2vw) solid #d9ab5c;
+  outline: 2px solid #9a6a22;
+  outline-offset: calc(-1 * max(1.3rem, 2.2vw));
+  background: radial-gradient(#fffaf0, #f1dfc0);
+}
+
+.romansa-kertas .romansa-monogram {
+  font-size: min(6rem, 14cqh);
+}
+
+.romansa-isi {
+  width: min(100%, max(22rem, 62cqh));
+  /* Mulai tepat di bawah segel. */
+  padding-top: calc(46cqh + min(3rem, 6cqh));
+  transform-origin: 50% 50cqh;
+}
+
+/* Rumah kecil mengisi sisa ruang, dan hilang kalau ruangnya sempit. */
+.romansa-rumah-kecil {
+  display: none;
+}
+
+@container (height >= 48rem) {
+  .romansa-rumah-kecil {
+    display: block;
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 4rem;
+    max-height: 9.5rem;
+    margin-top: 1rem;
+    contain: size;
+  }
+
+  .romansa-rumah-kecil img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.romansa-tutup {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 48cqh;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+
+.romansa-tutup-depan {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 0.5rem 0.6rem rgb(0 0 0 / 0.55));
+}
+
+.romansa-tutup-belakang {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  transform: rotateX(180deg);
+  filter: brightness(1.5);
+}
+
+.romansa-monogram {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.7em;
+  height: 3.35em;
+  /* Huruf sambung condong ke kanan, jadi digeser supaya terlihat di tengah. */
+  padding-right: 0.25em;
+  font-size: min(3.1rem, 7.1cqh);
+  line-height: 1;
+}
+
+.romansa-segel {
+  position: absolute;
+  top: 46cqh;
+  left: 50%;
+  width: min(5.6rem, 11cqh);
+  translate: -50% -50%;
+  filter: drop-shadow(0 0.35rem 0.4rem rgb(0 0 0 / 0.5));
+}
+
+.romansa-segel img {
+  width: 100%;
+  height: auto;
+}
+
+/* Kilau yang menyapu segel. */
+.romansa-segel span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgb(255 255 255 / 0.85) 50%,
+      transparent 60%
+    )
+    no-repeat 220% 0 / 220% 100%;
+  mask: url("/tema/old-money-romance/segel.webp") 0 0 / 100% 100%;
+}
+
+.romansa-emas {
+  color: #f0d394;
+  background: linear-gradient(#fdf0c4 15%, #e5b866 55%, #c58d3b 90%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Ekor huruf sambung keluar dari kotaknya. */
+  padding: 0.12em 0.2em;
+}
+
+/* Tombol berbingkai emas dengan tanda panah. */
+.romansa-tombol {
+  gap: 0.75rem;
+  border: 1px solid #a8741f;
+  background: linear-gradient(#fdf3da, #ecd2a0);
+  box-shadow:
+    0 0 0 3px #f5dca3,
+    0 0 0 4px #a8741f,
+    0 0.75rem 1.5rem -0.5rem rgb(0 0 0 / 0.7);
+}
+
+.romansa-tombol::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
+}
+
+.romansa-mekar {
+  rotate: var(--putar, 0deg);
+}
+
+/* Tirai tertutup. Di kartu dan di aula bentuknya sama persis. */
+.romansa-tirai {
+  position: absolute;
+  inset-block: 0;
+  width: 50.5%;
+  background: url("/tema/old-money-romance/tirai-tutup.webp") 0 0 / 100% 100%;
+}
+
+.romansa-tirai-kiri {
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.romansa-tirai-kanan {
+  right: 0;
+  transform-origin: 100% 0;
+}
+
+/* Aula */
+.aula {
+  --tinggi: max(100svh, 36rem);
+  min-height: var(--tinggi);
+}
+
+/* Selama sampul menutup, aula tidak digambar supaya sampul cepat tampil. */
+main:not([data-dibuka]) .aula {
+  opacity: 0;
+}
+
+[data-tema="old-money-romance"] main:not([data-dibuka]) > :not(.aula) {
+  content-visibility: hidden;
+}
+
+/* Tanpa animasi, tirainya langsung terbuka. */
+.aula .romansa-tirai {
+  visibility: hidden;
+}
+
+/* Kotak seukuran gambar, menempel di bawah tengah. */
+.aula-rumah {
+  --rasio: 1900 / 1444;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: max(100%, 100vw / (var(--rasio)));
+  aspect-ratio: var(--rasio);
+  translate: -50% 0;
+  transform-origin: 50% 78%;
+  scale: 1.06;
+}
+
+/* Air mancur: kilau yang mengalir turun di atas gambarnya. */
+.aula-air {
+  position: absolute;
+  top: 76%;
+  left: 46.9%;
+  width: 6.2%;
+  height: 8.6%;
+  background: repeating-linear-gradient(
+    rgb(255 244 214 / 0.55) 0 6%,
+    transparent 14% 25%
+  );
+  background-size: 100% 200%;
+  mask: radial-gradient(closest-side, #000 20%, transparent);
+  mix-blend-mode: screen;
+}
+
+.aula-pilar {
+  display: none;
+}
+
+.aula-sisi {
+  position: absolute;
+  bottom: 0;
+  width: auto;
+  height: 108%;
+  max-width: none;
+}
+
+.aula-lantai {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4.75rem;
+  background: url("/tema/old-money-romance/lantai.webp") 0 0 / 100% 100%;
+  box-shadow: 0 -0.5rem 1rem rgb(0 0 0 / 0.25);
+}
+
+.aula-tirai {
+  position: absolute;
+  top: 0;
+  width: min(36vw, 62svh);
+  max-width: none;
+  height: auto;
+  filter: drop-shadow(0 0.4rem 0.6rem rgb(0 0 0 / 0.35));
+}
+
+.aula-lampu {
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  width: min(10rem, 17svh);
+  translate: -50% 0;
+  transform-origin: 50% 0;
+}
+
+.aula-pendar {
+  position: absolute;
+  inset: -25% -60% -30%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 236 186 / 0.85),
+    transparent
+  );
+}
+
+.aula-teks {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 38rem);
+  min-height: var(--tinggi);
+  margin: 0 auto;
+  /* Bawahnya untuk rumah, supaya tulisan tidak menimpa atapnya. */
+  padding: min(8.5rem, 15svh) 1.5rem max(28vw, var(--tinggi) * 0.37);
+  text-align: center;
+}
+
+.aula-kelopak {
+  display: none;
+}
+
+/* Di HP: gapura penuh. Lengkung dan alasnya tetap, hanya batang pilarnya yang
+   memanjang mengikuti tinggi layar. */
+@media (max-aspect-ratio: 3/4) {
+  .aula-rumah {
+    --rasio: 1000 / 1599;
+  }
+
+  .aula-air {
+    top: 75.3%;
+    left: 44.6%;
+    width: 10.8%;
+    height: 8%;
+  }
+
+  .aula-sisi {
+    display: none;
+  }
+
+  .aula-pilar {
+    --lebar: 114vw;
+    display: block;
+    position: absolute;
+    inset: -1.5rem calc((100vw - var(--lebar)) / 2) 0;
+    border: 0 solid transparent;
+    border-width: calc(var(--lebar) * 0.604) 0 calc(var(--lebar) * 0.515);
+    border-image: url("/tema/old-money-romance/pilar.webp") 34.03% 0 29.05% 0
+      fill stretch;
+    filter: drop-shadow(0 0 0.8rem rgb(60 30 10 / 0.35));
+  }
+
+  .aula-tirai {
+    width: 50vw;
+  }
+
+  .aula-lampu {
+    width: min(36vw, 19svh);
+  }
+
+  .aula-teks {
+    width: 74%;
+    padding: calc(min(36vw, 19svh) + 0.25rem) 0 calc(var(--tinggi) * 0.37);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- Sampul dibuka ---- */
+  [data-tema="old-money-romance"] [data-terbuka] {
+    overflow: hidden;
+  }
+
+  .romansa-mekar {
+    animation: romansa-mekar 1200ms cubic-bezier(0.25, 1.2, 0.5, 1)
+      var(--tunda, 0ms) var(--jalan, running) backwards;
+  }
+
+  [data-animasi] [data-muncul="mekar"]:not([data-terlihat]) {
+    --jalan: paused;
+  }
+
+  @keyframes romansa-mekar {
+    from {
+      opacity: 0;
+      scale: 0.2;
+      rotate: calc(var(--putar, 0deg) - 50deg);
+    }
+    35% {
+      opacity: 1;
+    }
+  }
+
+  .romansa-segel span {
+    animation: romansa-kilau 4.5s ease-in-out 1.5s infinite;
+  }
+
+  @keyframes romansa-kilau {
+    30%,
+    to {
+      background-position: -120% 0;
+    }
+  }
+
+  [data-terbuka] {
+    & .romansa-segel {
+      animation: romansa-segel-lepas 900ms cubic-bezier(0.5, 0, 0.7, 0.4) 100ms
+        both;
+    }
+
+    & .romansa-segel span {
+      animation: romansa-kilau 1100ms linear;
+    }
+
+    & .tombol-buka {
+      animation: romansa-pudar 300ms both;
+    }
+
+    & .romansa-jatuh-mawar {
+      animation: romansa-pudar 500ms 300ms both;
+    }
+
+    & .romansa-tutup {
+      animation: romansa-tutup-naik 1400ms cubic-bezier(0.55, 0, 0.3, 1) 650ms
+        both;
+    }
+
+    & .romansa-cahaya {
+      animation: romansa-terang 1300ms ease-out 1000ms both;
+    }
+
+    & .romansa-kartu {
+      animation:
+        romansa-kartu-naik 1000ms cubic-bezier(0.3, 0.1, 0.25, 1) 1350ms,
+        romansa-kartu-penuh 950ms cubic-bezier(0.6, 0, 0.25, 1) 2350ms forwards;
+    }
+
+    & .romansa-kertas {
+      animation: romansa-pudar 550ms ease-in 2700ms both;
+    }
+
+    & .romansa-lapis,
+    & .romansa-isi {
+      animation: romansa-susut 1200ms cubic-bezier(0.5, 0, 0.25, 1) 350ms both;
+    }
+
+    & .romansa-jatuh {
+      animation:
+        romansa-susut 1200ms cubic-bezier(0.5, 0, 0.25, 1) 350ms both,
+        romansa-jatuh 800ms cubic-bezier(0.55, 0, 0.8, 0.5) 2300ms forwards;
+    }
+
+    /* Setelah tegak, tutupnya pindah ke belakang kartu. */
+    & .romansa-depan {
+      animation: romansa-ke-belakang 1ms 1350ms both;
+    }
+  }
+
+  @keyframes romansa-pudar {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes romansa-segel-lepas {
+    25% {
+      transform: scale(1.18) rotate(-6deg);
+    }
+    80% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(70cqh) scale(1.05) rotate(38deg);
+    }
+  }
+
+  @keyframes romansa-tutup-naik {
+    from {
+      transform: perspective(70rem) rotateX(0);
+    }
+    to {
+      transform: perspective(70rem) rotateX(178deg);
+    }
+  }
+
+  @keyframes romansa-terang {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes romansa-kartu-naik {
+    from {
+      visibility: visible;
+      transform: translateY(var(--dalam)) scale(var(--kecil));
+    }
+    to {
+      visibility: visible;
+      transform: translateY(-6cqh) scale(var(--kecil));
+    }
+  }
+
+  @keyframes romansa-kartu-penuh {
+    from {
+      visibility: visible;
+      transform: translateY(-6cqh) scale(var(--kecil));
+    }
+    to {
+      visibility: visible;
+      transform: none;
+    }
+  }
+
+  .romansa-kartu {
+    /* Lebih sempit dari amplopnya, dan mulai dari dalam saku. */
+    --kecil: 0.23;
+    --dalam: 37cqh;
+  }
+
+  @media (max-aspect-ratio: 3/4) {
+    .romansa-kartu {
+      --kecil: 0.58;
+      --dalam: 54cqh;
+    }
+  }
+
+  @keyframes romansa-susut {
+    to {
+      transform: translateY(19cqh) scale(0.72);
+    }
+  }
+
+  @keyframes romansa-ke-belakang {
+    to {
+      z-index: 1;
+    }
+  }
+
+  @keyframes romansa-jatuh {
+    from {
+      transform: translateY(19cqh) scale(0.72);
+    }
+    to {
+      transform: translateY(120cqh) scale(0.8);
+    }
+  }
+
+  /* ---- Aula ---- */
+  .aula {
+    --jalan: paused;
+  }
+
+  [data-dibuka] .aula[data-siap] {
+    --jalan: running;
+  }
+
+  .aula .romansa-tirai {
+    animation: aula-tersibak 1700ms cubic-bezier(0.6, 0, 0.25, 1) 3350ms
+      var(--jalan) both;
+  }
+
+  @keyframes aula-tersibak {
+    from {
+      visibility: visible;
+      transform: none;
+    }
+    75% {
+      opacity: 1;
+    }
+    to {
+      visibility: hidden;
+      opacity: 0;
+      transform: scaleX(0.12);
+    }
+  }
+
+  .aula-rumah {
+    animation: aula-mendekat 3600ms cubic-bezier(0.3, 0.3, 0.2, 1) 3350ms
+      var(--jalan) backwards;
+  }
+
+  @keyframes aula-mendekat {
+    from {
+      scale: 1;
+    }
+  }
+
+  .aula-air {
+    animation: aula-mengalir 1400ms linear infinite var(--jalan);
+  }
+
+  @keyframes aula-mengalir {
+    from {
+      background-position: 0 100%;
+    }
+    to {
+      background-position: 0 50%;
+    }
+  }
+
+  .aula-lampu {
+    animation:
+      aula-lampu-turun 1500ms cubic-bezier(0.25, 0.8, 0.3, 1) 3800ms
+        var(--jalan) backwards,
+      aula-ayun 6s ease-in-out 5300ms infinite alternate var(--jalan);
+  }
+
+  @keyframes aula-lampu-turun {
+    from {
+      filter: brightness(0.45);
+      translate: -50% -115%;
+    }
+    65% {
+      filter: brightness(0.45);
+    }
+    80% {
+      filter: brightness(1.35);
+    }
+    to {
+      filter: none;
+    }
+  }
+
+  @keyframes aula-ayun {
+    from {
+      transform: none;
+    }
+    35% {
+      transform: rotate(1.3deg);
+    }
+    to {
+      transform: rotate(-1.3deg);
+    }
+  }
+
+  .aula-pendar {
+    animation:
+      aula-menyala 700ms ease-out 4700ms var(--jalan) backwards,
+      aula-berdenyut 3s ease-in-out 5400ms infinite alternate var(--jalan);
+  }
+
+  @keyframes aula-menyala {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes aula-berdenyut {
+    to {
+      opacity: 0.6;
+    }
+  }
+
+  .aula-masuk {
+    animation: undangan-naik 1100ms cubic-bezier(0.2, 0.7, 0.2, 1)
+      var(--tunda, 0ms) var(--jalan) backwards;
+  }
+
+  .aula-kelopak {
+    display: block;
+    position: absolute;
+    top: -1.5rem;
+    width: 0.85rem;
+    height: 0.65rem;
+    border-radius: 80% 20% 70% 30%;
+    background: linear-gradient(120deg, #b3182f, #6f0a1b);
+    opacity: 0;
+    animation: aula-gugur var(--lama) linear var(--tunda) infinite var(--jalan);
+  }
+
+  @keyframes aula-gugur {
+    from {
+      opacity: 0.95;
+      transform: none;
+    }
+    25% {
+      transform: translate(1.8rem, 28svh) rotate3d(1, 1, 0, 160deg);
+    }
+    50% {
+      transform: translate(-0.6rem, 56svh) rotate3d(1, 1, 0, 300deg);
+    }
+    75% {
+      transform: translate(2.2rem, 84svh) rotate3d(1, 1, 0, 460deg);
+    }
+    to {
+      opacity: 0.95;
+      transform: translate(0.4rem, 112svh) rotate3d(1, 1, 0, 620deg);
+    }
+  }
+
+  /* Menu dan tombol musik menunggu pembuka hampir selesai. */
+  [data-tema="old-money-romance"]
+    :is(.animasi-menu, [data-dibuka] .menu-undangan) {
+    animation-delay: 6000ms;
+  }
+}

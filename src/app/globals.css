@@ -7,6 +7,7 @@
 @import "../themes/modern-mewah/theme.css";
 @import "../themes/floral-garden/theme.css";
 @import "../themes/tradisional-sunda/theme.css";
+@import "../themes/old-money-romance/theme.css";
 
 /* HP yang dimiringkan: lebar, tetapi sangat pendek. */
 @custom-variant pendek (@media (orientation: landscape) and (height < 30rem));
@@ -120,6 +121,19 @@ html:has(dialog[open]) {
   --color-sunda-emas: #c07f2c;
   --font-sunda-tangan: var(--huruf-sunda-tangan), cursive;
   --font-sunda-serif: var(--huruf-sunda-serif), serif;
+}
+
+/* Warna dan huruf tema Old Money Romance */
+@theme inline {
+  --color-romansa-gading: #fdf7ec;
+  --color-romansa-krem: #f4e6cf;
+  --color-romansa-tinta: #43191f;
+  --color-romansa-marun: #5c0c1c;
+  --color-romansa-malam: #2d040c;
+  --color-romansa-emas: #b98634;
+  --color-romansa-emas-muda: #f0d394;
+  --font-romansa-tangan: var(--huruf-romansa-tangan), cursive;
+  --font-romansa-serif: var(--huruf-romansa-serif), serif;
 }
 
 /* Area di luar halaman ikut gelap saat layar ditarik melewati ujung. */
