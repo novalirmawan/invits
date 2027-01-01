@@ -1,14 +1,18 @@
 /* Old Money Romance: amplop beludru yang dibuka, lalu aula bertirai.
    Urutan waktu (detik): segel lepas 0.1, tutup terangkat 0.7, kartu keluar
-   1.3, kartu membesar 2.3, tirai terbuka 3.3, lampu turun 3.8, tulisan 4.7. */
+   1.3, kartu membesar 2.3, pilar dan tirai masuk 3.4, lampu 3.7, mawar 4.1,
+   tulisan 4.3. Setelah itu semuanya terus bergerak pelan. */
 .romansa-sampul {
   /* Ukuran amplop mengikuti tinggi sampul (cqh), juga saat ada bar demo. */
   container-type: size;
-  /* Menutup celah di bawah bar demo. */
-  box-shadow: 0 -4rem 0 var(--color-romansa-malam);
+  /* Saat ada bar demo, sampul tetap setinggi layar supaya kartunya pas. */
+  top: 0;
+  padding-top: var(--bar-demo, 0px);
 }
 
 .romansa-beludru {
+  top: calc(-1 * var(--bar-demo, 0px));
+  padding-top: var(--bar-demo, 0px);
   background:
     linear-gradient(rgb(22 2 7 / 0.72) 0 0),
     url("/tema/old-money-romance/tirai-tutup.webp") 50% 0 /
@@ -19,6 +23,16 @@
   position: absolute;
   inset: 0;
   transform-origin: 50% 50cqh;
+}
+
+/* Lapisannya sampai ke bawah bar demo, amplopnya tidak ikut bergeser. */
+.romansa-depan {
+  top: calc(-1 * var(--bar-demo, 0px));
+}
+
+.romansa-beludru > .romansa-lapis,
+.romansa-depan > .romansa-lapis {
+  top: var(--bar-demo, 0px);
 }
 
 /* Di HP amplopnya memenuhi layar. Di layar lebar tetap berbentuk amplop. */
@@ -46,32 +60,27 @@
   );
 }
 
+/* Ukurannya sama dengan aula, supaya gambar rumahnya tepat bertumpuk. */
 .romansa-kartu {
+  top: calc(-1 * var(--bar-demo, 0px));
+  height: max(100svh, 36rem);
   visibility: hidden;
   overflow: clip;
-  transform-origin: 50% 50cqh;
+  background: #f1dfc0;
 }
 
-.romansa-kertas {
+.romansa-bingkai {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: max(0.7rem, 1.2vw) solid #d9ab5c;
-  outline: 2px solid #9a6a22;
-  outline-offset: calc(-1 * max(1.3rem, 2.2vw));
-  background: radial-gradient(#fffaf0, #f1dfc0);
-}
-
-.romansa-kertas .romansa-monogram {
-  font-size: min(6rem, 14cqh);
+  border: max(0.9rem, 1.4vw) solid #fdf4e0;
+  outline: max(0.3rem, 0.5vw) solid #d9ab5c;
+  outline-offset: calc(-1 * max(1.3rem, 2.1vw));
 }
 
 .romansa-isi {
   width: min(100%, max(22rem, 62cqh));
   /* Mulai tepat di bawah segel. */
-  padding-top: calc(46cqh + min(3rem, 6cqh));
+  padding-top: calc(46cqh + min(3rem, 7cqh));
   transform-origin: 50% 50cqh;
 }
 
@@ -196,24 +205,6 @@
   rotate: var(--putar, 0deg);
 }
 
-/* Tirai tertutup. Di kartu dan di aula bentuknya sama persis. */
-.romansa-tirai {
-  position: absolute;
-  inset-block: 0;
-  width: 50.5%;
-  background: url("/tema/old-money-romance/tirai-tutup.webp") 0 0 / 100% 100%;
-}
-
-.romansa-tirai-kiri {
-  left: 0;
-  transform-origin: 0 0;
-}
-
-.romansa-tirai-kanan {
-  right: 0;
-  transform-origin: 100% 0;
-}
-
 /* Aula */
 .aula {
   --tinggi: max(100svh, 36rem);
@@ -229,11 +220,6 @@ main:not([data-dibuka]) .aula {
   content-visibility: hidden;
 }
 
-/* Tanpa animasi, tirainya langsung terbuka. */
-.aula .romansa-tirai {
-  visibility: hidden;
-}
-
 /* Kotak seukuran gambar, menempel di bawah tengah. */
 .aula-rumah {
   --rasio: 1900 / 1444;
@@ -243,24 +229,6 @@ main:not([data-dibuka]) .aula {
   height: max(100%, 100vw / (var(--rasio)));
   aspect-ratio: var(--rasio);
   translate: -50% 0;
-  transform-origin: 50% 78%;
-  scale: 1.06;
-}
-
-/* Air mancur: kilau yang mengalir turun di atas gambarnya. */
-.aula-air {
-  position: absolute;
-  top: 76%;
-  left: 46.9%;
-  width: 6.2%;
-  height: 8.6%;
-  background: repeating-linear-gradient(
-    rgb(255 244 214 / 0.55) 0 6%,
-    transparent 14% 25%
-  );
-  background-size: 100% 200%;
-  mask: radial-gradient(closest-side, #000 20%, transparent);
-  mix-blend-mode: screen;
 }
 
 .aula-pilar {
@@ -287,9 +255,14 @@ main:not([data-dibuka]) .aula {
   position: absolute;
   top: 0;
   width: min(36vw, 62svh);
+}
+
+.aula-tirai img {
+  /* Sedikit keluar layar supaya tepinya tidak terlihat saat berkibar. */
+  width: 108%;
   max-width: none;
-  height: auto;
-  filter: drop-shadow(0 0.4rem 0.6rem rgb(0 0 0 / 0.35));
+  margin: -0.5rem 0 0 -6%;
+  transform-origin: 0 0;
 }
 
 .aula-lampu {
@@ -320,11 +293,11 @@ main:not([data-dibuka]) .aula {
   min-height: var(--tinggi);
   margin: 0 auto;
   /* Bawahnya untuk rumah, supaya tulisan tidak menimpa atapnya. */
-  padding: min(8.5rem, 15svh) 1.5rem max(28vw, var(--tinggi) * 0.37);
+  padding: min(8rem, 14svh) 1.5rem max(29vw, var(--tinggi) * 0.37);
   text-align: center;
 }
 
-.aula-kelopak {
+.romansa-kelopak {
   display: none;
 }
 
@@ -333,13 +306,6 @@ main:not([data-dibuka]) .aula {
 @media (max-aspect-ratio: 3/4) {
   .aula-rumah {
     --rasio: 1000 / 1599;
-  }
-
-  .aula-air {
-    top: 75.3%;
-    left: 44.6%;
-    width: 10.8%;
-    height: 8%;
   }
 
   .aula-sisi {
@@ -355,7 +321,7 @@ main:not([data-dibuka]) .aula {
     border-width: calc(var(--lebar) * 0.604) 0 calc(var(--lebar) * 0.515);
     border-image: url("/tema/old-money-romance/pilar.webp") 34.03% 0 29.05% 0
       fill stretch;
-    filter: drop-shadow(0 0 0.8rem rgb(60 30 10 / 0.35));
+    transform-origin: 50% 60%;
   }
 
   .aula-tirai {
@@ -378,9 +344,23 @@ main:not([data-dibuka]) .aula {
     overflow: hidden;
   }
 
+  /* Mekar sekali, lalu mengangguk dan bergoyang tanpa henti. */
   .romansa-mekar {
-    animation: romansa-mekar 1200ms cubic-bezier(0.25, 1.2, 0.5, 1)
-      var(--tunda, 0ms) var(--jalan, running) backwards;
+    animation:
+      romansa-mekar 1200ms cubic-bezier(0.25, 1.2, 0.5, 1) var(--tunda, 0ms)
+        var(--jalan, running) backwards,
+      romansa-goyang var(--goyang, 4s) ease-in-out var(--tunda, 0ms) infinite
+        alternate var(--jalan, running);
+  }
+
+  @keyframes romansa-goyang {
+    from {
+      transform: perspective(30rem) rotate(-3deg) rotateX(-9deg) rotateY(-11deg);
+    }
+    to {
+      transform: perspective(30rem) translate(2%, 1.5%) rotate(4deg)
+        rotateX(10deg) rotateY(12deg) scale(1.05);
+    }
   }
 
   [data-animasi] [data-muncul="mekar"]:not([data-terlihat]) {
@@ -442,8 +422,8 @@ main:not([data-dibuka]) .aula {
         romansa-kartu-penuh 950ms cubic-bezier(0.6, 0, 0.25, 1) 2350ms forwards;
     }
 
-    & .romansa-kertas {
-      animation: romansa-pudar 550ms ease-in 2700ms both;
+    & .romansa-bingkai {
+      animation: romansa-pudar 500ms ease-in 2750ms both;
     }
 
     & .romansa-lapis,
@@ -562,55 +542,85 @@ main:not([data-dibuka]) .aula {
     --jalan: running;
   }
 
-  .aula .romansa-tirai {
-    animation: aula-tersibak 1700ms cubic-bezier(0.6, 0, 0.25, 1) 3350ms
-      var(--jalan) both;
+  /* Pilar datang dari belakang tamu, lalu bergeser tipis seperti kamera. */
+  .aula-pilar,
+  .aula-sisi {
+    animation:
+      aula-datang 1300ms cubic-bezier(0.2, 0.7, 0.2, 1) 3400ms var(--jalan)
+        backwards,
+      aula-geser 7.5s ease-in-out 4700ms infinite alternate var(--jalan);
   }
 
-  @keyframes aula-tersibak {
+  @keyframes aula-datang {
     from {
-      visibility: visible;
+      opacity: 0;
+      transform: scale(1.5);
+    }
+  }
+
+  @keyframes aula-geser {
+    from {
       transform: none;
     }
-    75% {
-      opacity: 1;
+    35% {
+      transform: translateX(0.35rem) scale(1.012);
     }
     to {
-      visibility: hidden;
-      opacity: 0;
-      transform: scaleX(0.12);
+      transform: translateX(-0.35rem) scale(1.02);
     }
   }
 
-  .aula-rumah {
-    animation: aula-mendekat 3600ms cubic-bezier(0.3, 0.3, 0.2, 1) 3350ms
+  .aula-lantai {
+    animation: aula-naik 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) 3400ms
       var(--jalan) backwards;
   }
 
-  @keyframes aula-mendekat {
+  @keyframes aula-naik {
     from {
-      scale: 1;
+      translate: 0 110%;
     }
   }
 
-  .aula-air {
-    animation: aula-mengalir 1400ms linear infinite var(--jalan);
+  /* Tirai turun dari atas, lalu kainnya berkibar pelan. */
+  .aula-tirai {
+    animation: aula-turun 1700ms cubic-bezier(0.25, 0.9, 0.3, 1) 3500ms
+      var(--jalan) backwards;
   }
 
-  @keyframes aula-mengalir {
+  @keyframes aula-turun {
     from {
-      background-position: 0 100%;
+      translate: 0 -102%;
+    }
+  }
+
+  .aula-tirai img {
+    animation: aula-berkibar 4.2s ease-in-out 3500ms infinite alternate
+      var(--jalan);
+  }
+
+  .aula-tirai + .aula-tirai img {
+    animation-duration: 4.9s;
+  }
+
+  @keyframes aula-berkibar {
+    from {
+      transform: perspective(40rem) scale(1.02, 1) skewX(0.6deg);
+    }
+    50% {
+      transform: perspective(40rem) scale(1.05, 1.015) skewX(-1.6deg)
+        rotateY(4deg);
     }
     to {
-      background-position: 0 50%;
+      transform: perspective(40rem) scale(1.03, 1.03) skewX(1.4deg)
+        rotateY(-5deg);
     }
   }
 
   .aula-lampu {
     animation:
-      aula-lampu-turun 1500ms cubic-bezier(0.25, 0.8, 0.3, 1) 3800ms
+      aula-lampu-turun 1500ms cubic-bezier(0.25, 0.8, 0.3, 1) 3700ms
         var(--jalan) backwards,
-      aula-ayun 6s ease-in-out 5300ms infinite alternate var(--jalan);
+      aula-ayun 3.4s ease-in-out 5200ms infinite alternate var(--jalan);
   }
 
   @keyframes aula-lampu-turun {
@@ -634,10 +644,10 @@ main:not([data-dibuka]) .aula {
       transform: none;
     }
     35% {
-      transform: rotate(1.3deg);
+      transform: rotate(2.2deg);
     }
     to {
-      transform: rotate(-1.3deg);
+      transform: rotate(-2.2deg);
     }
   }
 
@@ -659,12 +669,49 @@ main:not([data-dibuka]) .aula {
     }
   }
 
+  /* Tulisan naik satu per satu, lalu mengambang seperti bernapas. */
   .aula-masuk {
-    animation: undangan-naik 1100ms cubic-bezier(0.2, 0.7, 0.2, 1)
-      var(--tunda, 0ms) var(--jalan) backwards;
+    animation:
+      undangan-naik 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--tunda, 0ms)
+        var(--jalan) backwards,
+      aula-mengambang 3.6s ease-in-out calc(var(--tunda, 0ms) + 1100ms) infinite
+        alternate var(--jalan);
   }
 
-  .aula-kelopak {
+  @keyframes aula-mengambang {
+    to {
+      transform: translateY(-0.4rem);
+    }
+  }
+
+  /* Kilau emas yang sesekali menyapu nama. */
+  .aula-nama {
+    background: linear-gradient(
+        105deg,
+        var(--color-romansa-marun) 42%,
+        #c8912f 50%,
+        var(--color-romansa-marun) 58%
+      )
+      150% 0 / 300% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding: 0.1em 0.2em;
+    animation:
+      undangan-naik 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--tunda, 0ms)
+        var(--jalan) backwards,
+      aula-mengambang 3.6s ease-in-out calc(var(--tunda, 0ms) + 1100ms) infinite
+        alternate var(--jalan),
+      aula-kilau 6s ease-in-out 6500ms infinite var(--jalan);
+  }
+
+  @keyframes aula-kilau {
+    45%,
+    to {
+      background-position: -50% 0;
+    }
+  }
+
+  .romansa-kelopak {
     display: block;
     position: absolute;
     top: -1.5rem;
@@ -673,7 +720,8 @@ main:not([data-dibuka]) .aula {
     border-radius: 80% 20% 70% 30%;
     background: linear-gradient(120deg, #b3182f, #6f0a1b);
     opacity: 0;
-    animation: aula-gugur var(--lama) linear var(--tunda) infinite var(--jalan);
+    animation: aula-gugur var(--lama) linear var(--tunda) infinite
+      var(--jalan, running);
   }
 
   @keyframes aula-gugur {

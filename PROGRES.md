@@ -219,8 +219,9 @@ Berjalan di jembatan kayu menuju rumah panggung. Ilustrasinya dari gambar yang d
 Gambar dasarnya (amplop, tutup, rumah, pilar, tirai, hiasan) dari pemilik proyek. Potongannya ada di `public/tema/old-money-romance/`.
 
 - [x] **O1: Sampul amplop dan animasi pembuka.** Demo di `/demo/old-money-romance`.
-  - Sampul (`envelope.tsx`): segel lepas, tutup terangkat, kartu keluar dan membesar menjadi tirai. Pembuka (`hall-scene.tsx`): tirai terbuka ke aula dan rumah besar. Selesai sekitar 6 detik, urutan waktunya di `theme.css`.
-  - Kartu di sampul dan aula memakai tirai tertutup yang sama (`ClosedCurtains`), jadi peralihannya tidak terlihat.
+  - Sampul (`envelope.tsx`): segel lepas, tutup terangkat, lalu kartu bergambar rumah keluar dan membesar menutup layar. Setelah itu pilar, tirai, lampu, mawar, dan tulisan masuk (`hall-scene.tsx`), lalu terus bergerak. Selesai sekitar 6 detik, urutan waktunya di `theme.css`.
+  - Rumah di kartu dan di aula memakai `HouseView` yang sama letak dan ukurannya, jadi peralihannya tidak terlihat.
+  - Langit, pohon, dan air mancur digerakkan WebGL (`live-view.ts`) memakai `peta-*`, `topeng-*`, dan `langit-*` di `public/tema/old-money-romance`. Kalau HP tidak mendukung atau memilih "kurangi gerakan", gambar biasa yang tampil.
   - Foto sampul pelanggan tampil di penutup, bukan di amplop.
 - [ ] **O2: Hiasan di bagian lain**, dari mempelai sampai penutup. Sekarang masih sederhana, tetapi fungsinya lengkap.
 - [ ] **O3: Buka untuk pelanggan** dan pasang di halaman depan (satu SQL pendek).

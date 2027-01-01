@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- potongan amplop disusun berlapis */
 import type { ReactNode } from "react";
-import { ART, Roses } from "./ornaments";
+import { HouseView } from "./house-view";
+import { ART, Petals, Roses } from "./ornaments";
 
 type Props = {
   /** Inisial pasangan, contoh ["R", "B"] */
@@ -11,8 +12,9 @@ type Props = {
 
 /**
  * Sampul berbentuk amplop beludru. Saat dibuka, segelnya lepas, tutupnya
- * terangkat, lalu kartu di dalamnya keluar dan membesar menjadi tirai yang
- * sama dengan tirai di HallScene. Urutan waktunya ada di theme.css.
+ * terangkat, lalu kartu bergambar rumah keluar dan membesar sampai menutup
+ * layar. Letak rumahnya sama dengan di HallScene, jadi peralihannya menyatu.
+ * Urutan waktunya ada di theme.css.
  */
 export function Envelope({ initials, children }: Props) {
   return (
@@ -30,12 +32,10 @@ export function Envelope({ initials, children }: Props) {
       </div>
       <div
         aria-hidden="true"
-        className="romansa-kartu pointer-events-none absolute inset-0 z-2"
+        className="romansa-kartu pointer-events-none absolute inset-x-0 z-2"
       >
-        <ClosedCurtains />
-        <div className="romansa-kertas">
-          <Monogram initials={initials} className="text-romansa-marun" />
-        </div>
+        <HouseView />
+        <div className="romansa-bingkai" />
       </div>
       <div
         aria-hidden="true"
@@ -48,7 +48,10 @@ export function Envelope({ initials, children }: Props) {
               alt=""
               className="absolute inset-x-0 bottom-0 h-3/5 w-full"
             />
-            <Roses className="right-[-15%] bottom-[1%] w-[38%] -scale-x-100 md:right-[-26%] md:w-[46%]" />
+            <Roses
+              startMs={500}
+              className="right-[-5%] bottom-[-2%] w-[36%] -scale-100 md:right-[-22%] md:w-[54%]"
+            />
           </div>
         </div>
       </div>
@@ -67,10 +70,10 @@ export function Envelope({ initials, children }: Props) {
                   alt=""
                   className="absolute inset-0 size-full"
                 />
-                <div className="relative flex h-[84%] flex-col items-center justify-center pt-[3%]">
+                <div className="relative flex h-[84%] flex-col items-center justify-center pt-[9%]">
                   <p
                     lang="en"
-                    className="text-[min(0.95rem,2.3svh)] tracking-[0.28em] text-romansa-emas-muda uppercase"
+                    className="text-[min(0.8rem,2cqh)] tracking-[0.28em] text-romansa-emas-muda uppercase"
                   >
                     The Wedding of
                   </p>
@@ -90,9 +93,10 @@ export function Envelope({ initials, children }: Props) {
               </div>
             </div>
             <div className="romansa-jatuh-mawar">
+              <Petals startMs={1500} />
               <Roses
                 startMs={200}
-                className="top-[-5%] left-[-15%] w-[36%] md:left-[-24%] md:w-[44%]"
+                className="top-[-1%] left-[-5%] w-[35%] md:left-[-22%] md:w-[52%]"
               />
             </div>
             <div aria-hidden="true" className="romansa-segel">
@@ -102,16 +106,6 @@ export function Envelope({ initials, children }: Props) {
           </div>
         </div>
       </div>
-    </>
-  );
-}
-
-/** Dipakai kartu di amplop dan pembuka, jadi peralihannya tidak terlihat. */
-export function ClosedCurtains() {
-  return (
-    <>
-      <div className="romansa-tirai romansa-tirai-kiri" />
-      <div className="romansa-tirai romansa-tirai-kanan" />
     </>
   );
 }

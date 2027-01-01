@@ -64,10 +64,10 @@ export function OldMoneyRomance({
   const names = `${bride.nickname} ${groom.nickname}`;
   // Nama mengecil bila ada kata panjang atau layarnya pendek.
   const longestWord = longestWordLength(names);
-  // Di amplop kedua nama satu baris kalau muat.
-  const coverSize = `min(${Math.max(7, Math.min(14, 190 / (names.length + 2))).toFixed(1)}vw, ${(130 / longestWord).toFixed(1)}vw, max(${(80 / longestWord).toFixed(1)}cqh, ${(28 / longestWord).toFixed(1)}rem), 9cqh, 3.5rem)`;
+  // Di amplop namanya satu baris dan tidak menyentuh garis lipatan saku.
+  const coverSize = `min(${Math.max(6.5, Math.min(10.5, 145 / (names.length + 2))).toFixed(1)}vw, ${(110 / longestWord).toFixed(1)}vw, max(${(68 / longestWord).toFixed(1)}cqh, ${(24 / longestWord).toFixed(1)}rem), 7cqh, 2.9rem)`;
   // Di aula ruangnya dibatasi pilar, jadi ukurannya dihitung dari satu baris.
-  const nameSize = `min(${Math.max(8.5, Math.min(13, 150 / (names.length + 2))).toFixed(1)}vw, ${(110 / longestWord).toFixed(1)}vw, 9svh, 4rem)`;
+  const nameSize = `min(${Math.max(8.5, Math.min(13, 150 / (names.length + 2))).toFixed(1)}vw, ${(110 / longestWord).toFixed(1)}vw, 9svh, 3.25rem)`;
 
   return (
     <div
@@ -78,7 +78,7 @@ export function OldMoneyRomance({
         coverClassName="romansa-sampul bg-romansa-malam"
         // Sampul tetap ada selama amplopnya dibuka, lalu hilang sekejap.
         coverOpenClassName="opacity-0 duration-150 delay-3300"
-        buttonClassName="romansa-tombol sampul-masuk tombol-buka z-20 mt-[2cqh] mb-[max(1rem,4cqh)] inline-flex min-h-12 shrink-0 items-center justify-center rounded-full px-8 font-bold text-romansa-marun transition duration-300 [--tunda:900ms] hover:brightness-105 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-romansa-emas-muda"
+        buttonClassName="romansa-tombol sampul-masuk tombol-buka z-20 mt-[2cqh] mb-[max(1rem,5cqh)] inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-5 text-sm font-bold text-romansa-marun transition duration-300 [--tunda:900ms] hover:brightness-105 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-romansa-emas-muda"
         music={invitation.music}
         musicButtonClassName="border border-romansa-emas bg-romansa-gading text-romansa-marun focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-romansa-marun"
         cover={
@@ -92,9 +92,9 @@ export function OldMoneyRomance({
               {bride.nickname} &amp; {groom.nickname}
             </h1>
             <div className="sampul-masuk" style={delay(450)}>
-              <Flourish className="mx-auto mt-[0.5cqh] w-[min(11rem,24cqh)]" />
+              <Flourish className="mx-auto mt-[0.5cqh] w-[min(8rem,18cqh)]" />
               {mainEvent && (
-                <p className="mt-[0.5cqh] tracking-[0.14em] text-romansa-emas-muda">
+                <p className="mt-[0.5cqh] text-sm tracking-[0.14em] text-romansa-emas-muda">
                   {formatNumericDate(mainEvent.startsAt, mainEvent.timeZone)}
                 </p>
               )}
@@ -103,8 +103,8 @@ export function OldMoneyRomance({
               className="sampul-masuk mt-[2cqh] text-romansa-gading"
               style={delay(600)}
             >
-              <p className="text-sm">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-              <p className="mt-0.5 text-xl leading-snug font-bold wrap-anywhere">
+              <p className="text-xs">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+              <p className="mx-auto mt-0.5 max-w-60 text-base leading-snug font-bold wrap-anywhere">
                 <GuestName guestName={guestName} />
               </p>
             </div>
@@ -118,28 +118,28 @@ export function OldMoneyRomance({
         <HallScene>
           {invitation.openingText && (
             <>
-              <div className="aula-masuk" style={delay(4600)}>
-                <Flourish className="mx-auto w-36 md:w-44" />
+              <div className="aula-masuk" style={delay(4300)}>
+                <Flourish className="mx-auto w-36" />
               </div>
               <p
                 className="aula-masuk mt-3 text-balance whitespace-pre-line wrap-anywhere md:text-lg"
-                style={delay(4750)}
+                style={delay(4450)}
               >
                 {invitation.openingText}
               </p>
             </>
           )}
-          <div className="aula-masuk" style={delay(4950)}>
-            <Flourish className="mx-auto mt-2 w-36 md:w-44" />
+          <div className="aula-masuk" style={delay(4650)}>
+            <Flourish className="mx-auto mt-2 w-36" />
           </div>
           <h1
-            style={{ fontSize: nameSize, ...delay(5100) }}
-            className="aula-masuk mt-2 max-w-full font-romansa-tangan leading-[1.15] text-balance text-romansa-marun wrap-anywhere"
+            style={{ fontSize: nameSize, ...delay(4800) }}
+            className="aula-masuk aula-nama mt-2 max-w-full font-romansa-tangan leading-[1.15] text-balance text-romansa-marun wrap-anywhere"
           >
             {bride.nickname} &amp; {groom.nickname}
           </h1>
           {mainEvent && (
-            <p className="aula-masuk mt-2 font-bold" style={delay(5300)}>
+            <p className="aula-masuk mt-2 font-bold" style={delay(5000)}>
               {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
             </p>
           )}

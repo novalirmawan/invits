@@ -7,10 +7,22 @@ export const ART = "/tema/old-money-romance";
 export const delay = (ms: number) =>
   ({ "--tunda": `${ms}ms` }) as CSSProperties;
 
-/** Mawar tambahan di belakang rangkaian utama, dalam persen dari kotaknya. */
-const ROSES = [
-  { art: "mawar-krem", left: 62, top: 52, width: 36, turn: 20 },
-  { art: "mawar-merah", left: 4, top: 66, width: 30, turn: -30 },
+/**
+ * Susunan bunga untuk sudut kiri atas, dalam persen dari kotaknya. Yang
+ * ditulis lebih dulu ada di belakang.
+ */
+const FLOWERS = [
+  { art: "rangkaian", left: 46, top: -12, width: 52, turn: 62 },
+  { art: "rangkaian", left: -14, top: 46, width: 52, turn: -96 },
+  { art: "rangkaian", left: 30, top: 24, width: 50, turn: 112 },
+  { art: "rangkaian", left: 14, top: 36, width: 46, turn: 170 },
+  { art: "mawar-merah", left: 58, top: -6, width: 31, turn: 40 },
+  { art: "mawar-merah", left: -6, top: 60, width: 31, turn: -25 },
+  { art: "mawar-krem", left: 38, top: -3, width: 32, turn: 15 },
+  { art: "mawar-krem", left: -3, top: 38, width: 33, turn: -50 },
+  { art: "rangkaian", left: -10, top: -10, width: 62, turn: -8 },
+  { art: "mawar-krem", left: 38, top: 24, width: 24, turn: 120 },
+  { art: "mawar-merah", left: 18, top: 28, width: 34, turn: 75 },
 ];
 
 type RosesProps = {
@@ -21,7 +33,7 @@ type RosesProps = {
   onScroll?: boolean;
 };
 
-/** Rangkaian mawar yang mekar satu per satu. */
+/** Mawar di sudut: mekar satu per satu, lalu terus bergoyang tertiup angin. */
 export function Roses({ className, startMs = 0, onScroll }: RosesProps) {
   return (
     <div
@@ -29,9 +41,9 @@ export function Roses({ className, startMs = 0, onScroll }: RosesProps) {
       data-muncul={onScroll ? "mekar" : undefined}
       className={`pointer-events-none absolute aspect-square ${className}`}
     >
-      {ROSES.map(({ art, left, top, width, turn }, index) => (
+      {FLOWERS.map(({ art, left, top, width, turn }, index) => (
         <img
-          key={art}
+          key={index}
           src={`${ART}/${art}.webp`}
           alt=""
           className="romansa-mekar absolute h-auto max-w-none"
@@ -41,21 +53,40 @@ export function Roses({ className, startMs = 0, onScroll }: RosesProps) {
               top: `${top}%`,
               width: `${width}%`,
               "--putar": `${turn}deg`,
-              ...delay(startMs + 250 + index * 200),
+              "--goyang": `${3200 + ((index * 700) % 2300)}ms`,
+              ...delay(startMs + index * 90),
             } as CSSProperties
           }
         />
       ))}
-      <img
-        src={`${ART}/rangkaian.webp`}
-        alt=""
-        width={620}
-        height={547}
-        className="romansa-mekar absolute top-0 left-0 h-auto w-[88%] max-w-none"
-        style={delay(startMs)}
-      />
     </div>
   );
+}
+
+/** Titik jatuh, jeda, dan lama jatuhnya kelopak. */
+const PETALS = [
+  { left: 12, wait: 0, fall: 8200 },
+  { left: 30, wait: 2400, fall: 9000 },
+  { left: 47, wait: 1000, fall: 8600 },
+  { left: 66, wait: 3600, fall: 9400 },
+  { left: 84, wait: 500, fall: 8000 },
+];
+
+/** Kelopak mawar yang terus berjatuhan. */
+export function Petals({ startMs = 0 }: { startMs?: number }) {
+  return PETALS.map(({ left, wait, fall }) => (
+    <span
+      key={left}
+      className="romansa-kelopak"
+      style={
+        {
+          left: `${left}%`,
+          "--lama": `${fall}ms`,
+          ...delay(startMs + wait),
+        } as CSSProperties
+      }
+    />
+  ));
 }
 
 /** Garis hias emas. */
