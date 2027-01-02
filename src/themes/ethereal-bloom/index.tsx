@@ -10,8 +10,9 @@ import { SectionNav } from "@/components/invitation/section-nav";
 import { formatDate } from "@/lib/format-date";
 import { getMainEvent, getSections } from "@/lib/invitation";
 import type { ThemeProps } from "../types";
+import { CoverBackdrop } from "./cover-backdrop";
 import { GardenScene } from "./garden-scene";
-import { ART, delay, Flourish, Flowers } from "./ornaments";
+import { delay, Flourish } from "./ornaments";
 import {
   buttonClass,
   EventCard,
@@ -82,29 +83,7 @@ export function EtherealBloom({
         musicButtonClassName="border border-mekar-emas bg-mekar-anggur text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mekar-anggur"
         cover={
           <>
-            <div
-              aria-hidden="true"
-              className="kuncup-latar pointer-events-none absolute overflow-clip"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- harus sama persis dengan kanvas di baliknya */}
-              <img
-                src={`${ART}/sayap.webp`}
-                alt=""
-                fetchPriority="high"
-                className="kuncup-sayap"
-              />
-              <div className="kuncup-cahaya" />
-              {["kiri-atas", "kanan-atas", "kiri-bawah", "kanan-bawah"].map(
-                (corner) => (
-                  <Flowers
-                    key={corner}
-                    name={`sampul-${corner}`}
-                    className={`kuncup-bunga kuncup-${corner}`}
-                    isFirst
-                  />
-                ),
-              )}
-            </div>
+            <CoverBackdrop />
             <div className="kuncup-isi">
               <div className="sampul-masuk kuncup-naik" style={delay(200)}>
                 <Flourish
@@ -168,7 +147,7 @@ export function EtherealBloom({
           )}
           <h1
             style={{ fontSize: nameSize }}
-            className="mekar-nama mt-auto pt-[2svh]"
+            className="mekar-nama my-auto py-[2svh]"
           >
             <span className="kebun-tertulis" style={delay(7100)}>
               {bride.nickname} <i>&amp;</i>
@@ -179,7 +158,7 @@ export function EtherealBloom({
           </h1>
           {mainEvent && (
             <p
-              className="kebun-masuk mt-[1svh] text-[clamp(0.75rem,1.9svh,0.95rem)] font-semibold"
+              className="kebun-masuk text-[clamp(0.75rem,1.9svh,0.95rem)] font-semibold"
               style={delay(8400)}
             >
               {formatDate(mainEvent.startsAt, mainEvent.timeZone)}

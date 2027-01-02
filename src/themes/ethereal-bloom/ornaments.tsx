@@ -16,12 +16,19 @@ export function Flourish({
 }) {
   const ratio = { atas: "306/70", bawah: "318/58", garis: "322/34" }[name];
   const mask = `url("${ART}/hias-${name}.webp") center / 100% 100% no-repeat`;
+  // Bayangan dan garis tepi tidak tampak pada elemen yang memakai mask, jadi
+  // gambarnya ada di dalam.
   return (
     <span
       aria-hidden="true"
-      style={{ aspectRatio: ratio, mask, WebkitMask: mask }}
-      className={`block bg-current ${className}`}
-    />
+      style={{ aspectRatio: ratio }}
+      className={`mekar-hias block ${className}`}
+    >
+      <span
+        style={{ mask, WebkitMask: mask }}
+        className="block size-full bg-current"
+      />
+    </span>
   );
 }
 

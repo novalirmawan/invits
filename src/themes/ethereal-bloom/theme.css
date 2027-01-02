@@ -63,9 +63,10 @@ footer .mekar-nama {
     0 0 0.9em rgb(255 244 228 / 0.9);
 }
 
-.kuncup-isi [aria-hidden] {
-  filter: drop-shadow(0 0 0.6px #fffaf0) drop-shadow(0 0 0.6px #fffaf0)
-    drop-shadow(0 0 0.6px #fffaf0) drop-shadow(0 0 4px #fff6e6);
+.kuncup-isi .mekar-hias {
+  filter: drop-shadow(1px 0 0 #fffaf0) drop-shadow(-1px 0 0 #fffaf0)
+    drop-shadow(0 1px 0 #fffaf0) drop-shadow(0 -1px 0 #fffaf0)
+    drop-shadow(0 0 3px #fff6e6);
 }
 
 /* Sampul */
@@ -112,6 +113,8 @@ footer .mekar-nama {
 }
 
 .kuncup-kiri-atas {
+  --masuk: -105% -105%;
+  --putar: -35deg;
   top: calc(var(--bar-demo, 0px) - 1.2cqh);
   left: calc(var(--lebar) * -0.06);
   width: calc(var(--lebar) * 0.33);
@@ -120,6 +123,8 @@ footer .mekar-nama {
 }
 
 .kuncup-kanan-atas {
+  --masuk: 105% -105%;
+  --putar: 35deg;
   top: calc(var(--bar-demo, 0px) - 3cqh);
   right: calc(var(--lebar) * -0.09);
   width: calc(var(--lebar) * 0.56);
@@ -128,6 +133,8 @@ footer .mekar-nama {
 }
 
 .kuncup-kiri-bawah {
+  --masuk: -105% 105%;
+  --putar: 35deg;
   bottom: -2cqh;
   left: calc(var(--lebar) * -0.08);
   width: calc(var(--lebar) * 0.62);
@@ -136,6 +143,8 @@ footer .mekar-nama {
 }
 
 .kuncup-kanan-bawah {
+  --masuk: 105% 105%;
+  --putar: -35deg;
   right: calc(var(--lebar) * -0.07);
   bottom: -2cqh;
   width: calc(var(--lebar) * 0.37);
@@ -519,8 +528,25 @@ main:not([data-dibuka])
     animation-delay: 9000ms;
   }
 
+  /* Bunga masuk dari sudutnya masing-masing, setelah gambarnya siap. */
+  .kuncup-latar:not([data-siap]) .kuncup-bunga {
+    visibility: hidden;
+  }
+
   .kuncup-bunga {
-    animation: mekar-tampil 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    --gerak-masuk: kuncup-masuk 1900ms cubic-bezier(0.16, 0.8, 0.24, 1)
+      var(--tunda) backwards;
+  }
+
+  [data-siap] .kuncup-bunga {
+    animation: var(--gerak-masuk);
+  }
+
+  @keyframes kuncup-masuk {
+    from {
+      translate: var(--masuk);
+      rotate: var(--putar);
+    }
   }
 
   .kuncup-bunga img,
@@ -564,7 +590,9 @@ main:not([data-dibuka])
 
   /* Semua hiasan sampul menyingkir ke luar layar. */
   .mekar-sampul[data-terbuka] .kuncup-bunga {
-    animation: kuncup-keluar 1000ms cubic-bezier(0.55, 0, 0.8, 0.4) both;
+    animation:
+      var(--gerak-masuk),
+      kuncup-keluar 1000ms cubic-bezier(0.55, 0, 0.8, 0.4) both;
   }
 
   .mekar-sampul[data-terbuka] .kuncup-naik {

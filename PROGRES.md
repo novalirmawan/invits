@@ -305,6 +305,7 @@ Gambar dasarnya (tekstur sayap, kupu-kupu, taman, gapura, bunga, tirai) dari pem
   - `taman-lebar.webp` untuk laptop adalah gambar tegak yang sisi kiri dan kanannya dilanjutkan.
   - Nama kelas CSS semua tema dimuat bersama, jadi harus unik. Tema ini memakai awalan `mekar-`, `kuncup-`, dan `kebun-`.
   - Revisi: nama pasangan paling menonjol dengan huruf Ephesis, garis tepi dan pendar krem; tulisan lain di sampul diperkecil; merah anggurnya sama dengan tombol (`#7D1A3E`). Nama tamu dan tombol ada di bagian bawah sampul, dan nama di pembuka tepat di atas air mancur, supaya tampilannya lapang. Bunga depan dan tirai bergoyang lebih jelas, dan awan terus bergeser. Pohon dan pot di taman sengaja diam, karena goyangannya tidak tampak alami.
+  - Bunga sampul masuk dari sudutnya masing-masing setelah gambarnya selesai dimuat (`cover-backdrop.tsx`), jadi tetap terlihat di internet lambat.
 - [ ] **B2: Bagian setelah pembuka.** Sementara masih sederhana, tetapi fungsinya lengkap. Foto sampul pelanggan dipakai di hitung mundur.
 - [ ] **B3: Dibuka untuk pelanggan.** Perlu satu SQL pendek. Kategori di halaman depan: Floral.
 
