@@ -64,20 +64,28 @@ float noise(vec2 p) {
   return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x),
              mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y);
 }
+vec2 mirror(vec2 p) {
+  return vec2(1. - abs(1. - abs(p.x)), p.y);
+}
 void main() {
   // x dihitung dengan satuan lebar gambar tegak, supaya gerakannya sama.
   vec2 q = vec2((v.x - .5) * wide, v.y);
   vec3 m = texture2D(map, v).rgb;
   vec2 o = vec2(0.);
-  float sky = 1. - smoothstep(.3, .58, v.y);
-  o.x += sky * (.014 * sin(t * .11 + v.y * 5.) + .004 * sin(t * .23 + v.y * 17.));
-  o.y += sky * .003 * sin(t * .17 + q.x * 7.);
-  o.x += m.r * .0032 * sin(t * 1.5 + v.y * 60. + q.x * 9.);
-  o.y += m.r * .0012 * sin(t * 1.9 + q.x * 50.);
+  float sky = 1. - smoothstep(.34, .56, v.y);
+  o.x += sky * .005 * sin(t * .5 + v.y * 17.);
+  o.y += sky * .005 * sin(t * .4 + q.x * 7.);
+  o.x += m.r * .0068 * sin(t * 1.9 + v.y * 60. + q.x * 9.);
+  o.y += m.r * .0026 * sin(t * 1.9 + q.x * 50.);
   o.x += m.g * .004 * sin(t * 2.1 + v.y * 900.);
   o.x += m.b * .0012 * sin(v.y * 140. - t * 9.);
   o.x /= wide;
-  vec3 c = texture2D(view, v + o).rgb;
+  // Awan terus bergeser: dua salinan bergantian memudar, jadi tanpa putus.
+  float turn = fract(t / 11.);
+  float drift = .34 * sky / wide;
+  vec3 c = texture2D(view, mirror(v + o + vec2((.5 - turn) * drift, 0.))).rgb;
+  if (sky > 0.)
+    c = mix(c, texture2D(view, mirror(v + o + vec2((.5 - fract(turn + .5)) * drift, 0.))).rgb, abs(turn * 2. - 1.));
   // Air terjun: garis terang yang terus turun.
   float stream = noise(vec2(q.x * 210., v.y * 46. - t * 3.4));
   stream = stream * .6 + .4 * noise(vec2(q.x * 420. + 9., v.y * 90. - t * 5.2));
@@ -107,10 +115,10 @@ uniform float t, side;
 void main() {
   v = p;
   float loose = .12 + p.y * p.y * .9 + .35 * p.x * smoothstep(0., .25, p.y);
-  float wave = sin(t * 1.15 - p.y * 5.5 + side) + .45 * sin(t * 2.1 - p.y * 11. + p.x * 3.);
+  float wave = sin(t * 1.6 - p.y * 5.5 + side) + .45 * sin(t * 2.7 - p.y * 11. + p.x * 3.);
   vec2 a = box.xy + p * box.zw;
-  a.x += side * box.z * .05 * wave * loose;
-  a.y += box.w * .004 * sin(t * 1.4 + p.x * 5.) * loose;
+  a.x += side * box.z * .125 * wave * loose;
+  a.y += box.w * .008 * sin(t * 1.4 + p.x * 5.) * loose;
   shade = 1.;
   gl_Position = vec4(a.x / screen.x * 2. - 1., 1. - a.y / screen.y * 2., 0., 1.);
 }`;

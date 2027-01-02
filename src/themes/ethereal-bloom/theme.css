@@ -12,30 +12,59 @@
   color: var(--color-mekar-anggur);
   font-family: var(--huruf-mekar-nama), cursive;
   font-weight: 400;
-  line-height: 1.02;
-  word-spacing: -0.1em;
-  -webkit-text-stroke: 0.012em;
+  line-height: 1;
+  /* Garis tepi dan pendar emas */
+  -webkit-text-stroke: 0.05em #f0bf5e;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 0.07em #ffe9a8,
+    0 0 0.2em #ffd66f,
+    0 0 0.5em #f5b73f;
   overflow-wrap: anywhere;
   text-align: left;
 }
 
 /* Dua nama berundak, seperti tulisan tangan di rancangan. */
 .mekar-nama > span {
-  padding: 0.08em 0.18em;
+  /* Ruang untuk pendarnya, ditarik kembali supaya susunannya tetap rapat. */
+  margin-block: -0.36em;
+  padding: 0.36em 0.3em;
 }
 
 .mekar-nama > :first-child {
   align-self: flex-start;
-  margin-right: 0.7em;
+  margin-right: 0.4em;
 }
 
 .mekar-nama > :last-child {
   align-self: flex-end;
-  margin-left: 0.5em;
+  margin-left: 0.9em;
+}
+
+.mekar-nama i {
+  font-family: var(--huruf-mekar-serif), serif;
+  font-size: 0.6em;
+  font-style: normal;
 }
 
 footer .mekar-nama {
   color: inherit;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 0 0.4em rgb(246 190 90 / 0.55);
+}
+
+/* Tulisan kecil cukup diberi pendar, supaya tetap tajam. */
+.kuncup-judul,
+.kuncup-tamu,
+.kebun-teks {
+  text-shadow:
+    0 0 0.15em #fff3cf,
+    0 0 0.45em #ffe08a,
+    0 0 0.9em rgb(250 196 84 / 0.8);
+}
+
+.kuncup-isi [aria-hidden] {
+  filter: drop-shadow(0 0 1px #ffd877) drop-shadow(0 0 3px #ffcf5e);
 }
 
 /* Sampul */
@@ -125,25 +154,25 @@ footer .mekar-nama {
 
 .kuncup-judul {
   margin-top: 0.8cqh;
-  font-size: min(1.45rem, 3.3cqh);
+  font-size: clamp(0.9rem, 2.35cqh, 1.15rem);
   font-weight: 600;
 }
 
 .kuncup-isi .mekar-nama {
-  margin-block: 1.2cqh 1cqh;
+  margin-block: 1.8cqh 1.4cqh;
 }
 
 .kuncup-tanggal {
   position: relative;
-  margin-top: 2.6cqh;
-  padding: 0.9cqh 1.3em;
+  margin-top: 2.8cqh;
+  padding: 0.75cqh 1.2em;
   border: 2px solid #d9a25f;
   border-radius: 1.1em;
   background: linear-gradient(#fff4ee, #fde4e2);
   box-shadow:
     inset 0 0 0 2px #fff8f2,
     0 0.2rem 0.6rem rgb(140 70 110 / 0.25);
-  font-size: min(1.05rem, 2.5cqh);
+  font-size: clamp(0.75rem, 1.9cqh, 0.9rem);
   font-weight: 600;
 }
 
@@ -176,7 +205,7 @@ footer .mekar-nama {
   justify-content: center;
   gap: 0.7em;
   margin-bottom: 0.4cqh;
-  font-size: min(1rem, 2.3cqh);
+  font-size: clamp(0.72rem, 1.8cqh, 0.85rem);
 }
 
 .kuncup-yth::before,
@@ -189,17 +218,18 @@ footer .mekar-nama {
 
 .mekar-tombol {
   gap: 0.7em;
-  min-height: max(3rem, 6.2cqh);
+  min-height: max(2.75rem, 5cqh);
   margin-top: 3.2cqh;
   margin-bottom: 1rem;
   padding-inline: 1.5em;
-  border: 2px solid #e9b77c;
+  border: 2px solid #efc069;
   border-radius: 999px;
-  background: linear-gradient(#a93a5f, #8a2448);
+  background: linear-gradient(#861d42, #570b28);
   box-shadow:
-    inset 0 0 0 1.5px #6d1737,
-    0 0.35rem 0.9rem rgb(110 30 70 / 0.35);
-  font-size: min(1.15rem, 2.7cqh);
+    inset 0 0 0 1.5px #3f0519,
+    0 0 0.7rem rgb(255 205 95 / 0.75),
+    0 0.3rem 0.8rem rgb(90 15 50 / 0.35);
+  font-size: clamp(0.85rem, 2.1cqh, 1rem);
 }
 
 .mekar-tombol::before,
@@ -397,14 +427,13 @@ footer .mekar-nama {
   min-height: 100svh;
   color: var(--color-mekar-tinta);
   text-align: center;
-  text-shadow: 0 0 0.5rem rgb(255 244 249 / 0.9);
 }
 
 .kebun-teks > div {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 15.5svh 2.5rem 0;
+  padding: 17.5svh 2.5rem 0;
 }
 
 .kebun-panah {
@@ -493,20 +522,25 @@ main:not([data-dibuka])
   .kuncup-bunga img,
   [data-dibuka] .mekar img {
     transform-origin: var(--tumbuh);
-    animation: mekar-goyang 5s ease-in-out infinite alternate;
+    animation: mekar-goyang 2.9s ease-in-out infinite alternate;
   }
 
   .kuncup-kanan-atas img,
   .mekar-kanan-atas img,
   .mekar-kiri-belakang img {
-    animation-duration: 6.2s !important;
+    animation-duration: 3.5s !important;
     animation-delay: -2.4s !important;
   }
 
   .kuncup-kiri-bawah img,
   .mekar-kanan-bawah img {
-    animation-duration: 5.6s !important;
+    animation-duration: 3.2s !important;
     animation-delay: -1.3s !important;
+  }
+
+  /* Namanya tampil sejak awal, tanpa menunggu giliran. */
+  .mekar-sampul:not([data-terbuka]) .kuncup-nama {
+    animation: mekar-tampil 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   }
 
   @keyframes mekar-tampil {
@@ -517,10 +551,10 @@ main:not([data-dibuka])
 
   @keyframes mekar-goyang {
     from {
-      transform: rotate(-1.5deg) skewX(-0.7deg);
+      transform: rotate(-4.4deg) skewX(-2.8deg);
     }
     to {
-      transform: rotate(1.6deg) skewX(0.9deg);
+      transform: rotate(4.4deg) skewX(3.2deg) scale(1.02);
     }
   }
 

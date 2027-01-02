@@ -1,4 +1,4 @@
-import { Gelasio, Parisienne } from "next/font/google";
+import { Gelasio, Ephesis } from "next/font/google";
 import Image from "next/image";
 import { Countdown } from "@/components/invitation/countdown";
 import { Credit } from "@/components/invitation/credit";
@@ -22,7 +22,7 @@ import {
   StoryEntry,
 } from "./sections";
 
-const display = Parisienne({
+const display = Ephesis({
   weight: "400",
   subsets: ["latin"],
   variable: "--huruf-mekar-nama",
@@ -51,8 +51,8 @@ const rsvpClassNames = {
  * `room` adalah lebar yang tersedia, misalnya "86cqw".
  */
 function scriptSize(bride: string, groom: string, room: string, max: string) {
-  const length = Math.max(bride.length, groom.length + 2);
-  return `min(calc(${room} / ${(length * 0.47 + 1.5).toFixed(2)}), ${max}, 5.5rem)`;
+  const width = Math.max(bride.length * 0.43 + 1.9, groom.length * 0.45 + 1.6);
+  return `min(calc(${room} / ${width.toFixed(2)}), ${max}, 6.5rem)`;
 }
 
 export function EtherealBloom({
@@ -65,8 +65,8 @@ export function EtherealBloom({
   const { bride, groom, events } = invitation;
   const mainEvent = getMainEvent(invitation);
   const nicknames = [bride.nickname, groom.nickname] as const;
-  const coverSize = scriptSize(...nicknames, "min(86cqw, 72cqh)", "8.4cqh");
-  const nameSize = scriptSize(...nicknames, "min(76vw, 46svh)", "8.2svh");
+  const coverSize = scriptSize(...nicknames, "min(88cqw, 76cqh)", "10.6cqh");
+  const nameSize = scriptSize(...nicknames, "min(76vw, 47svh)", "9.2svh");
 
   return (
     <div
@@ -109,21 +109,23 @@ export function EtherealBloom({
               <div className="sampul-masuk kuncup-naik" style={delay(200)}>
                 <Flourish
                   name="atas"
-                  className="mx-auto w-[32cqh] max-w-[62cqw]"
+                  className="mx-auto w-[23cqh] max-w-[46cqw]"
                 />
                 <p lang="en" className="kuncup-judul">
                   The Wedding of
                 </p>
               </div>
               <h1
-                style={{ fontSize: coverSize, ...delay(350) }}
-                className="sampul-masuk kuncup-naik mekar-nama"
+                style={{ fontSize: coverSize }}
+                className="kuncup-nama kuncup-naik mekar-nama"
               >
-                <span>{bride.nickname}</span>{" "}
-                <span>&amp; {groom.nickname}</span>
+                <span>
+                  {bride.nickname} <i>&amp;</i>
+                </span>{" "}
+                <span>{groom.nickname}</span>
               </h1>
               <div className="sampul-masuk kuncup-naik" style={delay(450)}>
-                <Flourish className="mx-auto w-[32cqh] max-w-[62cqw]" />
+                <Flourish className="mx-auto w-[23cqh] max-w-[46cqw]" />
               </div>
               {mainEvent && (
                 <p
@@ -140,7 +142,7 @@ export function EtherealBloom({
                 style={delay(700)}
               >
                 <p className="kuncup-yth">Kepada Yth.</p>
-                <p className="mx-auto max-w-[15em] text-[min(1.25rem,2.9cqh)] leading-tight font-bold wrap-anywhere">
+                <p className="mx-auto max-w-[15em] text-[clamp(0.85rem,2.25cqh,1.1rem)] leading-tight font-bold wrap-anywhere">
                   <GuestName
                     guestName={guestName}
                     longClassName="block text-[0.82em]"
@@ -148,7 +150,7 @@ export function EtherealBloom({
                 </p>
                 <Flourish
                   name="garis"
-                  className="mx-auto mt-[1cqh] w-[24cqh] text-mekar-emas"
+                  className="mx-auto mt-[0.8cqh] w-[17cqh] text-mekar-emas"
                 />
               </div>
             </div>
@@ -158,7 +160,7 @@ export function EtherealBloom({
         <GardenScene>
           {invitation.openingText && (
             <p
-              className="kebun-masuk max-w-[19rem] text-[min(1rem,2.45svh)] leading-snug text-balance whitespace-pre-line wrap-anywhere md:max-w-sm"
+              className="kebun-masuk max-w-[min(14.5rem,60vw)] text-[clamp(0.75rem,1.95svh,0.95rem)] leading-snug text-balance whitespace-pre-line wrap-anywhere "
               style={delay(6700)}
             >
               {invitation.openingText}
@@ -166,15 +168,15 @@ export function EtherealBloom({
           )}
           <h1 style={{ fontSize: nameSize }} className="mekar-nama mt-[2svh]">
             <span className="kebun-tertulis" style={delay(7100)}>
-              {bride.nickname}
+              {bride.nickname} <i>&amp;</i>
             </span>{" "}
             <span className="kebun-tertulis" style={delay(7800)}>
-              &amp; {groom.nickname}
+              {groom.nickname}
             </span>
           </h1>
           {mainEvent && (
             <p
-              className="kebun-masuk mt-[1.6svh] font-semibold"
+              className="kebun-masuk mt-[1svh] text-[clamp(0.75rem,1.9svh,0.95rem)] font-semibold"
               style={delay(8400)}
             >
               {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
@@ -329,7 +331,10 @@ export function EtherealBloom({
             </p>
             <Flourish className="mx-auto mt-6 w-48 text-mekar-emas-muda" />
             <p style={{ fontSize: nameSize }} className="mekar-nama mt-4">
-              <span>{bride.nickname}</span> <span>&amp; {groom.nickname}</span>
+              <span>
+                {bride.nickname} <i>&amp;</i>
+              </span>{" "}
+              <span>{groom.nickname}</span>
             </p>
           </div>
         </footer>

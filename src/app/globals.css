@@ -192,8 +192,8 @@ html:has([data-tema="modern-mewah"]) {
 @theme inline {
   --color-mekar-gading: #fff6f8;
   --color-mekar-krem: #f9e6ef;
-  --color-mekar-tinta: #4b1b32;
-  --color-mekar-anggur: #8a2448;
+  --color-mekar-tinta: #3d0a20;
+  --color-mekar-anggur: #5e0c2a;
   --color-mekar-emas: #b57a45;
   --color-mekar-emas-muda: #f6d3ae;
   --font-mekar-nama: var(--huruf-mekar-nama), cursive;
