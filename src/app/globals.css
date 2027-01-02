@@ -10,7 +10,6 @@
 @import "../themes/the-burgundy-heirloom/theme.css";
 @import "../themes/the-golden-reel/theme.css";
 @import "../themes/the-golden-reel/rooms.css";
-@import "../themes/the-emerald-palace/theme.css";
 @import "../themes/the-burgundy-heirloom/rooms.css";
 
 /* HP yang dimiringkan: lebar, tetapi sangat pendek. */
@@ -152,19 +151,6 @@ html:has(dialog[open]) {
   --color-rol-emas-muda: #efcf97;
   --font-rol-tangan: var(--huruf-rol-tangan), cursive;
   --font-rol-serif: var(--huruf-rol-serif), serif;
-}
-
-/* Warna dan huruf tema The Emerald Palace */
-@theme inline {
-  --color-zamrud-gading: #fdf8ec;
-  --color-zamrud-krem: #f1e6cf;
-  --color-zamrud-tinta: #14291f;
-  --color-zamrud-hijau: #0b4a37;
-  --color-zamrud-malam: #042a20;
-  --color-zamrud-emas: #b5853a;
-  --color-zamrud-emas-muda: #f3d592;
-  --font-zamrud-nama: var(--huruf-zamrud-nama), serif;
-  --font-zamrud-serif: var(--huruf-zamrud-serif), serif;
 }
 
 /* Area di luar halaman ikut gelap saat layar ditarik melewati ujung. */

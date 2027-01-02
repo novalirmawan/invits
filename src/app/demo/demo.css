@@ -7,7 +7,7 @@
   /* Bersembunyi selama animasi pembuka, lalu masuk bersama menu bawah. */
   .demo:has([data-dibuka]) .bar-demo {
     animation:
-      bar-keluar 400ms ease-in var(--bar-pergi, 0ms) both,
+      bar-keluar 400ms ease-in both,
       bar-masuk 700ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--bar-tunda, 3500ms)
         forwards;
   }
@@ -22,12 +22,6 @@
   }
   .demo:has([data-tema="the-golden-reel"]) {
     --bar-tunda: 5200ms;
-  }
-
-  .demo:has([data-tema="the-emerald-palace"]) {
-    --bar-tunda: 6000ms;
-    /* Menunggu gapuranya mulai membesar. */
-    --bar-pergi: 1900ms;
   }
 
   @keyframes bar-keluar {
