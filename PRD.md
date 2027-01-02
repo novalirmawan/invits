@@ -61,7 +61,7 @@ Prinsip SaaS pemula: **rilis versi sederhana yang benar-benar berfungsi penuh du
 ## 3. Fitur yang Sengaja Ditunda (Agar Tidak Kewalahan)
 
 Jangan masukkan fitur ini ke Versi 1 — catat untuk Versi 1.1 ke atas:
-- **Payment Gateway otomatis (Midtrans / Xendit)** — di v1 bisa memakai mode Gratis/Uji Coba atau aktivasi manual via konfirmasi WhatsApp sampai alur utama terbukti nyaman.
+- **Payment Gateway otomatis (sedang dikerjakan di Milestone 6, memakai Midtrans)** — di v1 bisa memakai mode Gratis/Uji Coba atau aktivasi manual via konfirmasi WhatsApp sampai alur utama terbukti nyaman.
 - **Editor drag-and-drop bebas ala Canva** — terlalu rumit & rawan rusak di HP; formulir terstruktur + pilihan tema jauh lebih rapi, cepat, dan ramah pemula.
 - **QR Code tiket & scanner check-in hari-H**.
 - **Custom domain per pelanggan** (misal `andi-siti.com`).
@@ -145,6 +145,13 @@ erDiagram
    Karena mayoritas dibuka dari HP (sering dari in-app browser WhatsApp), uji selalu di layar lebar 360px–390px, ukuran font terbaca jelas, dan musik baru berbunyi setelah tombol **"Buka Undangan"** diklik.
 6. **Validasi Paket di Server:**
    Nanti saat ada paket berbayar, aturan kuota (misal batas foto, masa aktif, tema premium, unggah lagu sendiri) wajib dicek di server/database — bukan hanya disembunyikan tombolnya di tampilan browser.
+7. **Pembayaran Otomatis (Milestone 6, Midtrans):**
+   - Pengecualian kedua dari aturan "hanya admin yang mengubah status": server boleh mengaktifkan undangan setelah memastikan pembayarannya lunas **langsung ke Midtrans**, bukan dari pengakuan browser. Pelanggan tetap tidak bisa mengubahnya sendiri.
+   - Satu pembayaran hanya menambah masa aktif satu kali, dan jumlahnya harus sama dengan tagihan.
+   - Masa aktif baru ditambahkan ke sisa waktu yang ada, termasuk sisa uji coba.
+   - Undangan yang dinonaktifkan admin tidak bisa dibayar atau dihidupkan lagi dengan membayar.
+   - Selama mode uji, hanya akun admin yang bisa membayar, karena uangnya tidak asli.
+   - Pengembalian uang dilakukan manual oleh admin. Catatan pembayaran tetap disimpan walau undangannya dihapus.
 
 ---
 

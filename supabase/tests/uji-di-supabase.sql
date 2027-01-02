@@ -102,7 +102,11 @@ begin
         (64, 'A', 'Akun A mengisi nomor tamunya', '1', 'update public.guests set whatsapp_number = ''6281234567890'' where invitation_id = $1'),
         (65, 'B', 'Akun B membaca nomor tamu A', '0', 'select whatsapp_number from public.guests where invitation_id = $1'),
         (66, 'B', 'Akun B mengganti nomor tamu A', '0', 'update public.guests set whatsapp_number = ''6281234567899'' where invitation_id = $1'),
-        (67, '-', 'Tanpa akun: membaca nomor tamu', 'ditolak', 'select whatsapp_number from public.guests')
+        (67, '-', 'Tanpa akun: membaca nomor tamu', 'ditolak', 'select whatsapp_number from public.guests'),
+        (68, 'A', 'Akun A membuat tagihan sendiri', 'ditolak', 'select public.payment_start($1, $2, 1, 6, false, 60)'),
+        (69, 'A', 'Akun A mengaku sudah lunas', 'ditolak', 'select public.payment_settle($1, ''paid'', 49000, false)'),
+        (70, 'A', 'Akun A mengubah catatan pembayaran', 'ditolak', 'update public.payments set status = ''paid'''),
+        (71, '-', 'Tanpa akun: membaca pembayaran', 'ditolak', 'select 1 from public.payments')
       ) as daftar (nomor, pelaku, nama, harapan, perintah)
       order by nomor
     loop

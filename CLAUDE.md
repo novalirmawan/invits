@@ -19,6 +19,8 @@ Platform undangan pernikahan digital. Acuan utama: `PRD.md`. Tanya saya jika ada
 ## Keamanan
 - Aktifkan Row Level Security di semua tabel.
 - `status`, `trial_started_at`, `expires_at`, `role`, dan `trial_used_at` hanya boleh diubah admin, dijaga di database.
-- Satu-satunya pengecualian: fungsi server "mulai uji coba", tepat 3 hari dan 1 kali per akun.
+- Hanya ada dua pengecualian:
+  - Fungsi server "mulai uji coba", tepat 3 hari dan 1 kali per akun.
+  - Server boleh mengaktifkan undangan setelah pembayarannya dipastikan lunas ke penyedia pembayaran. Satu pembayaran hanya dihitung satu kali.
 - Jangan tulis kunci rahasia di kode. Beri tahu saya nama variabelnya, saya isi sendiri di Vercel.
 - Pakai data contoh, bukan data tamu asli, selama pengembangan.

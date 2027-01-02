@@ -393,6 +393,92 @@ set request.jwt.claims = '';
 select uji.baris('pengunjung tidak membaca tema tersembunyi', 0, 'select * from public.themes');
 select uji.ditolak('pengunjung membuka daftar pengguna', 'select * from public.admin_list_users()');
 
+-- ===== Pembayaran =====
+-- "bayar" membuat tagihan seperti server, lalu menyimpan nomornya.
+reset role;
+set request.jwt.claims = '';
+grant usage on schema uji to service_role;
+create table uji.tagihan (nama text primary key, id uuid);
+grant all on uji.tagihan to service_role, authenticated;
+update public.themes set is_active = true;
+insert into public.invitations (id, user_id, slug, theme_id, title, content) values
+  ('d1000000-0000-0000-0000-000000000000', 'a0000000-0000-0000-0000-000000000000', 'bayar-a', 'minimalis-elegan', 'Bayar A',
+   '{"bride":{"fullName":"R","nickname":"R"},"groom":{"fullName":"B","nickname":"B"}}'),
+  ('d2000000-0000-0000-0000-000000000000', 'c0000000-0000-0000-0000-000000000000', 'bayar-admin', 'minimalis-elegan', null,
+   '{"bride":{"fullName":"R","nickname":"R"},"groom":{"fullName":"B","nickname":"B"}}');
+insert into public.events (invitation_id, name, starts_at) values
+  ('d1000000-0000-0000-0000-000000000000', 'Akad', now()), ('d2000000-0000-0000-0000-000000000000', 'Akad', now());
+create function uji.bayar(nama text, undangan uuid, pembeli uuid, uji_coba boolean default false) returns uuid
+language sql as $$
+  insert into uji.tagihan select $1, (public.payment_start($2, $3, 49000, 6, $4, 60)).id returning id;
+$$;
+create function uji.id(nama text) returns uuid language sql as $$ select id from uji.tagihan t where t.nama = $1 $$;
+
+set role authenticated;
+set request.jwt.claims = '{"sub":"a0000000-0000-0000-0000-000000000000"}';
+select uji.ditolak('pelanggan membuat tagihan sendiri', $$select public.payment_start('d1000000-0000-0000-0000-000000000000', 'a0000000-0000-0000-0000-000000000000', 1, 6, false, 60)$$);
+select uji.ditolak('pelanggan mengaku sudah lunas', $$select public.payment_settle(gen_random_uuid(), 'paid', 49000, false)$$);
+select uji.ditolak('pelanggan menulis catatan pembayaran', $$insert into public.payments (invitation_title, amount, months, is_sandbox, valid_until) values ('x', 1, 6, false, now())$$);
+set role anon;
+select uji.ditolak('pengunjung membaca pembayaran', 'select * from public.payments');
+
+set role service_role;
+set request.jwt.claims = '';
+select uji.ditolak('tagihan untuk undangan orang lain', $$select uji.bayar('x', 'd1000000-0000-0000-0000-000000000000', 'b0000000-0000-0000-0000-000000000000')$$, 'P0001');
+select uji.ditolak('mode uji untuk pelanggan biasa', $$select uji.bayar('x', 'd1000000-0000-0000-0000-000000000000', 'a0000000-0000-0000-0000-000000000000', true)$$, 'P0001');
+select uji.ditolak('server menulis pembayaran tanpa fungsi', $$update public.payments set status = 'paid'$$);
+select uji.baris('tagihan dibuat', 1, $$select uji.bayar('satu', 'd1000000-0000-0000-0000-000000000000', 'a0000000-0000-0000-0000-000000000000')$$);
+select uji.baris('tombol ditekan lagi memakai tagihan yang sama', 1, $$select 1 where uji.bayar('satu-lagi', 'd1000000-0000-0000-0000-000000000000', 'a0000000-0000-0000-0000-000000000000') = uji.id('satu')$$);
+select uji.ditolak('jumlah yang dibayar kurang', $$select public.payment_settle(uji.id('satu'), 'paid', 1000, false)$$, 'P0001');
+select uji.ditolak('uang uji melunasi tagihan asli', $$select public.payment_settle(uji.id('satu'), 'paid', 49000, true)$$, 'P0001');
+select uji.ditolak('status tidak dikenal', $$select public.payment_settle(uji.id('satu'), 'pending', 49000, false)$$, 'P0001');
+reset role;
+update public.invitations set status = 'published', trial_started_at = now(), expires_at = now() + interval '2 days' where slug = 'bayar-a';
+set role service_role;
+select uji.baris('lunas menambah 6 bulan di atas sisa uji coba', 1, $$select 1 from public.payment_settle(uji.id('satu'), 'paid', 49000, false, 'qris', 'T1') p where p.status = 'paid' and p.applied_at is not null and abs(extract(epoch from p.active_until - (now() + interval '2 days' + interval '6 months'))) < 90000$$);
+reset role;
+create table uji.batas as select expires_at from public.invitations where slug = 'bayar-a';
+grant select on uji.batas to service_role;
+set role service_role;
+select uji.baris('kabar lunas kedua diterima', 1, $$select public.payment_settle(uji.id('satu'), 'paid', 49000, false, 'qris', 'T1')$$);
+select uji.baris('kabar kedaluwarsa setelah lunas diabaikan', 1, $$select 1 from public.payment_settle(uji.id('satu'), 'expired', 49000, false) p where p.status = 'paid'$$);
+reset role;
+select uji.baris('masa aktif tidak bertambah dua kali', 1, $$select 1 from public.invitations join uji.batas using (expires_at) where slug = 'bayar-a' and status = 'published'$$);
+select uji.baris('riwayat mencatat pembayarannya satu kali', 1, $$select 1 from public.activation_log where payment_id = uji.id('satu')$$);
+
+set role service_role;
+select uji.baris('tagihan perpanjangan dibuat', 1, $$select uji.bayar('dua', 'd1000000-0000-0000-0000-000000000000', 'a0000000-0000-0000-0000-000000000000')$$);
+reset role;
+update public.payments set valid_until = now() where id = uji.id('dua');
+set role service_role;
+select uji.baris('tagihan lewat waktu diganti yang baru', 1, $$select 1 where uji.bayar('tiga', 'd1000000-0000-0000-0000-000000000000', 'a0000000-0000-0000-0000-000000000000') <> uji.id('dua')$$);
+select uji.baris('uang yang telat masuk tetap dihitung', 1, $$select 1 from public.payment_settle(uji.id('dua'), 'paid', 49000, false) p where p.applied_at is not null$$);
+select uji.baris('pengembalian dicatat', 1, $$select 1 from public.payment_settle(uji.id('dua'), 'refunded', 49000, false) p where p.status = 'refunded' and p.paid_at is not null$$);
+select uji.baris('lunas setelah dikembalikan tidak dihitung lagi', 1, $$select 1 from public.payment_settle(uji.id('dua'), 'paid', 49000, false) p where p.status = 'refunded'$$);
+reset role;
+select uji.baris('dua pembayaran menjadi 12 bulan', 1, $$select 1 from public.invitations i, uji.batas b where slug = 'bayar-a' and i.expires_at = b.expires_at + interval '6 months'$$);
+update public.invitations set status = 'suspended' where slug = 'bayar-a';
+set role service_role;
+select uji.baris('lunas saat dinonaktifkan: uang tercatat', 1, $$select 1 from public.payment_settle(uji.id('tiga'), 'paid', 49000, false) p where p.status = 'paid' and p.applied_at is null$$);
+select uji.ditolak('undangan yang dinonaktifkan tidak bisa dibayar', $$select uji.bayar('x', 'd1000000-0000-0000-0000-000000000000', 'a0000000-0000-0000-0000-000000000000')$$, 'P0001');
+reset role;
+select uji.baris('tetap dinonaktifkan walau dibayar', 1, $$select 1 from public.invitations where slug = 'bayar-a' and status = 'suspended'$$);
+set role service_role;
+select uji.baris('admin mencoba mode uji', 1, $$select uji.bayar('admin', 'd2000000-0000-0000-0000-000000000000', 'c0000000-0000-0000-0000-000000000000', true)$$);
+select uji.baris('draf langsung terbit setelah lunas', 1, $$select 1 from public.payment_settle(uji.id('admin'), 'paid', 49000, true) p where p.active_until between now() + interval '5 months 29 days' and now() + interval '6 months'$$);
+
+set role authenticated;
+set request.jwt.claims = '{"sub":"a0000000-0000-0000-0000-000000000000"}';
+select uji.baris('pelanggan melihat pembayarannya', 3, 'select * from public.payments');
+set request.jwt.claims = '{"sub":"b0000000-0000-0000-0000-000000000000"}';
+select uji.baris('akun lain tidak melihatnya', 0, 'select * from public.payments');
+set request.jwt.claims = '{"sub":"c0000000-0000-0000-0000-000000000000"}';
+select uji.baris('admin melihat semua pembayaran', 4, 'select * from public.payments');
+select uji.ditolak('admin mengubah catatan pembayaran', $$update public.payments set amount = 1$$);
+reset role;
+delete from public.invitations where slug = 'bayar-a';
+select uji.baris('undangan dihapus, catatan uangnya tetap ada', 3, $$select 1 from public.payments where invitation_id is null and invitation_title = 'Bayar A'$$);
+
 -- ===== Pagar menyeluruh =====
 reset role;
 select uji.baris('semua tabel public memakai RLS', 0,

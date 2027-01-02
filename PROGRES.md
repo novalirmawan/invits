@@ -265,3 +265,17 @@ Gambar dasarnya (pasangan di padang, proyektor, kamera, bunga, rol film, kertas 
   - Latar "Menuju hari bahagia" memakai foto sampul pelanggan, dan foto galeri mengikuti bentuk aslinya (tidak dipotong).
   - Menu bawah di semua tema memaskan posisinya sekali lagi setelah bergulir, karena foto yang baru termuat bisa menggeser tujuannya.
   - Animasi bagian pembuka dijeda selama tertutup sampul, supaya HP tidak bekerja untuk yang belum terlihat.
+
+## Milestone 6: Pembayaran otomatis (Midtrans)
+
+Keputusan: mulai dari QRIS, masa aktif menambah sisa waktu (termasuk uji coba), undangan yang dinonaktifkan admin tidak bisa dihidupkan dengan membayar, pengembalian uang manual, dan paketnya tetap satu (Essential). Vercel Pro baru diperlukan di 6E.
+
+- [x] **6A: Database.** SQL: `20270105000000_pembayaran.sql`.
+  - Tabel `payments` hanya bisa dibaca pemilik dan admin. Perubahannya lewat `payment_start`, `payment_attach`, dan `payment_settle`, yang hanya bisa dipanggil server dengan kunci rahasia Supabase.
+  - Satu undangan hanya punya satu tagihan yang menunggu, dan satu pembayaran hanya menambah masa aktif satu kali (diuji dengan 12 permintaan bersamaan).
+  - Mode uji hanya untuk akun admin, supaya pelanggan tidak bisa aktif dengan uang tiruan.
+  - Lunas tetapi `applied_at` kosong berarti undangannya dinonaktifkan atau dihapus, dan perlu diselesaikan admin.
+- [ ] **6B: Tombol bayar** di menu Terbitkan, memakai mode uji Midtrans.
+- [ ] **6C: Riwayat** untuk pelanggan dan tab Pembayaran untuk admin. Riwayat masa aktif di halaman admin juga menyebut pembayarannya (`activation_log.payment_id`).
+- [ ] **6D: Pemeriksaan** kecurangan, bayar ganda, kedaluwarsa, serta pembaruan Syarat & Ketentuan dan Kebijakan Privasi.
+- [ ] **6E: Uang asli.**
