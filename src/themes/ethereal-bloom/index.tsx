@@ -109,7 +109,7 @@ export function EtherealBloom({
               <div className="sampul-masuk kuncup-naik" style={delay(200)}>
                 <Flourish
                   name="atas"
-                  className="mx-auto w-[23cqh] max-w-[46cqw]"
+                  className="mx-auto w-[15cqh] max-w-[30cqw]"
                 />
                 <p lang="en" className="kuncup-judul">
                   The Wedding of
@@ -125,7 +125,7 @@ export function EtherealBloom({
                 <span>{groom.nickname}</span>
               </h1>
               <div className="sampul-masuk kuncup-naik" style={delay(450)}>
-                <Flourish className="mx-auto w-[23cqh] max-w-[46cqw]" />
+                <Flourish className="mx-auto w-[15cqh] max-w-[30cqw]" />
               </div>
               {mainEvent && (
                 <p
@@ -166,7 +166,10 @@ export function EtherealBloom({
               {invitation.openingText}
             </p>
           )}
-          <h1 style={{ fontSize: nameSize }} className="mekar-nama mt-[2svh]">
+          <h1
+            style={{ fontSize: nameSize }}
+            className="mekar-nama mt-auto pt-[2svh]"
+          >
             <span className="kebun-tertulis" style={delay(7100)}>
               {bride.nickname} <i>&amp;</i>
             </span>{" "}

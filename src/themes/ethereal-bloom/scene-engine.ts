@@ -452,9 +452,9 @@ export async function createScene(
       mesh.scale * (WING[1] / 2) + mesh.offset[1] - 0.5,
     ];
     const hover = Math.max(0, time - 4.5);
-    const restX = width / 2 + Math.sin(hover * 0.55) * restScale * 0.85;
+    const restX = width / 2 + Math.sin(hover * 0.55) * restScale * 1.25;
     const restY =
-      frame.tip - restScale * 0.25 + Math.sin(hover * 1.1) * restScale * 0.14;
+      frame.tip + restScale * 0.15 + Math.sin(hover * 1.1) * restScale * 0.14;
     const awake = ease(2.5, 3.5, time);
     const beat = (t: number, speed: number) =>
       0.62 - 0.62 * Math.cos(t * speed);
