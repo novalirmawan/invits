@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActivateLink } from "@/components/dashboard/activate-link";
 import { Activation } from "@/components/dashboard/activation";
+import { PaymentHistory } from "@/components/dashboard/payment-history";
 import { PreviewFrame } from "@/components/dashboard/preview-frame";
 import { PublishButton } from "@/components/dashboard/publish-button";
 import {
@@ -160,6 +161,7 @@ export default async function PublishPage({
           </>
         )}
       </div>
+      <PaymentHistory invitationId={id} />
       {isDraft && isReady ? (
         <Link
           href={editorPath(id, "/amplop")}

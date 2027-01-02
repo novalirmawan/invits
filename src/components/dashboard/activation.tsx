@@ -89,20 +89,11 @@ export async function Activation({ invitation, url, isExtension }: Props) {
 }
 
 function LastPayment({ payment }: { payment: Payment }) {
-  if (payment.status === "paid" && payment.applied_at) {
+  if (payment.status === "paid") {
     return (
       <p role="status" className={successClass}>
         Pembayaran {formatRupiah(payment.amount)} sudah kami terima pada{" "}
         {formatDateTime(payment.paid_at!, "Asia/Jakarta")}. Terima kasih!
-      </p>
-    );
-  }
-  if (payment.status === "paid") {
-    return (
-      <p role="status" className={noticeClass}>
-        Pembayaran {formatRupiah(payment.amount)} sudah kami terima, tetapi
-        undangannya belum bisa diaktifkan otomatis. Hubungi admin untuk
-        menyelesaikannya.
       </p>
     );
   }

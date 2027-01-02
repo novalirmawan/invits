@@ -102,6 +102,8 @@ export type ActivationLogRow = {
   new_status: InvitationStatus;
   new_expires_at: string | null;
   created_at: string;
+  /** Diisi kalau perubahannya karena pembayaran otomatis */
+  payment_id: string | null;
   actor: { full_name: string } | null;
 };
 
@@ -111,7 +113,7 @@ export async function getActivationLog(id: string) {
   const { data, error } = await supabase
     .from("activation_log")
     .select(
-      "id, is_trial, old_status, new_status, new_expires_at, created_at, actor:profiles(full_name)",
+      "id, is_trial, old_status, new_status, new_expires_at, created_at, payment_id, actor:profiles(full_name)",
     )
     .eq("invitation_id", id)
     .order("id", { ascending: false })

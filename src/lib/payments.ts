@@ -13,12 +13,13 @@ import { createClient } from "./supabase/server";
 
 const VALID_MINUTES = 60;
 
-const columns =
-  "id, invitation_id, amount, months, is_sandbox, status, checkout_url, valid_until, paid_at, applied_at, active_until";
+export const paymentColumns =
+  "id, invitation_id, invitation_title, amount, months, is_sandbox, status, checkout_url, valid_until, paid_at, applied_at, active_until";
 
 export type Payment = {
   id: string;
   invitation_id: string | null;
+  invitation_title: string;
   amount: number;
   months: number;
   is_sandbox: boolean;
@@ -47,7 +48,7 @@ export async function getLatestPayment(
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("payments")
-    .select(columns)
+    .select(paymentColumns)
     .eq("invitation_id", invitationId)
     .order("created_at", { ascending: false })
     .limit(1)
@@ -56,6 +57,25 @@ export async function getLatestPayment(
     // Halaman Terbitkan tetap harus terbuka walau catatan ini gagal dibaca.
     console.error("Pembayaran gagal dibaca:", error.message);
     return null;
+  }
+  return data;
+}
+
+/** Uang yang pernah diterima untuk undangan ini, terbaru dulu. */
+export async function getPaymentHistory(
+  invitationId: string,
+): Promise<Payment[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("payments")
+    .select(paymentColumns)
+    .eq("invitation_id", invitationId)
+    .in("status", ["paid", "refunded"])
+    .order("paid_at", { ascending: false })
+    .overrideTypes<Payment[], { merge: false }>();
+  if (error) {
+    console.error("Riwayat pembayaran gagal dibaca:", error.message);
+    return [];
   }
   return data;
 }
@@ -102,7 +122,7 @@ export async function syncPayment(id: string): Promise<Payment | null> {
   const database = createSecretClient();
   const { data: payment, error } = await database
     .from("payments")
-    .select(columns)
+    .select(paymentColumns)
     .eq("id", id)
     .maybeSingle<Payment>();
   if (error) throw new Error(error.message);

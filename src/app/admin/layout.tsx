@@ -17,7 +17,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
         link={{ href: "/dashboard", label: "Undangan Saya" }}
       />
       <main className="mx-auto max-w-3xl px-5 py-8 sm:py-10">
-        <Suspense fallback={<div className="mb-7 h-16.5 sm:h-14.5" />}>
+        <Suspense fallback={<div className="mb-7 h-27.5 sm:h-14.5" />}>
           <AdminNav />
         </Suspense>
         {children}

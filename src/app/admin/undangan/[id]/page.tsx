@@ -155,7 +155,9 @@ export default async function AdminInvitationPage({
                   {formatWib(row.created_at)}, oleh{" "}
                   {row.actor
                     ? row.actor.full_name || "akun tanpa nama"
-                    : "database"}
+                    : row.payment_id
+                      ? "pembayaran otomatis"
+                      : "database"}
                 </p>
               </li>
             ))}
