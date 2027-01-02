@@ -50,7 +50,9 @@
 footer .mekar-nama {
   color: inherit;
   -webkit-text-stroke: 0;
-  text-shadow: 0 0 0.4em rgb(255 244 228 / 0.45);
+  text-shadow:
+    0 0 0.3em rgb(255 226 190 / 0.75),
+    0 0 0.9em rgb(255 190 220 / 0.6);
 }
 
 .kuncup-judul,

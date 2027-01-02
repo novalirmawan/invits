@@ -1,10 +1,14 @@
+/* eslint-disable @next/next/no-img-element -- latar dan hiasan yang sudah
+   diperkecil */
 import { Gelasio, Ephesis } from "next/font/google";
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { Countdown } from "@/components/invitation/countdown";
 import { Credit } from "@/components/invitation/credit";
 import { Gallery } from "@/components/invitation/gallery";
 import { GuestName } from "@/components/invitation/guest-name";
 import { OpeningGate } from "@/components/invitation/opening-gate";
+import { ScrollWatcher } from "@/components/invitation/scroll-watcher";
 import { Rsvp } from "@/components/invitation/rsvp";
 import { SectionNav } from "@/components/invitation/section-nav";
 import { formatDate } from "@/lib/format-date";
@@ -12,12 +16,23 @@ import { getMainEvent, getSections } from "@/lib/invitation";
 import type { ThemeProps } from "../types";
 import { CoverBackdrop } from "./cover-backdrop";
 import { GardenScene } from "./garden-scene";
-import { delay, Flourish } from "./ornaments";
+import {
+  ART,
+  Butterfly,
+  delay,
+  Fireflies,
+  Flourish,
+  Flowers,
+  menuIcons,
+  MusicNote,
+  Petals,
+} from "./ornaments";
 import {
   buttonClass,
   EventCard,
   GiftCard,
   Heading,
+  LetterFlight,
   outlineButtonClass,
   PersonProfile,
   StoryEntry,
@@ -40,11 +55,11 @@ const rsvpClassNames = {
     "rounded-xl border border-mekar-anggur/60 bg-white focus-visible:outline-2 focus-visible:outline-mekar-anggur",
   option:
     "rounded-xl border border-mekar-anggur/60 bg-white has-checked:border-mekar-anggur has-checked:bg-mekar-anggur has-checked:text-mekar-gading has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-mekar-anggur",
-  note: "rounded-xl bg-mekar-krem",
+  note: "rounded-xl border border-dashed border-mekar-anggur/40",
   button: buttonClass,
   secondaryButton: outlineButtonClass,
   wish: "border-t border-mekar-emas/50",
-  check: "bg-mekar-krem text-mekar-anggur",
+  check: "senja-terkirim bg-mekar-krem text-mekar-anggur",
 };
 
 /**
@@ -54,6 +69,35 @@ const rsvpClassNames = {
 function scriptSize(bride: string, groom: string, room: string, max: string) {
   const width = Math.max(bride.length * 0.43 + 1.9, groom.length * 0.45 + 1.6);
   return `min(calc(${room} / ${width.toFixed(2)}), ${max}, 6.5rem)`;
+}
+
+/** Warna langit di ujung bawah tiap bagian, dari senja sampai malam. */
+const SKY = {
+  pembuka: "#f5dcea",
+  mempelai: "#f0daee",
+  kisah: "#e5d1ee",
+  hitung: "#dac6ec",
+  acara: "#c9b3e6",
+  galeri: "#a695d8",
+  rsvp: "#6d61b0",
+  hadiah: "#34337a",
+  penutup: "#15173f",
+};
+
+type Part = keyof typeof SKY;
+
+/** Setiap bagian melanjutkan warna bagian sebelumnya, walau ada yang kosong. */
+function getSkies(parts: Part[]) {
+  const skies: Partial<Record<Part, CSSProperties>> = {};
+  let previous = SKY.pembuka;
+  for (const part of parts) {
+    skies[part] = {
+      "--dari-langit": previous,
+      "--ke-langit": SKY[part],
+    } as CSSProperties;
+    previous = SKY[part];
+  }
+  return skies;
 }
 
 export function EtherealBloom({
@@ -69,6 +113,21 @@ export function EtherealBloom({
   const coverSize = scriptSize(...nicknames, "min(88cqw, 76cqh)", "10.6cqh");
   const nameSize = scriptSize(...nicknames, "min(76vw, 47svh)", "9.2svh");
 
+  const hasStory = invitation.loveStory.length > 0;
+  const hasGallery = invitation.gallery.length > 0;
+  const hasGifts = invitation.gifts.length > 0;
+  const parts: (Part | false | undefined)[] = [
+    "mempelai",
+    hasStory && "kisah",
+    mainEvent && "hitung",
+    events.length > 0 && "acara",
+    hasGallery && "galeri",
+    "rsvp",
+    hasGifts && "hadiah",
+    "penutup",
+  ];
+  const sky = getSkies(parts.filter((part): part is Part => !!part));
+
   return (
     <div
       data-tema="ethereal-bloom"
@@ -80,7 +139,8 @@ export function EtherealBloom({
         coverOpenClassName="opacity-0 duration-300 delay-1100"
         buttonClassName="mekar-tombol sampul-masuk tombol-buka z-10 inline-flex shrink-0 items-center justify-center font-semibold text-white transition duration-300 [--tunda:900ms] hover:brightness-110 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mekar-anggur"
         music={invitation.music}
-        musicButtonClassName="border border-mekar-emas bg-mekar-anggur text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mekar-anggur"
+        musicIcon={<MusicNote />}
+        musicButtonClassName="senja-musik text-mekar-gading transition active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mekar-anggur"
         cover={
           <>
             <CoverBackdrop />
@@ -166,28 +226,38 @@ export function EtherealBloom({
           )}
         </GardenScene>
 
+        <ScrollWatcher />
+        <div aria-hidden="true" className="senja-angin">
+          <Petals />
+        </div>
+
         <section
           id="mempelai"
           tabIndex={-1}
           aria-label="Profil mempelai"
-          className="mx-auto grid max-w-5xl gap-10 px-6 pt-24 pb-24 outline-none md:grid-cols-[1fr_auto_1fr] md:gap-8 md:pb-36"
+          style={sky.mempelai}
+          className="senja pt-16 pb-16 outline-none md:pt-28 md:pb-28"
         >
-          <PersonProfile person={bride} />
-          <p
-            aria-hidden="true"
-            data-muncul="naik"
-            className="text-center font-mekar-nama text-7xl leading-none text-mekar-emas md:self-center md:text-8xl"
-          >
-            &amp;
-          </p>
-          <PersonProfile person={groom} />
+          <div aria-hidden="true" className="senja-urat" />
+          <div className="relative mx-auto grid max-w-5xl gap-6 px-6 md:grid-cols-[1fr_auto_1fr] md:gap-8">
+            <PersonProfile person={bride} />
+            <p
+              aria-hidden="true"
+              data-muncul="naik"
+              className="senja-judul text-center font-mekar-nama text-7xl leading-none md:self-center md:text-8xl"
+            >
+              &amp;
+            </p>
+            <PersonProfile person={groom} isRight />
+          </div>
         </section>
 
-        {invitation.loveStory.length > 0 && (
-          <section className="relative overflow-clip bg-mekar-krem px-6 py-24 md:py-32">
-            <div className="relative mx-auto max-w-xl">
+        {hasStory && (
+          <section style={sky.kisah} className="senja px-5 py-20 md:py-28">
+            <div aria-hidden="true" className="senja-awan" />
+            <div className="relative mx-auto max-w-4xl">
               <Heading>Kisah kami</Heading>
-              <ol className="mt-12 grid gap-14">
+              <ol className="mt-4">
                 {invitation.loveStory.map((item) => (
                   <StoryEntry key={item.id} item={item} />
                 ))}
@@ -197,22 +267,53 @@ export function EtherealBloom({
         )}
 
         {mainEvent && (
-          <section className="relative overflow-clip px-6 pt-24 pb-8 text-center md:pt-32">
-            <div className="relative">
+          <section style={sky.hitung} className="senja senja-hitung">
+            <div data-muncul="dekat" className="senja-potret">
+              {invitation.coverPhotoUrl ? (
+                <Image
+                  src={invitation.coverPhotoUrl}
+                  alt={`Foto ${bride.nickname} dan ${groom.nickname}`}
+                  fill
+                  sizes="100vw"
+                  className="object-cover object-[50%_25%]"
+                />
+              ) : (
+                <Image
+                  src={`${ART}/taman-lebar.webp`}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 100vw, 250vw"
+                  className="object-cover object-[50%_100%]"
+                />
+              )}
+            </div>
+            <Flowers
+              name="bunga-kiri-bawah"
+              className="senja-tepi senja-tepi-kiri"
+              isLazy
+            />
+            <Flowers
+              name="bunga-kanan-bawah"
+              className="senja-tepi senja-tepi-kanan"
+              isLazy
+            />
+            <div className="relative px-4 text-center">
               <Heading>Menuju hari bahagia</Heading>
               <p
                 data-muncul="naik"
                 style={delay(100)}
-                className="mt-3 mb-8 font-bold"
+                className="senja-judul mt-2 mb-6 font-semibold"
               >
                 {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
               </p>
-              <Countdown
-                target={mainEvent.startsAt}
-                className="mx-auto grid max-w-md grid-cols-4 gap-2 *:py-4 *:items-center *:justify-center *:border *:border-mekar-emas *:bg-white/95 md:gap-4"
-                numberClassName="text-3xl leading-tight font-bold tabular-nums text-mekar-anggur data-panjang:text-xl md:text-4xl md:data-panjang:text-3xl"
-                labelClassName="text-sm"
-              />
+              <div data-muncul="medali" className="senja-judul">
+                <Countdown
+                  target={mainEvent.startsAt}
+                  className="senja-medali"
+                  numberClassName="text-[1.6rem] leading-none font-semibold tabular-nums data-panjang:text-lg md:text-4xl md:data-panjang:text-2xl"
+                  labelClassName="mt-1 text-xs leading-none md:text-sm"
+                />
+              </div>
             </div>
           </section>
         )}
@@ -221,10 +322,12 @@ export function EtherealBloom({
           <section
             id="acara"
             tabIndex={-1}
-            className="mx-auto max-w-5xl px-6 py-24 outline-none md:py-36"
+            style={sky.acara}
+            className="senja px-5 py-20 outline-none md:py-28"
           >
-            <Heading>Waktu &amp; tempat</Heading>
-            <ul className="mt-12 flex flex-wrap justify-center gap-8 *:w-full *:max-w-sm md:gap-10">
+            <div aria-hidden="true" className="senja-awan" />
+            <Heading className="relative">Waktu &amp; tempat</Heading>
+            <ul className="relative mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-10 *:w-full *:max-w-sm">
               {events.map((event, index) => (
                 <EventCard
                   key={event.id}
@@ -238,19 +341,30 @@ export function EtherealBloom({
           </section>
         )}
 
-        {invitation.gallery.length > 0 && (
+        {hasGallery && (
           <section
             id="galeri"
             tabIndex={-1}
-            className="relative overflow-clip bg-mekar-krem px-4 py-24 outline-none md:px-6 md:py-32"
+            style={sky.galeri}
+            className="senja px-4 py-20 outline-none md:px-6 md:py-28"
           >
+            <div aria-hidden="true" className="senja-awan" />
             <div className="relative mx-auto max-w-5xl">
-              <Heading>Galeri</Heading>
+              <div className="relative">
+                <Heading>Galeri</Heading>
+                <Butterfly
+                  className="top-0 right-[14%] w-12"
+                  from="40vw, 14rem"
+                  tilt={22}
+                  startMs={300}
+                />
+              </div>
               <Gallery
                 items={invitation.gallery}
-                className="galeri-kisi mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5"
-                imageSizes="(min-width: 768px) 640px, 100vw"
-                itemClassName="h-full border border-mekar-emas p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mekar-anggur"
+                reveal="merekah"
+                className="senja-galeri"
+                imageSizes="(min-width: 768px) 340px, 50vw"
+                itemClassName="senja-bingkai-foto focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mekar-anggur"
               />
             </div>
           </section>
@@ -259,34 +373,43 @@ export function EtherealBloom({
         <section
           id="rsvp"
           tabIndex={-1}
-          className="mx-auto max-w-xl px-6 py-24 outline-none md:py-32"
+          style={sky.rsvp}
+          className="senja px-4 pt-24 pb-20 outline-none md:pt-32 md:pb-28"
         >
-          <Heading>Konfirmasi kehadiran</Heading>
-          <div data-muncul="naik" style={delay(150)}>
-            <Rsvp
-              guestName={guestName}
-              source={rsvp}
-              classNames={rsvpClassNames}
-            />
+          <div className="relative mx-auto max-w-xl">
+            <div data-muncul="naik" className="senja-surat">
+              <span aria-hidden="true" className="senja-segel">
+                <img src={`${ART}/kuntum.webp`} alt="" loading="lazy" />
+              </span>
+              <Heading>Konfirmasi kehadiran</Heading>
+              <Rsvp
+                guestName={guestName}
+                source={rsvp}
+                classNames={rsvpClassNames}
+              />
+              <LetterFlight />
+            </div>
           </div>
         </section>
 
-        {invitation.gifts.length > 0 && (
+        {hasGifts && (
           <section
             id="hadiah"
             tabIndex={-1}
-            className="bg-mekar-krem px-6 py-24 outline-none md:py-32"
+            style={sky.hadiah}
+            className="senja senja-gelap px-5 py-20 outline-none md:py-28"
           >
-            <Heading>Amplop digital</Heading>
+            <div aria-hidden="true" className="senja-bintang" />
+            <Heading className="relative">Amplop digital</Heading>
             <p
               data-muncul="naik"
               style={delay(100)}
-              className="mx-auto mt-4 max-w-md text-center text-balance"
+              className="relative mx-auto mt-4 max-w-md text-center text-balance"
             >
               Doa Anda sudah lebih dari cukup. Jika ingin mengirim tanda kasih,
               silakan melalui pilihan berikut.
             </p>
-            <ul className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-5 *:w-full *:max-w-sm md:*:w-80">
+            <ul className="relative mx-auto mt-12 flex max-w-5xl flex-wrap justify-center gap-12 *:w-full *:max-w-88">
               {invitation.gifts.map((gift, index) => (
                 <GiftCard key={gift.id} gift={gift} index={index} />
               ))}
@@ -294,39 +417,88 @@ export function EtherealBloom({
           </section>
         )}
 
-        <footer className="bg-mekar-anggur px-6 py-24 text-center text-mekar-gading md:py-32">
-          <div data-muncul="naik">
-            {invitation.coverPhotoUrl && (
-              <div className="mx-auto mb-10 w-56 border border-mekar-emas-muda p-2 md:w-72">
-                <Image
-                  src={invitation.coverPhotoUrl}
-                  alt={`Foto ${bride.nickname} dan ${groom.nickname}`}
-                  width={600}
-                  height={800}
-                  sizes="288px"
-                  className="aspect-3/4 w-full object-cover"
-                />
-              </div>
-            )}
-            <p className="mx-auto max-w-md text-balance whitespace-pre-line wrap-anywhere">
+        <footer style={sky.penutup} className="senja senja-gelap senja-malam">
+          <div aria-hidden="true" className="senja-bintang" />
+          <div aria-hidden="true" className="senja-taman">
+            <picture>
+              <source
+                media="(max-aspect-ratio: 3/5)"
+                srcSet={`${ART}/taman.webp`}
+              />
+              <img src={`${ART}/taman-lebar.webp`} alt="" loading="lazy" />
+            </picture>
+          </div>
+          <Flowers
+            name="bunga-kiri-bawah"
+            className="senja-tepi senja-tepi-kiri"
+            isLazy
+          />
+          <Flowers
+            name="bunga-kanan-bawah"
+            className="senja-tepi senja-tepi-kanan"
+            isLazy
+          />
+          <div aria-hidden="true" className="absolute inset-0">
+            <Fireflies />
+          </div>
+          <div className="relative px-8 text-center">
+            <p
+              data-muncul="naik"
+              className="mx-auto max-w-md text-balance whitespace-pre-line wrap-anywhere"
+            >
               {invitation.closingText}
             </p>
-            <Flourish className="mx-auto mt-6 w-48 text-mekar-emas-muda" />
-            <p style={{ fontSize: nameSize }} className="mekar-nama mt-4">
-              <span>
-                {bride.nickname} <i>&amp;</i>
-              </span>{" "}
-              <span>{groom.nickname}</span>
-            </p>
+            <div className="relative mx-auto mt-20 w-fit max-w-full">
+              <p
+                data-muncul="naik"
+                style={{ fontSize: nameSize, ...delay(200) }}
+                className="mekar-nama"
+              >
+                <span>
+                  {bride.nickname} <i>&amp;</i>
+                </span>{" "}
+                <span>{groom.nickname}</span>
+              </p>
+              <Butterfly
+                className="-top-12 right-[6%] w-14"
+                from="50vw, -30vh"
+                tilt={20}
+                startMs={500}
+              />
+              <Butterfly
+                className="-bottom-8 left-[6%] w-12"
+                from="-60vw, 20vh"
+                tilt={-22}
+                startMs={800}
+              />
+              <Butterfly
+                className="-top-9 left-[14%] w-8"
+                from="-40vw, -20vh"
+                tilt={-12}
+                startMs={1200}
+              />
+              <Butterfly
+                className="right-[8%] -bottom-12 w-9"
+                from="40vw, 26vh"
+                tilt={14}
+                startMs={1500}
+              />
+            </div>
+            <div data-muncul="naik" style={delay(400)}>
+              <Flourish className="mx-auto mt-12 w-40 text-mekar-emas-muda" />
+            </div>
           </div>
         </footer>
-        {beforeCredit}
-        <Credit className="" logoClassName="text-mekar-emas" />
+        <div className="bg-[#15173f] text-mekar-gading">
+          {beforeCredit}
+          <Credit className="" logoClassName="text-mekar-emas-muda" />
+        </div>
 
         <SectionNav
           sections={getSections(invitation)}
-          className="mekar-menu text-mekar-anggur md:rounded-full md:px-4"
-          itemClassName="relative transition duration-300 after:absolute after:inset-x-4 after:top-0 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-mekar-anggur after:transition-transform after:duration-500 active:scale-90 aria-current:after:scale-x-100 hover:text-mekar-tinta focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-mekar-anggur aria-current:font-bold"
+          icons={menuIcons}
+          className="mekar-menu text-mekar-anggur"
+          itemClassName="senja-tab transition duration-300 active:scale-90 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-mekar-anggur aria-current:font-semibold"
         />
       </OpeningGate>
     </div>

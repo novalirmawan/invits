@@ -306,7 +306,9 @@ Gambar dasarnya (tekstur sayap, kupu-kupu, taman, gapura, bunga, tirai) dari pem
   - Nama kelas CSS semua tema dimuat bersama, jadi harus unik. Tema ini memakai awalan `mekar-`, `kuncup-`, dan `kebun-`.
   - Revisi: nama pasangan paling menonjol dengan huruf Ephesis, garis tepi dan pendar krem; tulisan lain di sampul diperkecil; merah anggurnya sama dengan tombol (`#7D1A3E`). Nama tamu dan tombol ada di bagian bawah sampul, dan nama di pembuka tepat di atas air mancur, supaya tampilannya lapang. Bunga depan dan tirai bergoyang lebih jelas, dan awan terus bergeser. Pohon dan pot di taman sengaja diam, karena goyangannya tidak tampak alami.
   - Bunga sampul masuk dari sudutnya masing-masing setelah gambarnya selesai dimuat (`cover-backdrop.tsx`), jadi tetap terlihat di internet lambat.
-- [ ] **B2: Bagian setelah pembuka.** Sementara masih sederhana, tetapi fungsinya lengkap. Foto sampul pelanggan dipakai di hitung mundur.
+- [x] **B2: Bagian setelah pembuka.** Langit berubah menyambung dari senja ke malam (warnanya di `index.tsx`, gayanya di `sections.css`).
+  - Mempelai di gapura bunga, kisah bertangkai emas dengan kupu-kupu yang berpindah, hitung mundur di foto sampul, acara yang dibuka sayap, galeri utuh tanpa dipotong, surat RSVP yang dibawa kupu-kupu, amplop, dan taman malam.
+  - Menu bawah bertepi kelopak dengan ikon sendiri, dan tombol musik berbentuk bunga yang berputar selama lagu berbunyi (`musicIcon` di `OpeningGate`).
 - [ ] **B3: Dibuka untuk pelanggan.** Perlu satu SQL pendek. Kategori di halaman depan: Floral.
 
 ## Susunan menu undangan

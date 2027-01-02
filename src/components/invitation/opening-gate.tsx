@@ -14,6 +14,8 @@ type Props = {
   buttonClassName: string;
   music?: Music;
   musicButtonClassName: string;
+  /** Ikon milik tema. Tombolnya punya data-berbunyi selama musik menyala. */
+  musicIcon?: ReactNode;
 };
 
 /** Menahan isi undangan di balik sampul sampai tamu menekan "Buka Undangan". */
@@ -25,6 +27,7 @@ export function OpeningGate({
   buttonClassName,
   music: track,
   musicButtonClassName,
+  musicIcon,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const music = useBackgroundMusic(track);
@@ -74,11 +77,12 @@ export function OpeningGate({
             <button
               type="button"
               onClick={music.toggle}
+              data-berbunyi={music.isPlaying || undefined}
               aria-label={music.isPlaying ? "Matikan musik" : "Nyalakan musik"}
               // Di HP, tombol duduk di atas menu bawah.
               className={`animasi-menu fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-4 z-40 flex size-12 items-center justify-center rounded-full ${musicButtonClassName}`}
             >
-              <MusicIcon isPlaying={music.isPlaying} />
+              {musicIcon ?? <MusicIcon isPlaying={music.isPlaying} />}
             </button>
           )}
         </>

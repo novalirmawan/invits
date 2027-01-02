@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- adegan disusun berlapis */
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ART, Birds, delay, Flowers, Petals } from "./ornaments";
+import { ART, Birds, delay, Flowers } from "./ornaments";
 import type { Scene, SceneSize } from "./scene-engine";
 import type { SceneMessage } from "./scene-worker";
 
@@ -91,7 +91,7 @@ export function GardenScene({ children }: { children: ReactNode }) {
               className="mekar mekar-kanan-bawah"
               startMs={6500}
             />
-            <Petals />
+            <div className="kebun-kabut" />
           </>
         )}
       </div>
