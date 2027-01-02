@@ -275,7 +275,12 @@ Keputusan: mulai dari QRIS, masa aktif menambah sisa waktu (termasuk uji coba), 
   - Satu undangan hanya punya satu tagihan yang menunggu, dan satu pembayaran hanya menambah masa aktif satu kali (diuji dengan 12 permintaan bersamaan).
   - Mode uji hanya untuk akun admin, supaya pelanggan tidak bisa aktif dengan uang tiruan.
   - Lunas tetapi `applied_at` kosong berarti undangannya dinonaktifkan atau dihapus, dan perlu diselesaikan admin.
-- [ ] **6B: Tombol bayar** di menu Terbitkan, memakai mode uji Midtrans.
+- [ ] **6B: Tombol bayar** di menu Terbitkan, memakai mode uji Midtrans. Kodenya selesai dan diuji dengan Midtrans tiruan. Tinggal kunci dipasang dan dicoba di Midtrans asli.
+  - Variabel di Vercel: `MIDTRANS_SERVER_KEY` dan `SUPABASE_SECRET_KEY`. Tombolnya baru tampil setelah keduanya diisi. `MIDTRANS_MODE=production` hanya untuk 6E.
+  - Kabar dari Midtrans masuk ke `/api/midtrans`. Isinya tidak dipercaya: server selalu menanyakan statusnya ke Midtrans (`src/lib/payments.ts`), jadi tidak memakai kunci tanda tangan notifikasi.
+  - Halaman Terbitkan juga mengecek sendiri selama terbuka, kalau-kalau kabarnya terlambat.
+  - Hanya QRIS, berlaku 60 menit. Nama dan email pelanggan tidak dikirim ke Midtrans.
+  - QR mode uji tidak boleh dibayar dengan aplikasi asli, karena uangnya bisa benar-benar terkirim.
 - [ ] **6C: Riwayat** untuk pelanggan dan tab Pembayaran untuk admin. Riwayat masa aktif di halaman admin juga menyebut pembayarannya (`activation_log.payment_id`).
 - [ ] **6D: Pemeriksaan** kecurangan, bayar ganda, kedaluwarsa, serta pembaruan Syarat & Ketentuan dan Kebijakan Privasi.
 - [ ] **6E: Uang asli.**

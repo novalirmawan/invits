@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActivateLink } from "@/components/dashboard/activate-link";
+import { Activation } from "@/components/dashboard/activation";
 import { PreviewFrame } from "@/components/dashboard/preview-frame";
 import { PublishButton } from "@/components/dashboard/publish-button";
 import {
@@ -127,10 +128,13 @@ export default async function PublishPage({
               <>
                 <p>
                   Setelah uji coba habis, tamu tidak bisa membuka undangan
-                  sampai diaktifkan admin. Data Anda tetap aman.
+                  sampai diaktifkan. Data Anda tetap aman.
                 </p>
-                <ActivateLink title={invitation.title} url={url} />
+                <Activation invitation={invitation} url={url} />
               </>
+            )}
+            {status === "active" && (
+              <Activation invitation={invitation} url={url} isExtension />
             )}
           </>
         )}
@@ -142,7 +146,7 @@ export default async function PublishPage({
               tetap aman dan bisa diedit. Setelah diaktifkan, undangan tampil
               lagi di link yang sama.
             </p>
-            <ActivateLink title={invitation.title} url={url} />
+            <Activation invitation={invitation} url={url} />
           </>
         )}
         {status === "suspended" && (
@@ -227,10 +231,10 @@ async function Draft({
       <>
         <h2 className={cardTitleClass}>Uji coba gratis sudah pernah dipakai</h2>
         <p>
-          Uji coba hanya 1 kali untuk setiap akun. Untuk menerbitkan undangan
-          ini, hubungi admin.
+          Uji coba hanya 1 kali untuk setiap akun. Aktifkan undangan ini supaya
+          bisa dibuka tamu.
         </p>
-        <ActivateLink title={invitation.title} url={url} />
+        <Activation invitation={invitation} url={url} />
       </>
     );
   }
