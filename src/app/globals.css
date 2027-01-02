@@ -8,6 +8,7 @@
 @import "../themes/floral-garden/theme.css";
 @import "../themes/tradisional-sunda/theme.css";
 @import "../themes/the-burgundy-heirloom/theme.css";
+@import "../themes/ethereal-bloom/theme.css";
 @import "../themes/the-golden-reel/theme.css";
 @import "../themes/the-golden-reel/rooms.css";
 @import "../themes/the-burgundy-heirloom/rooms.css";
@@ -185,4 +186,16 @@ html:has([data-tema="modern-mewah"]) {
     stroke-dasharray: none;
     animation: redup-logo 2s ease-in-out infinite;
   }
+}
+
+/* Warna dan huruf tema Ethereal Bloom */
+@theme inline {
+  --color-mekar-gading: #fff6f8;
+  --color-mekar-krem: #f9e6ef;
+  --color-mekar-tinta: #4b1b32;
+  --color-mekar-anggur: #8a2448;
+  --color-mekar-emas: #b57a45;
+  --color-mekar-emas-muda: #f6d3ae;
+  --font-mekar-nama: var(--huruf-mekar-nama), cursive;
+  --font-mekar-serif: var(--huruf-mekar-serif), serif;
 }

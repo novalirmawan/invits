@@ -23,6 +23,9 @@
   .demo:has([data-tema="the-golden-reel"]) {
     --bar-tunda: 5200ms;
   }
+  .demo:has([data-tema="ethereal-bloom"]) {
+    --bar-tunda: 9000ms;
+  }
 
   @keyframes bar-keluar {
     to {

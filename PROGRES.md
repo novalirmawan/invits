@@ -293,6 +293,20 @@ Keputusan: mulai dari QRIS, masa aktif menambah sisa waktu (termasuk uji coba), 
   - Kebijakan Privasi menyebut Midtrans dan catatan pembayaran yang tetap disimpan.
 - [ ] **6E: Uang asli.** Menunggu akun Midtrans disetujui dan Vercel Pro. Ganti `MIDTRANS_SERVER_KEY` dengan kunci Production, tambahkan `MIDTRANS_MODE=production`, lalu coba satu pembayaran sungguhan.
 
+## Tema baru: Ethereal Bloom
+
+Gambar dasarnya (tekstur sayap, kupu-kupu, taman, gapura, bunga, tirai) dari pemilik proyek. Warnanya disamakan dengan rancangannya, dan potongannya ada di `public/tema/ethereal-bloom/`.
+
+- [x] **B1: Sampul dan animasi pembuka.** Demo di `/demo/ethereal-bloom`. Lama pembuka sekitar 9 detik, disetujui pemilik proyek.
+  - Hiasan sampul menyingkir, kamera mundur dari sayap sampai kupu-kupunya utuh, kupu-kupu terbang di atas air mancur, lalu gapura, tirai, bunga, dan tulisan masuk.
+  - Taman, tirai, dan kupu-kupu digambar di satu kanvas WebGL (`scene-engine.ts`) lewat worker. Urutan waktunya harus sama dengan `theme.css`.
+  - `jaring.json` memetakan tiap titik tekstur sampul ke letaknya di sayap, supaya peralihannya menyatu.
+  - Kalau kanvasnya tidak didukung, dipakai gambar diam dengan gerakan CSS. Pada "kurangi gerakan", langsung tampil keadaan akhir.
+  - `taman-lebar.webp` untuk laptop adalah gambar tegak yang sisi kiri dan kanannya dilanjutkan.
+  - Nama kelas CSS semua tema dimuat bersama, jadi harus unik. Tema ini memakai awalan `mekar-`, `kuncup-`, dan `kebun-`.
+- [ ] **B2: Bagian setelah pembuka.** Sementara masih sederhana, tetapi fungsinya lengkap. Foto sampul pelanggan dipakai di hitung mundur.
+- [ ] **B3: Dibuka untuk pelanggan.** Perlu satu SQL pendek. Kategori di halaman depan: Floral.
+
 ## Susunan menu undangan
 - [x] **Link & Masa Aktif tampil di Ringkasan** lengkap dengan sisa waktunya, dan ada tombol **Masa Aktif** di kartu undangan. Sebelumnya di HP hanya ada di menu "Semua menu".
 - [x] **Hapus undangan** dipindah dari Info dasar ke bagian bawah halaman Link & masa aktif (Periksa & terbitkan untuk draf).

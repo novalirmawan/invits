@@ -1,0 +1,706 @@
+/* Ethereal Bloom: latar sampulnya ternyata sayap kupu-kupu di taman senja.
+   Urutan waktu (detik): hiasan sampul keluar 0, kamera mundur dari sayap 0.8,
+   kupu-kupu terbang menjauh 3.3, gapura 4.6, bunga mekar 5.9, tulisan 6.7,
+   selesai sekitar 9. Gerakan di kanvas diatur di scene-engine.ts. */
+
+.mekar-nama {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  color: var(--color-mekar-anggur);
+  font-family: var(--huruf-mekar-nama), cursive;
+  font-weight: 400;
+  line-height: 1.02;
+  word-spacing: -0.1em;
+  -webkit-text-stroke: 0.012em;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+/* Dua nama berundak, seperti tulisan tangan di rancangan. */
+.mekar-nama > span {
+  padding: 0.08em 0.18em;
+}
+
+.mekar-nama > :first-child {
+  align-self: flex-start;
+  margin-right: 0.7em;
+}
+
+.mekar-nama > :last-child {
+  align-self: flex-end;
+  margin-left: 0.5em;
+}
+
+footer .mekar-nama {
+  color: inherit;
+}
+
+/* Sampul */
+.mekar-sampul {
+  container-type: size;
+  /* Saat ada bar demo, latarnya tetap sampai ke tepi atas layar. */
+  top: 0;
+  padding-top: var(--bar-demo, 0px);
+  color: var(--color-mekar-anggur);
+  text-align: center;
+}
+
+.mekar-sampul > * {
+  --lebar: min(100cqw, 62cqh);
+}
+
+/* Sampai ke balik bar demo, supaya tidak terpotong saat barnya pergi. */
+.kuncup-latar {
+  inset: calc(var(--bar-demo, 0px) * -1) 0 0;
+}
+
+.kuncup-sayap {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kuncup-cahaya {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse calc(var(--lebar) * 0.62) 46cqh at 50% 50%,
+    rgb(255 243 248 / 0.66) 25%,
+    rgb(255 240 247 / 0.4) 65%,
+    transparent
+  );
+}
+
+.kuncup-bunga {
+  position: absolute;
+  filter: drop-shadow(0 0.35rem 0.5rem rgb(112 62 120 / 0.28));
+}
+
+.kuncup-kiri-atas {
+  top: calc(var(--bar-demo, 0px) - 1.2cqh);
+  left: calc(var(--lebar) * -0.06);
+  width: calc(var(--lebar) * 0.33);
+  --keluar: -60vw, -30vh;
+  --tumbuh: 10% 0;
+}
+
+.kuncup-kanan-atas {
+  top: calc(var(--bar-demo, 0px) - 3cqh);
+  right: calc(var(--lebar) * -0.09);
+  width: calc(var(--lebar) * 0.56);
+  --keluar: 70vw, -40vh;
+  --tumbuh: 90% 10%;
+}
+
+.kuncup-kiri-bawah {
+  bottom: -2cqh;
+  left: calc(var(--lebar) * -0.08);
+  width: calc(var(--lebar) * 0.62);
+  --keluar: -75vw, 40vh;
+  --tumbuh: 20% 100%;
+}
+
+.kuncup-kanan-bawah {
+  right: calc(var(--lebar) * -0.07);
+  bottom: -2cqh;
+  width: calc(var(--lebar) * 0.37);
+  --keluar: 60vw, 35vh;
+  --tumbuh: 80% 100%;
+}
+
+.kuncup-isi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 1.25rem 0;
+  line-height: 1.3;
+}
+
+.kuncup-judul {
+  margin-top: 0.8cqh;
+  font-size: min(1.45rem, 3.3cqh);
+  font-weight: 600;
+}
+
+.kuncup-isi .mekar-nama {
+  margin-block: 1.2cqh 1cqh;
+}
+
+.kuncup-tanggal {
+  position: relative;
+  margin-top: 2.6cqh;
+  padding: 0.9cqh 1.3em;
+  border: 2px solid #d9a25f;
+  border-radius: 1.1em;
+  background: linear-gradient(#fff4ee, #fde4e2);
+  box-shadow:
+    inset 0 0 0 2px #fff8f2,
+    0 0.2rem 0.6rem rgb(140 70 110 / 0.25);
+  font-size: min(1.05rem, 2.5cqh);
+  font-weight: 600;
+}
+
+.kuncup-tanggal::before,
+.kuncup-tanggal::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.2em);
+  width: 2.4em;
+  aspect-ratio: 90 / 76;
+  background: var(--color-mekar-emas);
+  mask: url("/tema/ethereal-bloom/hias-daun.webp") center / 100% 100%;
+  transform: translateY(-50%);
+}
+
+.kuncup-tanggal::after {
+  right: auto;
+  left: calc(100% + 0.2em);
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.kuncup-tamu {
+  margin-top: 3.4cqh;
+}
+
+.kuncup-yth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  margin-bottom: 0.4cqh;
+  font-size: min(1rem, 2.3cqh);
+}
+
+.kuncup-yth::before,
+.kuncup-yth::after {
+  content: "";
+  width: 1.6em;
+  height: 1px;
+  background: var(--color-mekar-emas);
+}
+
+.mekar-tombol {
+  gap: 0.7em;
+  min-height: max(3rem, 6.2cqh);
+  margin-top: 3.2cqh;
+  margin-bottom: 1rem;
+  padding-inline: 1.5em;
+  border: 2px solid #e9b77c;
+  border-radius: 999px;
+  background: linear-gradient(#a93a5f, #8a2448);
+  box-shadow:
+    inset 0 0 0 1.5px #6d1737,
+    0 0.35rem 0.9rem rgb(110 30 70 / 0.35);
+  font-size: min(1.15rem, 2.7cqh);
+}
+
+.mekar-tombol::before,
+.mekar-tombol::after {
+  content: "";
+  width: 1.45em;
+  aspect-ratio: 24 / 20;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.5' y='1.5' width='21' height='17' rx='3.5'/%3E%3Cpath d='M6 7l6 5 6-5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.mekar-tombol::after {
+  width: 0.5em;
+  aspect-ratio: 8 / 14;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l6 6-6 6'/%3E%3C/svg%3E");
+}
+
+/* Di laptop rangkaian bunganya lebih besar supaya sudutnya tidak kosong. */
+@container (aspect-ratio > 1) {
+  .kuncup-bunga {
+    --lebar: min(50cqw, 92cqh);
+  }
+}
+
+/* Taman */
+.kebun {
+  /* Lebar gapura, sama dengan hitungan tirai di scene-engine.ts */
+  --gapura: min(108vw, 64svh);
+  --tepi: calc(50% - var(--gapura) / 2);
+  background: #c9b5de;
+}
+
+.kebun-cadangan,
+.kebun-cadangan picture,
+.kebun-cadangan picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.kebun-cadangan picture img {
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+.kebun-cadangan picture {
+  transform-origin: 50% 60%;
+}
+
+.kebun-cadangan:has(+ [data-hidup]) {
+  visibility: hidden;
+}
+
+.kebun-tirai {
+  position: absolute;
+  top: -1%;
+  left: calc(var(--tepi) - var(--gapura) * 0.09);
+  width: calc(var(--gapura) * 0.44);
+  max-width: none;
+  height: 104%;
+}
+
+.kebun-tirai-kanan {
+  right: calc(var(--tepi) - var(--gapura) * 0.09);
+  left: auto;
+  transform: scaleX(-1);
+}
+
+.kebun-kupu {
+  position: absolute;
+  top: 48%;
+  left: calc(50% - var(--gapura) * 0.11);
+  width: calc(var(--gapura) * 0.22);
+}
+
+.kebun-terang {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse calc(var(--gapura) * 0.5) 30svh at 50% 35svh,
+    rgb(255 240 247 / 0.72) 25%,
+    rgb(255 238 246 / 0.35) 65%,
+    transparent
+  );
+}
+
+.kebun-gapura {
+  position: absolute;
+  top: 1.2%;
+  left: var(--tepi);
+  width: var(--gapura);
+  height: 101%;
+  transform-origin: 50% 60svh;
+  filter: drop-shadow(0 0.2rem 0.35rem rgb(96 60 110 / 0.25));
+}
+
+.mekar {
+  position: absolute;
+  filter: drop-shadow(0 0.3rem 0.5rem rgb(88 52 104 / 0.28));
+}
+
+.mekar-kiri-atas {
+  top: -2.5svh;
+  left: calc(var(--tepi) - var(--gapura) * 0.07);
+  width: calc(var(--gapura) * 0.43);
+  --tumbuh: 15% 10%;
+}
+
+.mekar-kanan-atas {
+  top: -2.5svh;
+  right: calc(var(--tepi) - var(--gapura) * 0.07);
+  width: calc(var(--gapura) * 0.43);
+  --tumbuh: 85% 10%;
+}
+
+.mekar-kiri-bawah,
+.mekar-kanan-bawah {
+  bottom: 2.2rem;
+  width: calc(var(--gapura) * 0.5);
+}
+
+.mekar-kiri-bawah {
+  left: calc(var(--tepi) - var(--gapura) * 0.07);
+  --tumbuh: 20% 100%;
+}
+
+.mekar-kanan-bawah {
+  right: calc(var(--tepi) - var(--gapura) * 0.07);
+  --tumbuh: 80% 100%;
+}
+
+/* Lapis kedua di belakang, dicerminkan supaya rangkaiannya lebih penuh. */
+.mekar-kiri-belakang,
+.mekar-kanan-belakang {
+  bottom: calc(2.2rem + var(--gapura) * 0.2);
+  width: calc(var(--gapura) * 0.36);
+  filter: brightness(0.96) saturate(0.85);
+}
+
+.mekar-kiri-belakang {
+  left: calc(var(--tepi) - var(--gapura) * 0.12);
+  --tumbuh: 20% 100%;
+}
+
+.mekar-kanan-belakang {
+  right: calc(var(--tepi) - var(--gapura) * 0.12);
+  --tumbuh: 80% 100%;
+}
+
+.mekar-kiri-belakang img,
+.mekar-kanan-belakang img {
+  scale: -1 1;
+}
+
+@media (width >= 48rem) {
+  .mekar-kiri-bawah,
+  .mekar-kanan-bawah {
+    bottom: -1svh;
+  }
+
+  .mekar-kiri-belakang,
+  .mekar-kanan-belakang {
+    bottom: calc(var(--gapura) * 0.17);
+  }
+}
+
+/* Di laptop, bunga depannya mengisi kedua sudut layar. */
+@media (min-aspect-ratio: 1/1) {
+  .mekar-kiri-bawah,
+  .mekar-kanan-bawah {
+    width: 56svh;
+  }
+
+  .mekar-kiri-bawah {
+    left: -4svh;
+  }
+
+  .mekar-kanan-bawah {
+    right: -4svh;
+  }
+
+  .mekar-kiri-belakang,
+  .mekar-kanan-belakang {
+    bottom: -3svh;
+  }
+}
+
+/* Tulisan selalu di atas air mancur: gambarnya ikut memanjang bila perlu. */
+.kebun-teks {
+  position: relative;
+  display: grid;
+  grid-template-rows: 56fr 44fr;
+  min-height: 100svh;
+  color: var(--color-mekar-tinta);
+  text-align: center;
+  text-shadow: 0 0 0.5rem rgb(255 244 249 / 0.9);
+}
+
+.kebun-teks > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15.5svh 2.5rem 0;
+}
+
+.kebun-panah {
+  position: absolute;
+  top: calc(100svh - 5.75rem);
+  left: calc(50% - 0.625rem);
+  width: 1.25rem;
+  fill: none;
+  stroke: var(--color-mekar-anggur);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mekar-burung {
+  position: absolute;
+  top: 9svh;
+  left: 30%;
+  width: 110px;
+  height: 40px;
+}
+
+.mekar-burung svg {
+  position: absolute;
+  fill: #fff;
+  opacity: 0.9;
+}
+
+.mekar-kelopak {
+  position: absolute;
+  top: -4%;
+  width: calc(0.8rem * var(--besar));
+  aspect-ratio: 1 / 0.8;
+  border-radius: 80% 15% 75% 30%;
+  background: linear-gradient(135deg, #fbd3dc, #e68fa8);
+  opacity: 0;
+}
+
+/* Selama tertutup sampul, tulisan dan bagian lain belum digambar. */
+main:not([data-dibuka])
+  :is(
+    .kebun-teks,
+    .kebun-cadangan,
+    .kebun-gapura,
+    .kebun-terang,
+    .kebun-tirai,
+    .mekar,
+    .mekar-burung,
+    .mekar-kelopak
+  ) {
+  visibility: hidden;
+}
+
+[data-tema="ethereal-bloom"] main:not([data-dibuka]) > :not(.kebun) {
+  content-visibility: hidden;
+}
+
+.mekar-menu {
+  border-top: 1px solid #dfae78;
+  background: linear-gradient(#fff8f9, #fbe3ec);
+  box-shadow: 0 -0.4rem 1.2rem rgb(120 60 110 / 0.25);
+}
+
+@media (width >= 48rem) {
+  .mekar-menu {
+    border: 1px solid #dfae78;
+    box-shadow: 0 0.4rem 1.2rem rgb(120 60 110 / 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mekar-sampul:not([data-terbuka]) .sampul-masuk {
+    animation: undangan-naik 1000ms cubic-bezier(0.2, 0.7, 0.2, 1)
+      var(--tunda, 0ms) backwards;
+  }
+
+  [data-tema="ethereal-bloom"]
+    :is(.animasi-menu, [data-dibuka] .menu-undangan) {
+    animation-delay: 9000ms;
+  }
+
+  .kuncup-bunga {
+    animation: mekar-tampil 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+
+  .kuncup-bunga img,
+  [data-dibuka] .mekar img {
+    transform-origin: var(--tumbuh);
+    animation: mekar-goyang 5s ease-in-out infinite alternate;
+  }
+
+  .kuncup-kanan-atas img,
+  .mekar-kanan-atas img,
+  .mekar-kiri-belakang img {
+    animation-duration: 6.2s !important;
+    animation-delay: -2.4s !important;
+  }
+
+  .kuncup-kiri-bawah img,
+  .mekar-kanan-bawah img {
+    animation-duration: 5.6s !important;
+    animation-delay: -1.3s !important;
+  }
+
+  @keyframes mekar-tampil {
+    from {
+      transform: scale(0.82);
+    }
+  }
+
+  @keyframes mekar-goyang {
+    from {
+      transform: rotate(-1.5deg) skewX(-0.7deg);
+    }
+    to {
+      transform: rotate(1.6deg) skewX(0.9deg);
+    }
+  }
+
+  /* Semua hiasan sampul menyingkir ke luar layar. */
+  .mekar-sampul[data-terbuka] .kuncup-bunga {
+    animation: kuncup-keluar 1000ms cubic-bezier(0.55, 0, 0.8, 0.4) both;
+  }
+
+  .mekar-sampul[data-terbuka] .kuncup-naik {
+    --keluar: 0, -70vh;
+    animation: kuncup-keluar 950ms cubic-bezier(0.6, -0.1, 0.8, 0.4) both;
+  }
+
+  .mekar-sampul[data-terbuka] :is(.kuncup-turun, .mekar-tombol) {
+    --keluar: 0, 75vh;
+    animation: kuncup-keluar 950ms cubic-bezier(0.6, -0.1, 0.8, 0.4) both;
+  }
+
+  .mekar-sampul[data-terbuka] .kuncup-cahaya {
+    animation: mekar-pudar 700ms ease-out both;
+  }
+
+  /* Kanvas di baliknya sudah bergambar sama. */
+  .mekar-sampul[data-terbuka] .kuncup-sayap {
+    animation: mekar-pudar 250ms linear 500ms both;
+  }
+
+  @keyframes kuncup-keluar {
+    to {
+      transform: translate(var(--keluar));
+    }
+  }
+
+  @keyframes mekar-pudar {
+    to {
+      opacity: 0;
+    }
+  }
+
+  [data-dibuka] .kebun-cadangan picture {
+    animation: kebun-mundur 4.8s cubic-bezier(0.45, 0.05, 0.3, 1) 1.8s backwards;
+  }
+
+  [data-dibuka] .kebun-kupu {
+    animation: kebun-kupu-menjauh 4.6s cubic-bezier(0.5, 0, 0.3, 1) 0.8s
+      backwards;
+  }
+
+  [data-dibuka] .kebun-tirai {
+    animation: mekar-muncul 1.6s ease-out 5s backwards;
+  }
+
+  @keyframes kebun-mundur {
+    from {
+      transform: scale(2.5);
+    }
+  }
+
+  @keyframes kebun-kupu-menjauh {
+    from {
+      transform: translate(150%, -60%) scale(22);
+    }
+    45% {
+      transform: translateY(-10%) scale(4);
+    }
+  }
+
+  @keyframes mekar-muncul {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Gapura masuk dari dekat kamera, searah dengan kamera yang mundur. */
+  [data-dibuka] .kebun-gapura {
+    animation: kebun-gapura-masuk 2.3s cubic-bezier(0.2, 0.6, 0.2, 1) 4.5s
+      backwards;
+  }
+
+  @keyframes kebun-gapura-masuk {
+    from {
+      opacity: 0;
+      transform: scale(1.7);
+    }
+    35% {
+      opacity: 1;
+    }
+  }
+
+  [data-dibuka] .mekar {
+    transform-origin: var(--tumbuh);
+    animation: kebun-bunga-merekah 1.7s cubic-bezier(0.2, 0.9, 0.25, 1.04)
+      var(--tunda) backwards;
+  }
+
+  @keyframes kebun-bunga-merekah {
+    from {
+      opacity: 0;
+      transform: scale(0.15) rotate(-14deg);
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+
+  [data-dibuka] .kebun-terang {
+    animation: mekar-muncul 1.5s ease-out 6.2s backwards;
+  }
+
+  [data-dibuka] .kebun-masuk {
+    animation: undangan-naik 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--tunda)
+      backwards;
+  }
+
+  /* Nama muncul dari kiri ke kanan seperti sedang ditulis. */
+  [data-dibuka] .kebun-tertulis {
+    mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 220% 100%;
+    animation: kebun-nama-tertulis 1.1s ease-in-out var(--tunda) backwards;
+  }
+
+  @keyframes kebun-nama-tertulis {
+    from {
+      mask-position: 100% 0;
+    }
+  }
+
+  [data-dibuka] .kebun-panah path {
+    animation: mekar-panah 1.8s ease-in-out infinite;
+  }
+
+  @keyframes mekar-panah {
+    50% {
+      transform: translateY(3px);
+    }
+  }
+
+  [data-dibuka] .mekar-burung {
+    animation: kebun-burung-lewat 26s linear 3.4s infinite backwards;
+  }
+
+  .mekar-burung svg {
+    animation: kebun-burung-kepak 0.85s ease-in-out var(--mulai) infinite
+      alternate;
+  }
+
+  @keyframes kebun-burung-lewat {
+    from {
+      transform: translate(-75vw, 9svh);
+    }
+    to {
+      transform: translate(95vw, -4svh);
+    }
+  }
+
+  @keyframes kebun-burung-kepak {
+    to {
+      transform: scaleY(-0.35);
+    }
+  }
+
+  [data-dibuka] .mekar-kelopak {
+    animation: kebun-kelopak-jatuh var(--lama) linear
+      calc(6.5s + var(--mulai) * -0.5) infinite;
+  }
+
+  @keyframes kebun-kelopak-jatuh {
+    from {
+      opacity: 0;
+      transform: translate(0, 0) rotate(0);
+    }
+    10%,
+    80% {
+      opacity: 0.9;
+    }
+    50% {
+      transform: translate(3rem, 52svh) rotate(200deg) rotateY(160deg);
+    }
+    to {
+      opacity: 0;
+      transform: translate(-1rem, 104svh) rotate(390deg) rotateY(300deg);
+    }
+  }
+}

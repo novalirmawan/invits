@@ -169,6 +169,7 @@ Kedua tema menerima **struktur data yang sama persis** agar pelanggan bisa berga
 | **Tradisional Sunda** (tambahan) | `tradisional-sunda` | Hangat dan meriah, pembuka 3D menyusuri jembatan menuju rumah adat Sunda | Latar krem (`#FEF5E4`), kayu jati (`#6B3312`), emas (`#C07F2C`), hijau daun; nama bertulisan tangan + teks isi serif. |
 | **The Burgundy Heirloom** (tambahan) | `the-burgundy-heirloom` | Mewah dan romantis, sampul berupa amplop beludru yang dibuka menuju aula bertirai dan rumah besar | Gading (`#FDF7EC`), marun (`#5C0C1C`), emas (`#B98634`); nama bertulisan tangan + teks isi serif. |
 | **The Golden Reel** (tambahan) | `the-golden-reel` | Kisah cinta sebagai film lama: sampul kertas sobek, lalu satu foto dicopot dan membesar menjadi adegan proyektor dengan pita film berisi foto pasangan | Kertas sepia (`#DCAE88`), cokelat tua (`#43230F`), emas (`#A8722C`); nama bertulisan tangan + teks isi serif. |
+| **Ethereal Bloom** (tambahan) | `ethereal-bloom` | Latar sampulnya ternyata sayap kupu-kupu: kamera mundur, kupu-kupu terbang di atas air mancur, lalu gapura berbunga dan tirai masuk | Merah muda dan ungu muda (`#F9E6EF`), merah anggur (`#8A2448`), emas (`#B57A45`); nama bertulisan tangan + teks isi serif. |
 
 ---
 
