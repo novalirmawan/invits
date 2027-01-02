@@ -3,6 +3,8 @@
  * ke kanan, lalu butirannya berubah menjadi debu emas dan terbang.
  */
 
+import { link } from "./surface";
+
 const COLUMNS = 92;
 const DURATION_S = 2.3;
 
@@ -80,22 +82,6 @@ void main() {
   gl_FragColor = vec4(col * a, a * (1. - .55 * life));
 }`;
 
-function link(gl: WebGLRenderingContext, vertex: string, fragment: string) {
-  const program = gl.createProgram();
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, vertex],
-    [gl.FRAGMENT_SHADER, fragment],
-  ] as const) {
-    const shader = gl.createShader(type);
-    if (!shader) return null;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-  }
-  gl.linkProgram(program);
-  return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
-}
-
 /**
  * Menjalankan animasinya sekali. Hasilnya `false` kalau HP-nya tidak
  * mendukung, supaya pemanggil bisa memudarkan fotonya dengan cara biasa.
@@ -108,8 +94,8 @@ export function blowAway(
   if (!photo.naturalWidth || !mask.naturalWidth) return false;
   const gl = canvas.getContext("webgl", { premultipliedAlpha: true });
   if (!gl) return false;
-  const photoProgram = link(gl, PHOTO_VERTEX, PHOTO_FRAGMENT);
-  const grainProgram = link(gl, GRAIN_VERTEX, GRAIN_FRAGMENT);
+  const photoProgram = link(gl, PHOTO_VERTEX, PHOTO_FRAGMENT)?.program;
+  const grainProgram = link(gl, GRAIN_VERTEX, GRAIN_FRAGMENT)?.program;
   if (!photoProgram || !grainProgram) return false;
 
   const area = canvas.getBoundingClientRect();

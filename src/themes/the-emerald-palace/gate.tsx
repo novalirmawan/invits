@@ -4,10 +4,12 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ART, GoldDust } from "./ornaments";
+import { createGateMotion, type GateSize } from "./gate-motion";
 import { blowAway } from "./photo-dust";
+import { loadTexture } from "./surface";
 
-/** Lima gapura berjajar cukup untuk layar yang paling lebar. */
-const ARCHES = [-2, -1, 0, 1, 2];
+/** Gapura di layar lebar berjajar, berselang-seling dicerminkan. */
+const PLACES = [-2, -1, 1, 2];
 
 type Props = {
   photoUrl?: string;
@@ -54,30 +56,10 @@ export function Gate({ photoUrl, photoAlt, initials, children, guest }: Props) {
         aria-hidden="true"
         className="gerbang pointer-events-none absolute inset-0 overflow-clip"
       >
-        <div className="gerbang-langit" />
-        <div className="gerbang-lantai" />
-        <div className="gerbang-deret">
-          {ARCHES.map((place) => (
-            <span
-              key={place}
-              className="gerbang-gapura"
-              style={{ left: `calc(50% + var(--gapura) * ${place - 0.5})` }}
-            />
-          ))}
-        </div>
-        {["kiri", "kanan"].map((side) => (
-          <div key={side} className={`gerbang-sisi gerbang-${side}`}>
-            <img src={`${ART}/tirai.webp`} alt="" className="gerbang-tirai" />
-            <div className="gerbang-gantung">
-              <img src={`${ART}/lentera-gantung.webp`} alt="" />
-            </div>
-          </div>
-        ))}
-        {["kiri", "kanan"].map((side) => (
-          <div key={side} className={`gerbang-dekat gerbang-${side}`}>
-            <img src={`${ART}/lentera-lantai.webp`} alt="" />
-          </div>
-        ))}
+        <Plate name="sampul-taman" className="gerbang-taman" />
+        <Plate name="sampul-dekat" className="gerbang-dekat">
+          <GateCanvas />
+        </Plate>
         <GoldDust />
       </div>
       <div className="gerbang-isi">
@@ -104,8 +86,8 @@ export function Gate({ photoUrl, photoAlt, initials, children, guest }: Props) {
           <img
             src={`${ART}/bingkai.webp`}
             alt=""
-            width={620}
-            height={747}
+            width={560}
+            height={675}
             className="relative h-full w-auto max-w-none"
           />
         </div>
@@ -117,5 +99,123 @@ export function Gate({ photoUrl, photoAlt, initials, children, guest }: Props) {
         className="pointer-events-none absolute inset-0 z-10 size-full"
       />
     </>
+  );
+}
+
+/** Satu lapis gambar sampul, diteruskan ke kiri dan kanan di layar lebar. */
+function Plate({
+  name,
+  className,
+  children,
+}: {
+  name: string;
+  className: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className={`gerbang-lapis ${className}`}>
+      <img
+        src={`${ART}/${name}.webp`}
+        alt=""
+        fetchPriority="high"
+        className="gerbang-gambar"
+      />
+      {PLACES.map((place) => (
+        <img
+          key={place}
+          src={`${ART}/${name}.webp`}
+          alt=""
+          className="gerbang-gambar gerbang-samping"
+          style={{
+            left: `calc(50% + var(--gapura) * ${place - 0.5})`,
+            scale: place % 2 ? "-1 1" : undefined,
+          }}
+        />
+      ))}
+      {children}
+    </div>
+  );
+}
+
+/** Menggantikan gambar gapuranya dengan gambar yang sama tetapi bergerak. */
+function GateCanvas() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const [isShown, setIsShown] = useState(false);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    const header = canvas?.closest("header");
+    const image = canvas?.parentElement?.querySelector("img");
+    if (!canvas || !header || !image) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let stop = () => {};
+    let resize: ((size: GateSize) => void) | null = null;
+    let isCancelled = false;
+
+    const measure = (): GateSize => {
+      const scale = Math.min(devicePixelRatio, 2);
+      return {
+        width: Math.max(1, Math.round(canvas.clientWidth * scale)),
+        height: Math.max(1, Math.round(canvas.clientHeight * scale)),
+        tiles: canvas.clientWidth / image.clientWidth,
+      };
+    };
+    const begin = async () => {
+      const images = await Promise.all([
+        loadTexture(image.src),
+        loadTexture(`${ART}/peta-gapura.webp`),
+      ]).then(
+        ([view, map]) => ({ view, map }),
+        () => null,
+      );
+      if (isCancelled || !images) return;
+      if (!("transferControlToOffscreen" in canvas)) {
+        const motion = createGateMotion(canvas, images, measure());
+        if (!motion) return;
+        motion.play();
+        resize = motion.resize;
+        stop = motion.stop;
+        setIsShown(true);
+        return;
+      }
+      const worker = new Worker(new URL("./gate-worker.ts", import.meta.url));
+      stop = () => worker.terminate();
+      resize = (size) => worker.postMessage({ size });
+      worker.onmessage = ({ data }) => setIsShown(data);
+      const surface = canvas.transferControlToOffscreen();
+      worker.postMessage({ canvas: surface, images, size: measure() }, [
+        surface,
+        images.view,
+        images.map,
+      ]);
+    };
+    // Setelah halaman selesai dimuat, supaya sampulnya cepat tampil.
+    const timer = setTimeout(begin, 600);
+    const resized = new ResizeObserver(() => resize?.(measure()));
+    resized.observe(canvas);
+
+    // Sampul yang sudah hilang tidak perlu digambar lagi.
+    const finish = (event: TransitionEvent) => {
+      if (event.target === header && event.propertyName === "opacity") end();
+    };
+    const end = () => {
+      isCancelled = true;
+      clearTimeout(timer);
+      resized.disconnect();
+      header.removeEventListener("transitionend", finish);
+      stop();
+    };
+    header.addEventListener("transitionend", finish);
+    return end;
+  }, []);
+
+  return (
+    <canvas
+      ref={ref}
+      width={1}
+      height={1}
+      data-hidup={isShown ? "" : undefined}
+      className={`gerbang-kanvas ${isShown ? "" : "invisible"}`}
+    />
   );
 }

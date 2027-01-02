@@ -16,7 +16,7 @@ import {
 } from "@/lib/invitation";
 import type { ThemeProps } from "../types";
 import { Gate } from "./gate";
-import { Arabesque, delay, Flourish } from "./ornaments";
+import { Carving, delay, Flourish } from "./ornaments";
 import { PalaceScene } from "./palace-scene";
 import {
   buttonClass,
@@ -65,8 +65,8 @@ export function TheEmeraldPalace({
   // Nama mengecil bila ada kata panjang atau layarnya pendek.
   const longestWord = longestWordLength(names);
   // Di sampul ruangnya selebar lengkungan gapura. Nama panjang jadi dua baris.
-  const coverSize = `min(calc(min(100cqw, 60cqh) * ${Math.min(0.115, Math.max(0.062, 1.05 / (names.length + 2)), 1 / longestWord).toFixed(3)}), 7cqh)`;
-  const nameSize = `min(${Math.max(8, Math.min(12, 140 / (names.length + 2))).toFixed(1)}vw, ${(115 / longestWord).toFixed(1)}vw, 7svh, 3.5rem)`;
+  const coverSize = `min(calc(var(--gapura) * ${Math.min(0.115, Math.max(names.length > 26 ? 0.05 : 0.062, 1.05 / (names.length + 2)), 1 / longestWord).toFixed(3)}), 7cqh)`;
+  const nameSize = `min(${Math.max(8, Math.min(10.5, 125 / (names.length + 2))).toFixed(1)}vw, ${(115 / longestWord).toFixed(1)}vw, 7svh, 3.5rem)`;
 
   return (
     <div
@@ -77,7 +77,7 @@ export function TheEmeraldPalace({
         coverClassName="zamrud-sampul"
         // Sampul hilang setelah kamera melewati gapuranya.
         coverOpenClassName="opacity-0 duration-200 delay-3600"
-        buttonClassName="zamrud-tombol sampul-masuk tombol-buka z-20 mt-[1.6cqh] mb-5 inline-flex min-h-11 shrink-0 items-center justify-center gap-2.5 rounded-xl px-6 text-[0.95rem] font-semibold text-zamrud-gading transition duration-300 [--tunda:900ms] hover:brightness-125 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-zamrud-gading"
+        buttonClassName="zamrud-tombol sampul-masuk tombol-buka z-20 inline-flex shrink-0 items-center justify-center gap-[0.6em] font-semibold text-zamrud-gading transition duration-300 [--tunda:900ms] hover:brightness-125 active:scale-[0.97] focus-visible:rounded-full focus-visible:outline-2 focus-visible:outline-zamrud-hijau"
         music={invitation.music}
         musicButtonClassName="border border-zamrud-emas bg-zamrud-hijau text-zamrud-emas-muda focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zamrud-emas"
         cover={
@@ -86,40 +86,41 @@ export function TheEmeraldPalace({
             photoAlt={`Foto ${bride.nickname} dan ${groom.nickname}`}
             initials={`${initial(bride.nickname)} & ${initial(groom.nickname)}`}
             guest={
-              <div
-                className="gerbang-tamu sampul-masuk pt-[0.5cqh]"
-                style={delay(700)}
-              >
-                <p className="text-xs font-semibold">Kepada Yth.</p>
-                <p className="mx-auto max-w-56 text-[0.95rem] leading-tight font-semibold wrap-anywhere">
+              <div className="gerbang-tamu sampul-masuk" style={delay(700)}>
+                <p className="text-[min(0.8rem,1.95cqh)] font-semibold">
+                  Kepada Yth.
+                </p>
+                <p className="mx-auto max-w-[13em] text-[min(1.05rem,2.6cqh)] leading-tight font-semibold wrap-anywhere">
                   <GuestName
                     guestName={guestName}
-                    longClassName="block text-[0.85em]"
+                    longClassName="block text-[0.82em]"
                   />
                 </p>
               </div>
             }
           >
             <div className="sampul-masuk" style={delay(200)}>
-              <Arabesque className="mx-auto w-[min(5.5rem,12cqh)] text-zamrud-emas-muda" />
+              <Carving
+                name="mahkota"
+                width={294}
+                height={124}
+                className="w-[calc(var(--gapura)*0.313)]"
+              />
               <p
                 lang="en"
-                className="mt-[0.5cqh] text-[min(0.8rem,1.9cqh)] tracking-[0.18em] uppercase"
+                className="text-[1.75cqh] leading-tight tracking-[0.2em] uppercase"
               >
                 The Wedding of
               </p>
             </div>
             <h1
               style={{ fontSize: coverSize, ...delay(350) }}
-              className="zamrud-emas sampul-masuk max-w-[calc(min(100cqw,60cqh)*0.68)] font-zamrud-nama leading-[1.15] text-balance wrap-anywhere"
+              className="zamrud-emas sampul-masuk max-w-[calc(var(--gapura)*0.66)] font-zamrud-nama leading-[1.15] text-balance wrap-anywhere"
             >
               {bride.nickname} &amp; {groom.nickname}
             </h1>
             {mainEvent && (
-              <p
-                className="zamrud-tanggal sampul-masuk mt-[0.5cqh] px-3 py-0.5 text-[min(0.85rem,2.1cqh)]"
-                style={delay(500)}
-              >
+              <p className="zamrud-tanggal sampul-masuk" style={delay(500)}>
                 {formatDate(mainEvent.startsAt, mainEvent.timeZone)}
               </p>
             )}
@@ -136,7 +137,12 @@ export function TheEmeraldPalace({
             </p>
           )}
           <div className="istana-masuk" style={delay(4800)}>
-            <Flourish className="mx-auto mt-[min(0.75rem,1.5svh)] w-40 text-zamrud-emas-muda" />
+            <Carving
+              name="garis"
+              width={340}
+              height={30}
+              className="mt-[1.2svh] w-52"
+            />
           </div>
           <h1
             style={{ fontSize: nameSize, ...delay(4950) }}

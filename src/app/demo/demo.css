@@ -27,7 +27,7 @@
   .demo:has([data-tema="the-emerald-palace"]) {
     --bar-tunda: 6000ms;
     /* Menunggu gapuranya mulai membesar. */
-    --bar-pergi: 1500ms;
+    --bar-pergi: 1900ms;
   }
 
   @keyframes bar-keluar {

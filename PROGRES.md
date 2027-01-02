@@ -268,13 +268,13 @@ Gambar dasarnya (pasangan di padang, proyektor, kamera, bunga, rol film, kertas 
 
 ## Tema baru: The Emerald Palace
 
-Gambar dasarnya (istana, gapura, bingkai, tirai, lentera, palem, bunga) dari pemilik proyek. Potongannya ada di `public/tema/the-emerald-palace/`. Lantai marmer dibuat sendiri.
+Gambar dasarnya dari pemilik proyek. Setelah revisi, sampul dan pembuka memakai dua gambar rancangannya langsung, bukan susunan potongan, supaya cahaya dan warnanya menyatu. Hasil olahannya ada di `public/tema/the-emerald-palace/`.
 
 - [x] **E1: Sampul dan animasi masuk.** Demo di `/demo/the-emerald-palace`, selesai sekitar 6 detik.
-  - Sampul (`gate.tsx`) tembus pandang: istana di balik gapura adalah bagian pembuka yang sama (`palace-scene.tsx`), jadi tidak ada gambar yang berganti saat kamera masuk.
+  - Sampul (`gate.tsx`) dua lapis: gapura bersama lantainya, lalu kebun. Istana di baliknya adalah bagian pembuka yang sama (`palace-scene.tsx`), dan bergerak dengan skala yang sama.
   - Foto sampul menjadi debu emas yang terbawa angin (`photo-dust.ts`). Kalau HP tidak mendukung, fotonya memudar biasa.
-  - Air, air mancur, awan, lampu, dan palem digerakkan di kanvas (`palace-water.ts`), dan berhenti saat tidak terlihat.
-  - Kolam di gambar versi lebar diteruskan ke bawah supaya cukup untuk tulisan.
+  - Yang bergerak adalah gambarnya sendiri, mengikuti peta gerak `peta-*.webp`: tirai dan lentera (`gate-motion.ts`), air, daun, awan, dan air mancur (`palace-water.ts`).
+  - Di layar lebar gapuranya berjajar tiga, dan istananya memakai gambar versi mendatar yang warnanya disamakan.
 - [ ] **E2: Bagian setelah pembuka**, dari mempelai sampai penutup, dengan hari yang bergerak dari senja ke malam. Sekarang masih sederhana, tetapi fungsinya lengkap.
 - [ ] **E3: Buka untuk pelanggan** dan pasang di halaman depan (satu SQL pendek).
 

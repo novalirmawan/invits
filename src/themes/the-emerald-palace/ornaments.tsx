@@ -29,32 +29,6 @@ export function Flourish({ className = "" }: { className?: string }) {
   );
 }
 
-/** Hiasan arabes di atas tulisan sampul */
-export function Arabesque({ className = "" }: { className?: string }) {
-  const half = (
-    <path d="M50 46C36 44 28 34 32 26C36 19 46 24 41 31M50 46C40 36 40 26 50 16M50 40C44 36 30 40 22 46C16 50 6 50 0 49M32 26C24 24 20 30 24 34M41 20C38 12 44 8 50 4" />
-  );
-  return (
-    <svg
-      viewBox="-10 0 120 54"
-      aria-hidden="true"
-      className={`block h-auto ${className}`}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-    >
-      {half}
-      <g transform="matrix(-1 0 0 1 100 0)">{half}</g>
-      <path
-        d="M50 0L52.500 4L50 8L47.500 4ZM50 46L53 50L50 54L47 50Z"
-        fill="currentColor"
-        stroke="none"
-      />
-    </svg>
-  );
-}
-
 /** Serbuk emas yang melayang pelan */
 export function GoldDust({ count = 12 }: { count?: number }) {
   return Array.from({ length: count }, (_, index) => (
@@ -74,24 +48,21 @@ export function GoldDust({ count = 12 }: { count?: number }) {
   ));
 }
 
-/** Rangkaian lili dan mawar untuk sudut kiri bawah */
+/** Rangkaian lili dan mawar yang tumbuh dari sudut bawah */
 export function Lilies({
-  className,
-  startMs = 0,
+  side,
+  startMs,
 }: {
-  className: string;
-  startMs?: number;
+  side: "kiri" | "kanan";
+  startMs: number;
 }) {
   return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none absolute ${className}`}
-    >
+    <div className={`istana-bunga istana-bunga-${side}`}>
       <img
-        src={`${ART}/bunga.webp`}
+        src={`${ART}/bunga-${side}.webp`}
         alt=""
-        width={520}
-        height={594}
+        width={470}
+        height={472}
         className="zamrud-mekar h-auto w-full"
         style={delay(startMs)}
       />
@@ -99,22 +70,25 @@ export function Lilies({
   );
 }
 
-/** Dua pelepah palem dari sudut kiri atas, bergoyang tidak bersamaan */
-export function Fronds({
-  className,
-  startMs = 0,
+/** Ukiran emas yang sama dengan gambar rancangannya */
+export function Carving({
+  name,
+  width,
+  height,
+  className = "",
 }: {
-  className: string;
-  startMs?: number;
+  name: "mahkota" | "garis";
+  width: number;
+  height: number;
+  className?: string;
 }) {
   return (
-    <div
-      aria-hidden="true"
-      className={`zamrud-pelepah pointer-events-none absolute ${className}`}
-      style={delay(startMs)}
-    >
-      <img src={`${ART}/pelepah.webp`} alt="" width={420} height={427} />
-      <img src={`${ART}/pelepah.webp`} alt="" width={420} height={427} />
-    </div>
+    <img
+      src={`${ART}/${name}.webp`}
+      alt=""
+      width={width}
+      height={height}
+      className={`mx-auto h-auto max-w-none ${className}`}
+    />
   );
 }

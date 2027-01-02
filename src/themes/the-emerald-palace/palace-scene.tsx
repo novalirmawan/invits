@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @next/next/no-img-element -- hiasan disusun berlapis */
 
 import {
   useEffect,
@@ -8,11 +7,12 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { ART, Fronds, GoldDust, Lilies } from "./ornaments";
-import { createPalaceWater, PALM_RATIO, VIEWS } from "./palace-water";
+import { ART, GoldDust, Lilies } from "./ornaments";
+import { createPalaceWater } from "./palace-water";
+import { loadTexture } from "./surface";
 
 /** Sama dengan batas di theme.css. */
-const NARROW = "(max-aspect-ratio: 3/4)";
+const NARROW = "(max-aspect-ratio: 3/5)";
 /** Air mancur naik saat kamera hampir sampai di atas kolam. */
 const FOUNTAIN_MS = 3900;
 
@@ -49,32 +49,15 @@ export function PalaceScene({ children }: { children: ReactNode }) {
             <Palace className="size-full" isMain />
             <Palace className="istana-cermin right-full" />
             <Palace className="istana-cermin left-full" />
-            {isLoaded && (
-              <>
-                <Palm />
-                <Palm isRight />
-                <WaterCanvas />
-              </>
-            )}
+            {isLoaded && <WaterCanvas />}
           </div>
         </div>
         <div className="istana-teduh" />
         {isLoaded && (
           <>
             <GoldDust count={14} />
-            <Fronds
-              startMs={3900}
-              className="-top-2 -left-3 w-[36%] max-w-72"
-            />
-            <Fronds
-              startMs={4000}
-              className="-top-2 -right-3 w-[36%] max-w-72 -scale-x-100"
-            />
-            <Lilies startMs={4200} className="istana-bunga -left-1" />
-            <Lilies
-              startMs={4400}
-              className="istana-bunga -right-1 -scale-x-100"
-            />
+            <Lilies startMs={4000} side="kiri" />
+            <Lilies startMs={4200} side="kanan" />
           </>
         )}
       </div>
@@ -111,34 +94,6 @@ function Palace({
   );
 }
 
-/** Pohon diam di tempat yang sama dengan pohon di kanvas. */
-function Palm({ isRight = false }: { isRight?: boolean }) {
-  const place = (kind: keyof typeof VIEWS) => {
-    const { size, palm } = VIEWS[kind];
-    const width = (palm[2] * PALM_RATIO * size[1]) / size[0];
-    return {
-      [`--kiri-${kind}`]: `${(palm[0] - width / 2) * 100}%`,
-      [`--atas-${kind}`]: `${(palm[1] - palm[2]) * 100}%`,
-      [`--tinggi-${kind}`]: `${palm[2] * 100}%`,
-    };
-  };
-  return (
-    <img
-      src={`${ART}/palem.webp`}
-      alt=""
-      fetchPriority="low"
-      className={`istana-palem ${isRight ? "istana-palem-kanan" : ""}`}
-      style={{ ...place("tegak"), ...place("lebar") } as CSSProperties}
-    />
-  );
-}
-
-function loadImage(name: string): Promise<HTMLImageElement> {
-  const image = new Image();
-  image.src = `${ART}/${name}.webp`;
-  return image.decode().then(() => image);
-}
-
 /** Kanvas di atas gambar istana. Kalau gagal, gambarnya tetap terlihat. */
 function WaterCanvas() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -164,14 +119,13 @@ function WaterCanvas() {
     let isVisible = true;
     let hasBegun = false;
     const images = Promise.all([
-      loadImage(`istana-${kind}`),
-      loadImage(`langit-${kind}`),
-      loadImage("palem"),
+      loadTexture(`${ART}/istana-${kind}.webp`),
+      loadTexture(`${ART}/peta-${kind}.webp`),
     ]);
 
     const visibility = new IntersectionObserver(([entry]) => {
       isVisible = entry.isIntersecting;
-      if (isVisible) water?.play(FOUNTAIN_MS);
+      if (isVisible) water?.play();
       else water?.pause();
     });
     visibility.observe(canvas);
@@ -181,13 +135,12 @@ function WaterCanvas() {
       if (!main.hasAttribute("data-dibuka") || hasBegun) return;
       hasBegun = true;
       opened.disconnect();
-      const [view, sky, palmTree] = await images.catch(() => []);
+      const [view, map] = await images.catch(() => []);
       if (isCancelled || !view) return;
-      water = createPalaceWater(canvas, kind, { view, sky, palmTree });
+      water = createPalaceWater(canvas, kind, { view, map }, FOUNTAIN_MS);
       if (!water) return;
-      water.draw(0, 0, 0);
       setIsShown(true);
-      if (isVisible) water.play(FOUNTAIN_MS);
+      if (isVisible) water.play();
     };
     const opened = new MutationObserver(begin);
     opened.observe(main, { attributeFilter: ["data-dibuka"] });
@@ -200,6 +153,7 @@ function WaterCanvas() {
       opened.disconnect();
       visibility.disconnect();
       canvas.removeEventListener("webglcontextlost", onLost);
+      water?.pause();
       water?.destroy();
     };
   }, [isNarrow]);
