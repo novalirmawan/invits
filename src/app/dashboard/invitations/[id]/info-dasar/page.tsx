@@ -7,6 +7,7 @@ import {
   getCatalog,
   getMyCustomMusic,
   getMyInvitation,
+  getMyInvitationContent,
   getMyMusicStart,
 } from "@/lib/invitations";
 import { getStepFlow } from "@/lib/edit-progress";
@@ -23,11 +24,12 @@ export default async function BasicsPage({
   const { id } = await params;
   const invitation = await getMyInvitation(id);
   if (!invitation) notFound();
-  const [catalog, customMusic, musicStart, demoThemeId, flow] =
+  const [catalog, customMusic, musicStart, content, demoThemeId, flow] =
     await Promise.all([
       getCatalog(invitation),
       getMyCustomMusic(id),
       getMyMusicStart(id),
+      getMyInvitationContent(id),
       getDemoThemeId(id),
       getStepFlow(id, "/info-dasar"),
     ]);
@@ -36,14 +38,15 @@ export default async function BasicsPage({
     <>
       <PageIntro title="Info dasar">
         {demoThemeId
-          ? "Musik yang diputar di demo tema ini."
-          : "Nama, alamat link, tema, dan musik undangan."}
+          ? "Musik, kata pembuka, dan kata penutup di demo tema ini."
+          : "Nama, alamat link, tema, musik, serta kata pembuka dan penutup."}
       </PageIntro>
       <BasicsForm
         action={updateBasics.bind(null, id)}
         invitation={invitation}
         customMusic={customMusic}
         musicStart={musicStart}
+        words={content ?? undefined}
         flow={flow}
         isDemo={demoThemeId !== null}
         {...catalog}

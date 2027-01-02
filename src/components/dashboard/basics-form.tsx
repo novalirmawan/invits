@@ -16,6 +16,7 @@ import type {
   ThemeOption,
 } from "@/lib/invitations";
 import type { BasicsValues } from "@/lib/basics-input";
+import { contentLimits, type WordsContent } from "@/lib/invitation-content";
 import { CUSTOM_MUSIC_ID } from "@/lib/custom-music";
 import { forgetForm, rememberTyped, useThemePick } from "@/lib/form-memory";
 import { SLUG_MAX_LENGTH, SLUG_MIN_LENGTH, toSlug } from "@/lib/slug";
@@ -26,6 +27,7 @@ import { MusicUpload } from "./music-upload";
 import type { StepFlow } from "@/lib/edit-steps";
 import { useSaveAction } from "./use-save-action";
 import { SaveBar } from "./save-bar";
+import { TextField } from "./text-field";
 
 type Props = {
   action: (state: SaveState, formData: FormData) => Promise<SaveState>;
@@ -43,6 +45,8 @@ type Props = {
   customMusic?: Music;
   /** Detik mulai lagu yang tersimpan */
   musicStart?: number;
+  /** Kata pembuka dan penutup. Kosong untuk undangan baru */
+  words?: WordsContent;
   /** Langkah sebelum dan sesudahnya. Kosong untuk undangan baru */
   flow?: StepFlow;
   /** Isi demo tema: nama, alamat, dan temanya tetap */
@@ -69,6 +73,7 @@ export function BasicsForm({
   createLabel = "Buat Undangan",
   customMusic,
   musicStart = 0,
+  words,
   flow,
   isDemo = false,
 }: Props) {
@@ -94,9 +99,12 @@ export function BasicsForm({
     }
     return invitation ? (invitation.musicId ?? "") : (music[0]?.id ?? "");
   });
+  const [openingText, setOpeningText] = useState(words?.openingText ?? "");
+  const [closingText, setClosingText] = useState(words?.closingText ?? "");
   // Formulir yang pernah dibuka disimpan browser. Tema yang baru dipilih dari
   // halaman lain tetap harus berlaku, tanpa menghapus isian yang ada.
   const pick = useThemePick();
+
   const [usedPick, setUsedPick] = useState<typeof pick>(null);
   if (!invitation && pick !== usedPick) {
     setUsedPick(pick);
@@ -319,6 +327,28 @@ export function BasicsForm({
           </p>
         )}
       </div>
+
+      {words && (
+        <section className={`${cardClass} space-y-5`}>
+          <h2 className={cardTitleClass}>Kata pembuka dan penutup</h2>
+          <TextField
+            label="Kata pembuka"
+            name="openingText"
+            isMultiline
+            maxLength={contentLimits.paragraph}
+            value={openingText}
+            onChange={setOpeningText}
+          />
+          <TextField
+            label="Kata penutup"
+            name="closingText"
+            isMultiline
+            maxLength={contentLimits.paragraph}
+            value={closingText}
+            onChange={setClosingText}
+          />
+        </section>
+      )}
 
       <SaveBar
         state={state}

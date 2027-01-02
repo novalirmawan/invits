@@ -1,7 +1,9 @@
 "use client";
 
 import {
+  CalendarClock,
   ChevronDown,
+  Eye,
   LayoutList,
   type LucideIcon,
   MailCheck,
@@ -14,23 +16,29 @@ import {
   contentSteps,
   type EditProgress,
   editorPath,
-  getFinalStep,
+  getFinalSteps,
 } from "@/lib/edit-steps";
 import { describeStep, StepMark } from "./step-mark";
 
 type MenuItem = { path: string; label: string; Icon: LucideIcon };
 
 const guestItems: MenuItem[] = [
-  { path: "/tamu", label: "Tamu", Icon: UsersRound },
+  { path: "/tamu", label: "Tamu & Bagikan", Icon: UsersRound },
   { path: "/rsvp", label: "RSVP", Icon: MailCheck },
 ];
+
+/** Setelah terbit, keduanya bukan lagi langkah yang harus dikerjakan. */
+const finalIcons: Record<string, LucideIcon> = {
+  "/pratinjau": Eye,
+  "/terbitkan": CalendarClock,
+};
 
 type Props = {
   invitationId: string;
   progress: EditProgress;
   /** Belum pernah terbit, jadi langkahnya masih dituntun berurutan */
   isDraft: boolean;
-  /** Isi demo tema: tanpa menu terbitkan, tamu, dan RSVP */
+  /** Isi demo tema: tanpa menu Terbitkan, tamu, dan RSVP */
   isDemo: boolean;
 };
 
@@ -41,12 +49,24 @@ export function StepNav({ invitationId, progress, isDraft, isDemo }: Props) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
 
-  const steps = [...contentSteps, getFinalStep(isDemo, !isDraft)];
+  const isStepped = isDraft || isDemo;
+  const finalSteps = getFinalSteps(isDemo, !isDraft);
+  const steps = [...contentSteps, ...(isStepped ? finalSteps : [])];
+  const otherItems: MenuItem[] = [
+    ...(isStepped
+      ? []
+      : finalSteps.map(({ path, label }) => ({
+          path,
+          label,
+          Icon: finalIcons[path],
+        }))),
+    ...(isDemo ? [] : guestItems),
+  ];
   const isAt = (path: string) => pathname === editorPath(invitationId, path);
   const index = steps.findIndex(({ path }) => isAt(path));
   const label =
-    steps[index]?.label ?? guestItems.find(({ path }) => isAt(path))?.label;
-  const isNumbered = index >= 0 && (isDraft || isDemo);
+    steps[index]?.label ?? otherItems.find(({ path }) => isAt(path))?.label;
+  const isNumbered = index >= 0 && isStepped;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -119,7 +139,7 @@ export function StepNav({ invitationId, progress, isDraft, isDemo }: Props) {
                 ? `Langkah ${index + 1} dari ${steps.length}`
                 : index >= 0
                   ? "Ubah undangan"
-                  : "Tamu undangan"}
+                  : "Undangan"}
             </span>
             <span className="block font-semibold">{label}</span>
           </span>
@@ -179,7 +199,7 @@ export function StepNav({ invitationId, progress, isDraft, isDemo }: Props) {
             {isDraft && (
               <p className="px-2.5 text-sm text-invits-redup">Setelah terbit</p>
             )}
-            {guestItems.map(renderItem)}
+            {otherItems.map(renderItem)}
           </div>
         )}
       </div>

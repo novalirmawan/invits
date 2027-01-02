@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuestForm } from "@/components/dashboard/guest-form";
 import { GuestImport } from "@/components/dashboard/guest-import";
 import { GuestList } from "@/components/dashboard/guest-list";
 import { GuestMessageForm } from "@/components/dashboard/guest-message-form";
-import { noticeClass, textLinkClass } from "@/components/form-styles";
+import { ShareLink } from "@/components/dashboard/share-link";
 import { defaultGuestMessage, guestLink } from "@/lib/guest-message";
 import { getLiveStatus } from "@/lib/invitation-status";
 import {
@@ -18,7 +17,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import { getDemoThemeId } from "@/lib/theme-demo";
 import { PageIntro } from "@/components/dashboard/page-intro";
 
-export const metadata: Metadata = { title: "Tamu | Invits" };
+export const metadata: Metadata = { title: "Tamu & Bagikan | Invits" };
 
 const defaultGroups = ["Keluarga", "Teman", "Kantor", "Tetangga"];
 
@@ -51,9 +50,17 @@ export default async function GuestsPage({
 
   return (
     <div className="max-w-2xl space-y-5">
-      <PageIntro title="Daftar tamu">
-        Daftar ini hanya bisa dilihat oleh Anda.
+      <PageIntro title="Tamu & Bagikan">
+        Bagikan satu link untuk semua, atau tulis nama tamu lalu kirim satu per
+        satu. Daftar tamu hanya bisa dilihat oleh Anda.
       </PageIntro>
+      <ShareLink
+        invitationId={id}
+        slug={invitation.slug}
+        url={invitationUrl}
+        isDraft={status === "draft"}
+        isLive={isLive}
+      />
       <GuestForm invitationId={id} groupSuggestions={suggestions} />
       <GuestImport invitationId={id} guests={guests} />
       <GuestMessageForm
@@ -65,19 +72,6 @@ export default async function GuestsPage({
           link: guestLink(invitationUrl, example),
         }}
       />
-      {!isLive && guests.length > 0 && (
-        <div className={noticeClass}>
-          <p>
-            Undangan belum bisa dibuka tamu, jadi tombol Kirim belum tersedia.
-          </p>
-          <Link
-            href={`/dashboard/invitations/${id}/terbitkan`}
-            className={textLinkClass}
-          >
-            Buka halaman Terbitkan
-          </Link>
-        </div>
-      )}
       <GuestList
         guests={guests}
         downloadHref={`/dashboard/invitations/${id}/tamu/unduh`}

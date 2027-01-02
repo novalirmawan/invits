@@ -38,13 +38,15 @@ Prinsip SaaS pemula: **rilis versi sederhana yang benar-benar berfungsi penuh du
 ### C. Dashboard Pelanggan (Area Mandiri)
 - **Daftar / Masuk / Keluar / Lupa Password** (email + password, bisa ditambah Google Login). Email akun dikirim lewat layanan SMTP sendiri, karena email bawaan Supabase hanya untuk anggota tim proyek.
 - **Formulir Bertahap (*Wizard*):** daripada 1 halaman panjang yang bikin pusing, isi data dibagi per langkah:
-  1. Info Dasar: nama, link undangan (`slug` unik), tema, dan musik (musik bawaan atau unggah lagu sendiri, dan lagunya mulai dari menit/detik ke berapa)
-  2. Data Mempelai (wajib)
-  3. Jadwal Acara & Maps (wajib)
-  4. Foto (boleh dilewati)
-  5. Amplop Digital (boleh dilewati)
-  6. Periksa & Terbitkan Uji Coba 3 Hari
-- **Ringkasan:** halaman pertama editor. Sebelum terbit berisi daftar langkah dan satu tombol ke langkah berikutnya, setelah terbit berisi Kirim ke Tamu, Lihat RSVP, dan Ubah Isi Undangan.
+  1. Info Dasar: nama, link undangan (`slug` unik), tema, musik (musik bawaan atau unggah lagu sendiri, dan lagunya mulai dari menit/detik ke berapa), serta kata pembuka dan penutup
+  2. Mempelai: data kedua mempelai (wajib) dan kisah cinta
+  3. Acara: jadwal dan Maps (wajib)
+  4. Foto & Galeri (boleh dilewati)
+  5. Amplop & Kado (boleh dilewati)
+  6. Preview: melihat hasilnya sebelum terbit
+  7. Terbitkan uji coba 3 hari. Setelah terbit, halaman ini menjadi Status Undangan: masa aktif, pembayaran, dan hapus undangan
+- **Tamu & Bagikan:** link umum untuk grup, daftar tamu, dan pengiriman lewat WhatsApp.
+- **Ringkasan:** halaman pertama editor. Sebelum terbit berisi daftar langkah dan satu tombol ke langkah berikutnya, setelah terbit berisi Tamu & Bagikan, Status Undangan, RSVP, Preview, dan Ubah Isi Undangan.
 - **Pratinjau Langsung (*Live Preview*):** pelanggan bisa melihat tampilan HP & desktop sebelum menerbitkan undangan.
 - **Manajemen Tamu & Kirim WhatsApp:** tambah nama tamu satu-satu atau tempel banyak nama sekaligus → otomatis jadi link personal `?to=...` + tombol kirim pesan template ke WhatsApp. Nomor WhatsApp tamu boleh diisi supaya chat-nya langsung terbuka, dan bisa diubah kapan saja.
 - **Unduh ke Excel:** daftar tamu dan RSVP, hanya untuk pemilik undangan.

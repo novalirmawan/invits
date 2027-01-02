@@ -8,7 +8,7 @@ import { getMyInvitationSource } from "@/lib/invitations";
 import { completeDemo, getDemoThemeId } from "@/lib/theme-demo";
 import type { ThemeProps } from "@/themes/types";
 
-export const previewMetadata: Metadata = { title: "Pratinjau | Invits" };
+export const previewMetadata: Metadata = { title: "Preview | Invits" };
 
 type RouteProps = Pick<
   PageProps<"/dashboard/pratinjau/[id]/minimalis-elegan">,

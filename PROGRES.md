@@ -296,3 +296,8 @@ Keputusan: mulai dari QRIS, masa aktif menambah sisa waktu (termasuk uji coba), 
 ## Susunan menu undangan
 - [x] **Link & Masa Aktif tampil di Ringkasan** lengkap dengan sisa waktunya, dan ada tombol **Masa Aktif** di kartu undangan. Sebelumnya di HP hanya ada di menu "Semua menu".
 - [x] **Hapus undangan** dipindah dari Info dasar ke bagian bawah halaman Link & masa aktif (Periksa & terbitkan untuk draf).
+- [x] **Susunan baru:** Info dasar (ditambah kata pembuka dan penutup), Mempelai, Acara, Foto & Galeri, Amplop & Kado, Preview, lalu Terbitkan yang berganti nama menjadi Status Undangan setelah terbit. Di bawahnya Tamu & Bagikan dan RSVP.
+  - Preview kembali menjadi halaman sendiri (`/pratinjau`), terpisah dari `/terbitkan`.
+  - Link undangan dan tombol **Salin Link** pindah ke Tamu & Bagikan.
+  - Kartu undangan: **Bagikan** menggantikan Masa Aktif dan Tamu, dan **Preview** menggantikan Periksa & Terbitkan.
+  - Kata pembuka dan penutup disimpan `updateBasics`. `updateContent` (Mempelai) tidak menyentuhnya.

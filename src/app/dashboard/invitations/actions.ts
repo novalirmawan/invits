@@ -18,6 +18,7 @@ import {
   parseAccountNumber,
 } from "@/lib/gift-input";
 import {
+  type CoupleContent,
   findContentError,
   readContent,
   readMusicStart,
@@ -57,6 +58,13 @@ export async function updateBasics(
       ? readMusicStart({ musicStart: formData.get("musicStart") })
       : 0,
   };
+  // Formulir lama yang masih terbuka belum punya isian ini.
+  const words = readContent({
+    openingText: formData.get("openingText"),
+    closingText: formData.get("closingText"),
+  });
+  if (formData.has("openingText")) content.openingText = words.openingText;
+  if (formData.has("closingText")) content.closingText = words.closingText;
   const { error } = await supabase
     .from("invitations")
     .update(
@@ -93,7 +101,9 @@ export async function updateContent(
   const user = await requireUser();
   const contentError = findContentError(input);
   if (contentError) return { error: contentError };
-  const values = readContent(input);
+  // Kata pembuka dan penutup milik Info dasar, jadi tidak ikut disimpan.
+  const { bride, groom, loveStory } = readContent(input);
+  const values: CoupleContent = { bride, groom, loveStory };
   for (const story of values.loveStory) {
     // Hanya foto di folder undangan ini.
     if (!story.photo.startsWith(`${id}/`)) story.photo = "";

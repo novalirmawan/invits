@@ -47,7 +47,7 @@ export function GET() {
         ],
         [
           "Setelah diisi",
-          "Simpan sebagai Excel (.xlsx), lalu unggah di menu Tamu.",
+          "Simpan sebagai Excel (.xlsx), lalu unggah di menu Tamu & Bagikan.",
           null,
         ],
       ],

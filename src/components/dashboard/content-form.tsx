@@ -6,8 +6,8 @@ import type { SaveState } from "@/app/dashboard/invitations/actions";
 import { uploadStoryPhoto } from "@/app/dashboard/invitations/photo-actions";
 import {
   contentLimits,
+  type CoupleContent,
   findContentError,
-  type InvitationContent,
   type PersonContent,
   type StoryContent,
 } from "@/lib/invitation-content";
@@ -22,8 +22,8 @@ import { sendPhoto } from "./upload-photo";
 
 type Props = {
   invitationId: string;
-  action: (state: SaveState, content: InvitationContent) => Promise<SaveState>;
-  content: InvitationContent;
+  action: (state: SaveState, content: CoupleContent) => Promise<SaveState>;
+  content: CoupleContent;
   flow: StepFlow;
 };
 
@@ -46,7 +46,7 @@ export function ContentForm({ invitationId, action, content, flow }: Props) {
 
   async function saveWithPhotos(
     previous: SaveState,
-    input: Omit<InvitationContent, "loveStory"> & { loveStory: KeyedStory[] },
+    input: Omit<CoupleContent, "loveStory"> & { loveStory: KeyedStory[] },
   ): Promise<SaveState> {
     // Diperiksa sebelum mengunggah, supaya tidak ada foto yang terbuang.
     const untitled = input.loveStory.findIndex(
@@ -97,7 +97,7 @@ export function ContentForm({ invitationId, action, content, flow }: Props) {
     return result;
   }
 
-  function change(values: Partial<InvitationContent>) {
+  function change(values: Partial<CoupleContent>) {
     setDraft((current) => ({ ...current, ...values }));
     setIsDirty(true);
   }
@@ -144,24 +144,6 @@ export function ContentForm({ invitationId, action, content, flow }: Props) {
         person={draft.groom}
         onChange={(groom) => change({ groom })}
       />
-
-      <section className={`${cardClass} space-y-5`}>
-        <h2 className={cardTitleClass}>Kata pembuka dan penutup</h2>
-        <TextField
-          label="Kata pembuka"
-          isMultiline
-          maxLength={contentLimits.paragraph}
-          value={draft.openingText}
-          onChange={(openingText) => change({ openingText })}
-        />
-        <TextField
-          label="Kata penutup"
-          isMultiline
-          maxLength={contentLimits.paragraph}
-          value={draft.closingText}
-          onChange={(closingText) => change({ closingText })}
-        />
-      </section>
 
       <section className={cardClass}>
         <h2 className={cardTitleClass}>Kisah cinta</h2>

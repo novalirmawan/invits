@@ -11,38 +11,50 @@ export const contentSteps: EditStep[] = [
   {
     path: "/info-dasar",
     label: "Info dasar",
-    hint: "Nama, alamat link, tema, dan musik",
+    hint: "Nama, alamat link, tema, musik, serta kata pembuka dan penutup",
   },
   {
     path: "/mempelai",
     label: "Mempelai",
-    hint: "Nama kedua mempelai dan orang tua",
+    hint: "Nama kedua mempelai, orang tua, dan kisah cinta",
   },
   { path: "/acara", label: "Acara", hint: "Tanggal, jam, dan tempat" },
-  { path: "/foto", label: "Foto", hint: "Foto sampul, mempelai, dan galeri" },
-  { path: "/amplop", label: "Amplop", hint: "Rekening atau alamat kado" },
+  {
+    path: "/foto",
+    label: "Foto & Galeri",
+    hint: "Foto sampul, mempelai, dan galeri",
+  },
+  {
+    path: "/amplop",
+    label: "Amplop & Kado",
+    hint: "Rekening atau alamat kado",
+  },
 ];
 
+const previewStep: EditStep = {
+  path: "/pratinjau",
+  label: "Preview",
+  hint: "Lihat tampilannya sebelum diterbitkan",
+};
 const publishStep: EditStep = {
   path: "/terbitkan",
-  label: "Periksa & terbitkan",
-  hint: "Lihat hasilnya, lalu terbitkan",
-};
-/** Halamannya sama, tetapi isinya link dan sisa waktu. */
-const publishedStep: EditStep = {
-  ...publishStep,
-  label: "Link & masa aktif",
-};
-const demoResultStep: EditStep = {
-  path: "/pratinjau",
-  label: "Lihat hasil",
-  hint: "Tampilan demo di HP dan laptop",
+  label: "Terbitkan",
+  hint: "Supaya undangan bisa dibuka tamu",
 };
 
-/** Langkah terakhir. Isi demo tema tidak perlu diterbitkan. */
-export function getFinalStep(isDemo: boolean, isPublished = false): EditStep {
-  if (isDemo) return demoResultStep;
-  return isPublished ? publishedStep : publishStep;
+/** Setelah semua isian. Isi demo tema tidak perlu diterbitkan. */
+export function getFinalSteps(
+  isDemo: boolean,
+  isPublished = false,
+): [EditStep, ...EditStep[]] {
+  if (isDemo) {
+    return [{ ...previewStep, hint: "Tampilan demo di HP dan laptop" }];
+  }
+  return [
+    previewStep,
+    // Halamannya sama, tetapi isinya sisa waktu dan cara memperpanjang.
+    isPublished ? { ...publishStep, label: "Status Undangan" } : publishStep,
+  ];
 }
 
 export function editorPath(invitationId: string, path = ""): string {

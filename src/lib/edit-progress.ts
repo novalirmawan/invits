@@ -4,7 +4,7 @@ import {
   contentSteps,
   type EditProgress,
   editorPath,
-  getFinalStep,
+  getFinalSteps,
   type StepFlow,
 } from "./edit-steps";
 import {
@@ -55,7 +55,7 @@ export async function getStepFlow(id: string, path: string): Promise<StepFlow> {
     getDemoThemeId(id),
   ]);
   const isDemo = demoThemeId !== null;
-  const steps = [...contentSteps, getFinalStep(isDemo)];
+  const steps = [...contentSteps, ...getFinalSteps(isDemo)];
   const index = steps.findIndex((step) => step.path === path);
   const next = steps[index + 1];
 

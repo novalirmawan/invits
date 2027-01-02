@@ -2,6 +2,7 @@ import {
   ArrowRight,
   CalendarClock,
   ChevronDown,
+  Eye,
   type LucideIcon,
   MailCheck,
   PencilLine,
@@ -22,7 +23,7 @@ import {
 } from "@/components/form-styles";
 import { CopyButton } from "@/components/invitation/copy-button";
 import { getEditProgress } from "@/lib/edit-progress";
-import { contentSteps, editorPath, getFinalStep } from "@/lib/edit-steps";
+import { contentSteps, editorPath, getFinalSteps } from "@/lib/edit-steps";
 import {
   formatTimeLeft,
   getLiveStatus,
@@ -69,8 +70,8 @@ export default async function SummaryPage({
   const isDemo = demoThemeId !== null;
   const now = new Date().getTime();
   const status = getLiveStatus(invitation, now);
-  const finalStep = getFinalStep(isDemo);
-  const steps = [...contentSteps, finalStep];
+  const finalSteps = getFinalSteps(isDemo);
+  const steps = [...contentSteps, ...finalSteps];
 
   if (status !== "draft" && !isDemo) {
     const [title, description] = publishedIntro[status];
@@ -91,7 +92,7 @@ export default async function SummaryPage({
           <ActionCard
             href={editorPath(id, "/tamu")}
             Icon={UsersRound}
-            label={isLive ? "Kirim ke Tamu" : "Daftar Tamu"}
+            label="Tamu & Bagikan"
             hint={
               isLive
                 ? "Tulis nama tamu, lalu kirim lewat WhatsApp"
@@ -103,15 +104,21 @@ export default async function SummaryPage({
             <ActionCard
               href={editorPath(id, "/terbitkan")}
               Icon={CalendarClock}
-              label="Link & Masa Aktif"
+              label="Status Undangan"
               hint={`${status === "trial" ? "Uji coba sisa" : "Sisa"} ${formatTimeLeft(invitation.expiresAt!, now)}. ${status === "trial" ? "Aktifkan" : "Perpanjang"} atau hapus undangan di sini`}
             />
           )}
           <ActionCard
             href={editorPath(id, "/rsvp")}
             Icon={MailCheck}
-            label="Lihat RSVP"
+            label="RSVP"
             hint="Siapa yang hadir, dan ucapan dari tamu"
+          />
+          <ActionCard
+            href={editorPath(id, "/pratinjau")}
+            Icon={Eye}
+            label="Preview"
+            hint="Tampilan undangan di HP dan laptop"
           />
           <details className="group rounded-3xl border border-invits-garis bg-white">
             <summary className="flex min-h-18 cursor-pointer list-none items-center gap-4 rounded-3xl px-5 py-3.5 hover:bg-invits-krem [&::-webkit-details-marker]:hidden">
@@ -163,8 +170,8 @@ export default async function SummaryPage({
 
   // Yang boleh dilewati tidak menahan pengguna untuk menerbitkan.
   const next =
-    contentSteps.find(({ path }) => progress[path] === "todo") ?? finalStep;
-  const isReady = next === finalStep;
+    contentSteps.find(({ path }) => progress[path] === "todo") ?? finalSteps[0];
+  const isReady = next === finalSteps[0];
   return (
     <div className="max-w-2xl">
       {baru !== undefined && (
@@ -199,9 +206,7 @@ export default async function SummaryPage({
             href={editorPath(id, next.path)}
             className={`${primaryButtonClass} mt-5 w-full gap-2 sm:w-auto`}
           >
-            {isReady
-              ? "Lanjut: Periksa & Terbitkan"
-              : `Lanjut: Isi ${next.label}`}
+            {isReady ? "Lanjut: Preview" : `Lanjut: Isi ${next.label}`}
             <ArrowRight aria-hidden className="size-4" />
           </Link>
           <section className="mt-9">
@@ -213,7 +218,7 @@ export default async function SummaryPage({
               <ActionCard
                 href={editorPath(id, "/tamu")}
                 Icon={UsersRound}
-                label="Tamu"
+                label="Tamu & Bagikan"
                 hint="Nama tamu dan pesan WhatsApp"
               />
               <ActionCard

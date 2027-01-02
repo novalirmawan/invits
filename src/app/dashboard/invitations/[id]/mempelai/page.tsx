@@ -19,7 +19,7 @@ export default async function ContentPage({
   if (!content) notFound();
   return (
     <>
-      <PageIntro title="Data mempelai">
+      <PageIntro title="Mempelai">
         Boleh diisi sebagian dulu, lalu dilanjutkan nanti.
       </PageIntro>
       <ContentForm

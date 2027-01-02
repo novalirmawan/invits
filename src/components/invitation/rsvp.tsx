@@ -50,7 +50,7 @@ const ATTENDANCE_OPTIONS = Object.entries(ATTENDANCE_LABEL) as [
 const NOTES = {
   demo: "Ini halaman demo. Jawaban Anda tidak disimpan dan hilang saat halaman dimuat ulang.",
   preview:
-    "Ini pratinjau. Jawaban di sini tidak disimpan. Setelah terbit, jawaban dan ucapan tamu tampil di bagian ini.",
+    "Ini baru preview. Jawaban di sini tidak disimpan. Setelah terbit, jawaban dan ucapan tamu tampil di bagian ini.",
 };
 
 const SEND_ERRORS: Record<string, string> = {

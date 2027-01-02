@@ -86,7 +86,7 @@ export const privacyPolicy: LegalDocument = {
       title: "Berapa lama data disimpan",
       paragraphs: [
         "Data disimpan selama akun Anda ada, juga setelah masa aktif undangan habis, supaya undangan bisa diaktifkan lagi.",
-        "Anda bisa menghapus undangan beserta foto, lagu, daftar tamu, dan RSVP-nya kapan saja dari halaman Link & masa aktif, atau Periksa & terbitkan kalau belum terbit. Untuk menghapus akun, kirim email dari alamat yang terdaftar. Salinan cadangan milik penyedia server bisa tersisa untuk sementara.",
+        "Anda bisa menghapus undangan beserta foto, lagu, daftar tamu, dan RSVP-nya kapan saja dari halaman Status Undangan, atau Terbitkan kalau belum terbit. Untuk menghapus akun, kirim email dari alamat yang terdaftar. Salinan cadangan milik penyedia server bisa tersisa untuk sementara.",
         "Catatan pembayaran tetap kami simpan walaupun undangan atau akunnya dihapus, untuk pembukuan dan penyelesaian keluhan. Isinya tidak lagi terhubung ke akun yang sudah dihapus.",
       ],
     },
@@ -157,8 +157,8 @@ export const termsOfService: LegalDocument = {
       id: "pembayaran",
       title: "Aktivasi dan pembayaran",
       items: [
-        "Harga dan lama masa aktif tertulis di halaman depan dan di menu Terbitkan, dan berlaku untuk satu undangan.",
-        "Pembayaran dilakukan dengan QRIS lewat Midtrans, kalau tombol Bayar tersedia di menu Terbitkan, atau lewat WhatsApp admin.",
+        "Harga dan lama masa aktif tertulis di halaman depan dan di menu Terbitkan atau Status Undangan, dan berlaku untuk satu undangan.",
+        "Pembayaran dilakukan dengan QRIS lewat Midtrans, kalau tombol Bayar tersedia di menu Terbitkan atau Status Undangan, atau lewat WhatsApp admin.",
         "Pembayaran QRIS mengaktifkan undangan secara otomatis setelah Midtrans memastikan uangnya diterima. Setiap tagihan punya batas waktu yang tertulis di halamannya.",
         "Masa aktif yang dibeli ditambahkan ke sisa waktu yang masih ada, termasuk sisa uji coba.",
         "Masa aktif tetap berjalan walaupun undangan dinonaktifkan sementara. Kalau undangan Anda hapus, sisa masa aktifnya hangus.",

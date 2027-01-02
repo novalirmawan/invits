@@ -7,7 +7,7 @@ import { getMyPhotos } from "@/lib/invitations";
 import { getDemoThemeId } from "@/lib/theme-demo";
 import { PageIntro } from "@/components/dashboard/page-intro";
 
-export const metadata: Metadata = { title: "Foto | Invits" };
+export const metadata: Metadata = { title: "Foto & Galeri | Invits" };
 
 export default async function PhotosPage({
   params,
@@ -21,7 +21,7 @@ export default async function PhotosPage({
   if (!photos) notFound();
   return (
     <div className="max-w-2xl">
-      <PageIntro title="Foto">
+      <PageIntro title="Foto & Galeri">
         Foto langsung tersimpan setelah diunggah. Ukurannya dikecilkan otomatis,
         jadi tidak perlu diubah dulu.
         {demoThemeId && " Yang kosong memakai gambar contoh bawaan."}

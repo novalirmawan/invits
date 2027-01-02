@@ -177,7 +177,7 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "Apakah saya perlu bisa desain?",
     answer:
-      "Tidak. Pilih tema, isi formulir, lalu lihat pratinjaunya. Semuanya bisa dikerjakan dari HP.",
+      "Tidak. Pilih tema, isi formulir, lalu lihat preview-nya. Semuanya bisa dikerjakan dari HP.",
   },
   {
     question: "Apakah tema bisa diganti setelah undangan jadi?",

@@ -6,7 +6,7 @@ import { getMyGifts } from "@/lib/invitations";
 import { updateGifts } from "../../actions";
 import { PageIntro } from "@/components/dashboard/page-intro";
 
-export const metadata: Metadata = { title: "Amplop digital | Invits" };
+export const metadata: Metadata = { title: "Amplop & Kado | Invits" };
 
 export default async function GiftsPage({
   params,
@@ -19,7 +19,7 @@ export default async function GiftsPage({
   if (!gifts) notFound();
   return (
     <>
-      <PageIntro title="Amplop digital">
+      <PageIntro title="Amplop & Kado">
         Tidak wajib. Tambahkan rekening, e-wallet, atau alamat kirim kado. Kalau
         kosong, bagian ini tidak tampil di undangan. Siapa pun yang membuka
         undangan bisa melihat isinya.

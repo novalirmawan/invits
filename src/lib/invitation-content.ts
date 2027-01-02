@@ -19,6 +19,14 @@ export type InvitationContent = {
   loveStory: StoryContent[];
 };
 
+/** Kata pembuka dan penutup, disimpan lewat halaman Info dasar. */
+export type WordsContent = Pick<
+  InvitationContent,
+  "openingText" | "closingText"
+>;
+/** Yang disimpan lewat halaman Mempelai */
+export type CoupleContent = Omit<InvitationContent, keyof WordsContent>;
+
 export const contentLimits = {
   fullName: 100,
   nickname: 30,

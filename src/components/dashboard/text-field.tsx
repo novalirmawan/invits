@@ -3,6 +3,8 @@ import { inputClass } from "@/components/form-styles";
 
 type Props = {
   label: string;
+  /** Untuk formulir yang dikirim sebagai FormData */
+  name?: string;
   value: string;
   onChange: (value: string) => void;
   type?: "text" | "date" | "time" | "tel";
@@ -20,6 +22,7 @@ type Props = {
 
 export function TextField({
   label,
+  name,
   value,
   onChange,
   type = "text",
@@ -35,6 +38,7 @@ export function TextField({
   const id = useId();
   const shared = {
     id,
+    name,
     value,
     maxLength,
     placeholder,

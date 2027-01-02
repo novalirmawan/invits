@@ -33,7 +33,7 @@ export function PreviewFrame({ url }: { url: string }) {
   useEffect(() => {
     const frame = document.createElement("iframe");
     frame.src = url;
-    frame.title = "Pratinjau undangan";
+    frame.title = "Preview undangan";
     frame.className = "size-full";
     frame.allow = "autoplay; clipboard-write";
     frameRef.current?.append(frame);
