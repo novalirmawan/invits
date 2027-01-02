@@ -13,13 +13,13 @@
   font-family: var(--huruf-mekar-nama), cursive;
   font-weight: 400;
   line-height: 1;
-  /* Garis tepi dan pendar emas */
-  -webkit-text-stroke: 0.05em #f0bf5e;
+  /* Garis tepi dan pendar krem, supaya tampak bercahaya */
+  -webkit-text-stroke: 0.075em #fffaf0;
   paint-order: stroke fill;
   text-shadow:
-    0 0 0.07em #ffe9a8,
-    0 0 0.2em #ffd66f,
-    0 0 0.5em #f5b73f;
+    0 0 0.1em #fffaf0,
+    0 0 0.3em #fff6e6,
+    0 0 0.65em rgb(255 244 228 / 0.95);
   overflow-wrap: anywhere;
   text-align: left;
 }
@@ -50,21 +50,22 @@
 footer .mekar-nama {
   color: inherit;
   -webkit-text-stroke: 0;
-  text-shadow: 0 0 0.4em rgb(246 190 90 / 0.55);
+  text-shadow: 0 0 0.4em rgb(255 244 228 / 0.45);
 }
 
-/* Tulisan kecil cukup diberi pendar, supaya tetap tajam. */
 .kuncup-judul,
 .kuncup-tamu,
 .kebun-teks {
+  -webkit-text-stroke: 0.17em #fffaf0;
+  paint-order: stroke fill;
   text-shadow:
-    0 0 0.15em #fff3cf,
-    0 0 0.45em #ffe08a,
-    0 0 0.9em rgb(250 196 84 / 0.8);
+    0 0 0.4em #fff8ec,
+    0 0 0.9em rgb(255 244 228 / 0.9);
 }
 
 .kuncup-isi [aria-hidden] {
-  filter: drop-shadow(0 0 1px #ffd877) drop-shadow(0 0 3px #ffcf5e);
+  filter: drop-shadow(0 0 0.6px #fffaf0) drop-shadow(0 0 0.6px #fffaf0)
+    drop-shadow(0 0 0.6px #fffaf0) drop-shadow(0 0 4px #fff6e6);
 }
 
 /* Sampul */
@@ -222,12 +223,12 @@ footer .mekar-nama {
   margin-top: 3.2cqh;
   margin-bottom: 1rem;
   padding-inline: 1.5em;
-  border: 2px solid #efc069;
+  border: 2px solid #3a0417;
   border-radius: 999px;
   background: linear-gradient(#861d42, #570b28);
   box-shadow:
-    inset 0 0 0 1.5px #3f0519,
-    0 0 0.7rem rgb(255 205 95 / 0.75),
+    inset 0 0 0 1px rgb(255 235 222 / 0.45),
+    0 0 0.8rem rgb(255 248 236 / 0.8),
     0 0.3rem 0.8rem rgb(90 15 50 / 0.35);
   font-size: clamp(0.85rem, 2.1cqh, 1rem);
 }

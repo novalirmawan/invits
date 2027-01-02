@@ -75,8 +75,6 @@ void main() {
   float sky = 1. - smoothstep(.34, .56, v.y);
   o.x += sky * .005 * sin(t * .5 + v.y * 17.);
   o.y += sky * .005 * sin(t * .4 + q.x * 7.);
-  o.x += m.r * .0068 * sin(t * 1.9 + v.y * 60. + q.x * 9.);
-  o.y += m.r * .0026 * sin(t * 1.9 + q.x * 50.);
   o.x += m.g * .004 * sin(t * 2.1 + v.y * 900.);
   o.x += m.b * .0012 * sin(v.y * 140. - t * 9.);
   o.x /= wide;
@@ -479,8 +477,8 @@ export async function createScene(
     });
     // Dua kupu-kupu lain menyusul dari samping.
     for (const [side, start, speed, height] of [
-      [-1, 5.6, 0.47, 0.12],
-      [1, 6.3, 0.4, 0.2],
+      [-1, 5.6, 0.47, 0.02],
+      [1, 6.3, 0.4, 0.07],
     ]) {
       const arrived = ease(start, start + 2.4, time);
       if (!arrived) continue;
