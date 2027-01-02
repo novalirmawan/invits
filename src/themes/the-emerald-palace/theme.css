@@ -1,0 +1,719 @@
+/* The Emerald Palace: gapura marmer, lalu istana di atas kolam.
+   Urutan waktu (detik): foto menjadi debu emas 0.1, tirai tersibak 0.6,
+   kamera maju 0.9, melewati gapura 2.4, air mancur naik 3.9, bunga mekar 4.2,
+   tulisan 4.6, selesai sekitar 6. Setelah itu semuanya terus bergerak pelan. */
+
+/* Sampul */
+.zamrud-sampul {
+  /* Ukurannya mengikuti tinggi sampul (cqh), juga saat ada bar demo. */
+  container-type: size;
+  /* Saat ada bar demo, latarnya tetap sampai ke tepi atas layar. */
+  top: 0;
+  padding-top: var(--bar-demo, 0px);
+}
+
+.gerbang {
+  /* Lebar satu gapura. Di layar lebar gapuranya berjajar. */
+  --gapura: min(100cqw, 60cqh);
+  top: calc(-1 * var(--bar-demo, 0px));
+  padding-top: var(--bar-demo, 0px);
+}
+
+.gerbang-deret,
+.gerbang-sisi,
+.gerbang-dekat {
+  margin-top: var(--bar-demo, 0px);
+}
+
+/* Langit malam zamrud di balik tulisan. */
+.gerbang-langit {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 76%;
+  background: linear-gradient(
+    #042a20 30%,
+    rgb(6 52 40 / 0.9) 46%,
+    transparent 92%
+  );
+}
+
+.gerbang-lantai {
+  position: absolute;
+  inset: auto 0 0;
+  height: 27cqh;
+  background: url("/tema/the-emerald-palace/lantai.webp") 50% 0 /
+    max(100%, 62cqh) 100%;
+  border-top: 2px solid #f0d9ae;
+  box-shadow: 0 -0.4rem 1rem rgb(2 24 17 / 0.5);
+  transform-origin: 50% 0;
+}
+
+.gerbang-deret {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 62cqh;
+}
+
+/* Lengkungan dan alasnya tetap, hanya tiangnya yang ikut memanjang. */
+.gerbang-gapura {
+  position: absolute;
+  top: 0;
+  width: calc(var(--gapura) + 1px);
+  height: 97cqh;
+  border: 0 solid transparent;
+  border-image: url("/tema/the-emerald-palace/gapura.webp") 51.45% 0 11.56%
+    fill / calc(var(--gapura) * 0.907) 0 calc(var(--gapura) * 0.204) stretch;
+  filter: drop-shadow(0 0.5rem 0.9rem rgb(2 24 17 / 0.55));
+}
+
+.gerbang-sisi,
+.gerbang-dekat {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 50%;
+}
+
+.gerbang-kanan {
+  right: 0;
+  left: auto;
+  scale: -1 1;
+}
+
+.gerbang-tirai {
+  position: absolute;
+  top: -0.5cqh;
+  left: max(-0.75rem, 50cqw - var(--gapura) * 0.9);
+  width: auto;
+  max-width: none;
+  height: min(calc(var(--gapura) * 0.98), 62cqh);
+  transform-origin: 0 0;
+  filter: drop-shadow(0.3rem 0.3rem 0.5rem rgb(2 24 17 / 0.5));
+}
+
+.gerbang-gantung {
+  position: absolute;
+  top: -1cqh;
+  left: max(0.35rem, 50cqw - var(--gapura) * 0.5);
+  width: min(calc(var(--gapura) * 0.15), 5.5rem);
+  transform-origin: 50% 0;
+}
+
+.gerbang-gantung img {
+  width: 100%;
+}
+
+.gerbang-dekat img {
+  position: absolute;
+  bottom: 1.5cqh;
+  left: max(-1.1rem, 50cqw - var(--gapura) * 0.56);
+  width: auto;
+  max-width: none;
+  height: 25cqh;
+}
+
+/* Cahaya lentera yang berdenyut. */
+.gerbang-gantung::before,
+.gerbang-dekat::before {
+  content: "";
+  position: absolute;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 214 130 / 0.75),
+    transparent
+  );
+}
+
+.gerbang-gantung::before {
+  inset: 40% -70% -5%;
+}
+
+.gerbang-dekat::before {
+  bottom: -1cqh;
+  left: max(-3rem, 50cqw - var(--gapura) * 0.7);
+  width: 30cqh;
+  height: 28cqh;
+}
+
+.gerbang-isi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Mulai di bawah puncak lengkungan. */
+  padding-top: calc(min(100cqw, 60cqh) * 0.215);
+  /* Bingkainya di tengah sisa ruang, dan nama tamu tepat di atas marmer. */
+  min-height: 74cqh;
+  color: #fbf3df;
+  text-align: center;
+}
+
+.gerbang-tamu {
+  position: relative;
+  text-align: center;
+  color: #06372a;
+}
+
+.gerbang-judul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gerbang-bingkai {
+  position: relative;
+  height: min(40cqh, 92cqw);
+  aspect-ratio: 620 / 747;
+  margin-block: auto;
+}
+
+.gerbang-foto {
+  position: absolute;
+  inset: 0;
+  background: #0a4535;
+  mask: url("/tema/the-emerald-palace/topeng.webp") 0 0 / 100% 100%;
+}
+
+.gerbang-inisial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #12604a, #06372a 70%);
+  color: #f3d592;
+  font-family: var(--font-zamrud-nama);
+  font-size: 8cqh;
+}
+
+.zamrud-emas {
+  color: #f3d592;
+  background: linear-gradient(#fdf0c8 20%, #ecc67c 60%, #cf9c4b 92%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0.06em 0.1em 0.12em;
+}
+
+.zamrud-tanggal {
+  border: 1px solid #d9ae62;
+  border-radius: 0.6rem;
+  background: rgb(4 42 32 / 0.75);
+  box-shadow:
+    inset 0 0 0 2px #042a20,
+    inset 0 0 0 3px rgb(217 174 98 / 0.55);
+}
+
+.zamrud-tombol {
+  border: 1px solid #f3d592;
+  background: linear-gradient(#0d5c46, #053326);
+  box-shadow:
+    0 0 0 3px #063a2c,
+    0 0 0 4.5px #d9ae62,
+    0 0.75rem 1.5rem -0.4rem rgb(0 0 0 / 0.65);
+}
+
+.zamrud-tombol::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
+}
+
+.zamrud-serbuk {
+  position: absolute;
+  width: var(--besar);
+  height: var(--besar);
+  border-radius: 50%;
+  background: #ffe9b0;
+  box-shadow: 0 0 6px 1px rgb(255 214 130 / 0.8);
+  opacity: 0.5;
+}
+
+/* Istana */
+.istana {
+  --tinggi: max(100svh, 36rem);
+  /* Tinggi gambar, garis air di gambar, dan letaknya di layar. */
+  --gambar: max(var(--tinggi) * 1.05, 177.7vw);
+  --air: 0.468;
+  --rasio: 941 / 1672;
+  --puncak: max(
+    var(--gambar) * -0.09,
+    var(--tinggi) * 0.46 - var(--gambar) * var(--air)
+  );
+  min-height: var(--tinggi);
+  background: linear-gradient(#5269bf 45%, #042a1e 60%);
+}
+
+@media (min-aspect-ratio: 3/4) {
+  .istana {
+    --gambar: max(var(--tinggi) * 1.06, 64.7vw);
+    --air: 0.6085;
+    --rasio: 1672 / 1080;
+    --puncak: max(
+      var(--gambar) * -0.07,
+      var(--tinggi) * 0.56 - var(--gambar) * var(--air)
+    );
+  }
+}
+
+.istana-kamera {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--tinggi);
+  /* Kamera selalu menuju garis air di tengah. */
+  transform-origin: 50% calc(var(--puncak) + var(--gambar) * var(--air));
+}
+
+.istana-gambar {
+  position: absolute;
+  top: min(0px, var(--puncak));
+  left: 50%;
+  height: var(--gambar);
+  aspect-ratio: var(--rasio);
+  translate: -50% 0;
+}
+
+/* Tepi atas gambar menyatu dengan langit selama kameranya masih jauh. */
+.istana-gambar::after {
+  content: "";
+  position: absolute;
+  inset: 0 -100% auto;
+  height: 9%;
+  background: linear-gradient(#5269bf, transparent);
+}
+
+/* Lanjutan pemandangan di kiri dan kanan, hanya terlihat dari jauh. */
+.istana-cermin {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  scale: -1 1;
+}
+
+.istana-palem {
+  position: absolute;
+  top: var(--atas-tegak);
+  left: var(--kiri-tegak);
+  width: auto;
+  max-width: none;
+  height: var(--tinggi-tegak);
+}
+
+.istana-palem-kanan {
+  right: var(--kiri-tegak);
+  left: auto;
+  scale: -1 1;
+}
+
+@media (min-aspect-ratio: 3/4) {
+  .istana-palem {
+    top: var(--atas-lebar);
+    left: var(--kiri-lebar);
+    height: var(--tinggi-lebar);
+  }
+
+  .istana-palem-kanan {
+    right: var(--kiri-lebar);
+    left: auto;
+  }
+}
+
+/* Air digelapkan supaya tulisannya jelas terbaca. */
+.istana-teduh {
+  position: absolute;
+  inset: 46% 0 0;
+  background: linear-gradient(transparent, rgb(2 34 24 / 0.72) 34%, #032218);
+}
+
+.istana-bunga {
+  bottom: -0.75rem;
+  width: min(24vw + 4.75rem, 24rem, 42svh);
+}
+
+.istana-pelepah img,
+.zamrud-pelepah img {
+  width: 100%;
+  height: auto;
+  transform-origin: 0 20%;
+}
+
+.zamrud-pelepah img + img {
+  position: absolute;
+  top: -14%;
+  left: -10%;
+  rotate: 16deg;
+  scale: 0.92;
+}
+
+.zamrud-mekar {
+  transform-origin: 0 100%;
+}
+
+.istana-teks {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 44rem);
+  min-height: var(--tinggi);
+  margin: 0 auto;
+  padding: calc(var(--tinggi) * 0.53) 1.5rem 7rem;
+  color: #fbf3df;
+  text-align: center;
+  text-shadow: 0 1px 0.5rem rgb(2 34 24 / 0.9);
+}
+
+@media (min-aspect-ratio: 3/4) {
+  .istana-teduh {
+    inset-block-start: 58%;
+  }
+
+  .istana-teks {
+    padding-top: calc(var(--tinggi) * 0.62);
+  }
+}
+
+/* Panah kecil di atas menu bawah. */
+.istana-panah {
+  position: absolute;
+  /* Diukur dari tinggi layar, karena bagiannya bisa lebih tinggi. */
+  top: calc(100svh - 5.75rem);
+  left: calc(50% - 0.625rem);
+  width: 1.25rem;
+  fill: none;
+  stroke: #f3d592;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (width >= 48rem) {
+  .istana-panah {
+    top: calc(100svh - 6.5rem);
+  }
+}
+
+/* Di layar pendek tempatnya sudah dipakai tulisan. */
+@media (height < 40rem) {
+  .istana-panah {
+    display: none;
+  }
+
+  .istana-teks {
+    padding-top: calc(var(--tinggi) * 0.5);
+  }
+}
+
+/* Selama tertutup sampul, tulisan dan bagian lain belum digambar. */
+main:not([data-dibuka]) :is(.istana-teks, .istana-teduh) {
+  visibility: hidden;
+}
+
+[data-tema="the-emerald-palace"] main:not([data-dibuka]) > :not(.istana) {
+  content-visibility: hidden;
+}
+
+.zamrud-menu {
+  border-top: 1px solid #d9ae62;
+  background: linear-gradient(#0a4535, #042a20);
+  box-shadow: 0 -0.5rem 1.25rem rgb(2 24 17 / 0.45);
+}
+
+@media (width >= 48rem) {
+  .zamrud-menu {
+    border: 1px solid #d9ae62;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Sampul masuk */
+  .zamrud-sampul:not([data-terbuka]) .sampul-masuk {
+    animation: undangan-naik 1000ms cubic-bezier(0.2, 0.7, 0.2, 1)
+      var(--tunda, 0ms) backwards;
+  }
+
+  .gerbang-gantung {
+    animation: zamrud-ayun 4.6s ease-in-out infinite alternate;
+  }
+
+  .gerbang-kanan .gerbang-gantung {
+    animation-delay: -2.1s;
+  }
+
+  .gerbang-tirai {
+    animation: zamrud-kibar 5.2s ease-in-out infinite alternate;
+  }
+
+  .gerbang-gantung::before,
+  .gerbang-dekat::before {
+    animation: zamrud-denyut 2.6s ease-in-out infinite alternate;
+  }
+
+  .gerbang-kanan::before {
+    animation-delay: -1.1s;
+  }
+
+  .zamrud-serbuk {
+    animation: zamrud-melayang var(--lama) linear var(--mulai) infinite;
+  }
+
+  @keyframes zamrud-ayun {
+    from {
+      rotate: -3.2deg;
+    }
+    to {
+      rotate: 3.2deg;
+    }
+  }
+
+  @keyframes zamrud-kibar {
+    from {
+      transform: skewX(-0.7deg) scaleX(0.985);
+    }
+    to {
+      transform: skewX(1.3deg) scaleX(1.02);
+    }
+  }
+
+  @keyframes zamrud-denyut {
+    from {
+      opacity: 0.45;
+    }
+  }
+
+  @keyframes zamrud-melayang {
+    from {
+      opacity: 0;
+      transform: translate(0, 1.5rem);
+    }
+    30%,
+    70% {
+      opacity: 0.85;
+    }
+    50% {
+      transform: translate(1.25rem, -1.5rem);
+    }
+    to {
+      opacity: 0;
+      transform: translate(-0.5rem, -4.5rem);
+    }
+  }
+
+  /* Saat dibuka: kamera berjalan. Yang dekat membesar lebih cepat. */
+  .zamrud-sampul[data-terbuka] .gerbang-judul,
+  .zamrud-sampul[data-terbuka] .gerbang-tamu,
+  .zamrud-sampul[data-terbuka] .zamrud-tombol {
+    animation: zamrud-pudar 600ms ease-out both;
+  }
+
+  .zamrud-sampul[data-terbuka] .gerbang-bingkai {
+    animation: bingkai-lewat 1500ms cubic-bezier(0.6, 0, 0.9, 0.5) 1000ms both;
+  }
+
+  .zamrud-sampul[data-terbuka] .gerbang-foto {
+    animation: foto-pudar 1400ms ease-in both;
+  }
+
+  .zamrud-sampul[data-terbuka] .gerbang-langit {
+    animation: zamrud-pudar 2400ms ease-in-out 1300ms both;
+  }
+
+  .zamrud-sampul[data-terbuka] .gerbang-lantai {
+    animation: lantai-lewat 2600ms cubic-bezier(0.55, 0, 0.8, 0.6) 900ms both;
+  }
+
+  .zamrud-sampul[data-terbuka] .gerbang-deret {
+    animation: gapura-lewat 2700ms cubic-bezier(0.55, 0, 0.8, 0.6) 900ms both;
+  }
+
+  .zamrud-sampul[data-terbuka] .gerbang-sisi {
+    animation: sisi-lewat 2200ms cubic-bezier(0.5, 0, 0.75, 0.6) 600ms both;
+  }
+
+  .zamrud-sampul[data-terbuka] .gerbang-dekat {
+    animation: dekat-lewat 1900ms cubic-bezier(0.55, 0, 0.8, 0.6) 900ms both;
+  }
+
+  @keyframes zamrud-pudar {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes foto-pudar {
+    40% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      filter: blur(6px);
+    }
+  }
+
+  @keyframes bingkai-lewat {
+    30% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.9);
+    }
+  }
+
+  @keyframes lantai-lewat {
+    to {
+      transform: translateY(34cqh) scale(2.2);
+    }
+  }
+
+  @keyframes gapura-lewat {
+    to {
+      transform: scale(3.6);
+    }
+  }
+
+  @keyframes sisi-lewat {
+    to {
+      transform: translateX(-62cqw) scale(1.9);
+    }
+  }
+
+  @keyframes dekat-lewat {
+    to {
+      transform: translate(-70cqw, 24cqh) scale(2.4);
+    }
+  }
+
+  /* Dari sampul, istananya terlihat kecil dan jauh. */
+  main:not([data-dibuka]) .istana-kamera {
+    transform: translateY(19svh) scale(0.72);
+  }
+
+  [data-dibuka] .istana-kamera {
+    animation: istana-mendekat 4200ms cubic-bezier(0.45, 0.05, 0.2, 1) 900ms
+      backwards;
+  }
+
+  @media (min-aspect-ratio: 3/4) {
+    main:not([data-dibuka]) .istana-kamera {
+      transform: translateY(7svh) scale(0.72);
+    }
+
+    [data-dibuka] .istana-kamera {
+      animation-name: istana-mendekat-lebar;
+    }
+  }
+
+  @keyframes istana-mendekat {
+    from {
+      transform: translateY(19svh) scale(0.72);
+    }
+  }
+
+  @keyframes istana-mendekat-lebar {
+    from {
+      transform: translateY(7svh) scale(0.72);
+    }
+  }
+
+  [data-dibuka] .istana-teduh {
+    animation: istana-muncul 1500ms ease-out 3300ms backwards;
+  }
+
+  [data-dibuka] .istana-masuk {
+    animation: undangan-naik 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--tunda)
+      backwards;
+  }
+
+  main:not([data-dibuka]) .istana-masuk {
+    opacity: 0;
+  }
+
+  [data-dibuka] .istana-panah path {
+    animation: panah-turun 1.8s ease-in-out infinite;
+  }
+
+  @keyframes istana-muncul {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes panah-turun {
+    50% {
+      transform: translateY(3px);
+    }
+  }
+
+  /* Bunga dan pelepah masuk, lalu terus tertiup angin. */
+  main:not([data-dibuka]) :is(.zamrud-mekar, .zamrud-pelepah) {
+    visibility: hidden;
+  }
+
+  [data-dibuka] .zamrud-mekar {
+    animation:
+      bunga-mekar 1500ms cubic-bezier(0.2, 0.8, 0.25, 1) var(--tunda) backwards,
+      bunga-goyang 4.8s ease-in-out var(--tunda) infinite alternate;
+  }
+
+  [data-dibuka] .zamrud-pelepah {
+    animation: pelepah-masuk 1600ms cubic-bezier(0.2, 0.8, 0.25, 1) var(--tunda)
+      backwards;
+  }
+
+  [data-dibuka] .zamrud-pelepah img {
+    animation: pelepah-goyang 4.2s ease-in-out infinite alternate;
+  }
+
+  [data-dibuka] .zamrud-pelepah img + img {
+    animation: pelepah-goyang-dua 5.3s ease-in-out -2s infinite alternate;
+  }
+
+  @keyframes bunga-mekar {
+    from {
+      opacity: 0;
+      scale: 0.35;
+    }
+  }
+
+  @keyframes bunga-goyang {
+    from {
+      transform: rotate(-1.1deg) skewX(-0.6deg);
+    }
+    to {
+      transform: rotate(1.3deg) skewX(0.9deg);
+    }
+  }
+
+  @keyframes pelepah-masuk {
+    from {
+      translate: 0 -60%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes pelepah-goyang {
+    from {
+      transform: rotate(-3deg) skewY(-1deg);
+    }
+    to {
+      transform: rotate(3.5deg) skewY(1.5deg);
+    }
+  }
+
+  @keyframes pelepah-goyang-dua {
+    from {
+      transform: rotate(4deg) skewY(1.5deg);
+    }
+    to {
+      transform: rotate(-3deg) skewY(-1deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zamrud-serbuk {
+    display: none;
+  }
+}

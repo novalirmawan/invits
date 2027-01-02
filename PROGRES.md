@@ -266,6 +266,18 @@ Gambar dasarnya (pasangan di padang, proyektor, kamera, bunga, rol film, kertas 
   - Menu bawah di semua tema memaskan posisinya sekali lagi setelah bergulir, karena foto yang baru termuat bisa menggeser tujuannya.
   - Animasi bagian pembuka dijeda selama tertutup sampul, supaya HP tidak bekerja untuk yang belum terlihat.
 
+## Tema baru: The Emerald Palace
+
+Gambar dasarnya (istana, gapura, bingkai, tirai, lentera, palem, bunga) dari pemilik proyek. Potongannya ada di `public/tema/the-emerald-palace/`. Lantai marmer dibuat sendiri.
+
+- [x] **E1: Sampul dan animasi masuk.** Demo di `/demo/the-emerald-palace`, selesai sekitar 6 detik.
+  - Sampul (`gate.tsx`) tembus pandang: istana di balik gapura adalah bagian pembuka yang sama (`palace-scene.tsx`), jadi tidak ada gambar yang berganti saat kamera masuk.
+  - Foto sampul menjadi debu emas yang terbawa angin (`photo-dust.ts`). Kalau HP tidak mendukung, fotonya memudar biasa.
+  - Air, air mancur, awan, lampu, dan palem digerakkan di kanvas (`palace-water.ts`), dan berhenti saat tidak terlihat.
+  - Kolam di gambar versi lebar diteruskan ke bawah supaya cukup untuk tulisan.
+- [ ] **E2: Bagian setelah pembuka**, dari mempelai sampai penutup, dengan hari yang bergerak dari senja ke malam. Sekarang masih sederhana, tetapi fungsinya lengkap.
+- [ ] **E3: Buka untuk pelanggan** dan pasang di halaman depan (satu SQL pendek).
+
 ## Milestone 6: Pembayaran otomatis (Midtrans)
 
 Keputusan: mulai dari QRIS, masa aktif menambah sisa waktu (termasuk uji coba), undangan yang dinonaktifkan admin tidak bisa dihidupkan dengan membayar, pengembalian uang manual, dan paketnya tetap satu (Essential). Vercel Pro baru diperlukan di 6E.
