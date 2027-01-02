@@ -37,6 +37,10 @@ export function InvitationCard({ invitation, totals, now }: Props) {
       : [
           { href: `${base}/tamu`, label: "Tamu" },
           { href: `${base}/rsvp`, label: "RSVP" },
+          // Yang sudah berhenti punya tombol Aktifkan ke halaman yang sama.
+          ...(isLive
+            ? [{ href: `${base}/terbitkan`, label: "Masa Aktif" }]
+            : []),
         ]),
   ];
 

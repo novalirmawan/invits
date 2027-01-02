@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActivateLink } from "@/components/dashboard/activate-link";
 import { Activation } from "@/components/dashboard/activation";
+import { DeleteInvitation } from "@/components/dashboard/delete-invitation";
 import { PaymentHistory } from "@/components/dashboard/payment-history";
 import { PreviewFrame } from "@/components/dashboard/preview-frame";
 import { PublishButton } from "@/components/dashboard/publish-button";
@@ -29,6 +30,7 @@ import {
 import { getSiteUrl } from "@/lib/site-url";
 import { getDemoThemeId } from "@/lib/theme-demo";
 import { startTrial } from "../../actions";
+import { deleteInvitation } from "../../delete-action";
 import { PageIntro } from "@/components/dashboard/page-intro";
 
 export const metadata: Metadata = { title: "Periksa & terbitkan | Invits" };
@@ -173,6 +175,11 @@ export default async function PublishPage({
       ) : (
         preview
       )}
+      <DeleteInvitation
+        action={deleteInvitation.bind(null, id)}
+        slug={invitation.slug}
+        isLive={status === "trial" || status === "active"}
+      />
     </div>
   );
 }

@@ -86,7 +86,7 @@ export const privacyPolicy: LegalDocument = {
       title: "Berapa lama data disimpan",
       paragraphs: [
         "Data disimpan selama akun Anda ada, juga setelah masa aktif undangan habis, supaya undangan bisa diaktifkan lagi.",
-        "Anda bisa menghapus undangan beserta foto, lagu, daftar tamu, dan RSVP-nya kapan saja dari menu Info dasar. Untuk menghapus akun, kirim email dari alamat yang terdaftar. Salinan cadangan milik penyedia server bisa tersisa untuk sementara.",
+        "Anda bisa menghapus undangan beserta foto, lagu, daftar tamu, dan RSVP-nya kapan saja dari halaman Link & masa aktif, atau Periksa & terbitkan kalau belum terbit. Untuk menghapus akun, kirim email dari alamat yang terdaftar. Salinan cadangan milik penyedia server bisa tersisa untuk sementara.",
         "Catatan pembayaran tetap kami simpan walaupun undangan atau akunnya dihapus, untuk pembukuan dan penyelesaian keluhan. Isinya tidak lagi terhubung ke akun yang sudah dihapus.",
       ],
     },

@@ -3,7 +3,6 @@ import { cardClass, cardTitleClass } from "@/components/form-styles";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BasicsForm } from "@/components/dashboard/basics-form";
-import { DeleteInvitation } from "@/components/dashboard/delete-invitation";
 import {
   getCatalog,
   getMyCustomMusic,
@@ -11,11 +10,9 @@ import {
   getMyMusicStart,
 } from "@/lib/invitations";
 import { getStepFlow } from "@/lib/edit-progress";
-import { getLiveStatus } from "@/lib/invitation-status";
 import { getDemoThemeId } from "@/lib/theme-demo";
 import { resetThemeDemo } from "@/app/admin/katalog/demo-actions";
 import { updateBasics } from "../../actions";
-import { deleteInvitation } from "../../delete-action";
 import { PageIntro } from "@/components/dashboard/page-intro";
 
 export const metadata: Metadata = { title: "Info dasar | Invits" };
@@ -35,8 +32,6 @@ export default async function BasicsPage({
       getStepFlow(id, "/info-dasar"),
     ]);
 
-  const status = getLiveStatus(invitation, new Date().getTime());
-
   return (
     <>
       <PageIntro title="Info dasar">
@@ -53,7 +48,7 @@ export default async function BasicsPage({
         isDemo={demoThemeId !== null}
         {...catalog}
       />
-      {demoThemeId ? (
+      {demoThemeId && (
         <section className={`${cardClass} mt-8 max-w-2xl`}>
           <h2 className={cardTitleClass}>Kembalikan ke contoh awal</h2>
           <p className="mt-2 text-invits-redup">
@@ -68,12 +63,6 @@ export default async function BasicsPage({
             isDanger
           />
         </section>
-      ) : (
-        <DeleteInvitation
-          action={deleteInvitation.bind(null, invitation.id)}
-          slug={invitation.slug}
-          isLive={status === "trial" || status === "active"}
-        />
       )}
     </>
   );

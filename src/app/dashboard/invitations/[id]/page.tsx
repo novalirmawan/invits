@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  CalendarClock,
   ChevronDown,
   type LucideIcon,
   MailCheck,
@@ -22,7 +23,11 @@ import {
 import { CopyButton } from "@/components/invitation/copy-button";
 import { getEditProgress } from "@/lib/edit-progress";
 import { contentSteps, editorPath, getFinalStep } from "@/lib/edit-steps";
-import { getLiveStatus, type LiveStatus } from "@/lib/invitation-status";
+import {
+  formatTimeLeft,
+  getLiveStatus,
+  type LiveStatus,
+} from "@/lib/invitation-status";
 import { getMyInvitation } from "@/lib/invitations";
 import { getSiteUrl } from "@/lib/site-url";
 import { getDemoThemeId } from "@/lib/theme-demo";
@@ -62,7 +67,8 @@ export default async function SummaryPage({
   if (!invitation || !progress) notFound();
 
   const isDemo = demoThemeId !== null;
-  const status = getLiveStatus(invitation, new Date().getTime());
+  const now = new Date().getTime();
+  const status = getLiveStatus(invitation, now);
   const finalStep = getFinalStep(isDemo);
   const steps = [...contentSteps, finalStep];
 
@@ -93,6 +99,14 @@ export default async function SummaryPage({
             }
             isPrimary={isLive}
           />
+          {isLive && (
+            <ActionCard
+              href={editorPath(id, "/terbitkan")}
+              Icon={CalendarClock}
+              label="Link & Masa Aktif"
+              hint={`${status === "trial" ? "Uji coba sisa" : "Sisa"} ${formatTimeLeft(invitation.expiresAt!, now)}. ${status === "trial" ? "Aktifkan" : "Perpanjang"} atau hapus undangan di sini`}
+            />
+          )}
           <ActionCard
             href={editorPath(id, "/rsvp")}
             Icon={MailCheck}
