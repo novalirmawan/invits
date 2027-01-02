@@ -19,7 +19,7 @@ export type LegalDocument = {
 export const privacyPolicy: LegalDocument = {
   title: "Kebijakan Privasi",
   intro: `Halaman ini menjelaskan data apa yang disimpan ${operatorName} ("Invits", "kami"), untuk apa, dan apa saja hak Anda.`,
-  updatedAt: "31 Desember 2026",
+  updatedAt: "2 Januari 2027",
   sections: [
     {
       id: "data",
@@ -31,6 +31,7 @@ export const privacyPolicy: LegalDocument = {
         "Daftar tamu: nama, grup, nomor WhatsApp kalau Anda mengisinya, dan tanda sudah dikirimi. Nomor itu hanya dipakai untuk membuka chat WhatsApp saat Anda menekan Kirim. Kami tidak menghubungi tamu Anda.",
         "RSVP: nama, kehadiran, jumlah orang, dan ucapan yang dikirim tamu.",
         "Catatan layanan: tanggal mendaftar, pemakaian uji coba, masa aktif undangan, dan waktu Anda menyatakan berhak memakai sebuah lagu.",
+        "Pembayaran: nama undangan, jumlah, cara bayar, waktu, status, dan nomor tagihan. Kami tidak menerima PIN, password, atau data kartu Anda.",
         "Catatan teknis: penyedia server kami bisa mencatat alamat internet (IP) dan jenis perangkat. Untuk mencegah spam RSVP, kami juga menyimpan sementara kode acak yang dibuat dari alamat IP pengirim.",
       ],
     },
@@ -38,7 +39,7 @@ export const privacyPolicy: LegalDocument = {
       id: "tujuan",
       title: "Untuk apa data dipakai",
       paragraphs: [
-        "Data dipakai untuk membuat dan menampilkan undangan, mengumpulkan jawaban tamu, mengurus akun dan masa aktif, menjawab pertanyaan Anda, serta menjaga layanan dari penyalahgunaan. Kami memprosesnya berdasarkan persetujuan Anda dan untuk menjalankan layanan yang Anda minta.",
+        "Data dipakai untuk membuat dan menampilkan undangan, mengumpulkan jawaban tamu, mengurus akun, pembayaran, dan masa aktif, menjawab pertanyaan Anda, serta menjaga layanan dari penyalahgunaan. Kami memprosesnya berdasarkan persetujuan Anda dan untuk menjalankan layanan yang Anda minta.",
         "Kami tidak menjual data Anda, dan tidak memakainya untuk iklan.",
       ],
     },
@@ -61,6 +62,7 @@ export const privacyPolicy: LegalDocument = {
         "Vercel, untuk menjalankan situs.",
         "Resend, untuk mengirim email akun, seperti konfirmasi dan lupa password. Alamat email Anda dikirim ke layanan itu.",
         "Google, hanya kalau Anda memilih masuk dengan Google. Google mengetahui bahwa Anda masuk ke Invits.",
+        "Midtrans, hanya kalau Anda membayar lewat tombol Bayar. Kami mengirim nomor tagihan, jumlah, dan lama masa aktif, tanpa nama dan email Anda. Data yang muncul saat Anda membayar diproses Midtrans dan aplikasi pembayaran Anda menurut kebijakan privasi masing-masing.",
         "OpenStreetMap, untuk memilih lokasi di peta. Kata yang Anda cari dan alamat IP Anda dikirim ke layanan itu.",
         "WhatsApp, Google Maps, dan Google Calendar, hanya kalau Anda atau tamu menekan tombolnya. Setelah itu berlaku kebijakan privasi masing-masing.",
       ],
@@ -85,6 +87,7 @@ export const privacyPolicy: LegalDocument = {
       paragraphs: [
         "Data disimpan selama akun Anda ada, juga setelah masa aktif undangan habis, supaya undangan bisa diaktifkan lagi.",
         "Anda bisa menghapus undangan beserta foto, lagu, daftar tamu, dan RSVP-nya kapan saja dari menu Info dasar. Untuk menghapus akun, kirim email dari alamat yang terdaftar. Salinan cadangan milik penyedia server bisa tersisa untuk sementara.",
+        "Catatan pembayaran tetap kami simpan walaupun undangan atau akunnya dihapus, untuk pembukuan dan penyelesaian keluhan. Isinya tidak lagi terhubung ke akun yang sudah dihapus.",
       ],
     },
     {
@@ -130,7 +133,7 @@ export const privacyPolicy: LegalDocument = {
 export const termsOfService: LegalDocument = {
   title: "Syarat & Ketentuan",
   intro: `Syarat ini berlaku saat Anda memakai layanan undangan digital ${operatorName} ("Invits", "kami"). Dengan membuat akun, Anda menyetujuinya.`,
-  updatedAt: "28 Desember 2026",
+  updatedAt: "2 Januari 2027",
   sections: [
     {
       id: "akun",
@@ -154,9 +157,20 @@ export const termsOfService: LegalDocument = {
       id: "pembayaran",
       title: "Aktivasi dan pembayaran",
       items: [
-        "Untuk saat ini, pengaktifan dan pembayaran dilakukan lewat WhatsApp admin. Harga dan lama masa aktif tertulis di halaman depan dan di menu Terbitkan, dan berlaku untuk satu undangan.",
-        "Kalau undangan tidak bisa kami aktifkan setelah Anda membayar, uang Anda dikembalikan. Permintaan pengembalian karena alasan lain dibicarakan lewat kontak di bawah.",
+        "Harga dan lama masa aktif tertulis di halaman depan dan di menu Terbitkan, dan berlaku untuk satu undangan.",
+        "Pembayaran dilakukan dengan QRIS lewat Midtrans, kalau tombol Bayar tersedia di menu Terbitkan, atau lewat WhatsApp admin.",
+        "Pembayaran QRIS mengaktifkan undangan secara otomatis setelah Midtrans memastikan uangnya diterima. Setiap tagihan punya batas waktu yang tertulis di halamannya.",
+        "Masa aktif yang dibeli ditambahkan ke sisa waktu yang masih ada, termasuk sisa uji coba.",
         "Masa aktif tetap berjalan walaupun undangan dinonaktifkan sementara. Kalau undangan Anda hapus, sisa masa aktifnya hangus.",
+      ],
+    },
+    {
+      id: "pengembalian",
+      title: "Pengembalian uang",
+      items: [
+        "Uang dikembalikan kalau Anda membayar dua kali untuk hal yang sama, atau undangan gagal aktif karena kesalahan kami.",
+        "Uang tidak dikembalikan kalau undangan sudah aktif dan dipakai, misalnya karena acara berubah atau Anda berganti pikiran. Ketentuan ini tidak mengurangi hak Anda sebagai konsumen menurut hukum.",
+        "Kirim permintaan lewat kontak di bawah, dengan nomor tagihan dari Riwayat pembayaran atau bukti bayar Anda. Masa aktif dari pembayaran yang dikembalikan ikut dibatalkan.",
       ],
     },
     {

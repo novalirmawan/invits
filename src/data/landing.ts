@@ -172,7 +172,7 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "Apa yang terjadi setelah 3 hari?",
     answer:
-      "Tamu tidak bisa membuka undangan untuk sementara, tetapi semua data Anda tetap tersimpan. Hubungi admin lewat WhatsApp dari halaman Undangan Saya untuk mengaktifkannya lagi.",
+      "Tamu tidak bisa membuka undangan untuk sementara, tetapi semua data Anda tetap tersimpan. Aktifkan lagi kapan saja dari halaman Undangan Saya, dan link-nya tetap sama.",
   },
   {
     question: "Apakah saya perlu bisa desain?",

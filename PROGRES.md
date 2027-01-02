@@ -287,5 +287,8 @@ Keputusan: mulai dari QRIS, masa aktif menambah sisa waktu (termasuk uji coba), 
   - Admin: tab **Pembayaran** dengan pemasukan bulan ini (tanpa uang uji), saringan status, dan tombol **Cek ke Midtrans**.
   - "Perlu Anda selesaikan" berisi yang lunas tetapi undangannya dinonaktifkan atau dihapus. Hilang sendiri setelah admin mengaktifkan undangannya atau uangnya dikembalikan.
   - Riwayat masa aktif di halaman admin menulis "oleh pembayaran otomatis".
-- [ ] **6D: Pemeriksaan** kecurangan, bayar ganda, kedaluwarsa, serta pembaruan Syarat & Ketentuan dan Kebijakan Privasi.
-- [ ] **6E: Uang asli.**
+- [x] **6D: Pemeriksaan.** Tanpa SQL baru.
+  - Lolos: dua tab menekan bersamaan, tombol admin diputar ulang oleh pelanggan, kabar palsu, jumlah atau mata uang yang berbeda, bayar dobel, tagihan telat, dan undangan yang dinonaktifkan atau dihapus saat menunggu.
+  - Syarat & Ketentuan punya bagian "Pengembalian uang": dikembalikan kalau bayar dobel atau gagal aktif karena kesalahan kami, tidak dikembalikan kalau sudah aktif dan dipakai.
+  - Kebijakan Privasi menyebut Midtrans dan catatan pembayaran yang tetap disimpan.
+- [ ] **6E: Uang asli.** Menunggu akun Midtrans disetujui dan Vercel Pro. Ganti `MIDTRANS_SERVER_KEY` dengan kunci Production, tambahkan `MIDTRANS_MODE=production`, lalu coba satu pembayaran sungguhan.
